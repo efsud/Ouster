@@ -1,5 +1,11 @@
 # Portfolio walkthrough
 
+## Latest export: silent, without opening title card
+
+`Ouster_Corridor_Observatory_Silent_No_Intro.mp4` removes the opening 3.48 seconds from the silent edit and starts directly with the dashboard. It runs **1:55.72**, retains the burned-in subtitles and closing card, and contains no audio. `Ouster_Corridor_Observatory_Silent_No_Intro.srt` provides the remaining 17 captions shifted to the new timeline. `Silent_No_Intro_Validation.json` records the checks.
+
+The precise cut uses FFmpeg with `-ss 3.48 -i Ouster_Corridor_Observatory_Silent.mp4 -map 0:v:0 -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -color_range tv -map_metadata -1 -movflags +faststart Ouster_Corridor_Observatory_Silent_No_Intro.mp4`. Re-encoding enables the exact cut between keyframes.
+
 ## Current silent export
 
 `Ouster_Corridor_Observatory_Silent.mp4` is the requested version with the voice removed. It keeps the latest 1:59.2 edit, visuals and burned-in subtitles. The video stream was copied without re-encoding, and all audio tracks were removed. Validation confirms zero audio streams and an identical encoded video stream to the narrated edition; see `Silent_Video_Validation.json`. The corresponding editable captions remain in `Ouster_Corridor_Observatory_Narrated_Subtitles.srt`.
