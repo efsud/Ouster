@@ -1,5 +1,11 @@
 # Portfolio walkthrough
 
+## Current silent export
+
+`Ouster_Corridor_Observatory_Silent.mp4` is the requested version with the voice removed. It keeps the latest 1:59.2 edit, visuals and burned-in subtitles. The video stream was copied without re-encoding, and all audio tracks were removed. Validation confirms zero audio streams and an identical encoded video stream to the narrated edition; see `Silent_Video_Validation.json`. The corresponding editable captions remain in `Ouster_Corridor_Observatory_Narrated_Subtitles.srt`.
+
+To reproduce with FFmpeg: `ffmpeg -i Ouster_Corridor_Observatory_With_My_Voice.mp4 -map 0:v:0 -c:v copy -an -map_metadata -1 -movflags +faststart Ouster_Corridor_Observatory_Silent.mp4`.
+
 ## Narrated edition
 
 `Ouster_Corridor_Observatory_With_My_Voice.mp4` adds Fatemeh's own recorded narration and runs **1:59.2**, in 1920 × 1080 at 25 fps with AAC audio. The scenes and burned-in captions follow the narration. `Ouster_Corridor_Observatory_Narrated_Subtitles.srt` contains the editable timed captions. There is no second embedded subtitle track, avoiding duplicated captions in players.
