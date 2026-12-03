@@ -3,6 +3,7 @@
 // stored reconstruction outputs, vehicle identities or KPI inputs.
 (function(root){
  const accessTools=typeof module!=='undefined'&&module.exports?require('./florida-access.js'):root.FloridaAccess;
+ const westMotion=typeof module!=='undefined'&&module.exports?require('./westbound-motion.js'):root.WestboundMotion;
  const assign=typeof module!=='undefined'&&module.exports?require('./feasible-assignment.js'):root.assignFeasibleEdges;
  const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
  const median=xs=>{const s=xs.slice().sort((a,b)=>a-b),n=s.length;return n?s[Math.floor(n/2)]:0;};
@@ -79,7 +80,7 @@
   if(a.shape&&b.shape)cost+=Math.min(1,Math.abs(a.shape.length_m-b.shape.length_m)/4);
   return Number.isFinite(cost)&&(continuousCurb||cost<=(previous?4:4.5))?cost:null;
  }
- function motion(a,b,sign){
+ function motion(a,b,sign,diagnostic){
   const dt=b.t-a.t,dx=(b.x-a.x)*sign,mean=dx/dt;
   const v0=Math.max(0,a.v*sign),v1=Math.max(0,b.v*sign);
   // Preserve measured endpoint slopes. Never slow both endpoints to make an
@@ -87,8 +88,9 @@
   const c2=3*mean-2*v0-v1,c3=v0+v1-2*mean;
   const speeds=[v0,v1],turn=Math.abs(c3)>1e-12?-c2/(3*c3):-1;
   if(turn>0&&turn<1)speeds.push(v0+2*c2*turn+3*c3*turn*turn);
-  if(speeds.some(v=>!Number.isFinite(v)||v< -1e-8||v>35)||
-     Math.max(Math.abs(2*c2/dt),Math.abs((2*c2+6*c3)/dt))>6)return null;
+  if(speeds.some(v=>!Number.isFinite(v)||v< -1e-8||v>35))return null;
+  if(diagnostic)diagnostic.speedBounded=true;
+  if(Math.max(Math.abs(2*c2/dt),Math.abs((2*c2+6*c3)/dt))>6)return null;
   return {dt,dx,v0,v1,c2,c3};
  }
  function curve(a,b,sign,m){
@@ -101,8 +103,14 @@
   }
   out[0]=[a.t,a.x,v0];out[n]=[b.t,b.x,m.v1];return out;
  }
- function build(snapshot,layers,{previous=false,legacy=false,access=null}={}){
-  const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':'access_aware_assignment_v5',kpi_eligible:false};
+ function sizesAgree(a,b,lengthLimit,widthLimit){
+  for(const [field,limit] of [['length_m',lengthLimit],['width_m',widthLimit]]){
+   if(Number.isFinite(a?.[field])&&Number.isFinite(b?.[field])&&Math.abs(a[field]-b[field])>limit)return false;
+  }
+  return true;
+ }
+ function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true}={}){
+  const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':access&&curbRecovery?'access_aware_westbound_v6':'access_aware_assignment_v5',kpi_eligible:false};
   if(!snapshot?.sites||layers?.state!=='ready'||snapshot.generated_at!==layers.snapshot_generated_at)return result;
   const mapped=!previous&&!legacy&&access;
   const used=reservations(snapshot,mapped?access.layers:layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
@@ -117,58 +125,86 @@
    const departures=endpoints(up,direction,true,used),arrivals=endpoints(down,direction,false,used);
    const aa=departures.filter(e=>!mapped?.blocked?.departure.has(key(e.site,e.index)));
    const bb=arrivals.filter(e=>!mapped?.blocked?.arrival.has(key(e.site,e.index))).sort((a,b)=>a.t-b.t||a.index-b.index);
-   const bestByArrival=new Map(),bestByDeparture=new Map();
+   const bestByArrival=new Map(),bestByDeparture=new Map(),recoveryEdges=[];
+   const baselineFeasible=new Set(),reasonsByDeparture=new Map(),reachableDepartures=new Set(),reachableArrivals=new Set();
+   const rejected={noArrival:0,noForwardStation:0,distanceOrMeanSpeed:0,cubicSpeed:0,cubicAcceleration:0};
    const maxDistance=Math.min(600,Math.abs(down.station_m-up.station_m)+260),edges=[];let start=0;
    aa.sort((a,b)=>a.t-b.t||a.index-b.index);
    for(const a of aa){
     while(start<bb.length&&bb[start].t<=a.t)start++;
-    const options=[];
+    const options=[],ranked=[],diagnostic=continuousCurb?{speedBounded:false}:null;
+    let hasTime=false,hasForward=false,hasSpeed=false;
     for(let j=start;j<bb.length&&bb[j].t<=a.t+180;j++){
-     const b=bb[j],cost=score(a,b,sign,maxDistance,previous,continuousCurb);if(cost===null)continue;
-     const m=motion(a,b,sign);
+     const b=bb[j];hasTime=true;if((b.x-a.x)*sign>2)hasForward=true;
+     const cost=score(a,b,sign,maxDistance,previous,continuousCurb);if(cost===null)continue;
+     hasSpeed=true;
+     let m=motion(a,b,sign,diagnostic);const original=Boolean(m);
+     if(!m && continuousCurb && curbRecovery && cost<=2.5 && a.class_type===b.class_type){
+      if(sizesAgree(a.shape,b.shape,1.5,.6))m=westMotion.profile(a,b,sign);
+     }
      if(!m)continue;
-     // Shorter physically feasible gaps get priority when edges compete.
      const priority=previous?cost:cost+.12*m.dt;
      const edge={a,b,cost,m,priority};
-     options.push(edge);
+     if(original){
+      options.push(edge);baselineFeasible.add(a.index);
+     }else recoveryEdges.push(edge);
+     reachableDepartures.add(a.index);reachableArrivals.add(b.index);
+     ranked.push(edge);
      const best=bestByArrival.get(b.index)||[];
-     best.push(edge);
-     best.sort((x,y)=>x.priority-y.priority);
-     if(best.length>2)best.pop();
+     best.push(edge);best.sort((x,y)=>x.priority-y.priority);if(best.length>2)best.pop();
      bestByArrival.set(b.index,best);
     }
+    if(!options.length && continuousCurb){
+     const reason=!hasTime?'noArrival':!hasForward?'noForwardStation':!hasSpeed?'distanceOrMeanSpeed':diagnostic.speedBounded?'cubicAcceleration':'cubicSpeed';
+     rejected[reason]++;reasonsByDeparture.set(a.index,reason);
+    }
     options.sort((a,b)=>a.cost-b.cost||a.b.t-b.b.t||a.b.index-b.b.index);
-    bestByDeparture.set(a.index,options.slice().sort((x,y)=>x.priority-y.priority).slice(0,2));
+    bestByDeparture.set(a.index,ranked.sort((x,y)=>x.priority-y.priority).slice(0,2));
     if(previous||legacy)edges.push(...options.slice(0,10));else for(const opt of options)edges.push(opt);
    }
    // No uniqueness-margin requirement: ties are deliberate best guesses here.
    edges.sort((a,b)=>a.priority-b.priority||a.a.t-b.a.t||a.a.index-b.a.index||a.b.index-b.b.index);
    let count=0,aboveOpenCutoff=0;
-   for(const edge of previous||legacy?edges:assign(edges)){
-    const {a,b,cost,m}=edge;
-    const ak=key(a.site,a.index),bk=key(b.site,b.index);
-    if(used.departure.has(ak)||used.arrival.has(bk))continue;
-    const points=curve(a,b,sign,m);
-    const alternativeCosts=[bestByDeparture.get(a.index),bestByArrival.get(b.index)]
+   function record(edge,bestDep,bestArr,recovered=false){
+    const {a,b,m,cost}=edge,ak=key(a.site,a.index),bk=key(b.site,b.index);
+    const points=recovered?westMotion.points(a,b,sign,m):curve(a,b,sign,m);
+    const alternativeCosts=[bestDep.get(a.index),bestArr.get(b.index)]
      .map(list=>list.find(candidate=>candidate!==edge)?.priority??Infinity);
     const margin=Math.min(...alternativeCosts)-edge.priority;
-    const stronger=cost<=1.5&&margin>=.5&&a.class_type===b.class_type;
+    const consistentSize=sizesAgree(a.shape,b.shape,1,.4);
+    const stronger=a.class_type===b.class_type && (recovered?
+      cost<=1 && margin>=1 && m.dt<=6 && Math.abs(m.v0-m.v1)<=4 && consistentSize:
+      cost<=1.5 && margin>=.5);
     const review={tier:stronger?'stronger':'ambiguous',margin:Number.isFinite(margin)?margin:null,
      alternativeCosts:alternativeCosts.map(value=>Number.isFinite(value)?value:null),
-     sameClass:a.class_type===b.class_type,elapsedSeconds:m.dt,distanceMeters:m.dx};
+     peakAcceleration:recovered?m.peakAcceleration:null,sameClass:a.class_type===b.class_type,elapsedSeconds:m.dt,distanceMeters:m.dx};
     used.departure.add(ak);used.arrival.add(bk);count++;if(cost>4.5)aboveOpenCutoff++;
-    result.paths.push({sites:[up.id,down.id],direction,class_type:a.class_type,points,
-     layer:'uncertain_between',method:result.method,identity:'unverified_best_guess',kpi_eligible:false,
+    result.paths.push({recovery:recovered?'bounded_acceleration':null,sites:[up.id,down.id],direction,class_type:a.class_type,points,
+     layer:'uncertain_between',method:recovered?'westbound_bounded_acceleration_v1':result.method==='access_aware_westbound_v6'?'access_aware_assignment_v5':result.method,identity:'unverified_best_guess',kpi_eligible:false,
      speed_available:false,continuous_curb_only:continuousCurb&&cost>4.5,association_cost:cost,assignment_priority:edge.priority,review,
      endpoint_provenance:{departure:{site:a.site,source_fragment_indices:[a.index],source_key:a.source_key},
       arrival:{site:b.site,source_fragment_indices:[b.index],source_key:b.source_key},cross_sensor_identity_verified:false}});
    }
+   for(const edge of previous||legacy?edges:assign(edges)){
+    if(used.departure.has(key(edge.a.site,edge.a.index))||used.arrival.has(key(edge.b.site,edge.b.index)))continue;
+    record(edge,bestByDeparture,bestByArrival);
+   }
    const overlaps=mapped?accessTools.overlaps(up,down,aa,bb,used):[];
    result.overlaps.push(...overlaps);
-   result.links.push({continuousCurb,aboveOpenCutoff,overlaps:overlaps.length,sites:[up.id,down.id],direction,departures:aa.length,arrivals:bb.length,added:count,
+   const baseline=count;
+   let baselineCompetition=baselineFeasible.size-baseline;
+   for(const overlap of overlaps){
+    const reason=reasonsByDeparture.get(overlap.departure_index);
+    if(reason)rejected[reason]--;else if(continuousCurb)baselineCompetition--;
+   }
+   const free=recoveryEdges.filter(e=>!used.departure.has(key(e.a.site,e.a.index)) &&
+      !used.arrival.has(key(e.b.site,e.b.index)));
+   for(const edge of assign(free))record(edge,bestByDeparture,bestByArrival,true);
+   const noCandidate=aa.filter(a=>!used.departure.has(key(a.site,a.index))&&!reachableDepartures.has(a.index)).length;
+   result.links.push({baseline,baselineCompetition,noCandidate,baselineFeasibleDepartures:baselineFeasible.size,baselineRejections:rejected,recovered:count-baseline,continuousCurb,aboveOpenCutoff,overlaps:overlaps.length,sites:[up.id,down.id],direction,departures:aa.length,arrivals:bb.length,added:count,
     possibleOutflow:departures.length-aa.length,possibleInflow:arrivals.length-bb.length,
-    feasibleDepartures: [...bestByDeparture.values()].filter(v=>v.length).length,
-    feasibleArrivals:bestByArrival.size,unmatchedDepartures:aa.length-count-overlaps.length,unmatchedArrivals:bb.length-count-overlaps.length});
+    feasibleDepartures:reachableDepartures.size,
+    feasibleArrivals:reachableArrivals.size,unmatchedDepartures:aa.length-count-overlaps.length,unmatchedArrivals:bb.length-count-overlaps.length});
   }
   return result;
  }

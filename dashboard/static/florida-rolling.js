@@ -4,6 +4,11 @@ const corridor=document.body.dataset.corridor||'florida',regionName=corridor==='
 const frozenId=corridor==='florida'?new URLSearchParams(location.search).get('frozen'):null;
 const peakTitles={'20261113T140000Z':'November 13 morning peak','20261113T230000Z':'November 13 afternoon peak'};
 const peakTitle=peakTitles[frozenId];
+const westboundReview=Boolean(peakTitle && new URLSearchParams(location.search).get('westbound')==='1');
+if(westboundReview){
+ el('curb-review').hidden=false;
+ for(const id of ['within-layer','between-layer','group-gap-layer'])if(el(id))el(id).checked=false;
+}
 if(frozenId){
  document.title='Florida · Frozen study hour';
  document.querySelector('h1').textContent='Florida corridor · frozen study hour';
@@ -19,7 +24,7 @@ if(new URLSearchParams(location.search).has('access'))el('access-panel')?.setAtt
 if(new URLSearchParams(location.search).get('review')==='1')el('reconstruction-comparison')?.closest('details')?.setAttribute('open','');
 let data=null,view=null,points=[],version=0,reconstruction=null,overlapExample=null,refreshRunning=false,rollingToken=0;
 let uncertainConnections={paths:[]},uncertainVersion=null;
-const compareMatches=Boolean(frozenId&&el('match-diff')&&new URLSearchParams(location.search).has('new-matches'));
+const compareMatches=Boolean(!westboundReview&&frozenId&&el('match-diff')&&new URLSearchParams(location.search).has('new-matches'));
 let addedMatches=[],focusedMatch=null,sourceLayers=null,accessReview=null,accessInventory=null;
 function renderAccess(review,links) {
  const host=el('access-results');
@@ -59,7 +64,7 @@ function renderAccess(review,links) {
  const curb=links.find(l=>l.continuousCurb);
  if(curb){
   const p=document.createElement('p');
-  p.textContent=`Westbound Renaissance → Hattaway: all ${curb.departures} eligible departures were considered. ${curb.aboveOpenCutoff} selected hypotheses exceeded the usual cost cutoff and are ambiguous. ${curb.departures-curb.feasibleDepartures} departures had no physically admissible forward gap, and ${curb.feasibleDepartures-curb.added} had candidates assigned elsewhere. Co-observed pairs are reported separately.`;
+  p.textContent=`Westbound Renaissance → Hattaway: all ${curb.departures} eligible departures were considered. ${curb.aboveOpenCutoff} selected hypotheses exceeded the usual cost cutoff and are ambiguous. ${curb.recovered} additional matches used a bounded-acceleration speed profile. Of the remaining departures, ${curb.noCandidate} had no admitted gap candidate and ${curb.unmatchedDepartures-curb.noCandidate} had competing or reserved candidates. Co-observed pairs are reported separately.`;
   host.append(p);
  }
  for(const link of links){
@@ -205,7 +210,7 @@ function showGroup(key){
  el('group-detail').textContent=`${s.name} · Group ${s.groups.indexOf(g)+1} · ${g.identity_count} distinct local IDs · ${members.length} individual observed fragments. Similarity uses spatial path, local passage time and speed profile. Select “Group membership” colors to highlight membership; speed colors remain available.`;
  groupModeUI();draw();el('plot').scrollIntoView({block:'center'});
 }
-if(new URLSearchParams(location.search).get('between')==='1'&&el('between-layer'))el('between-layer').checked=true;
+if(!westboundReview&&new URLSearchParams(location.search).get('between')==='1'&&el('between-layer'))el('between-layer').checked=true;
 const clock=t=>new Date(t*1000).toLocaleTimeString('en-CA',{timeZone:corridor==='finch'?'America/Toronto':'America/New_York',hour12:false});
 function color(v){const t=Math.max(0,Math.min(1,v/20));return `hsl(${t*120},75%,40%)`;}
 function draw(){
@@ -335,7 +340,7 @@ function paintReconstruction(c,x,y,selected){
  if(!reconstruction||reconstruction.state!=='ready'||reconstruction.snapshot_generated_at!==data.generated_at)return;
  const counts=[0,0,0];let groupCount=0,grayCount=0;const allowed=['all','vehicles'].includes(el('objects').value);
  const groups=[['within-layer',reconstruction.within_intersection||[],0],['between-layer',reconstruction.between_intersections||[],1]];
- if(el('uncertain-layer')?.checked)groups.unshift(['uncertain-layer',compareMatches?visibleComparisonPaths():uncertainConnections.paths,2]);
+ if(el('uncertain-layer')?.checked)groups.unshift(['uncertain-layer',westboundReview?WestReview.paths():compareMatches?visibleComparisonPaths():uncertainConnections.paths,2]);
  if(el('group-gap-layer')?.checked)groups.push(['group-gap-layer',reconstruction.trajectory_groups?.between_intersections||[],1]);
  for(const [control,paths,group] of groups){if(!allowed||!el(control)?.checked)continue;
   for(const path of paths){
@@ -352,7 +357,7 @@ function paintReconstruction(c,x,y,selected){
    let seen=false,distance=0;
    for(let i=1;i<path.points.length;i++){
     const a=path.points[i-1],b=path.points[i],ta=data.start+a[0],tb=data.start+b[0],length=Math.hypot(x(tb)-x(ta),y(b[1])-y(a[1]));
-    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?(compareMatches?(path.review?.tier==='stronger'?'#007c75':'#7925a8'):'#858e96'):path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?(compareMatches?(path===focusedMatch?4:2.1):1.3):1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?(compareMatches&&path.review?(path.review.tier==='stronger'?'Stronger candidate':'Ambiguous candidate')+' · identity unverified':'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs'):'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
+    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?((compareMatches||westboundReview)?(path.review?.tier==='stronger'?'#007c75':'#7925a8'):'#858e96'):path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?((compareMatches||westboundReview)?(path===focusedMatch?4:2.1):1.3):1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?((compareMatches||westboundReview)&&path.review?(path.review.tier==='stronger'?'Stronger candidate':'Ambiguous candidate')+' · identity unverified':'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs'):'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
    }if(seen){counts[group]++;if(path.speed_available===false&&!uncertain)grayCount++;if(path.method==='trajectory_group_anchor_v1')groupCount++;}
   }
  }
@@ -383,6 +388,7 @@ async function refreshReconstruction(){
      reconstruction=accessReview.layers;
      renderAccess(accessReview,uncertainConnections.links);
      if(compareMatches)updateMatchComparison();
+     if(westboundReview)WestReview.update(uncertainConnections);
     }else reconstruction=accessReview.layers;
    }
    el('uncertain-layer').disabled=!aligned;

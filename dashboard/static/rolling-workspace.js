@@ -18,7 +18,11 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
   };
   new MutationObserver(reportAvailability).observe(figureLayers,{subtree:true,attributes:true,attributeFilter:['disabled']});
   reportAvailability();
-  figureControls.append(figureLayers,figureSites,figureChoices);
+  if(westboundReview){
+   figureControls.append(document.getElementById('curb-review'));
+   const hiddenControls=document.createElement('div');hiddenControls.hidden=true;
+   hiddenControls.append(figureLayers,figureSites,figureChoices);figureControls.append(hiddenControls);
+  }else figureControls.append(figureLayers,figureSites,figureChoices);
  }else figureControls.append(figureSites,figureChoices,figureLayers);
  const figurePlot=document.createElement('div');figurePlot.className='embedded-plot';figurePlot.append(document.getElementById('plot'));
  const figureFooter=document.createElement('div');figureFooter.className='embedded-footer';
@@ -34,8 +38,10 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
  const figureOpen=document.createElement('a');figureOpen.textContent='Full figures';figureOpen.target='_blank';figureOpen.rel='noopener';
  const fullURL=new URL(location.href);fullURL.searchParams.delete('embed');figureOpen.href=fullURL.href;
  const figureInfoButton=document.createElement('button');figureInfoButton.type='button';figureInfoButton.textContent='Details';
- figureActions.append(figureSource,figureOpen,figureInfoButton);
+ if(corridor==='florida'&&westboundReview)figureActions.append(figureOpen,figureInfoButton);
+ else figureActions.append(figureSource,figureOpen,figureInfoButton);
  const figureNote=document.createElement('p');figureNote.className='embedded-note';figureNote.textContent='Solid: observed · Dashed: estimated · Gray: uncertain. Scroll over the chart to zoom at the pointer.';
+ if(corridor==='florida'&&westboundReview)figureNote.textContent='Recorded Nov 13 · Solid flanks show observations. Dashed links show hypotheses. Geographic placement is approximate.';
  const figureWindow=document.createElement('p');figureWindow.className='embedded-window';figureWindow.setAttribute('role','status');
  function reportFigureWindow(){
   figureWindow.textContent=data&&view?`${regionName} · ${clock(view[0])}–${clock(view[1])} · ${frozenId?'Frozen recording':'Rolling hour'}`:document.getElementById('message').textContent;

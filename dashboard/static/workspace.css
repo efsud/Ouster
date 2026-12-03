@@ -145,3 +145,7 @@ body.workspace-layout{--ink:#203741;--muted:#6b8089;--line:#dfe9e9;--teal:#16847
  .workspace-history{height:760px;padding:10px 0 0}
  .workspace-layout .sidebar{top:40px}
 }
+#westbound-peak-control:not([hidden]){display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:11px;color:#435660}
+#westbound-peak-control select{font-size:11px;max-width:100%;padding:3px}
+.map-panel .panel-head:has(#westbound-peak-control:not([hidden]))>.subtle{display:none}
+.westbound-archive-label{padding:4px 7px;border:1px solid #ccd9d8;border-radius:4px;background:white;color:#273c43;font-size:11px;font-weight:600;pointer-events:none}

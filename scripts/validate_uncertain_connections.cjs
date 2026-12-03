@@ -12,20 +12,26 @@ if(!args.snapshot||!args.baseline||!args.out){
  process.exit(2);
 }
 const bytes=fs.readFileSync(args.snapshot),snapshot=JSON.parse(bytes);
-const modules={before:path.resolve(args.baseline==='v4'?'dashboard/static/uncertain-connections.js':args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
+const modules={before:path.resolve(['v4','v5'].includes(args.baseline)?'dashboard/static/uncertain-connections.js':args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
 const models=Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,require(p).build]));
 if(args.baseline==='v4')models.before=(s,l)=>require(modules.before).build(s,l,{legacy:true});
 const curbProxy=args['curb-proxy']==='yes';
 if(curbProxy){
  const lib=path.dirname(modules.after);
  const inventory=require(path.join(lib,'sr436-access.json')),access=require(path.join(lib,'florida-access.js'));
- models.after=(s,l)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory)});
+ const run=(s,l,curbRecovery)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory),curbRecovery});
+ models.after=(s,l)=>run(s,l,true);
+ if(args.baseline==='v5')models.before=(s,l)=>run(s,l,false);
 }
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
 const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
 const quantile=(x,q)=>x.length?x.slice().sort((a,b)=>a-b)[Math.floor((x.length-1)*q)]:null;
-const tail=[2400,3600],widths=[5,15,40,80],rows=[];
+const from=Number(args.from??2400);
+if(!Number.isFinite(from)||from<0 || from+1200>snapshot.end-snapshot.start)throw Error('Choose a complete 20-minute window');
+if(args.baseline==='v5'&&!curbProxy)throw Error('v5 comparison requires --curb-proxy yes');
+const tierCounts={};
+const tail=[from,from+1200],widths=[5,15,40,80],rows=[];
 function validEndpoint(p,departure){
  if(p.length<3)return false;const anchor=p[departure?p.length-1:0];let count=0,span=0;
  for(let n=1;n<p.length&&n<=8;n++){
@@ -73,7 +79,14 @@ for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'
    assert.equal(p.kpi_eligible,false);
    assert.deepEqual(p.points[0].slice(0,2),a[ix].points.at(-1).slice(0,2));
    assert.deepEqual(p.points.at(-1).slice(0,2),b[iy].points[0].slice(0,2));
-   if(ai[ix]===bi[iy]&&truth.has(ai[ix])){
+   const rightIdentity=ai[ix]===bi[iy]&&truth.has(ai[ix]);
+   if(curbProxy && name==='after'){
+    for(const group of [p.review.tier,p.recovery?'added':'previous',(p.recovery?'added_':'previous_')+p.review.tier]){
+     const tally=tierCounts[group]??={correct:0,wrong:0};
+     tally[rightIdentity?'correct':'wrong']++;
+    }
+   }
+   if(rightIdentity){
     correct++;
     if(truth.get(ai[ix]).length)errors.push(mean(truth.get(ai[ix]).map(v=>Math.abs(interpolate(p.points,v[0])-v[1]))));
    }else wrong++;
@@ -92,8 +105,8 @@ function aggregate(selected){
 const totals=Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k))]));
 const by_width=Object.fromEntries(widths.map(w=>[w,Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k&&r.width_m===w))]))]));
 const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,hash(fs.readFileSync(p))])),
- curb_policy_proxy:curbProxy, evaluation:(curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Relative minutes 40–60 of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
- relative_time_window_s:tail,widths_m:widths,totals,by_width,rows};
+ curb_policy_proxy:curbProxy, evaluation:(curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
+ relative_time_window_s:tail,tier_counts:tierCounts,widths_m:widths,totals,by_width,rows};
 if(args.layers){
  const layerFile=JSON.parse(fs.readFileSync(args.layers)),layers=layerFile.layers||layerFile;
  const beforeHash=hash(JSON.stringify([snapshot,layers])),sites=new Map(snapshot.sites.map(s=>[s.id,s]));
