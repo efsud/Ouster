@@ -109,8 +109,8 @@
   }
   return true;
  }
- function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true}={}){
-  const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':access&&curbRecovery?'access_aware_westbound_v6':'access_aware_assignment_v5',kpi_eligible:false};
+ function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true,corridorRecovery=false}={}){
+  const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':access&&corridorRecovery?'access_aware_corridor_v7':access&&curbRecovery?'access_aware_westbound_v6':'access_aware_assignment_v5',kpi_eligible:false};
   if(!snapshot?.sites||layers?.state!=='ready'||snapshot.generated_at!==layers.snapshot_generated_at)return result;
   const mapped=!previous&&!legacy&&access;
   const used=reservations(snapshot,mapped?access.layers:layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
@@ -122,6 +122,8 @@
    // Keep physical gates, but allow a costly feasible pair to compete here.
    const continuousCurb=Boolean(mapped && up.id==='OBC-AG-SA-C251068' && down.id==='OBC-AG-SA-C257223' &&
     direction==='westbound' && !mapped.inventory.mouths.some(m=>m.pair===1 && m.direction===direction));
+   const expand=Boolean(mapped && corridorRecovery && !continuousCurb);
+   const ranges=expand?accessTools.mouthRanges(snapshot,mapped.inventory,up,down,direction):[];
    const departures=endpoints(up,direction,true,used),arrivals=endpoints(down,direction,false,used);
    const aa=departures.filter(e=>!mapped?.blocked?.departure.has(key(e.site,e.index)));
    const bb=arrivals.filter(e=>!mapped?.blocked?.arrival.has(key(e.site,e.index))).sort((a,b)=>a.t-b.t||a.index-b.index);
@@ -139,7 +141,7 @@
      const cost=score(a,b,sign,maxDistance,previous,continuousCurb);if(cost===null)continue;
      hasSpeed=true;
      let m=motion(a,b,sign,diagnostic);const original=Boolean(m);
-     if(!m && continuousCurb && curbRecovery && cost<=2.5 && a.class_type===b.class_type){
+     if(!m && (continuousCurb && curbRecovery || expand) && cost<=2.5 && a.class_type===b.class_type){
       if(sizesAgree(a.shape,b.shape,1.5,.6))m=westMotion.profile(a,b,sign);
      }
      if(!m)continue;
@@ -172,15 +174,16 @@
      .map(list=>list.find(candidate=>candidate!==edge)?.priority??Infinity);
     const margin=Math.min(...alternativeCosts)-edge.priority;
     const consistentSize=sizesAgree(a.shape,b.shape,1,.4);
-    const stronger=a.class_type===b.class_type && (recovered?
+    const accessExposure=accessTools.gapAccess(ranges,a.x,b.x);
+    const stronger=accessExposure==='clear' && a.class_type===b.class_type && (recovered?
       cost<=1 && margin>=1 && m.dt<=6 && Math.abs(m.v0-m.v1)<=4 && consistentSize:
       cost<=1.5 && margin>=.5);
-    const review={tier:stronger?'stronger':'ambiguous',margin:Number.isFinite(margin)?margin:null,
+    const review={accessExposure,tier:stronger?'stronger':'ambiguous',margin:Number.isFinite(margin)?margin:null,
      alternativeCosts:alternativeCosts.map(value=>Number.isFinite(value)?value:null),
      peakAcceleration:recovered?m.peakAcceleration:null,sameClass:a.class_type===b.class_type,elapsedSeconds:m.dt,distanceMeters:m.dx};
     used.departure.add(ak);used.arrival.add(bk);count++;if(cost>4.5)aboveOpenCutoff++;
     result.paths.push({recovery:recovered?'bounded_acceleration':null,sites:[up.id,down.id],direction,class_type:a.class_type,points,
-     layer:'uncertain_between',method:recovered?'westbound_bounded_acceleration_v1':result.method==='access_aware_westbound_v6'?'access_aware_assignment_v5':result.method,identity:'unverified_best_guess',kpi_eligible:false,
+     layer:'uncertain_between',method:recovered?(continuousCurb?'westbound_bounded_acceleration_v1':'corridor_bounded_acceleration_v1'):mapped?'access_aware_assignment_v5':result.method,identity:'unverified_best_guess',kpi_eligible:false,
      speed_available:false,continuous_curb_only:continuousCurb&&cost>4.5,association_cost:cost,assignment_priority:edge.priority,review,
      endpoint_provenance:{departure:{site:a.site,source_fragment_indices:[a.index],source_key:a.source_key},
       arrival:{site:b.site,source_fragment_indices:[b.index],source_key:b.source_key},cross_sensor_identity_verified:false}});

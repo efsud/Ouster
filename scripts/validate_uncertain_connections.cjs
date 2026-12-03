@@ -12,16 +12,23 @@ if(!args.snapshot||!args.baseline||!args.out){
  process.exit(2);
 }
 const bytes=fs.readFileSync(args.snapshot),snapshot=JSON.parse(bytes);
-const modules={before:path.resolve(['v4','v5'].includes(args.baseline)?'dashboard/static/uncertain-connections.js':args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
+const modules={before:path.resolve(['v4','v5','v6'].includes(args.baseline)?'dashboard/static/uncertain-connections.js':args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
 const models=Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,require(p).build]));
 if(args.baseline==='v4')models.before=(s,l)=>require(modules.before).build(s,l,{legacy:true});
 const curbProxy=args['curb-proxy']==='yes';
-if(curbProxy){
+const corridorProxy=args['corridor-proxy']==='yes';
+if ((args.baseline==='v6')!==corridorProxy || (corridorProxy && curbProxy))
+ throw Error('Use --baseline v6 --corridor-proxy yes for the corridor comparison');
+if(curbProxy || corridorProxy){
  const lib=path.dirname(modules.after);
  const inventory=require(path.join(lib,'sr436-access.json')),access=require(path.join(lib,'florida-access.js'));
  const run=(s,l,curbRecovery)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory),curbRecovery});
  models.after=(s,l)=>run(s,l,true);
  if(args.baseline==='v5')models.before=(s,l)=>run(s,l,false);
+ if(corridorProxy){
+  models.before=(s,l)=>run(s,l,true);
+  models.after=(s,l)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory),corridorRecovery:true});
+ }
 }
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
@@ -45,7 +52,18 @@ function interpolate(p,t){
  let j=1;while(j<p.length-1&&p[j][0]<t)j++;
  const a=p[j-1],b=p[j],u=(t-a[0])/(b[0]-a[0]);return a[1]+u*(b[1]-a[1]);
 }
-for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'])for(const width of widths){
+const ordered=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
+const trials=[];
+for(const direction of ['eastbound','westbound']){
+ if(corridorProxy){
+  for(let i=0;i<ordered.length-1;i++){
+   const endpoints=ordered.slice(i,i+2);
+   if(direction==='westbound')endpoints.reverse();
+   for(const site of endpoints)trials.push({site,direction,endpoints});
+  }
+ }else for(const site of ordered)trials.push({site,direction});
+}
+for(const {site,direction,endpoints} of trials)for(const width of widths){
  if(curbProxy && (direction!=='westbound'||!['OBC-AG-SA-C257223','OBC-AG-SA-C251068'].includes(site.id)))continue;
  const sign=direction==='eastbound'?1:-1,origin=site.station_m*sign;
  const a=[],b=[],ai=[],bi=[],truth=new Map();
@@ -70,9 +88,18 @@ for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'
  const down={id:'down',station_m:site.station_m+sign*100,tracks:b};
  if(curbProxy){up.id='OBC-AG-SA-C251068';down.id='OBC-AG-SA-C257223';}
  const s={generated_at:1,sites:[up,down]},l={state:'ready',snapshot_generated_at:1,within_intersection:[],between_intersections:[]};
+ if(corridorProxy){
+  // The two synthetic views share a single real sensor's continuous track.
+  // Carry only the real link geometry for the policy; never copy identity or hidden flanks.
+  for(const [synth,real] of [[up,endpoints[0]],[down,endpoints[1]]]){
+   Object.assign(synth,{id:real.id,station_m:real.station_m,projection_bearing_deg:real.projection_bearing_deg});
+  }
+  s.transform_manifest=snapshot.transform_manifest;
+ }
  const inputHash=hash(JSON.stringify(s));
+ const priorPairs=new Set();
  for(const [name,build] of Object.entries(models)){
-  const r=build(s,l),errors=[],usedA=new Set(),usedB=new Set();let correct=0,wrong=0;
+  const r=build(s,l),rowTiers={},matchedPairs=new Set(),errors=[],usedA=new Set(),usedB=new Set();let correct=0,wrong=0;
   for(const p of r.paths){
    const ix=p.endpoint_provenance.departure.source_fragment_indices[0],iy=p.endpoint_provenance.arrival.source_fragment_indices[0];
    assert.equal(usedA.has(ix),false);assert.equal(usedB.has(iy),false);usedA.add(ix);usedB.add(iy);
@@ -80,10 +107,15 @@ for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'
    assert.deepEqual(p.points[0].slice(0,2),a[ix].points.at(-1).slice(0,2));
    assert.deepEqual(p.points.at(-1).slice(0,2),b[iy].points[0].slice(0,2));
    const rightIdentity=ai[ix]===bi[iy]&&truth.has(ai[ix]);
-   if(curbProxy && name==='after'){
-    for(const group of [p.review.tier,p.recovery?'added':'previous',(p.recovery?'added_':'previous_')+p.review.tier]){
+   const pairKey=ix+'|'+iy;
+   matchedPairs.add(pairKey);
+   if(name==='before')priorPairs.add(pairKey);
+   if((curbProxy||corridorProxy) && name==='after'){
+    const added=corridorProxy?!priorPairs.has(pairKey):Boolean(p.recovery);
+    for(const group of [p.review.tier,added?'added':'previous',(added?'added_':'previous_')+p.review.tier]){
      const tally=tierCounts[group]??={correct:0,wrong:0};
      tally[rightIdentity?'correct':'wrong']++;
+     const local=rowTiers[group]??={correct:0,wrong:0};local[rightIdentity?'correct':'wrong']++;
     }
    }
    if(rightIdentity){
@@ -91,8 +123,9 @@ for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'
     if(truth.get(ai[ix]).length)errors.push(mean(truth.get(ai[ix]).map(v=>Math.abs(interpolate(p.points,v[0])-v[1]))));
    }else wrong++;
   }
+  if(corridorProxy && name==='after')assert([...priorPairs].every(p=>matchedPairs.has(p)));
   assert.equal(hash(JSON.stringify(s)),inputHash);
-  rows.push({site:site.id,direction,width_m:width,model:name,departures:a.length,arrivals:b.length,
+  rows.push({site:site.id,link:endpoints?.map(s=>s.id),tiers:rowTiers,direction,width_m:width,model:name,departures:a.length,arrivals:b.length,
    eligible:truth.size,correct,wrong,unrecovered:truth.size-correct,predicted:r.paths.length,gap_mae_m:errors});
  }
 }
@@ -105,7 +138,7 @@ function aggregate(selected){
 const totals=Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k))]));
 const by_width=Object.fromEntries(widths.map(w=>[w,Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k&&r.width_m===w))]))]));
 const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,hash(fs.readFileSync(p))])),
- curb_policy_proxy:curbProxy, evaluation:(curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
+ corridor_policy_proxy:corridorProxy,curb_policy_proxy:curbProxy, evaluation:(corridorProxy?'Same-sensor masks at both endpoints for each adjacent directed link, scored under its mapped-access policy.':curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
  relative_time_window_s:tail,tier_counts:tierCounts,widths_m:widths,totals,by_width,rows};
 if(args.layers){
  const layerFile=JSON.parse(fs.readFileSync(args.layers)),layers=layerFile.layers||layerFile;

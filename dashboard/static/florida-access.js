@@ -8,6 +8,28 @@
       -east * Math.sin(radians) + north * Math.cos(radians)];
   }
 
+  // Project each mapped mouth using both endpoint sensor frames. Keep the
+  // interval between their estimates and the same 18 m allowance used for turns.
+  function mouthRanges(snapshot, inventory, up, down, direction) {
+    const pair = Math.min(inventory.sites.indexOf(up.id), inventory.sites.indexOf(down.id));
+    return inventory.mouths.filter(m => m.pair === pair && m.direction === direction &&
+      (m.inflow || m.outflow)).map(m => {
+      const stations = [up, down].map(site => {
+        const o = snapshot.transform_manifest?.sites?.[site.id]?.origin;
+        const radians = site.projection_bearing_deg * Math.PI / 180;
+        if (!Number.isFinite(o?.lat) || !Number.isFinite(o?.lng) || !Number.isFinite(radians)) return NaN;
+        return site.station_m + localPoint(m.position, o, radians)[0];
+      });
+      return {node: m.node, low: Math.min(...stations) - 18, high: Math.max(...stations) + 18};
+    });
+  }
+
+  function gapAccess(ranges, from, to) {
+    if (ranges.some(r => !Number.isFinite(r.low) || !Number.isFinite(r.high))) return 'unknown';
+    const low = Math.min(from, to), high = Math.max(from, to);
+    return ranges.some(r => r.high >= low && r.low <= high) ? 'near_mouth' : 'clear';
+  }
+
   function endpointTurn(track, departure, station, gates) {
     const flank = track[departure ? 'lateral_end_context' : 'lateral_start_context'];
     if (!flank || flank.length < 3 || !track.points?.length) return null;
@@ -175,7 +197,7 @@
     return {layers:revised,blocked,audit,inventory};
   }
 
-  const api = {review,endpointTurn,overlaps};
+  const api = {review,endpointTurn,overlaps,mouthRanges,gapAccess};
   if (typeof module !== 'undefined' && module.exports) module.exports=api;
   else root.FloridaAccess=api;
 })(globalThis);

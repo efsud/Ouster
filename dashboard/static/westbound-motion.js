@@ -40,11 +40,13 @@
    const p=m.knots[i-1],q=m.knots[i],dt=q.t-p.t,steps=Math.ceil(dt/.4);
    for(let j=1;j<=steps;j++){
     const t=dt*j/steps,v=p.v+(q.v-p.v)*j/steps;
-    out.push([a.t+p.t+t,x+sign*(p.v+v)*t/2,v]);
+    const stamp=a.t+(p.t+t);
+    // Adjacent envelope knots can round to the same recording timestamp.
+    if(stamp>out.at(-1)[0] && stamp<b.t)out.push([stamp,x+sign*(p.v+v)*t/2,v]);
    }
    x+=sign*(p.v+q.v)*dt/2;
   }
-  out[out.length-1]=[b.t,b.x,m.v1];return out;
+  out.push([b.t,b.x,m.v1]);return out;
  }
  const api={profile,points};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WestboundMotion=api;

@@ -18,11 +18,8 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
   };
   new MutationObserver(reportAvailability).observe(figureLayers,{subtree:true,attributes:true,attributeFilter:['disabled']});
   reportAvailability();
-  if(westboundReview){
-   figureControls.append(document.getElementById('curb-review'));
-   const hiddenControls=document.createElement('div');hiddenControls.hidden=true;
-   hiddenControls.append(figureLayers,figureSites,figureChoices);figureControls.append(hiddenControls);
-  }else figureControls.append(figureLayers,figureSites,figureChoices);
+  figureControls.append(figureLayers,figureSites,figureChoices);
+  if(peakReview)figureControls.append(document.getElementById('curb-review'));
  }else figureControls.append(figureSites,figureChoices,figureLayers);
  const figurePlot=document.createElement('div');figurePlot.className='embedded-plot';figurePlot.append(document.getElementById('plot'));
  const figureFooter=document.createElement('div');figureFooter.className='embedded-footer';
@@ -34,14 +31,17 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
   for(const [id,name] of Object.entries(peakTitles))figureSource.add(new Option(name,id));
  }
  figureSource.add(new Option('Latest rolling hour','rolling'));figureSource.value=frozenId||'rolling';
- figureSource.onchange=()=>{const url=new URL(location.href);if(figureSource.value==='rolling')url.searchParams.delete('frozen');else url.searchParams.set('frozen',figureSource.value);location.href=url;};
+ figureSource.onchange=()=>{
+  if(corridor==='florida' && parent!==window){
+   parent.postMessage({type:'sr436-select-recording',capture:figureSource.value},location.origin);return;
+  }
+  const url=new URL(location.href);if(figureSource.value==='rolling')url.searchParams.delete('frozen');else url.searchParams.set('frozen',figureSource.value);location.href=url;};
  const figureOpen=document.createElement('a');figureOpen.textContent='Full figures';figureOpen.target='_blank';figureOpen.rel='noopener';
  const fullURL=new URL(location.href);fullURL.searchParams.delete('embed');figureOpen.href=fullURL.href;
  const figureInfoButton=document.createElement('button');figureInfoButton.type='button';figureInfoButton.textContent='Details';
- if(corridor==='florida'&&westboundReview)figureActions.append(figureOpen,figureInfoButton);
- else figureActions.append(figureSource,figureOpen,figureInfoButton);
+ figureActions.append(figureSource,figureOpen,figureInfoButton);
  const figureNote=document.createElement('p');figureNote.className='embedded-note';figureNote.textContent='Solid: observed · Dashed: estimated · Gray: uncertain. Scroll over the chart to zoom at the pointer.';
- if(corridor==='florida'&&westboundReview)figureNote.textContent='Recorded Nov 13 · Solid flanks show observations. Dashed links show hypotheses. Geographic placement is approximate.';
+ if(corridor==='florida'&&peakReview)figureNote.textContent='Nov 13 · America/New_York · Solid tracks are observed. Dashed teal and purple links have unverified identity.';
  const figureWindow=document.createElement('p');figureWindow.className='embedded-window';figureWindow.setAttribute('role','status');
  function reportFigureWindow(){
   figureWindow.textContent=data&&view?`${regionName} · ${clock(view[0])}–${clock(view[1])} · ${frozenId?'Frozen recording':'Rolling hour'}`:document.getElementById('message').textContent;

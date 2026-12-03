@@ -66,7 +66,10 @@ body.embedded-figure{-webkit-font-smoothing:antialiased;background:#f6f9f8;color
 
 .embedded-layer-heading,.embedded-layer-status{padding:4px 7px;margin:0;font-size:11px;color:#41665f}
 .embedded-figure #curb-review{margin:0;padding:6px 10px;min-width:0;border:0}
-.embedded-figure #curb-review legend{font-size:13px;font-weight:700}
+.embedded-figure #curb-review summary{font-size:13px;font-weight:700}
 .embedded-figure #curb-review label{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;margin:2px 4px 2px 0}
 .embedded-figure #curb-review select,.embedded-figure #curb-review button{padding:4px;max-width:100%;font-size:12px}
 .embedded-figure #curb-review p{font-size:12px;line-height:1.4;margin:5px 0}
+
+.embedded-figure #curb-review summary{cursor:pointer;color:#335b58;font-size:11px;padding:4px 0}
+.embedded-figure .embedded-controls:has(#curb-review[open]){max-height:48dvh;min-height:0}

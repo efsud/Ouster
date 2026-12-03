@@ -64,72 +64,95 @@ document.body.append(workspaceDialog);
 const originalHeader=workspaceMain.querySelector(':scope > header');originalHeader.classList.add('workspace-original-header');
 
 const peakCodes={am:'20261113T140000Z',pm:'20261113T230000Z'};
-const westPeak=document.getElementById('westbound-peak');
-const requestedPeak=new URLSearchParams(location.search).get('westboundPeak');
-if(Object.hasOwn(peakCodes,requestedPeak))westPeak.value=requestedPeak;
-let historicalLayer=null,historicalCaption=null,lastCapture=null;
+const recordings={...peakCodes,study:'20261124T194525Z',rolling:'rolling'};
+const initialQuery=new URLSearchParams(location.search);
+let oldWestLink=!initialQuery.has('peak') && ['am','pm'].includes(initialQuery.get('westboundPeak'));
+const requested=initialQuery.get('peak') || (oldWestLink && initialQuery.get('westboundPeak'));
+let recording=Object.hasOwn(recordings,requested)?requested:'rolling';
+let historicalLayer=null,historicalCaption=null,lastHistoricalView=null;
 function clearHistoricalLayer(){
  if(historicalLayer){historicalLayer.remove();historicalLayer=null;}
  if(historicalCaption){historicalCaption.remove();historicalCaption=null;}
 }
-window.addEventListener('message',event=>{
- if(event.origin!==location.origin || event.source!==workspaceFrame.contentWindow ||
-    event.data?.type!=='sr436-westbound-review' || document.getElementById('region').value!=='Florida' ||
-    !westPeak.value || event.data.capture!==peakCodes[westPeak.value] || state.publicLive)return;
- clearHistoricalLayer();
- const item=event.data.item;
- if(!map||!item||!Array.isArray(item.flanks)||item.flanks.length!==2)return;
- const [a,b]=item.flanks;
- if(![a,b].every(part=>Array.isArray(part)&&part.length>=1&&part.length<=64&&part.every(
-  p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))return;
- const tier=item.tier==='stronger'?'Higher evidence':item.overlap?'Co-observed':'Ambiguous';
- const color=item.tier==='stronger'?'#007c75':'#7925a8';
- historicalLayer=L.layerGroup().addTo(map);
- const end=a.at(-1),start=b[0];
- const label=(text)=>{const el=document.createElement('span');el.textContent=text;return el;};
- const title='Nov 13 '+item.clock+' EST · '+tier+' · identity unverified';
- for(const [points,site] of [[a,'Renaissance'],[b,'Hattaway']]){
-  L.polyline(points,{color,weight:6,opacity:.95}).bindTooltip(label(title+' · '+site+' recorded flank')).addTo(historicalLayer);
- }
- if(!item.overlap)L.polyline([end,start],{color,weight:4,dashArray:'6 6'}).bindTooltip(label(title+' · schematic connection')).addTo(historicalLayer);
- for(const [point,text] of [[end,'Renaissance departure'],[start,'Hattaway arrival']]){
-  L.circleMarker(point,{radius:5,color,fillColor:'white',fillOpacity:1,weight:3}).bindTooltip(label(title+' · '+text)).addTo(historicalLayer);
- }
- const mid=[(end[0]+start[0])/2,(end[1]+start[1])/2];
+const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+function mapText(text){
+ const span=document.createElement('span');span.textContent=text;return span;
+}
+function archiveCaption(text){
  historicalCaption=L.control({position:'bottomleft'});
  historicalCaption.onAdd=()=>{
   const caption=L.DomUtil.create('div','westbound-archive-label');
-  caption.textContent='Nov 13 · '+item.clock+' EST · '+tier;
-  return caption;
+  caption.textContent=text;return caption;
  };
  historicalCaption.addTo(map);
- if(lastCapture!==event.data.capture || !map.getBounds().contains(mid)){
-  const bounds=L.latLngBounds([...a,...b]);
-  for(const site of state.sites.filter(s=>['OBC-AG-SA-C251068','OBC-AG-SA-C257223'].includes(s.id))){
-   if(site.reference_location)bounds.extend([site.reference_location.lat,site.reference_location.lng]);
+}
+function displayMatches(message){
+ clearHistoricalLayer();
+ if(!map || !message.summaries?.length)return;
+ const item=message.item, direction=message.direction, bounds=L.latLngBounds([]);
+ const focus=recording+'|'+direction+'|'+message.summaries.map(g=>g.sites.join()).join('/');
+ historicalLayer=L.layerGroup().addTo(map);
+ for(const group of message.summaries){
+  if(!group.origins?.every(validPoint)||group.origins.length!==2)continue;
+  group.origins.forEach(p=>bounds.extend(p));
+  if(item && group.sites.join()===item.sites.join() && item.flanks.every(f=>f.length))continue;
+  const [a,b]=group.origins,center=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const chip=document.createElement('span');chip.className='block-match-totals';
+  for(const [tier,desc] of [['stronger','higher evidence'],['ambiguous','ambiguous'],['overlap','co-observed']]){
+   if(!group[tier])continue;
+   const n=mapText(String(group[tier]));n.className=tier;n.title=desc;chip.append(n);
   }
-  map.fitBounds(bounds,{padding:[18,22],maxZoom:18,animate:false});
+  const title=group.names.join(' → ')+' · '+direction+' · '+group.stronger+' higher-evidence, '+group.ambiguous+' ambiguous, '+group.overlap+' co-observed';
+  L.marker(center,{icon:L.divIcon({html:chip,className:'block-match-marker',iconSize:null}),title,alt:title})
+   .bindTooltip(mapText(title)).on('click',()=>workspaceFrame.contentWindow.postMessage({type:'sr436-inspect-block',
+     capture:message.capture,block:group.sites.slice().sort().join('|')},location.origin)).addTo(historicalLayer);
  }
- lastCapture=event.data.capture;
+ const period=recording==='am'?'7–9 AM':'4–6 PM';
+ let caption='Nov 13 · '+period+' EST · '+direction+' · teal higher evidence · purple ambiguous · gray co-observed';
+ if(item){
+  const [a,b]=item.flanks, tier=item.tier==='stronger'?'Higher evidence':item.overlap?'Co-observed':'Ambiguous';
+  const color=item.tier==='stronger'?'#007c75':item.overlap?'#536c76':'#7925a8';
+  const title='Nov 13 '+item.clock+' EST · '+tier+' · identity unverified';
+  caption='Nov 13 · '+item.clock+' EST · '+item.names.join(' → ')+' · '+tier;
+  for(const [part,i] of [[a,0],[b,1]]){
+   if(!part.length||part.length>64||!part.every(validPoint))continue;
+   for(const p of part)bounds.extend(p);
+   L.polyline(part,{color,weight:6,opacity:.95}).bindTooltip(mapText(title+' · '+item.names[i]+' observed')).addTo(historicalLayer);
+   L.circleMarker(i?part[0]:part.at(-1),{radius:5,color,fillColor:'white',fillOpacity:1,weight:3})
+    .bindTooltip(mapText(item.names[i]+(i?' arrival':' departure'))).addTo(historicalLayer);
+  }
+  if(a.length && b.length && !item.overlap)L.polyline([a.at(-1),b[0]],{color,weight:4,dashArray:'6 6'})
+   .bindTooltip(mapText(title+' · schematic gap')).addTo(historicalLayer);
+ }
+ archiveCaption(caption);
+ if(bounds.isValid() && focus!==lastHistoricalView)map.fitBounds(bounds,{padding:[30,28],maxZoom:18,animate:false});
+ lastHistoricalView=focus;
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==workspaceFrame.contentWindow||
+    document.getElementById('region').value!=='Florida'||state.publicLive)return;
+ const msg=event.data;
+ if(msg?.type==='sr436-select-recording'){
+  const next=Object.keys(recordings).find(k=>recordings[k]===msg.capture);
+  if(!next)return;
+  recording=next;oldWestLink=false;
+  const url=new URL(location.href);url.searchParams.delete('westboundPeak');url.searchParams.set('region','Florida');
+  if(next==='rolling')url.searchParams.delete('peak');else url.searchParams.set('peak',next);
+  history.replaceState(null,'',url);syncWorkspaceFigures();
+ } else if(msg?.type==='sr436-match-review' && peakCodes[recording]===msg.capture)displayMatches(msg);
 });
 function syncWorkspaceFigures(){
  const region=document.getElementById('region').value,available=region==='Florida'&&!state.publicLive;
- document.getElementById('westbound-peak-control').hidden=!available;
- if(!available || !westPeak.value){clearHistoricalLayer();lastCapture=null;}
- if(state.publicLive){workspaceFrame.removeAttribute('src');return;}
+ if(state.publicLive){clearHistoricalLayer();workspaceFrame.removeAttribute('src');return;}
  let url=region==='Florida'?'/florida_rolling.html?embed=workspace&between=1':'/finch_rolling.html?embed=workspace&between=1';
- if(available&&westPeak.value)url+='&frozen='+peakCodes[westPeak.value]+'&westbound=1';
- if(workspaceFrame.getAttribute('src')!==url){clearHistoricalLayer();workspaceFrame.src=url;}
- workspaceFrame.title=available&&westPeak.value?'Recorded westbound matches · Renaissance to Hattaway':
+ if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':'');
+ if(workspaceFrame.getAttribute('src')!==url){
+  clearHistoricalLayer();lastHistoricalView=null;workspaceFrame.src=url;
+ }
+ workspaceFrame.title=available && peakCodes[recording]?'Recorded SR-436 corridor trajectories':
   region==='Florida'?'Florida corridor trajectories':'Toronto Finch corridor trajectories';
 }
-westPeak.onchange=()=>{
- const url=new URL(location.href);
- if(westPeak.value){url.searchParams.set('region','Florida');url.searchParams.set('westboundPeak',westPeak.value);}
- else url.searchParams.delete('westboundPeak');
- history.replaceState(null,'',url);
- syncWorkspaceFigures();
-};
+
 document.addEventListener('dashboard:networkchange',syncWorkspaceFigures);
 document.getElementById('region').addEventListener('change',syncWorkspaceFigures);
 if(new URLSearchParams(location.search).get('region')==='Florida')document.getElementById('region').value='Florida';

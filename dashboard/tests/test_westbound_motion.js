@@ -32,3 +32,34 @@ test('the additional pass uses only the reviewed direction and screens size and 
  down.shape_start.length_m=7;assert.equal(build(s,l,{access}).paths.length,0);
  assert.equal(build(s,l).paths.length,0);
 });
+test('an open block admits bounded motion in either direction and screens mapped access',()=>{
+ const {build}=require('../static/uncertain-connections.js');
+ const {review}=require('../static/florida-access.js');
+ const ids=['west','east'];
+ for(const sign of [1,-1]){
+  const direction=sign===1?'eastbound':'westbound';
+  const make=(times,x)=>({direction,class_type:'2',points:times.map((t,i)=>[t,sign*(x+10*i),10])});
+  const up=make([18,19,20],-20),down=make([22,23,24],25);
+  const [uid,did]=sign===1?ids:ids.slice().reverse();
+  const snap={generated_at:1,sites:[{id:uid,station_m:-100*sign,projection_bearing_deg:0,tracks:[up]},
+   {id:did,station_m:100*sign,projection_bearing_deg:0,tracks:[down]}],transform_manifest:{sites:{}}};
+  for(const s of snap.sites)snap.transform_manifest.sites[s.id]={origin:{lat:0,lng:s.station_m/111320}};
+  const layers={state:'ready',snapshot_generated_at:1};
+  const mouth={direction,pair:0,inflow:true,outflow:false,position:[0,sign*12/111320],toward:[.0001,sign*12/111320]};
+  const inventory={sites:ids,mouths:[mouth]};
+  const access=review(snap,layers,inventory);
+  const run=()=>build(snap,layers,{access,corridorRecovery:true}).paths;
+  assert.equal(build(snap,layers,{access}).paths.length,0);
+  const [p]=run();assert.equal(p.method,'corridor_bounded_acceleration_v1');assert.equal(p.review.accessExposure,'near_mouth');assert.equal(p.review.tier,'ambiguous');
+  mouth.direction=sign===1?'westbound':'eastbound';assert.equal(run()[0].review.tier,'stronger');
+  mouth.direction=direction;delete snap.transform_manifest.sites[did];assert.equal(run()[0].review.accessExposure,'unknown');assert.equal(run()[0].review.tier,'ambiguous');
+  access.blocked.arrival.set(did+'|0',{});assert.equal(run().length,0);
+ }
+});
+test('knots rounding to one absolute timestamp produce one plotted sample',()=>{
+ const a={t:3009,x:0,v:10},b={t:3011,x:20,v:10};
+ const m={v0:10,v1:10,knots:[0,1,1+1e-13,2].map(t=>({t,v:10}))};
+ const p=points(a,b,1,m);
+ assert(p.every((v,i)=>!i||v[0]>p[i-1][0]));
+ assert.deepEqual(p.at(-1),[3011,20,10]);
+});
