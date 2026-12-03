@@ -33,9 +33,12 @@ const CorridorReview = (() => {
     overlapExample=selected?.overlap||null;
     el('curb-inspect').disabled=!selected;
     const detail=el('curb-detail');
+  const active=el('curb-pair').value===block(PalmBostonAccess.ids) && el('direction').value==='eastbound' &&
+    el('uncertain-layer').checked && ['vehicles','all'].includes(el('objects').value);
+  const pins=PalmBostonAccess.display(active,visible,selected);
     if(!selected) {
       detail.textContent='';
-      post({summaries,direction:el('direction').value});
+      post({summaries,pins,direction:el('direction').value});
     } else {
       const item=selected, info=item.path?.review;
       const flanks=item.sites.map((id,i)=>flank(sites.get(id),sites.get(id).tracks[item.indices[i]],i===0));
@@ -45,7 +48,7 @@ const CorridorReview = (() => {
           (info.margin==null?'no competing candidate':'rival margin '+info.margin.toFixed(2))+'.'+exposure[info.accessExposure]+' Identity unverified.'
         : 'Co-observed for '+(item.end-item.start).toFixed(1)+' s. Identity unverified.';
       if(flanks.some(f=>!f.length))detail.textContent+=' Geographic flank data are incomplete.';
-      post({summaries,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
+      post({summaries,pins,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
         flanks,tier:item.tier,clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});
       if(zoom)view=[Math.max(data.start,data.start+item.start-8),Math.min(data.end,data.start+item.end+8)];
     }
@@ -84,6 +87,7 @@ const CorridorReview = (() => {
   }
   function update(result) {
     links=result.links;
+    PalmBostonAccess.attach(result,data,sourceLayers,frozenId);
     for(const site of data.sites)sites.set(site.id,site);
     items=result.paths.map(p=>({tier:p.review.tier,added:p.method==='corridor_bounded_acceleration_v1',
       priorWest:p.method==='westbound_bounded_acceleration_v1',path:p,sites:p.sites,direction:p.direction,start:p.points[0][0],end:p.points.at(-1)[0],
@@ -97,7 +101,10 @@ const CorridorReview = (() => {
     picker.onchange=()=>choosePair(picker.value);
     el('curb-tier').onchange=filter;el('curb-scope').onchange=filter;
     el('curb-item').onchange=()=>select(true);el('curb-inspect').onclick=()=>select(true);
-    if(new URLSearchParams(location.search).get('westbound')==='1') {
+    if(new URLSearchParams(location.search).get('block')==='palm-boston'){
+      el('direction').value='eastbound';el('curb-review').open=true;
+      choosePair(block(PalmBostonAccess.ids));
+    } else if(new URLSearchParams(location.search).get('westbound')==='1') {
       el('direction').value='westbound';
       el('curb-review').open=true;
       choosePair(block(['OBC-AG-SA-C251068','OBC-AG-SA-C257223']));

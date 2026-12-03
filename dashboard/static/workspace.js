@@ -88,7 +88,7 @@ function archiveCaption(text){
 }
 function displayMatches(message){
  clearHistoricalLayer();
- if(!map || !message.summaries?.length)return;
+ if(!map || (!message.summaries?.length && !message.pins?.length))return;
  const item=message.item, direction=message.direction, bounds=L.latLngBounds([]);
  const focus=recording+'|'+direction+'|'+message.summaries.map(g=>g.sites.join()).join('/');
  historicalLayer=L.layerGroup().addTo(map);
@@ -124,6 +124,19 @@ function displayMatches(message){
   if(a.length && b.length && !item.overlap)L.polyline([a.at(-1),b[0]],{color,weight:4,dashArray:'6 6'})
    .bindTooltip(mapText(title+' · schematic gap')).addTo(historicalLayer);
  }
+ if(message.pins?.length){
+  const statusNames={through:'Observed through',partial:'Partial view',turn_like:'Possible turn',unseen:'Unseen',inventory:'Mapped access'};
+  for(const pin of message.pins){
+   if(!validPoint(pin.point)||!statusNames[pin.status])continue;
+   bounds.extend(pin.point);
+   const title=pin.title+' · '+statusNames[pin.status], label=mapText(String(pin.number));
+   label.className='access-number '+pin.status;
+   const popup=document.createElement('div');popup.append(mapText(title),document.createElement('br'),mapText(pin.description));
+   L.marker(pin.point,{title,alt:title,icon:L.divIcon({html:label,className:'palm-access-marker',iconSize:[20,20],iconAnchor:[10,10]})})
+    .bindTooltip(mapText(title)).bindPopup(popup).addTo(historicalLayer);
+  }
+  if(!item)caption='Nov 13 · '+period+' EST · Palm Springs → Boston · '+(message.summaries[0]?.stronger||0)+' higher-evidence · numbered accesses';
+ }
  archiveCaption(caption);
  if(bounds.isValid() && focus!==lastHistoricalView)map.fitBounds(bounds,{padding:[30,28],maxZoom:18,animate:false});
  lastHistoricalView=focus;
@@ -145,7 +158,7 @@ function syncWorkspaceFigures(){
  const region=document.getElementById('region').value,available=region==='Florida'&&!state.publicLive;
  if(state.publicLive){clearHistoricalLayer();workspaceFrame.removeAttribute('src');return;}
  let url=region==='Florida'?'/florida_rolling.html?embed=workspace&between=1':'/finch_rolling.html?embed=workspace&between=1';
- if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':'');
+ if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':peakCodes[recording] && initialQuery.get('block')==='palm-boston'?'&block=palm-boston':'');
  if(workspaceFrame.getAttribute('src')!==url){
   clearHistoricalLayer();lastHistoricalView=null;workspaceFrame.src=url;
  }
