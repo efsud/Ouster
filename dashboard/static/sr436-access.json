@@ -1,0 +1,467 @@
+{
+  "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-81.3852,28.6607,-81.3702,28.6650",
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+  "license": "https://www.openstreetmap.org/copyright",
+  "xml_sha256": "ace461bafd989e64a007fe0c3e9ea5907545dedef9dc06d565c0e0b5dbc3a380",
+  "sites": [
+    "OBC-AG-SA-C257222",
+    "OBC-AG-SA-C257223",
+    "OBC-AG-SA-C251068",
+    "OBC-AG-SA-C257236",
+    "OBC-AG-SA-C257227",
+    "OBC-AG-SA-C257225",
+    "OBC-AG-SA-C257206"
+  ],
+  "mouths": [
+    {
+      "pair": 0,
+      "node": 1696680665,
+      "way": 699441707,
+      "direction": "eastbound",
+      "position": [
+        28.6619105,
+        -81.3837181
+      ],
+      "toward": [
+        28.6617133,
+        -81.3837037
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "parking_aisle",
+      "access": null
+    },
+    {
+      "pair": 0,
+      "node": 4015742790,
+      "way": 398837184,
+      "direction": "westbound",
+      "position": [
+        28.6621389,
+        -81.3834719
+      ],
+      "toward": [
+        28.6622963,
+        -81.3834908
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 1,
+      "node": 6944837050,
+      "way": 741862686,
+      "direction": "eastbound",
+      "position": [
+        28.6626327,
+        -81.3809294
+      ],
+      "toward": [
+        28.6625613,
+        -81.3808392
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 1,
+      "node": 7642754995,
+      "way": 818379139,
+      "direction": "eastbound",
+      "position": [
+        28.6622434,
+        -81.3820303
+      ],
+      "toward": [
+        28.6621173,
+        -81.3819698
+      ],
+      "inflow": false,
+      "outflow": true,
+      "kind": "service",
+      "access": "customers"
+    },
+    {
+      "pair": 1,
+      "node": 7642755000,
+      "way": 818379139,
+      "direction": "eastbound",
+      "position": [
+        28.6624062,
+        -81.3815246
+      ],
+      "toward": [
+        28.6622692,
+        -81.3815747
+      ],
+      "inflow": true,
+      "outflow": false,
+      "kind": "service",
+      "access": "customers"
+    },
+    {
+      "pair": 2,
+      "node": 5309653993,
+      "way": 548510996,
+      "direction": "westbound",
+      "position": [
+        28.6637505,
+        -81.3785291
+      ],
+      "toward": [
+        28.6638518,
+        -81.3783945
+      ],
+      "inflow": true,
+      "outflow": false,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 2,
+      "node": 6053700867,
+      "way": 643228037,
+      "direction": "westbound",
+      "position": [
+        28.6635777,
+        -81.3791415
+      ],
+      "toward": [
+        28.6637352,
+        -81.3791472
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 2,
+      "node": 6632492066,
+      "way": 705858791,
+      "direction": "westbound",
+      "position": [
+        28.6633351,
+        -81.3798174
+      ],
+      "toward": [
+        28.6633744,
+        -81.3799675
+      ],
+      "inflow": false,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 2,
+      "node": 6930838715,
+      "way": 740258920,
+      "direction": "eastbound",
+      "position": [
+        28.6635033,
+        -81.3787365
+      ],
+      "toward": [
+        28.6633769,
+        -81.3787437
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 2,
+      "node": 6944837064,
+      "way": 741862686,
+      "direction": "eastbound",
+      "position": [
+        28.6634198,
+        -81.3789804
+      ],
+      "toward": [
+        28.6632981,
+        -81.3790087
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 3,
+      "node": 5309653991,
+      "way": 549670305,
+      "direction": "westbound",
+      "position": [
+        28.6638835,
+        -81.3776041
+      ],
+      "toward": [
+        28.6639294,
+        -81.3777991
+      ],
+      "inflow": false,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 3,
+      "node": 5309653999,
+      "way": 549670314,
+      "direction": "westbound",
+      "position": [
+        28.6639146,
+        -81.3765532
+      ],
+      "toward": [
+        28.6639812,
+        -81.3763131
+      ],
+      "inflow": true,
+      "outflow": false,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 3,
+      "node": 6103562392,
+      "way": 650688714,
+      "direction": "eastbound",
+      "position": [
+        28.6636819,
+        -81.3776153
+      ],
+      "toward": [
+        28.6635863,
+        -81.3776135
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 3,
+      "node": 6103562395,
+      "way": 810291403,
+      "direction": "eastbound",
+      "position": [
+        28.6637122,
+        -81.3770942
+      ],
+      "toward": [
+        28.6636092,
+        -81.3770898
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 4,
+      "node": 4015742836,
+      "way": 539170988,
+      "direction": "eastbound",
+      "position": [
+        28.6637185,
+        -81.3750722
+      ],
+      "toward": [
+        28.6635588,
+        -81.3750697
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 4,
+      "node": 5309654014,
+      "way": 549670326,
+      "direction": "westbound",
+      "position": [
+        28.6639145,
+        -81.3757619
+      ],
+      "toward": [
+        28.6639871,
+        -81.3759094
+      ],
+      "inflow": false,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 4,
+      "node": 8048440575,
+      "way": 863914649,
+      "direction": "westbound",
+      "position": [
+        28.663914,
+        -81.3745281
+      ],
+      "toward": [
+        28.6640106,
+        -81.3742911
+      ],
+      "inflow": true,
+      "outflow": false,
+      "kind": "secondary_link",
+      "access": null
+    },
+    {
+      "pair": 4,
+      "node": 8048440582,
+      "way": 863914653,
+      "direction": "eastbound",
+      "position": [
+        28.6637211,
+        -81.37447
+      ],
+      "toward": [
+        28.663636,
+        -81.374263
+      ],
+      "inflow": false,
+      "outflow": true,
+      "kind": "primary_link",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 6066201309,
+      "way": 705857392,
+      "direction": "westbound",
+      "position": [
+        28.6639272,
+        -81.3728232
+      ],
+      "toward": [
+        28.66402,
+        -81.3728229
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "driveway",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 6066201315,
+      "way": 705857389,
+      "direction": "westbound",
+      "position": [
+        28.6639323,
+        -81.3719888
+      ],
+      "toward": [
+        28.6640294,
+        -81.3719942
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "driveway",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 6066201322,
+      "way": 645282193,
+      "direction": "eastbound",
+      "position": [
+        28.6637746,
+        -81.3717241
+      ],
+      "toward": [
+        28.6636301,
+        -81.3717422
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 6769063948,
+      "way": 721574472,
+      "direction": "eastbound",
+      "position": [
+        28.6637402,
+        -81.3728214
+      ],
+      "toward": [
+        28.663606,
+        -81.3728194
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 6769063953,
+      "way": 721574473,
+      "direction": "eastbound",
+      "position": [
+        28.6637548,
+        -81.3723547
+      ],
+      "toward": [
+        28.663621,
+        -81.3723512
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 7111798750,
+      "way": 761197342,
+      "direction": "westbound",
+      "position": [
+        28.6639199,
+        -81.3735457
+      ],
+      "toward": [
+        28.6640153,
+        -81.3735466
+      ],
+      "inflow": true,
+      "outflow": true,
+      "kind": "service",
+      "access": null
+    },
+    {
+      "pair": 5,
+      "node": 8048440609,
+      "way": 863914667,
+      "direction": "eastbound",
+      "position": [
+        28.6637255,
+        -81.3734562
+      ],
+      "toward": [
+        28.6635797,
+        -81.3734558
+      ],
+      "inflow": true,
+      "outflow": false,
+      "kind": "driveway",
+      "access": null
+    }
+  ]
+}

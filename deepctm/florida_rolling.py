@@ -42,15 +42,17 @@ def geometry(sites,road_axes=None):
         out.append(dict(s,station_m=station,bearing=bearing,trajectory_road_segments=axis.get('segments_xy') if axis else None))
     return out
 
-def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=()):
+def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=(),window_seconds=WINDOW):
     if time_basis not in ("receipt","sensor_elapsed","receipt_debursted"):raise ValueError("Unknown time basis")
-    start=end-WINDOW;output=[]
+    if not isinstance(window_seconds,int) or window_seconds<=0 or window_seconds%60:
+        raise ValueError("Window must be a positive whole number of minutes")
+    start=end-window_seconds;output=[]
     for s in geometry(sites,road_axes):
         from dashboard.movements import TrackCollector
         movements=TrackCollector() if s.get('region') in ('Florida','Toronto') else None
         from collections import Counter
         breaks=Counter()
-        active={};tracks=[];chunks={};epochs={};identity_class={};vehicle_keys={};local_estimates=[];receipt_gaps=[];first=None;last=None;frames=0;coverage=[set() for _ in range(60)]
+        active={};tracks=[];chunks={};epochs={};identity_class={};vehicle_keys={};local_estimates=[];receipt_gaps=[];first=None;last=None;frames=0;coverage=[set() for _ in range(window_seconds//60)]
         def flush(key,break_chain=True):
             points=active.pop(key,[])
             epoch=epochs.get(key,0)
@@ -110,7 +112,7 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
             if last is not None and receipt-last>1.5:receipt_gaps.append([last-start,receipt-start])
             last=receipt
             second=int(receipt-start)
-            if 0<=second<3600:coverage[second//60].add(second%60)
+            if 0<=second<window_seconds:coverage[second//60].add(second%60)
             try:stamp=datetime.fromisoformat(e.get('frame',{}).get('timestamp') or e['timestamp'])
             except (ValueError,KeyError,TypeError):continue
             for o in e.get('frame',{}).get('objects',[]):

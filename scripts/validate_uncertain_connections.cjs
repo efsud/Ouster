@@ -12,8 +12,15 @@ if(!args.snapshot||!args.baseline||!args.out){
  process.exit(2);
 }
 const bytes=fs.readFileSync(args.snapshot),snapshot=JSON.parse(bytes);
-const modules={before:path.resolve(args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
+const modules={before:path.resolve(args.baseline==='v4'?'dashboard/static/uncertain-connections.js':args.baseline),after:path.resolve('dashboard/static/uncertain-connections.js')};
 const models=Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,require(p).build]));
+if(args.baseline==='v4')models.before=(s,l)=>require(modules.before).build(s,l,{legacy:true});
+const curbProxy=args['curb-proxy']==='yes';
+if(curbProxy){
+ const lib=path.dirname(modules.after);
+ const inventory=require(path.join(lib,'sr436-access.json')),access=require(path.join(lib,'florida-access.js'));
+ models.after=(s,l)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory)});
+}
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
 const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
@@ -33,6 +40,7 @@ function interpolate(p,t){
  const a=p[j-1],b=p[j],u=(t-a[0])/(b[0]-a[0]);return a[1]+u*(b[1]-a[1]);
 }
 for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'])for(const width of widths){
+ if(curbProxy && (direction!=='westbound'||!['OBC-AG-SA-C257223','OBC-AG-SA-C251068'].includes(site.id)))continue;
  const sign=direction==='eastbound'?1:-1,origin=site.station_m*sign;
  const a=[],b=[],ai=[],bi=[],truth=new Map();
  for(const [id,tr] of site.tracks.entries()){
@@ -54,6 +62,7 @@ for(const site of snapshot.sites)for(const direction of ['eastbound','westbound'
  }
  const up={id:'up',station_m:site.station_m-sign*100,tracks:a};
  const down={id:'down',station_m:site.station_m+sign*100,tracks:b};
+ if(curbProxy){up.id='OBC-AG-SA-C251068';down.id='OBC-AG-SA-C257223';}
  const s={generated_at:1,sites:[up,down]},l={state:'ready',snapshot_generated_at:1,within_intersection:[],between_intersections:[]};
  const inputHash=hash(JSON.stringify(s));
  for(const [name,build] of Object.entries(models)){
@@ -83,7 +92,7 @@ function aggregate(selected){
 const totals=Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k))]));
 const by_width=Object.fromEntries(widths.map(w=>[w,Object.fromEntries(Object.keys(models).map(k=>[k,aggregate(rows.filter(r=>r.model===k&&r.width_m===w))]))]));
 const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,hash(fs.readFileSync(p))])),
- evaluation:'Spatial masks at seven recorded sites, both directions, final 20 minutes of the frozen development hour. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
+ curb_policy_proxy:curbProxy, evaluation:(curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Relative minutes 40–60 of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
  relative_time_window_s:tail,widths_m:widths,totals,by_width,rows};
 if(args.layers){
  const layerFile=JSON.parse(fs.readFileSync(args.layers)),layers=layerFile.layers||layerFile;

@@ -2,14 +2,160 @@
 const el=id=>document.getElementById(id),vehicle=new Set(['1','2','3','4','5','6','7','8','9','15']);
 const corridor=document.body.dataset.corridor||'florida',regionName=corridor==='finch'?'Toronto':'Florida';
 const frozenId=corridor==='florida'?new URLSearchParams(location.search).get('frozen'):null;
+const peakTitles={'20261113T140000Z':'November 13 morning peak','20261113T230000Z':'November 13 afternoon peak'};
+const peakTitle=peakTitles[frozenId];
 if(frozenId){
  document.title='Florida · Frozen study hour';
  document.querySelector('h1').textContent='Florida corridor · frozen study hour';
  if(el('snapshot-description'))el('snapshot-description').textContent='Fixed recorded hour retained for model development. This view does not refresh or expire with the rolling buffer. Original missing observations remain visible; optional dashed layers are saved estimates.';
 }
+if(peakTitle){
+ document.title='Florida · '+peakTitle;
+ document.querySelector('h1').textContent='SR-436 · '+peakTitle;
+ el('reset').textContent='Full two hours';
+ el('snapshot-description').textContent='Complete two-hour recording. Times use America/New_York. Dashed connections are estimates.';
+}
+if(new URLSearchParams(location.search).has('access'))el('access-panel')?.setAttribute('open','');
 if(new URLSearchParams(location.search).get('review')==='1')el('reconstruction-comparison')?.closest('details')?.setAttribute('open','');
-let data=null,view=null,points=[],version=0,reconstruction=null,colorExample=null,overlapExample=null,refreshRunning=false,rollingToken=0;
+let data=null,view=null,points=[],version=0,reconstruction=null,overlapExample=null,refreshRunning=false,rollingToken=0;
 let uncertainConnections={paths:[]},uncertainVersion=null;
+const compareMatches=Boolean(frozenId&&el('match-diff')&&new URLSearchParams(location.search).has('new-matches'));
+let addedMatches=[],focusedMatch=null,sourceLayers=null,accessReview=null,accessInventory=null;
+function renderAccess(review,links) {
+ const host=el('access-results');
+ if(!host)return;
+ host.replaceChildren();
+ if(!review){host.textContent='Waiting for a matching recording and reconstruction.';return;}
+ const note=document.createElement('p');
+ const {local,adjacent,endpoints}=review.audit;
+ note.textContent=`Reviewed ${local.reviewed} within-intersection and ${adjacent.reviewed} primary between-intersection estimates. Withheld ${local.withheld} local and ${adjacent.withheld} between-intersection paths. ${endpoints.length} observed endpoints have motion consistent with a mapped turn. These are provisional classifications. ${local.unresolved_endpoints} local estimates had an endpoint unavailable for the access check. The westbound Renaissance–Hattaway carriageway has no mapped mid-block mouth and shows a continuous curb in aerial imagery. Unmatched fragments there warrant review.`;
+ host.append(note);
+ const names=new Map(data.sites.map(s=>[s.id,s.name.split(' &')[0]]));
+ const table=document.createElement('table'),head=table.createTHead().insertRow();
+ for(const label of ['From → to','Direction','Mapped mouths (in / out)','Possible exits / entries screened¹','Gap matches','Co-observed pairs','Unmatched departures / arrivals¹']){
+  const th=document.createElement('th');th.textContent=label;head.append(th);
+ }
+ const body=table.createTBody();
+ for(const link of links){
+  const pair=Math.min(...link.sites.map(id=>review.inventory.sites.indexOf(id)));
+  const mouths=review.inventory.mouths.filter(m=>m.pair===pair && m.direction===link.direction);
+  const row=body.insertRow();
+  const inflows=mouths.filter(m=>m.inflow).length,outflows=mouths.filter(m=>m.outflow).length;
+  for(const value of [link.sites.map(id=>names.get(id)).join(' → '),link.direction,mouths.length+' ('+inflows+' / '+outflows+')',
+   link.possibleOutflow+' / '+link.possibleInflow,link.added,link.overlaps,link.unmatchedDepartures+' / '+link.unmatchedArrivals])row.insertCell().textContent=value;
+  if(mouths.length){
+   const cell=row.cells[2],list=document.createElement('details'),summary=document.createElement('summary');
+   summary.textContent=cell.textContent;list.append(summary);
+   for(const m of mouths){
+    const a=document.createElement('a');
+    a.href='https://www.openstreetmap.org/node/'+m.node;a.target='_blank';a.rel='noopener';
+    a.textContent=(m.inflow&&m.outflow?'In and out':m.inflow?'In only':'Out only')+' · '+m.kind.replaceAll('_',' ');
+    list.append(a,document.createElement('br'));
+   }
+   cell.replaceChildren(list);
+  }
+ }
+ host.append(table);
+ const curb=links.find(l=>l.continuousCurb);
+ if(curb){
+  const p=document.createElement('p');
+  p.textContent=`Westbound Renaissance → Hattaway: all ${curb.departures} eligible departures were considered. ${curb.aboveOpenCutoff} selected hypotheses exceeded the usual cost cutoff and are ambiguous. ${curb.departures-curb.feasibleDepartures} departures had no physically admissible forward gap, and ${curb.feasibleDepartures-curb.added} had candidates assigned elsewhere. Co-observed pairs are reported separately.`;
+  host.append(p);
+ }
+ for(const link of links){
+  if(!link.overlaps)continue;
+  const item=uncertainConnections.overlaps.find(o=>o.sites[0]===link.sites[0] && o.sites[1]===link.sites[1]);
+  if(!item)continue;
+  const row=table.tBodies[0].rows[links.indexOf(link)],cell=row.cells[5];
+  const button=document.createElement('button');
+  button.type='button';button.textContent=String(link.overlaps);button.title='Inspect one pair observed by both sensors';
+  button.onclick=()=>{
+   overlapExample=item;el('direction').value=item.direction;el('objects').value='vehicles';
+   for(const box of el('sites').querySelectorAll('input'))box.checked=item.sites.includes(box.value);
+   view=[Math.max(data.start,data.start+item.overlap_time[0]-5),Math.min(data.end,data.start+item.overlap_time[1]+5)];
+   draw();el('plot').scrollIntoView({block:'center'});
+  };
+  cell.replaceChildren(button);
+ }
+ const footer=document.createElement('p');
+ footer.textContent='¹ Counts refer to free boundary fragments after higher-priority estimates. Co-observed pairs agree in overlapping views and add no synthetic line. A missing match can also reflect coverage or competing candidates. Map data © OpenStreetMap contributors (ODbL). ';
+ const a=document.createElement('a');a.href='https://www.openstreetmap.org/copyright';a.textContent='Attribution and license';footer.append(a);host.append(footer);
+}
+function comparisonPaths(){
+ return el('match-scope').value==='all'?uncertainConnections.paths:addedMatches;
+}
+function visibleComparisonPaths(){
+ const tier=el('match-tier').value;
+ return comparisonPaths().filter(p=>tier==='all'||p.review?.tier===tier);
+}
+if(compareMatches){
+ el('match-diff').hidden=false;
+ for(const id of ['within-layer','between-layer','group-gap-layer'])if(el(id))el(id).checked=false;
+}
+function selectMatchPair(zoomToLink=false){
+ const pair=JSON.parse(el('match-diff-pair').value||'null');
+ if(!pair)return;
+ const onPair=p=>p.direction===pair.direction&&p.sites.join('|')===pair.sites.join('|');
+ const paths=visibleComparisonPaths().filter(onPair).sort((a,b)=>a.points[0][0]-b.points[0][0]);
+ const all=comparisonPaths().filter(onPair);
+ const stronger=all.filter(p=>p.review?.tier==='stronger').length;
+ el('direction').value=pair.direction;
+ el('objects').value='vehicles';
+ for(const box of el('sites').querySelectorAll('input'))box.checked=pair.sites.includes(box.value);
+ const picker=el('match-link');
+ if(!zoomToLink){
+  picker.replaceChildren();
+  for(const [i,path] of paths.entries()){
+   picker.add(new Option(`${clock(data.start+path.points[0][0])} → ${clock(data.start+path.points.at(-1)[0])} · ${path.review.tier}`,String(i)));
+  }
+ }
+ const example=paths[Number(picker.value)];
+ focusedMatch=zoomToLink?example:null;
+ view=focusedMatch?
+  [Math.max(data.start,data.start+example.points[0][0]-10),Math.min(data.end,data.start+example.points.at(-1)[0]+10)]:
+  [data.start,data.end];
+ let message=`${stronger} stronger candidates and ${all.length-stronger} ambiguous links in this pair and direction.`;
+ if(focusedMatch){
+  const r=focusedMatch.review;
+  message+=` Selected link: ${r.elapsedSeconds.toFixed(1)} s, ${r.distanceMeters.toFixed(1)} m, score ${focusedMatch.association_cost.toFixed(2)}, closest alternative ranking margin ${r.margin===null?'no feasible alternative':r.margin.toFixed(2)}.`;
+ }
+ el('match-evidence').textContent=message;
+ el('match-diff-zoom').disabled=!paths.length;
+ picker.disabled=!paths.length;
+ draw();
+}
+function updateMatchComparison(){
+ const previous=UncertainConnections.build(data,sourceLayers||reconstruction,{legacy:true}).paths;
+ const current=uncertainConnections.paths;
+ const key=p=>JSON.stringify(p.endpoint_provenance);
+ const oldKeys=new Set(previous.map(key)),newKeys=new Set(current.map(key));
+ addedMatches=current.filter(p=>!oldKeys.has(key(p)));
+ const removed=previous.filter(p=>!newKeys.has(key(p))).length;
+ el('match-diff-summary').textContent=
+  `${addedMatches.length} new pairs, ${removed} previous pairs dropped, ${current.length-previous.length} net change in uncertain links versus the previous corridor matcher (v4).`;
+ const pairs=new Map(),names=new Map(data.sites.map(s=>[s.id,s.name]));
+ for(const {sites,direction} of comparisonPaths()){
+  const id=JSON.stringify({sites,direction});
+  pairs.set(id,(pairs.get(id)||0)+1);
+ }
+ const picker=el('match-diff-pair');
+ const selection=picker.value;
+ picker.replaceChildren();
+ for(const [id,count] of [...pairs].sort((a,b)=>b[1]-a[1])){
+  const {sites,direction}=JSON.parse(id);
+  picker.add(new Option(`${sites.map(site=>names.get(site)).join(' → ')} · ${direction} · ${count} links`,id));
+ }
+ if(pairs.has(selection))picker.value=selection;
+ picker.disabled=!pairs.size;
+ picker.onchange=()=>selectMatchPair();
+ const zoom=el('match-diff-zoom');
+ zoom.disabled=!pairs.size;
+ zoom.onclick=()=>{selectMatchPair(true);el('plot').scrollIntoView({block:'center'});};
+ el('match-link').onchange=()=>selectMatchPair(true);
+ el('match-tier').onchange=()=>selectMatchPair();
+ el('match-scope').onchange=updateMatchComparison;
+ if(pairs.size)selectMatchPair();
+}
 const isGrouped=()=>Boolean(el('group-mode')?.checked);
 if(el('group-mode'))el('group-mode').checked=['groups','aggregate'].some(k=>new URLSearchParams(location.search).get(k)==='1');
 function groupData(){return data&&reconstruction?.snapshot_generated_at===data.generated_at?reconstruction.trajectory_groups:null;}
@@ -30,7 +176,7 @@ function updateGroupControls(){
  if(!el('group-controls'))return;
  const study=groupData(),select=el('trajectory-group'),previous=select.value;
  select.replaceChildren(new Option('All groups and ungrouped trajectories','all'));
- if(!study){el('group-status').textContent='Waiting for trajectory groups aligned with this recorded hour.';el('group-example').disabled=true;el('group-detail').textContent='';el('group-gap-layer').disabled=true;el('group-gap-example').disabled=true;el('group-gap-status').textContent='Waiting for estimates aligned with this hour.';return;}
+ if(!study){el('group-status').textContent='Waiting for trajectory groups aligned with this recording.';el('group-example').disabled=true;el('group-detail').textContent='';el('group-gap-layer').disabled=true;el('group-gap-example').disabled=true;el('group-gap-status').textContent='Waiting for estimates aligned with this hour.';return;}
  const selectedSites=new Set([...el('sites').querySelectorAll('input:checked')].map(b=>b.value));let total=0,assigned=0;
  for(const site of study.sites){
   for(const g of site.groups){if(g.direction!==el('direction').value||!selectedSites.has(site.id))continue;
@@ -81,7 +227,7 @@ function draw(){
   const gs=groupSite(site.id),gid=gs?.assignments[trackIndex]??null,key=gid?groupKey(site.id,gid):null;
   const groupLabel=gid?'Group '+(gs.groups.findIndex(g=>g.group_id===gid)+1):'ungrouped';
   if(isGrouped()&&selectedGroup()!=='all'&&key!==selectedGroup())continue;
-  let seen=false;const overlapSelected=overlapExample?.sites.includes(site.id)&&overlapExample.source_keys.some(k=>JSON.stringify(k)===JSON.stringify(tr.source_key));
+  let seen=false;const overlapSelected=overlapExample?.departure_index!==undefined?((site.id===overlapExample.sites[0]&&trackIndex===overlapExample.departure_index)||(site.id===overlapExample.sites[1]&&trackIndex===overlapExample.arrival_index)):overlapExample?.sites.includes(site.id)&&overlapExample.source_keys.some(k=>JSON.stringify(k)===JSON.stringify(tr.source_key));
   for(let i=1;i<tr.points.length;i++){
    const a=tr.points[i-1],b=tr.points[i],ta=data.start+a[0],tb=data.start+b[0],dt=b[0]-a[0];
    if(dt<=0||dt>1.5||tb<view[0]||ta>view[1])continue;
@@ -118,7 +264,7 @@ function zoom(f,fraction=.5){
 }
 async function refresh(){if(refreshRunning)return;refreshRunning=true;try{if(!frozenId&&data&&Date.now()/1000-data.start>5400){data=null;points=[];el('plot').getContext('2d').clearRect(0,0,el('plot').width,el('plot').height);el('coverage').textContent='Expired snapshot hidden.';}try{const r=await fetch(frozenId?`/api/florida-frozen?capture=${encodeURIComponent(frozenId)}`:`/api/${corridor}-rolling?since=${data?rollingToken:0}`);if(!r.ok)throw Error('Viewer unavailable');const next=await r.json();if(next.state==='unchanged')return;if(next.state!=='ready'){el('message').textContent=next.message;if(next.state==='expired'){data=null;points=[];el('plot').getContext('2d').clearRect(0,0,el('plot').width,el('plot').height);el('coverage').textContent='Expired snapshot hidden.';}return;}
  rollingToken=next.version??next.generated_at;
- el('message').textContent=frozenId?`Frozen study hour · ${new Date(next.start*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})} · ${clock(next.start)}–${clock(next.end)} Florida time. Automatic refresh is off.`:`Figure updated ${clock(next.generated_at)} · Next update ${clock(next.next_update)} ${regionName} time. Shows ${clock(next.start)}–${clock(next.end)}; early collection may cover less than one hour.`;
+ el('message').textContent=frozenId?`${peakTitle||"Frozen study hour"} · ${new Date(next.start*1000).toLocaleDateString('en-CA',{timeZone:'America/New_York'})} · ${clock(next.start)}–${clock(next.end)} Florida time. Automatic refresh is off.`:`Figure updated ${clock(next.generated_at)} · Next update ${clock(next.next_update)} ${regionName} time. Shows ${clock(next.start)}–${clock(next.end)}; early collection may cover less than one hour.`;
  if(!next.sites.some(s=>s.tracks?.length))el('message').textContent+=' No trajectory segments in this published window yet. Collection may have just restarted; a fresh figure is being prepared.';
  if(next.time_basis==='receipt_debursted'){
   const audits=next.sites.flatMap(s=>s.clock_audit||[]),events=audits.flatMap(a=>a.events||[]);
@@ -162,20 +308,6 @@ el('plot').onmousemove=e=>{const rect=el('plot').getBoundingClientRect(),x=e.cli
  let best=null,dist=64;for(const p of points){const d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;best=p;}}el('hover').textContent=best?`${best.name} · ${clock(best.time)} · ${best.speedAvailable===false?'speed unavailable':best.speed.toFixed(1)+' m/s'}`+(best.receiptTime!=null&&Math.abs(best.receiptTime-best.time)>.05?` · adjusted time; received ${clock(best.receiptTime)} (${(best.receiptTime-best.time).toFixed(2)} s later)`:''):'Hover over a trajectory for its time and speed.';};window.addEventListener('resize',draw);refresh();if(!frozenId)setInterval(refresh,15000);
 
 if(el("additional-matches"))el("additional-matches").onchange=draw;
-function showColorExample(kind){
- const paths=reconstruction?.residual_color?.[kind]||[];
- const candidates=paths.filter(p=>p.direction===el('direction').value);
- const p=candidates.sort((a,b)=>(b.points.at(-1)[0]-b.points[0][0])-(a.points.at(-1)[0]-a.points[0][0]))[0]||paths[0];
- if(!p||!data)return;
- overlapExample=null;
- el('direction').value=p.direction;el('objects').value='vehicles';el('color-layer').checked=true;
- el(kind==='within_intersection'?'within-layer':'between-layer').checked=true;
- const sites=new Set(p.sites||[p.site]);for(const box of el('sites').querySelectorAll('input'))box.checked=sites.has(box.value);
- const start=data.start+p.points[0][0],end=data.start+p.points.at(-1)[0],padding=Math.max(10,(end-start)*.2);
- view=[Math.max(data.start,start-padding),Math.min(data.end,end+padding)];colorExample=p.points[0][0]+':'+p.points.at(-1)[0];draw();
-}
-if(el('color-local-example'))el('color-local-example').onclick=()=>showColorExample('within_intersection');
-if(el('color-between-example'))el('color-between-example').onclick=()=>showColorExample('between_intersections');
 if(el('overlap-example'))el('overlap-example').onclick=()=>{
  const link=reconstruction?.coverage_audit?.overlap_links?.find(l=>l.example&&l.direction===el('direction').value);if(!link||!data)return;
  overlapExample={...link.example,sites:link.sites};el('objects').value='vehicles';
@@ -201,16 +333,13 @@ function renderGapAudit(audit){
 
 function paintReconstruction(c,x,y,selected){
  if(!reconstruction||reconstruction.state!=='ready'||reconstruction.snapshot_generated_at!==data.generated_at)return;
- const counts=[0,0,0],extraCounts=[0,0];let groupCount=0,grayCount=0;const allowed=['all','vehicles'].includes(el('objects').value);
+ const counts=[0,0,0];let groupCount=0,grayCount=0;const allowed=['all','vehicles'].includes(el('objects').value);
  const groups=[['within-layer',reconstruction.within_intersection||[],0],['between-layer',reconstruction.between_intersections||[],1]];
- if(el('uncertain-layer')?.checked)groups.unshift(['uncertain-layer',uncertainConnections.paths,2]);
- if(el('color-layer')?.checked&&reconstruction.residual_color){
-  groups.push(['within-layer',reconstruction.residual_color.within_intersection||[],0],['between-layer',reconstruction.residual_color.between_intersections||[],1]);
- }
+ if(el('uncertain-layer')?.checked)groups.unshift(['uncertain-layer',compareMatches?visibleComparisonPaths():uncertainConnections.paths,2]);
  if(el('group-gap-layer')?.checked)groups.push(['group-gap-layer',reconstruction.trajectory_groups?.between_intersections||[],1]);
  for(const [control,paths,group] of groups){if(!allowed||!el(control)?.checked)continue;
   for(const path of paths){
-   if(path.direction!==el('direction').value||!(path.sites||[path.site]).every(id=>selected.has(id)))continue;
+   if(path.layer==='residual_color_slope'||path.direction!==el('direction').value||!(path.sites||[path.site]).every(id=>selected.has(id)))continue;
    if(isGrouped()&&selectedGroup()!=='all'){
     const [sid,gid]=selectedGroup().split('|'),gs=groupSite(sid),g=gs?.groups.find(g=>g.group_id===gid),site=data.sites.find(s=>s.id===sid);
     const members=new Set((g?.member_indices||[]).map(i=>JSON.stringify(site.tracks[i].source_key?.slice(0,2).map(String))));
@@ -223,14 +352,14 @@ function paintReconstruction(c,x,y,selected){
    let seen=false,distance=0;
    for(let i=1;i<path.points.length;i++){
     const a=path.points[i-1],b=path.points[i],ta=data.start+a[0],tb=data.start+b[0],length=Math.hypot(x(tb)-x(ta),y(b[1])-y(a[1]));
-    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?'#858e96':path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?1.3:path.layer==='residual_color_slope'&&colorExample===path.points[0][0]+':'+path.points.at(-1)[0]?3:1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:path.layer==='residual_color_slope'?[10,4,2,4]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs':'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
-   }if(seen){counts[group]++;if(path.speed_available===false&&!uncertain)grayCount++;if(path.layer==='residual_color_slope')extraCounts[group]++;if(path.method==='trajectory_group_anchor_v1')groupCount++;}
+    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?(compareMatches?(path.review?.tier==='stronger'?'#007c75':'#7925a8'):'#858e96'):path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?(compareMatches?(path===focusedMatch?4:2.1):1.3):1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?(compareMatches&&path.review?(path.review.tier==='stronger'?'Stronger candidate':'Ambiguous candidate')+' · identity unverified':'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs'):'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
+   }if(seen){counts[group]++;if(path.speed_available===false&&!uncertain)grayCount++;if(path.method==='trajectory_group_anchor_v1')groupCount++;}
   }
  }
  c.setLineDash([]);c.lineDashOffset=0;c.globalAlpha=1;
  if(el('uncertain-layer'))el('uncertain-layer').closest('label').title=`${counts[2]} uncertain connections visible. Best guesses may join different vehicles; excluded from KPIs.`;
  if(el('group-gap-status'))el('group-gap-status').textContent=`${groupCount} group-assisted individual connection hypotheses visible. These are separate from group membership and do not verify vehicle identity.`;
- if(el('layer-counts'))el('layer-counts').textContent=`Visible estimates: ${counts[0]} within intersections; ${counts[1]} between intersections. Speed colors are estimates, not confidence. ${grayCount} gray same-ID connectors have uncertain timing and no speed estimate.`+(el('uncertain-layer')?` ${counts[2]} additional gray uncertain matches; visual only, excluded from KPIs.`:'')+(el('color-layer')?.checked?` Requested color-slope additions: ${extraCounts[0]} within; ${extraCounts[1]} between.`:'')+(el('within-layer')?.checked&&counts[0]===0?' No supported local estimates in this selection; checking the box cannot join unidentified fragments.':'');
+ if(el('layer-counts'))el('layer-counts').textContent=`Visible estimates: ${counts[0]} within intersections; ${counts[1]} between intersections. Speed colors are estimates, not confidence. ${grayCount} gray same-ID connectors have uncertain timing and no speed estimate.`+(el('uncertain-layer')?` ${counts[2]} uncertain matches; visual only, excluded from KPIs.`:'')+(el('within-layer')?.checked&&counts[0]===0?' No supported local estimates in this selection; checking the box cannot join unidentified fragments.':'');
 }
 async function refreshReconstruction(){
  if(!el('reconstruction-status'))return;
@@ -238,9 +367,24 @@ async function refreshReconstruction(){
   const response=await fetch(frozenId?`/api/florida-frozen-reconstruction?capture=${encodeURIComponent(frozenId)}`:`/api/${corridor}-reconstruction`);if(!response.ok)throw Error('Reconstruction study unavailable');reconstruction=await response.json();
   const aligned=reconstruction.state==='ready'&&data&&reconstruction.snapshot_generated_at===data.generated_at;
   if(el('uncertain-layer')){
-   const key=aligned?JSON.stringify([data.generated_at,reconstruction.generated_at,reconstruction.within_intersection?.length,reconstruction.between_intersections?.length,reconstruction.residual_color?.between_intersections?.length]):null;
-   if(!aligned){uncertainConnections={paths:[]};uncertainVersion=null;}
-   else if(key!==uncertainVersion){uncertainConnections=UncertainConnections.build(data,reconstruction);uncertainVersion=key;}
+   const key=aligned?JSON.stringify([data.generated_at,reconstruction.generated_at,reconstruction.within_intersection?.length,reconstruction.between_intersections?.length]):null;
+   if(!aligned){uncertainConnections={paths:[]};uncertainVersion=null;accessReview=null;sourceLayers=null;renderAccess(null,[]);}
+   else {
+    if(key!==uncertainVersion){
+     if(!accessInventory){
+      const response=await fetch('/sr436-access.json?v=1');
+      if(!response.ok)throw Error('Florida driveway inventory unavailable');
+      accessInventory=await response.json();
+     }
+     sourceLayers=reconstruction;
+     accessReview=FloridaAccess.review(data,sourceLayers,accessInventory);
+     uncertainConnections=UncertainConnections.build(data,sourceLayers,{access:accessReview});
+     uncertainVersion=key;
+     reconstruction=accessReview.layers;
+     renderAccess(accessReview,uncertainConnections.links);
+     if(compareMatches)updateMatchComparison();
+    }else reconstruction=accessReview.layers;
+   }
    el('uncertain-layer').disabled=!aligned;
   }
   if(el('same-id-status')){
@@ -254,9 +398,6 @@ async function refreshReconstruction(){
   renderGapAudit(aligned?reconstruction.coverage_audit:null);
   if(el('overlap-example'))el('overlap-example').disabled=!aligned||!reconstruction.coverage_audit?.overlap_links?.some(l=>l.example);
   for(const id of ['within-layer','between-layer'])el(id).disabled=!aligned;
-  if(el('color-layer'))el('color-layer').disabled=!aligned||!reconstruction.residual_color;
-  if(el('color-local-example'))el('color-local-example').disabled=!aligned||!reconstruction.residual_color?.within_intersection?.length;
-  if(el('color-between-example'))el('color-between-example').disabled=!aligned||!reconstruction.residual_color?.between_intersections?.length;
   const study=reconstruction.study||{},parts=study.readiness?.partitions;
   const fallbackCounts={plateau:0,grid:0};for(const p of reconstruction.within_intersection||[]){if(p.estimation_model==='bounded_stationary_latent_position')fallbackCounts.plateau++;if(p.estimation_model==='endpoint_envelope_grid_retry_v1')fallbackCounts.grid++;}
   const lateralCount=(reconstruction.within_intersection||[]).filter(p=>p.method==='kinematic_same_id_lateral_v1').length;
@@ -278,11 +419,6 @@ async function refreshReconstruction(){
    p.textContent=`Smaller bounded delivery delays corrected at ${v.sites.length} qualified sites. Later hidden gaps: ${q.baseline.accepted} → ${q.moderate.accepted} reconstructed; common-case position MAE ${q.baseline.common.mae_m.toFixed(2)} → ${q.moderate.common.mae_m.toFixed(2)} m. Matching proxy: ${m.baseline.correct} → ${m.moderate.correct} correct, ${m.baseline.wrong} → ${m.moderate.wrong} wrong. Renaissance and Boston retain previous timing. These are car-trajectory interpolation checks, not verified sensor synchronization or KPI accuracy.`;host.append(p);
   }
   if(reconstruction.local_lateral_recheck){const r=reconstruction.local_lateral_recheck,p=document.createElement('p');p.textContent=`Later all-site recheck: Plaza Entrance now enabled under the unchanged short same-ID policy. Plaza later test: ${r.test.ids} distinct IDs; position MAE ${r.test.quality.mae_m.toFixed(2)} m, speed MAE ${r.test.quality.speed_mae_mps.toFixed(2)} m/s. Its earlier failed test remains recorded; Boston and Palm remain withheld for insufficient examples. This does not validate KPI values inside missing intervals.`;host.append(p);}
-  if(reconstruction.residual_color){
-   const v=reconstruction.residual_color,p=document.createElement('p');p.textContent=`Requested color-slope method · ${v.within_intersection.length} additional local and ${v.between_intersections.length} additional adjacent-intersection proposals across this hour. Existing estimates and observations are preserved. Departures are processed earliest first; candidates share a 1 m/s speed-color band and the closest eligible extrapolated position is selected. Ties remain unresolved.`;host.append(p);
-   const limits=document.createElement('p');limits.textContent='Original slope is retained for 80% of each extension. Only the final 20% closes the endpoint discrepancy, with speed adjustment ≤0.5 m/s. Maximum gaps: 90 s locally / 120 s between sites; maximum residual: 10 m / 20 m. Local clock, session, movement and lateral checks remain active. This hypothesis layer can make wrong identity matches.';host.append(limits);
-   if(v.validation){const q=v.validation.test.temporal,r=v.validation.test.spatial,line=document.createElement('p');line.textContent=`Later hidden endpoint-association test: local proposals ${q.added_correct} correct / ${q.added_wrong} wrong; spatial proposals ${r.added_correct} correct / ${r.added_wrong} wrong. The endpoint benchmark omits production local lateral/clock gates. It does not validate real cross-sensor identities.`;host.append(line);}
-  }
   if(reconstruction.delivery_timing_validation){
    const v=reconstruction.delivery_timing_validation,q=v.local.test.True.methods,m=v.matching.test;
    const p=document.createElement('p');p.textContent=`Bounded delivery timing · later hidden affected gaps: ${q.receipt.accepted} → ${q.corrected.accepted} accepted. Common-gap position error ${q.receipt.common.mae_m.toFixed(2)} → ${q.corrected.common.mae_m.toFixed(2)} m. Spatial matching proxy: ${m.receipt.correct} → ${m.corrected.correct} correct, ${m.receipt.wrong} → ${m.corrected.wrong} wrong. Raw observations and receipt timestamps remain stored; clock resets, absent frames and unanchored delays remain unresolved.`;host.append(p);
@@ -388,9 +524,9 @@ async function refreshReconstruction(){
   }else host.textContent='No method has completed the required held-out comparison yet.';
   if(!aligned)el('layer-counts').textContent='Estimated layers unavailable for this window.';
   draw();
- }catch(e){reconstruction=null;uncertainConnections={paths:[]};uncertainVersion=null;updateGroupControls();el('reconstruction-status').textContent=e.message;for(const id of ['within-layer','between-layer','uncertain-layer'])if(el(id))el(id).disabled=true;draw();}
+ }catch(e){reconstruction=null;uncertainConnections={paths:[]};uncertainVersion=null;sourceLayers=null;accessReview=null;if(el('access-results'))renderAccess(null,[]);updateGroupControls();el('reconstruction-status').textContent=e.message;for(const id of ['within-layer','between-layer','uncertain-layer'])if(el(id))el(id).disabled=true;draw();}
 }
-for(const id of ['within-layer','between-layer','color-layer','uncertain-layer'])if(el(id))el(id).onchange=draw;
+for(const id of ['within-layer','between-layer','uncertain-layer'])if(el(id))el(id).onchange=draw;
 if(!frozenId){refreshReconstruction();setInterval(refreshReconstruction,15000);}
 
 if(el('same-id-example'))el('same-id-example').onclick=()=>{

@@ -5,16 +5,32 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
  const figureSites=document.getElementById('sites'),figureChoices=document.createElement('div');figureChoices.className='embedded-choices';
  figureChoices.append(document.getElementById('direction').closest('label'),document.getElementById('objects').closest('label'));
  const figureLayers=document.createElement('div');figureLayers.className='embedded-layers';
- for(const id of ['within-layer','between-layer','color-layer','uncertain-layer']){const input=document.getElementById(id);if(input)figureLayers.append(input.closest('label'));}
- figureControls.append(figureSites,figureChoices,figureLayers);
+ for(const id of ['within-layer','between-layer','uncertain-layer']){const input=document.getElementById(id);if(input)figureLayers.append(input.closest('label'));}
+ if(corridor==='florida'&&figureLayers.childElementCount){
+  const heading=document.createElement('strong');heading.className='embedded-layer-heading';
+  heading.textContent='Trajectory estimates';figureLayers.prepend(heading);
+  const availability=document.createElement('p');availability.className='embedded-layer-status';
+  availability.setAttribute('role','status');figureLayers.append(availability);
+  const reportAvailability=()=>{
+   availability.textContent=figureLayers.querySelector('input:disabled')?
+    'Estimate controls become available when reconstruction for this window is ready.':'';
+   availability.hidden=!availability.textContent;
+  };
+  new MutationObserver(reportAvailability).observe(figureLayers,{subtree:true,attributes:true,attributeFilter:['disabled']});
+  reportAvailability();
+  figureControls.append(figureLayers,figureSites,figureChoices);
+ }else figureControls.append(figureSites,figureChoices,figureLayers);
  const figurePlot=document.createElement('div');figurePlot.className='embedded-plot';figurePlot.append(document.getElementById('plot'));
  const figureFooter=document.createElement('div');figureFooter.className='embedded-footer';
  const figureActions=document.createElement('div');figureActions.className='embedded-actions';
  for(const id of ['zoom-in','zoom-out','reset','fit-recorded'])figureActions.append(document.getElementById(id));
  const figureSource=document.createElement('select');figureSource.setAttribute('aria-label','Trajectory recording');
- if(corridor==='florida')figureSource.add(new Option('Frozen hour · Nov 24','frozen'));
- figureSource.add(new Option('Latest rolling hour','rolling'));figureSource.value=frozenId?'frozen':'rolling';
- figureSource.onchange=()=>{const url=new URL(location.href);if(figureSource.value==='frozen')url.searchParams.set('frozen','20261124T194525Z');else url.searchParams.delete('frozen');location.href=url;};
+ if(corridor==='florida'){
+  figureSource.add(new Option('Frozen hour · Nov 24','20261124T194525Z'));
+  for(const [id,name] of Object.entries(peakTitles))figureSource.add(new Option(name,id));
+ }
+ figureSource.add(new Option('Latest rolling hour','rolling'));figureSource.value=frozenId||'rolling';
+ figureSource.onchange=()=>{const url=new URL(location.href);if(figureSource.value==='rolling')url.searchParams.delete('frozen');else url.searchParams.set('frozen',figureSource.value);location.href=url;};
  const figureOpen=document.createElement('a');figureOpen.textContent='Full figures';figureOpen.target='_blank';figureOpen.rel='noopener';
  const fullURL=new URL(location.href);fullURL.searchParams.delete('embed');figureOpen.href=fullURL.href;
  const figureInfoButton=document.createElement('button');figureInfoButton.type='button';figureInfoButton.textContent='Details';

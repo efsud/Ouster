@@ -2,6 +2,8 @@
 // Display-only alternatives. Never modify observations, accepted associations,
 // stored reconstruction outputs, vehicle identities or KPI inputs.
 (function(root){
+ const accessTools=typeof module!=='undefined'&&module.exports?require('./florida-access.js'):root.FloridaAccess;
+ const assign=typeof module!=='undefined'&&module.exports?require('./feasible-assignment.js'):root.assignFeasibleEdges;
  const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
  const median=xs=>{const s=xs.slice().sort((a,b)=>a-b),n=s.length;return n?s[Math.floor(n/2)]:0;};
  const quantile=(xs,q)=>{const s=xs.slice().sort((a,b)=>a-b);return s[Math.floor((s.length-1)*q)];};
@@ -61,17 +63,21 @@
   const edge=quantile(out.map(e=>e.x*sign),departure?.9:.1);
   return out.filter(e=>Math.abs(e.x*sign-edge)<=60);
  }
- function score(a,b,sign,maxDistance){
+ function score(a,b,sign,maxDistance,previous,continuousCurb=false){
   const dt=b.t-a.t,dx=(b.x-a.x)*sign;
   if(!(dt>0&&dt<=180&&dx>2&&dx<=maxDistance&&dx/dt<=35))return null;
   const va=a.v*sign,vb=b.v*sign,mean=(va+vb)/2;
   // A 30 m tolerance overwhelmed the evidence in 3–10 m gaps. Scale the
   // position residual to the actual gap, so a later platoon is not a cheap fit.
-  let cost=Math.abs(dx-mean*dt)/Math.max(5,.35*dx)+Math.abs(va-vb)/8+dt/360;
+  // Prefer shorter plausible gaps when similar endpoint speeds leave
+  // multiple arrivals in contention. Physical gates are checked separately.
+  const positionError=Math.abs(dx-mean*dt)/Math.max(5,.35*dx);
+  const speedDifference=Math.abs(va-vb)/8;
+  let cost=previous?positionError+speedDifference+dt/360:positionError+.4*speedDifference+5*dt/360;
   if(a.unknown||b.unknown)cost+=.4;
   if(a.class_type!==b.class_type)cost+=.2;
   if(a.shape&&b.shape)cost+=Math.min(1,Math.abs(a.shape.length_m-b.shape.length_m)/4);
-  return Number.isFinite(cost)&&cost<=4?cost:null;
+  return Number.isFinite(cost)&&(continuousCurb||cost<=(previous?4:4.5))?cost:null;
  }
  function motion(a,b,sign){
   const dt=b.t-a.t,dx=(b.x-a.x)*sign,mean=dx/dt;
@@ -93,42 +99,76 @@
    const distance=dt*(v0*u+c2*u2+c3*u3),v=v0+2*c2*u+3*c3*u2;
    out.push([a.t+dt*u,a.x+sign*distance,Math.max(0,v)]);
   }
-  out[0][1]=a.x;out[n][1]=b.x;return out;
+  out[0]=[a.t,a.x,v0];out[n]=[b.t,b.x,m.v1];return out;
  }
- function build(snapshot,layers){
-  const result={paths:[],links:[],method:'uncertain_endpoint_assignment_v2',kpi_eligible:false};
+ function build(snapshot,layers,{previous=false,legacy=false,access=null}={}){
+  const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':'access_aware_assignment_v5',kpi_eligible:false};
   if(!snapshot?.sites||layers?.state!=='ready'||snapshot.generated_at!==layers.snapshot_generated_at)return result;
-  const used=reservations(snapshot,layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
+  const mapped=!previous&&!legacy&&access;
+  const used=reservations(snapshot,mapped?access.layers:layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
   for(let k=0;k<sites.length-1;k++)for(const direction of ['eastbound','westbound']){
    const sign=direction==='eastbound'?1:-1,[up,down]=sign===1?[sites[k],sites[k+1]]:[sites[k+1],sites[k]];
-   const aa=endpoints(up,direction,true,used),bb=endpoints(down,direction,false,used).sort((a,b)=>a.t-b.t||a.index-b.index);
+   if(mapped && (!mapped.inventory.sites.includes(up.id) || !mapped.inventory.sites.includes(down.id) ||
+      Math.abs(mapped.inventory.sites.indexOf(up.id)-mapped.inventory.sites.indexOf(down.id))!==1))continue;
+   // Only this direction also has an independently reviewed uninterrupted curb.
+   // Keep physical gates, but allow a costly feasible pair to compete here.
+   const continuousCurb=Boolean(mapped && up.id==='OBC-AG-SA-C251068' && down.id==='OBC-AG-SA-C257223' &&
+    direction==='westbound' && !mapped.inventory.mouths.some(m=>m.pair===1 && m.direction===direction));
+   const departures=endpoints(up,direction,true,used),arrivals=endpoints(down,direction,false,used);
+   const aa=departures.filter(e=>!mapped?.blocked?.departure.has(key(e.site,e.index)));
+   const bb=arrivals.filter(e=>!mapped?.blocked?.arrival.has(key(e.site,e.index))).sort((a,b)=>a.t-b.t||a.index-b.index);
+   const bestByArrival=new Map(),bestByDeparture=new Map();
    const maxDistance=Math.min(600,Math.abs(down.station_m-up.station_m)+260),edges=[];let start=0;
    aa.sort((a,b)=>a.t-b.t||a.index-b.index);
    for(const a of aa){
     while(start<bb.length&&bb[start].t<=a.t)start++;
     const options=[];
     for(let j=start;j<bb.length&&bb[j].t<=a.t+180;j++){
-     const b=bb[j],cost=score(a,b,sign,maxDistance);if(cost===null)continue;
-     const m=motion(a,b,sign);if(m)options.push({a,b,cost,m});
+     const b=bb[j],cost=score(a,b,sign,maxDistance,previous,continuousCurb);if(cost===null)continue;
+     const m=motion(a,b,sign);
+     if(!m)continue;
+     // Shorter physically feasible gaps get priority when edges compete.
+     const priority=previous?cost:cost+.12*m.dt;
+     const edge={a,b,cost,m,priority};
+     options.push(edge);
+     const best=bestByArrival.get(b.index)||[];
+     best.push(edge);
+     best.sort((x,y)=>x.priority-y.priority);
+     if(best.length>2)best.pop();
+     bestByArrival.set(b.index,best);
     }
     options.sort((a,b)=>a.cost-b.cost||a.b.t-b.b.t||a.b.index-b.b.index);
-    edges.push(...options.slice(0,10));
+    bestByDeparture.set(a.index,options.slice().sort((x,y)=>x.priority-y.priority).slice(0,2));
+    if(previous||legacy)edges.push(...options.slice(0,10));else for(const opt of options)edges.push(opt);
    }
    // No uniqueness-margin requirement: ties are deliberate best guesses here.
-   edges.sort((a,b)=>a.cost-b.cost||a.a.t-b.a.t||a.a.index-b.a.index||a.b.index-b.b.index);
-   let count=0;
-   for(const {a,b,cost,m} of edges){
+   edges.sort((a,b)=>a.priority-b.priority||a.a.t-b.a.t||a.a.index-b.a.index||a.b.index-b.b.index);
+   let count=0,aboveOpenCutoff=0;
+   for(const edge of previous||legacy?edges:assign(edges)){
+    const {a,b,cost,m}=edge;
     const ak=key(a.site,a.index),bk=key(b.site,b.index);
     if(used.departure.has(ak)||used.arrival.has(bk))continue;
     const points=curve(a,b,sign,m);
-    used.departure.add(ak);used.arrival.add(bk);count++;
+    const alternativeCosts=[bestByDeparture.get(a.index),bestByArrival.get(b.index)]
+     .map(list=>list.find(candidate=>candidate!==edge)?.priority??Infinity);
+    const margin=Math.min(...alternativeCosts)-edge.priority;
+    const stronger=cost<=1.5&&margin>=.5&&a.class_type===b.class_type;
+    const review={tier:stronger?'stronger':'ambiguous',margin:Number.isFinite(margin)?margin:null,
+     alternativeCosts:alternativeCosts.map(value=>Number.isFinite(value)?value:null),
+     sameClass:a.class_type===b.class_type,elapsedSeconds:m.dt,distanceMeters:m.dx};
+    used.departure.add(ak);used.arrival.add(bk);count++;if(cost>4.5)aboveOpenCutoff++;
     result.paths.push({sites:[up.id,down.id],direction,class_type:a.class_type,points,
      layer:'uncertain_between',method:result.method,identity:'unverified_best_guess',kpi_eligible:false,
-     speed_available:false,association_cost:cost,
+     speed_available:false,continuous_curb_only:continuousCurb&&cost>4.5,association_cost:cost,assignment_priority:edge.priority,review,
      endpoint_provenance:{departure:{site:a.site,source_fragment_indices:[a.index],source_key:a.source_key},
       arrival:{site:b.site,source_fragment_indices:[b.index],source_key:b.source_key},cross_sensor_identity_verified:false}});
    }
-   result.links.push({sites:[up.id,down.id],direction,departures:aa.length,arrivals:bb.length,added:count});
+   const overlaps=mapped?accessTools.overlaps(up,down,aa,bb,used):[];
+   result.overlaps.push(...overlaps);
+   result.links.push({continuousCurb,aboveOpenCutoff,overlaps:overlaps.length,sites:[up.id,down.id],direction,departures:aa.length,arrivals:bb.length,added:count,
+    possibleOutflow:departures.length-aa.length,possibleInflow:arrivals.length-bb.length,
+    feasibleDepartures: [...bestByDeparture.values()].filter(v=>v.length).length,
+    feasibleArrivals:bestByArrival.size,unmatchedDepartures:aa.length-count-overlaps.length,unmatchedArrivals:bb.length-count-overlaps.length});
   }
   return result;
  }

@@ -63,3 +63,5 @@ body.embedded-figure{-webkit-font-smoothing:antialiased;background:#f6f9f8;color
  .embedded-layers>label{font-size:10px;min-height:37px}
  .embedded-figure>main{grid-template-rows:auto minmax(0,1fr) 104px}
 }
+
+.embedded-layer-heading,.embedded-layer-status{padding:4px 7px;margin:0;font-size:11px;color:#41665f}
