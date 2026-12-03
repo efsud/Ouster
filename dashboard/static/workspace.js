@@ -40,7 +40,9 @@ workspaceLeft.append(workspaceNetwork,workspacePhases);
 const workspaceHistory=document.createElement('article');workspaceHistory.className='workspace-history';
 workspaceHistory.setAttribute('aria-label','Corridor trajectory figures');
 const workspaceFrame=document.createElement('iframe');workspaceFrame.id='workspace-trajectories';workspaceFrame.title='Florida corridor trajectories';
-workspaceHistory.append(workspaceFrame);
+const kpiLink=document.createElement('a');
+kpiLink.className='florida-kpi-link';kpiLink.href='/florida-kpis.html';kpiLink.target='_blank';kpiLink.rel='noopener';
+kpiLink.textContent='Florida corridor KPIs ↗';workspaceHistory.append(kpiLink,workspaceFrame);
 // Diagnostics and existing KPI tools remain reachable, but do not displace the
 // panels shown in the reference. They retain their original IDs and handlers.
 const workspaceDialog=document.createElement('dialog');workspaceDialog.id='workspace-details';
@@ -161,6 +163,7 @@ window.addEventListener('message',event=>{
 });
 function syncWorkspaceFigures(){
  const region=document.getElementById('region').value,available=region==='Florida'&&!state.publicLive;
+ kpiLink.hidden=!available;
  if(state.publicLive){clearHistoricalLayer();workspaceFrame.removeAttribute('src');return;}
  let url=region==='Florida'?'/florida_rolling.html?embed=workspace&between=1':'/finch_rolling.html?embed=workspace&between=1';
  if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':peakCodes[recording] && initialQuery.get('block')==='palm-boston'?'&block=palm-boston':'');

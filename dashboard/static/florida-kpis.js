@@ -1,0 +1,108 @@
+'use strict';
+const metrics=[
+ ['control','Control delay','s/vehicle'],['stopped','Stopped delay','s/vehicle'],['queue','95th-percentile queue','m'],
+ ['aog','Arrivals on green','%'],['split','Split failure','% of cycles'],['volume','Approach volume','veh/h'],
+ ['discharge','Queue discharge','veh/h/lane of green']
+];
+const series={corridor:['Whole corridor','#00645c'],eastbound:['Eastbound','#b04c1d'],westbound:['Westbound','#28639f']};
+const el=id=>document.getElementById(id);
+const clock=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(t*1000);
+const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}).format(t*1000);
+const fmt=(n,k)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:['volume','discharge'].includes(k)?0:1}):'—';
+let product=null,scope='compare',reading=false;
+const ns='http://www.w3.org/2000/svg';
+function element(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
+function svg(tag,attrs,text){const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!=null)x.textContent=text;return x;}
+function support(h,k){
+ const n=(h.used[k]<h.expected?'Partial · ':'')+h.used[k]+'/'+h.expected+' approaches';
+ if(k==='aog')return n+' · '+fmt(h.arrivals,'volume')+' classified arrivals';
+ if(k==='split')return n+' · '+h.cycles+' complete cycles';
+ if(k==='discharge')return n+' · '+h.departures+' queued departures';
+ if(k==='volume')return n+' · entry events across sites';
+ if(k==='queue')return n+' · pooled approach-seconds';
+ return n+' · '+fmt(k==='control'?h.controlN:h.stoppedN,'volume')+' traversals';
+}
+function figure(card,k,g,keys){
+ const area=element('div',null,'figure'),plot=svg('svg',{viewBox:'0 0 350 113',preserveAspectRatio:'none',role:'img','aria-label':metrics.find(m=>m[0]===k)[1]+' by five-minute interval',tabindex:0});
+ area.append(plot);card.append(area);
+ const readout=element('div','','readout');card.append(readout);
+ const vals=keys.flatMap(key=>g[key].bins.map(b=>b.v[k])).filter(Number.isFinite);
+ const pct=['aog','split'].includes(k),lo=pct?0:Math.min(0,...vals),hi=pct?100:Math.max(1,...vals)*1.05;
+ const x=i=>39+(i+.5)*303/12,y=v=>83-(v-lo)/(hi-lo)*69;
+ for(const v of [lo,(lo+hi)/2,hi]){
+  plot.append(svg('line',{x1:39,x2:342,y1:y(v),y2:y(v),stroke:'#deE7e5'}),svg('text',{x:34,y:y(v)+3,'text-anchor':'end',fill:'#587075','font-size':10},fmt(v,k)));
+ }
+ for(const [i,t] of [[0,product.start],[.5,(product.start+product.end)/2],[1,product.end]])
+  plot.append(svg('text',{x:39+303*i,y:104,'text-anchor':i===0?'start':i===1?'end':'middle',fill:'#587075','font-size':10},clock(t)));
+ for(const key of keys){
+  const bins=g[key].bins;let d='',pen=false;
+  bins.forEach((b,i)=>{
+   const v=b.v[k];if(!Number.isFinite(v)){pen=false;return;}
+   d+=(pen?' L':' M')+x(i)+' '+y(v);pen=true;
+   plot.append(svg('circle',{cx:x(i),cy:y(v),r:2.1,fill:series[key][1]}));
+  });
+  if(d)plot.append(svg('path',{d,fill:'none',stroke:series[key][1],'stroke-width':key==='corridor'?2.5:1.7}));
+ }
+ if(!vals.length)plot.append(svg('text',{x:189,y:51,'text-anchor':'middle',class:'empty'},'Insufficient evidence'));
+ const marker=svg('line',{x1:0,x2:0,y1:10,y2:85,stroke:'#78938f','stroke-dasharray':'3 3',visibility:'hidden'});plot.append(marker);
+ let bin=0;
+ function inspect(i){
+  bin=Math.max(0,Math.min(11,i));marker.setAttribute('x1',x(bin));marker.setAttribute('x2',x(bin));marker.setAttribute('visibility','visible');
+  readout.textContent=clock(product.start+300*bin)+'–'+clock(product.start+300*(bin+1))+' · '+keys.map(key=>series[key][0]+' '+fmt(g[key].bins[bin].v[k],k)+' ('+g[key].bins[bin].used[k]+'/'+g[key].bins[bin].expected+' approaches)').join(' · ');
+ }
+ plot.addEventListener('pointermove',e=>{const r=plot.getBoundingClientRect();inspect(Math.floor(((e.clientX-r.left)/r.width*350-39)/303*12));});
+ plot.addEventListener('focus',()=>inspect(bin));
+ plot.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();inspect(bin+(e.key==='ArrowRight'?1:-1));}});
+ function clear(){readout.textContent='';marker.setAttribute('visibility','hidden');}
+ plot.addEventListener('pointerleave',clear);plot.addEventListener('blur',clear);
+}
+function render(){
+ if(!product)return;
+ const g=product.modes[el('inclusive').checked?'inclusive':'observed'];
+ const keys=scope==='compare'?Object.keys(series):[scope],primary=scope==='compare'?'corridor':scope;
+ el('legend').replaceChildren(...keys.map(k=>{const label=element('span',series[k][0]);const swatch=element('i');swatch.style.background=series[k][1];label.prepend(swatch);return label;}));
+ const h=g[primary].hour,eligible=Object.values(product.estimates).reduce((n,r)=>n+r.admitted,0);
+ el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Cards show hourly values. Each point covers five minutes.';
+ el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
+  const card=element('article',null,'metric'),top=element('div',null,'top');
+  top.append(element('h3',title),element('span',unit,'unit'));
+  card.append(top,element('div',fmt(h.v[k],k),'value'),element('div',support(h,k),'support'));figure(card,k,g,keys);return card;
+ }));
+ const q=el('quality');q.replaceChildren();
+ q.append(element('p',product.observedFragments.toLocaleString()+' observed directional vehicle fragments · '+(100*h.coverage).toFixed(1)+'% of expected approach-seconds received frames. Lane visibility and upstream queue tails are unverified. '+h.smallSample+' of '+h.expected+' approaches have fewer than 15 complete entry-to-stop traversals over the hour.'));
+ q.append(element('p','The virtual entry, stop and exit gates lie 70, 10 and 0 m upstream of each sensor origin in the travel direction. Control delay uses the mapped speed limit over 60 m. Stopped delay integrates speed at or below 2.5 m/s through the exit. Queue extent uses a 12 m maximum spacing from the virtual stop line and between successive slow vehicles. Adjacent lanes are pooled. Stationary-only tracks can be missing and a queue can extend beyond the 60 m analysis area. Both effects can understate queues and split failures.'));
+ q.append(element('p','Signal figures use recorded phase changes on the receipt clock and inferred through-phase assignments. Indicated green approximates effective green. Arrival uses the first forward crossing within 3 m of the virtual stop line. Queue discharge requires a stopped-to-moving transition and a stop-line crossing in the same green. Green seconds are weighted by mapped lanes. Explicit turn-only lanes are excluded where tagged. Other sites use the directional lane count as a provisional denominator. Missing phase assignments, queues, lanes or green exposure can leave blanks.'));
+ q.append(element('p','Volume sums approach entries, so a vehicle traversing several intersections can contribute at each. Means use individual traversals, queue percentiles pool approach-seconds, and percentages pool their eligible arrivals or cycles. A site needs at least 80% frame coverage for its period. That does not establish 80% lane visibility. Bins below 15 traversals remain exploratory. No independent count or signal benchmark has been applied.'));
+ const table=element('table');const head=table.createTHead().insertRow();
+ for(const label of ['Estimate source','Considered','Included','Competing or duplicate','Unresolved','Access-screened'])head.append(element('th',label));
+ for(const [source,r] of Object.entries(product.estimates)){const tr=table.insertRow();for(const v of [source,r.candidates,r.admitted,r.duplicateOrConflict,r.unresolved,r.screened])tr.insertCell().textContent=String(v);}
+ const scroller=element('div',null,'scroll');scroller.append(table);q.append(scroller);
+ const geo=element('table'),row=geo.createTHead().insertRow();for(const label of ['Intersection','Direction','Mapped lanes','Mapped speed','Inferred phase','Road source'])row.append(element('th',label));
+ for(const site of product.sites)for(const [dir,attr] of Object.entries(site.directions)){
+  const tr=geo.insertRow();for(const value of [site.name.split(' &')[0],series[dir][0],(attr.lanes??'—')+(attr.laneBasis?' · '+attr.laneBasis:''),attr.mph?attr.mph+' mph':'—',attr.phase??'—'])tr.insertCell().textContent=value;
+  const td=tr.insertCell();if(attr.way){const a=element('a','OSM '+attr.way);a.href='https://www.openstreetmap.org/way/'+attr.way;a.target='_blank';a.rel='noopener';td.append(a);}
+ }
+ const gt=element('div',null,'scroll');gt.append(geo);q.append(gt);
+}
+async function refresh(){
+ if(reading)return;reading=true;
+ try{
+  const r=await fetch('/florida-kpi-hour.json',{cache:'no-store'});if(!r.ok)throw Error('Waiting for the first matched trajectory and estimate hour.');
+  const value=await r.json(),now=Date.now()/1000;
+  if(!value?.modes||value.end+1800<now)throw Error('The previous hour has expired. Waiting for the next reconstruction.');
+  const changed=value.token.join('|')!==product?.token.join('|');product=value;
+  el('range').textContent=date(value.end)+' · '+clock(value.start)+'–'+clock(value.end);
+  el('freshness').textContent='Latest complete 60 minutes · ends '+Math.max(0,Math.floor((now-value.end)/60))+' min ago';
+  if(changed)render();
+ }catch(error){
+  if(!product || product.end+1800<Date.now()/1000){
+   product=null;el('range').textContent='Waiting for data';el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('note').textContent='No current hour to display.';
+  }
+  el('freshness').textContent=error.message;
+ }finally{reading=false;}
+}
+for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>{
+ scope=b.dataset.scope;for(const v of document.querySelectorAll('[data-scope]'))v.setAttribute('aria-pressed',String(v===b));render();
+};
+el('inclusive').onchange=render;
+refresh();setInterval(refresh,15000);

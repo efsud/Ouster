@@ -155,3 +155,6 @@ body.workspace-layout{--ink:#203741;--muted:#6b8089;--line:#dfe9e9;--teal:#16847
 .access-number{display:grid;place-items:center;box-sizing:border-box;width:20px;height:20px;border:2px solid white;border-radius:50%;background:#374a56;color:white;font:700 11px system-ui;box-shadow:0 0 0 1px #405561}
 .access-number.through{background:#285c81}.access-number.partial{background:#81591b}
 .access-number.turn_like{background:#a13b25}.access-number.unseen{background:white;border-color:#586875;color:#314653}
+.workspace-history:has(.florida-kpi-link:not([hidden])){display:flex;flex-direction:column}
+.workspace-history:has(.florida-kpi-link:not([hidden])) iframe{flex:1;min-height:0}
+.florida-kpi-link:not([hidden]){display:block;align-self:flex-end;margin:4px 12px;padding:4px 6px;font-size:12px;font-weight:600;color:#18625c}

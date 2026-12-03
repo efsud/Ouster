@@ -184,6 +184,70 @@ def generate(snapshot,report,experimental_changed_ids=False,endpoint_policy=None
       comparison=report['test'],uncertainty=report['uncertainty'],
       limitations=['Selected local reconstruction ablation; not full Newell+CTM+signal model','Between-intersection accuracy and identities are unverified; applying local method across sensors is domain transfer','No inferred signal permissions or invented same-lane leaders','Validation uncertainty applies to prior local masked gaps only, not corrected endpoints or between sensors'])
 
+def configured_layers(snapshot,report,region,folder):
+    policy_path=ROOT/'config/reconstruction/florida-endpoint-speed.json'
+    policy_config=json.loads(policy_path.read_text()) if policy_path.exists() else {}
+    association_path=ROOT/'config/reconstruction/florida-association.json'
+    association_policy=json.loads(association_path.read_text()).get('method') if association_path.exists() else None
+    if region=='finch':
+        model=json.loads((folder/'policy.json').read_text())
+        override_path=ROOT/'config/reconstruction/finch-endpoint-speed.json'
+        override=json.loads(override_path.read_text()) if override_path.exists() else None
+        policy_config=finch_endpoint_config(model,override);association_policy='strict_physics_v1'
+    shape_path=ROOT/'config/reconstruction/corridor-shape-policy.json'
+    if shape_path.exists():
+        shape_policy=json.loads(shape_path.read_text())
+        if region in shape_policy.get('enabled_regions',[]) and shape_policy.get('method') in ('shape_partial_v1','shape_feasible_partial_v1') and shape_policy.get('weight')==.5:association_policy=shape_policy['method']
+    bidirectional_path=ROOT/'config/reconstruction/florida-bidirectional.json'
+    if region=='florida' and bidirectional_path.exists():
+        bidirectional=json.loads(bidirectional_path.read_text())
+        if bidirectional.get('enabled') and bidirectional.get('blend')==.5:association_policy='bidirectional_shape_v1'
+    recovery_path=ROOT/'config/reconstruction/same-class-recovery.json'
+    recovery=json.loads(recovery_path.read_text()) if recovery_path.exists() else {}
+    plateau_path=ROOT/'config/reconstruction/stationary-plateau.json'
+    plateau=json.loads(plateau_path.read_text()) if plateau_path.exists() else {}
+    plateau_enabled=plateau.get('method')=='bounded_stationary_latent_position' and region in plateau.get('enabled_regions',[])
+    grid_path=ROOT/'config/reconstruction/adaptive-grid.json'
+    grid_policy=json.loads(grid_path.read_text()) if grid_path.exists() else {}
+    grid_enabled=grid_policy.get('method')=='endpoint_envelope_grid_retry_v1' and region in grid_policy.get('enabled_regions',[])
+    local_lateral_path=ROOT/'config/reconstruction/florida-local-lateral.json'
+    local_lateral_config=json.loads(local_lateral_path.read_text()) if local_lateral_path.exists() else {}
+    local_lateral_enabled=region=='florida' and local_lateral_config.get('enabled',False) and local_lateral_config.get('max_gap_s')==10
+    gap_path=ROOT/'config/reconstruction/florida-gap-integrity.json'
+    gap_policy=json.loads(gap_path.read_text()) if gap_path.exists() and region=='florida' else {}
+    boundary_path=ROOT/'config/reconstruction/florida-instantaneous-boundary.json'
+    boundary_policy=json.loads(boundary_path.read_text()) if region=='florida' and boundary_path.exists() else None
+    simple_path=ROOT/'config/reconstruction/florida-color-slope.json'
+    simple=json.loads(simple_path.read_text()) if simple_path.exists() else {}
+    if region=='florida' and simple.get('enabled'):
+        from .color_slope import generate as color_generate
+        result=color_generate(snapshot)
+        validation_path=ROOT/'data/reconstruction/color-slope/validation.json'
+        if validation_path.exists():
+            validation=json.loads(validation_path.read_text())
+            result['color_validation']={k:validation[k] for k in ('summary','association','limitations','snapshot_sha256')}
+    else:
+        result=generate(snapshot,report,same_id_continuity=region=='florida',terminal_chains=gap_policy.get('terminal_chains',False),stationary_admission=gap_policy.get('stationary_admission',False),local_lateral=local_lateral_enabled,local_lateral_sites=local_lateral_config.get('enabled_sites',[]),adaptive_grid=grid_enabled,stationary_plateau=plateau_enabled,same_class_recovery=region in recovery.get('enabled_regions',[]),association_distance_limit=350 if region=='florida' else report['calibration']['parameters']['vmax']*120,endpoint_policy=policy_config.get('parameters'),endpoint_excluded_sites=policy_config.get('excluded_sites',[]),association_policy=association_policy,instantaneous_boundary_policy=boundary_policy)
+    residual_path=ROOT/'config/reconstruction/florida-residual-color.json'
+    if region=='florida' and residual_path.exists() and json.loads(residual_path.read_text()).get('enabled'):
+        from .residual_color_slope import generate as residual_generate
+        result['residual_color']=residual_generate(snapshot,result)
+        evidence_path=ROOT/'data/reconstruction/residual-color-review/report.json'
+        if evidence_path.exists():result['residual_color']['validation']=json.loads(evidence_path.read_text())
+    if region=='florida':
+        from .local_group_prior import apply as apply_group_prior
+        group_policy_path=ROOT/'data/reconstruction/trajectory-group-local-review/review-002/policy.json'
+        group_policy=json.loads(group_policy_path.read_text()) if group_policy_path.exists() else None
+        result=apply_group_prior(snapshot,result,group_policy,report['calibration']['parameters'])
+        from .trajectory_group_layer import build as build_groups
+        result['trajectory_groups']=build_groups(snapshot,result,report)
+        from .coverage_audit import audit as audit_coverage
+        result['coverage_audit']=audit_coverage(snapshot,result)
+        from .between_coverage_audit import audit as audit_overlap
+        overlap=audit_overlap(snapshot,result)
+        result['coverage_audit']['overlap_links']=[{k:v for k,v in link.items() if k!='hypotheses'} for link in overlap['links']]
+    return result
+
 def main(watch,region='florida',deadline=None):
     folder=FOLDER if region=='florida' else ROOT/'data/reconstruction/finch'
     folder.mkdir(parents=True,exist_ok=True);lock=open(folder/'layers.lock','w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);last=None
@@ -193,67 +257,7 @@ def main(watch,region='florida',deadline=None):
             if status.get('state')=='evaluated_ablation':
                 report=json.loads(Path(status['report']).read_text());snapshot=json.loads((ROOT/f'data/{region}-rolling/snapshot.json').read_text())
                 if snapshot['start']>=time.time()-5400 and snapshot['generated_at']!=last:
-                    policy_path=ROOT/'config/reconstruction/florida-endpoint-speed.json'
-                    policy_config=json.loads(policy_path.read_text()) if policy_path.exists() else {}
-                    association_path=ROOT/'config/reconstruction/florida-association.json'
-                    association_policy=json.loads(association_path.read_text()).get('method') if association_path.exists() else None
-                    if region=='finch':
-                        model=json.loads((folder/'policy.json').read_text())
-                        override_path=ROOT/'config/reconstruction/finch-endpoint-speed.json'
-                        override=json.loads(override_path.read_text()) if override_path.exists() else None
-                        policy_config=finch_endpoint_config(model,override);association_policy='strict_physics_v1'
-                    shape_path=ROOT/'config/reconstruction/corridor-shape-policy.json'
-                    if shape_path.exists():
-                        shape_policy=json.loads(shape_path.read_text())
-                        if region in shape_policy.get('enabled_regions',[]) and shape_policy.get('method') in ('shape_partial_v1','shape_feasible_partial_v1') and shape_policy.get('weight')==.5:association_policy=shape_policy['method']
-                    bidirectional_path=ROOT/'config/reconstruction/florida-bidirectional.json'
-                    if region=='florida' and bidirectional_path.exists():
-                        bidirectional=json.loads(bidirectional_path.read_text())
-                        if bidirectional.get('enabled') and bidirectional.get('blend')==.5:association_policy='bidirectional_shape_v1'
-                    recovery_path=ROOT/'config/reconstruction/same-class-recovery.json'
-                    recovery=json.loads(recovery_path.read_text()) if recovery_path.exists() else {}
-                    plateau_path=ROOT/'config/reconstruction/stationary-plateau.json'
-                    plateau=json.loads(plateau_path.read_text()) if plateau_path.exists() else {}
-                    plateau_enabled=plateau.get('method')=='bounded_stationary_latent_position' and region in plateau.get('enabled_regions',[])
-                    grid_path=ROOT/'config/reconstruction/adaptive-grid.json'
-                    grid_policy=json.loads(grid_path.read_text()) if grid_path.exists() else {}
-                    grid_enabled=grid_policy.get('method')=='endpoint_envelope_grid_retry_v1' and region in grid_policy.get('enabled_regions',[])
-                    local_lateral_path=ROOT/'config/reconstruction/florida-local-lateral.json'
-                    local_lateral_config=json.loads(local_lateral_path.read_text()) if local_lateral_path.exists() else {}
-                    local_lateral_enabled=region=='florida' and local_lateral_config.get('enabled',False) and local_lateral_config.get('max_gap_s')==10
-                    gap_path=ROOT/'config/reconstruction/florida-gap-integrity.json'
-                    gap_policy=json.loads(gap_path.read_text()) if gap_path.exists() and region=='florida' else {}
-                    boundary_path=ROOT/'config/reconstruction/florida-instantaneous-boundary.json'
-                    boundary_policy=json.loads(boundary_path.read_text()) if region=='florida' and boundary_path.exists() else None
-                    simple_path=ROOT/'config/reconstruction/florida-color-slope.json'
-                    simple=json.loads(simple_path.read_text()) if simple_path.exists() else {}
-                    if region=='florida' and simple.get('enabled'):
-                        from .color_slope import generate as color_generate
-                        result=color_generate(snapshot)
-                        validation_path=ROOT/'data/reconstruction/color-slope/validation.json'
-                        if validation_path.exists():
-                            validation=json.loads(validation_path.read_text())
-                            result['color_validation']={k:validation[k] for k in ('summary','association','limitations','snapshot_sha256')}
-                    else:
-                        result=generate(snapshot,report,same_id_continuity=region=='florida',terminal_chains=gap_policy.get('terminal_chains',False),stationary_admission=gap_policy.get('stationary_admission',False),local_lateral=local_lateral_enabled,local_lateral_sites=local_lateral_config.get('enabled_sites',[]),adaptive_grid=grid_enabled,stationary_plateau=plateau_enabled,same_class_recovery=region in recovery.get('enabled_regions',[]),association_distance_limit=350 if region=='florida' else report['calibration']['parameters']['vmax']*120,endpoint_policy=policy_config.get('parameters'),endpoint_excluded_sites=policy_config.get('excluded_sites',[]),association_policy=association_policy,instantaneous_boundary_policy=boundary_policy)
-                    residual_path=ROOT/'config/reconstruction/florida-residual-color.json'
-                    if region=='florida' and residual_path.exists() and json.loads(residual_path.read_text()).get('enabled'):
-                        from .residual_color_slope import generate as residual_generate
-                        result['residual_color']=residual_generate(snapshot,result)
-                        evidence_path=ROOT/'data/reconstruction/residual-color-review/report.json'
-                        if evidence_path.exists():result['residual_color']['validation']=json.loads(evidence_path.read_text())
-                    if region=='florida':
-                        from .local_group_prior import apply as apply_group_prior
-                        group_policy_path=ROOT/'data/reconstruction/trajectory-group-local-review/review-002/policy.json'
-                        group_policy=json.loads(group_policy_path.read_text()) if group_policy_path.exists() else None
-                        result=apply_group_prior(snapshot,result,group_policy,report['calibration']['parameters'])
-                        from .trajectory_group_layer import build as build_groups
-                        result['trajectory_groups']=build_groups(snapshot,result,report)
-                        from .coverage_audit import audit as audit_coverage
-                        result['coverage_audit']=audit_coverage(snapshot,result)
-                        from .between_coverage_audit import audit as audit_overlap
-                        overlap=audit_overlap(snapshot,result)
-                        result['coverage_audit']['overlap_links']=[{k:v for k,v in link.items() if k!='hypotheses'} for link in overlap['links']]
+                    result=configured_layers(snapshot,report,region,folder)
                     temp=folder/'layers.tmp';temp.write_text(json.dumps(result,allow_nan=False));temp.replace(folder/'layers.json');last=snapshot['generated_at']
                     print(json.dumps({'state':'published','local':len(result['within_intersection']),'between':len(result['between_intersections'])}),flush=True)
         except (OSError,ValueError,KeyError) as exc:

@@ -11,3 +11,4 @@ test-results/
 .DS_Store
 .venv-deepctm/
 .venv-mgctm/
+/dashboard/static/florida-kpi-hour.json

@@ -29,6 +29,23 @@ def purge(db,now):
     db.execute('DELETE FROM frames WHERE received < ?',(now-RETENTION,))
     db.execute('DELETE FROM phase_samples WHERE received < ?',(now-RETENTION,));db.commit()
 
+def build_current_hour(folder,entries,region,end):
+    reader=sqlite3.connect(f'file:{folder}/buffer.sqlite3?mode=ro',uri=True,timeout=20)
+    try:
+        reader.execute('PRAGMA query_only=ON')
+        # One committed WAL view for all sites/phases in this figure. The
+        # read transaction ends on close; ingestion commits remain possible.
+        reader.execute('BEGIN')
+        axis_path=ROOT/'config/reconstruction/corridor-road-axes.json'
+        axes=json.loads(axis_path.read_text()) if axis_path.exists() else None
+        journal_config=ROOT/'config/reconstruction/frame-journal.json'
+        processing_interval=json.loads(journal_config.read_text()).get('figure_processing_interval_s',0.) if journal_config.exists() else 0.
+        timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
+        timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
+        basis='receipt_debursted' if timing.get('enabled') else 'receipt'
+        return build(reader,entries,end,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
+    finally:reader.close()
+
 def geometry(sites,road_axes=None):
     sites=sorted(sites,key=lambda s:s['reference_location']['lng']);station=0;out=[]
     for i,s in enumerate(sites):
@@ -306,22 +323,6 @@ def main(region="Florida",folder=None,source_name="florida-live.sqlite3"):
             if attempt==3:raise
             time.sleep(min(5,attempt+1))
     pool=ThreadPoolExecutor(max_workers=1);pending=None
-    def compute(end):
-        reader=sqlite3.connect(f'file:{folder}/buffer.sqlite3?mode=ro',uri=True,timeout=20)
-        try:
-            reader.execute('PRAGMA query_only=ON')
-            # One committed WAL view for all sites/phases in this figure. The
-            # read transaction ends on close; ingestion commits remain possible.
-            reader.execute('BEGIN')
-            axis_path=ROOT/'config/reconstruction/corridor-road-axes.json'
-            axes=json.loads(axis_path.read_text()) if axis_path.exists() else None
-            journal_config=ROOT/'config/reconstruction/frame-journal.json'
-            processing_interval=json.loads(journal_config.read_text()).get('figure_processing_interval_s',0.) if journal_config.exists() else 0.
-            timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
-            timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
-            basis='receipt_debursted' if timing.get('enabled') else 'receipt'
-            return build(reader,entries,end,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
-        finally:reader.close()
     phase_saved={}
     journal_path=ROOT/'config/reconstruction/frame-journal.json'
     journal_enabled=journal_path.exists() and region.lower() in json.loads(journal_path.read_text()).get('enabled_regions',[])
@@ -373,7 +374,7 @@ def main(region="Florida",folder=None,source_name="florida-live.sqlite3"):
         if not ingestion_error and figure_due(now,warmup_start,last_publish,requested,pending,build_health['figure_retry_at'],*bounds):
             if requested:(folder/'refresh.request').unlink(missing_ok=True)
             if build_health['figure_failures']>3:build_health['figure_failures']=0
-            pending=pool.submit(compute,now);last_publish=now
+            pending=pool.submit(build_current_hour,folder,entries,region,now);last_publish=now
             build_health.update(figure_state='building',figure_retry_at=0,figure_started_at=now)
         next_update=build_health['figure_retry_at'] or (last_publish+REFRESH if last_publish else warmup_start+30)
         health={'ingestion':mode,'ingestion_state':'retrying_database_busy' if ingestion_error else 'receiving' if bounds[1] is not None and now-bounds[1]<=10 else 'waiting_for_fresh_frames',
