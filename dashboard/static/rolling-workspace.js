@@ -41,7 +41,7 @@ if(new URLSearchParams(location.search).get('embed')==='workspace'){
  const figureInfoButton=document.createElement('button');figureInfoButton.type='button';figureInfoButton.textContent='Details';
  figureActions.append(figureSource,figureOpen,figureInfoButton);
  const figureNote=document.createElement('p');figureNote.className='embedded-note';figureNote.textContent='Solid: observed · Dashed: estimated · Gray: uncertain. Scroll over the chart to zoom at the pointer.';
- if(corridor==='florida'&&peakReview)figureNote.textContent='Nov 13 · America/New_York · Solid tracks are observed. Dashed teal and purple links have unverified identity.';
+ if(corridor==='florida'&&peakReview)figureNote.textContent='Nov 13 · America/New_York · Solid tracks are observed. Dashed teal and gray links have unverified identity.';
  const figureWindow=document.createElement('p');figureWindow.className='embedded-window';figureWindow.setAttribute('role','status');
  function reportFigureWindow(){
   figureWindow.textContent=data&&view?`${regionName} · ${clock(view[0])}–${clock(view[1])} · ${frozenId?'Frozen recording':'Rolling hour'}`:document.getElementById('message').textContent;

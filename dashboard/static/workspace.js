@@ -108,10 +108,10 @@ function displayMatches(message){
      capture:message.capture,block:group.sites.slice().sort().join('|')},location.origin)).addTo(historicalLayer);
  }
  const period=recording==='am'?'7–9 AM':'4–6 PM';
- let caption='Nov 13 · '+period+' EST · '+direction+' · teal higher evidence · purple ambiguous · gray co-observed';
+ let caption='Nov 13 · '+period+' EST · '+direction+' · teal higher evidence · gray ambiguous · blue-gray co-observed';
  if(item){
   const [a,b]=item.flanks, tier=item.tier==='stronger'?'Higher evidence':item.overlap?'Co-observed':'Ambiguous';
-  const color=item.tier==='stronger'?'#007c75':item.overlap?'#536c76':'#7925a8';
+  const color=item.tier==='stronger'?'#007c75':item.overlap?'#536c76':'#666666';
   const title='Nov 13 '+item.clock+' EST · '+tier+' · identity unverified';
   caption='Nov 13 · '+item.clock+' EST · '+item.names.join(' → ')+' · '+tier;
   for(const [part,i] of [[a,0],[b,1]]){

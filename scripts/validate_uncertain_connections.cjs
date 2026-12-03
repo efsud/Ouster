@@ -52,6 +52,32 @@ function interpolate(p,t){
  let j=1;while(j<p.length-1&&p[j][0]<t)j++;
  const a=p[j-1],b=p[j],u=(t-a[0])/(b[0]-a[0]);return a[1]+u*(b[1]-a[1]);
 }
+const testRanges=args['position-range']==='yes';
+const {positionRange,withinCalibration,taperedAllowance}=require('../dashboard/static/westbound-motion.js');
+const localTrackErrors=new Map();
+function scoreRange(path,hidden,stats,source){
+
+ if(!hidden.length)return;
+ const range=positionRange(path.points,path.direction);
+ if(!range){stats.unavailable++;return;}
+ stats.gaps++;
+ let current=0,midpoint=0;
+ for(const point of hidden){
+  const [low,high]=range.at(point[0]);
+  const actual=point[1];
+  if(withinCalibration(path.points)){
+   const needed=Math.max(0,low-actual,actual-high)/taperedAllowance(point[0],range.start,range.end);
+   localTrackErrors.set(source,Math.max(localTrackErrors.get(source)||0,needed));
+  }
+  stats.samples++;
+  if(actual>=low-1e-7 && actual<=high+1e-7)stats.inside++;
+  stats.totalWidth+=high-low;
+  current+=Math.abs(interpolate(path.points,point[0])-actual);
+  midpoint+=Math.abs((low+high)/2-actual);
+ }
+ stats.sumGapCurrentMAE+=current/hidden.length;
+ stats.sumGapMidpointMAE+=midpoint/hidden.length;
+}
 const ordered=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
 const trials=[];
 for(const direction of ['eastbound','westbound']){
@@ -100,6 +126,7 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
  const priorPairs=new Set();
  for(const [name,build] of Object.entries(models)){
   const r=build(s,l),rowTiers={},matchedPairs=new Set(),errors=[],usedA=new Set(),usedB=new Set();let correct=0,wrong=0;
+  const rangeStats={gaps:0,unavailable:0,samples:0,inside:0,totalWidth:0,sumGapCurrentMAE:0,sumGapMidpointMAE:0};
   for(const p of r.paths){
    const ix=p.endpoint_provenance.departure.source_fragment_indices[0],iy=p.endpoint_provenance.arrival.source_fragment_indices[0];
    assert.equal(usedA.has(ix),false);assert.equal(usedB.has(iy),false);usedA.add(ix);usedB.add(iy);
@@ -120,12 +147,13 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
    }
    if(rightIdentity){
     correct++;
+    if(testRanges && name==='after')scoreRange(p,truth.get(ai[ix]),rangeStats,[site.id,direction,ai[ix]].join('|'));
     if(truth.get(ai[ix]).length)errors.push(mean(truth.get(ai[ix]).map(v=>Math.abs(interpolate(p.points,v[0])-v[1]))));
    }else wrong++;
   }
   if(corridorProxy && name==='after')assert([...priorPairs].every(p=>matchedPairs.has(p)));
   assert.equal(hash(JSON.stringify(s)),inputHash);
-  rows.push({site:site.id,link:endpoints?.map(s=>s.id),tiers:rowTiers,direction,width_m:width,model:name,departures:a.length,arrivals:b.length,
+  rows.push({site:site.id,link:endpoints?.map(s=>s.id),tiers:rowTiers,direction,width_m:width,model:name,position_range:testRanges&&name==='after'?rangeStats:undefined,departures:a.length,arrivals:b.length,
    eligible:truth.size,correct,wrong,unrecovered:truth.size-correct,predicted:r.paths.length,gap_mae_m:errors});
  }
 }
@@ -140,6 +168,12 @@ const by_width=Object.fromEntries(widths.map(w=>[w,Object.fromEntries(Object.key
 const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,hash(fs.readFileSync(p))])),
  corridor_policy_proxy:corridorProxy,curb_policy_proxy:curbProxy, evaluation:(corridorProxy?'Same-sensor masks at both endpoints for each adjacent directed link, scored under its mapped-access policy.':curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
  relative_time_window_s:tail,tier_counts:tierCounts,widths_m:widths,totals,by_width,rows};
+if(testRanges){
+ const groups={eastbound:[],westbound:[]};
+ for(const [key,error] of localTrackErrors)groups[key.split('|')[1]].push(error);
+ // Each underlying local track contributes once, even across repeated masks and adjoining blocks.
+ report.unique_track_required_padding_m=groups;
+}
 if(args.layers){
  const layerFile=JSON.parse(fs.readFileSync(args.layers)),layers=layerFile.layers||layerFile;
  const beforeHash=hash(JSON.stringify([snapshot,layers])),sites=new Map(snapshot.sites.map(s=>[s.id,s]));

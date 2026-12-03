@@ -48,6 +48,58 @@
   }
   out.push([b.t,b.x,m.v1]);return out;
  }
- const api={profile,points};
+ function taperedAllowance(time,start,end){
+  return Math.max(0,Math.min(1,(time-start)/0.5,(end-time)/0.5));
+ }
+ function withinCalibration(points){
+  const a=points[0],b=points.at(-1),dt=b[0]-a[0],dx=Math.abs(b[1]-a[1]);
+  return dt>=1 && dt<=12 && dx>=5 && dx<=100;
+ }
+ // Integrate the speed envelopes up to an interior time, then use the
+ // remaining distance to constrain how far the vehicle could have travelled.
+ // This gives outer bounds. A single motion need not attain both extremes.
+ function positionRange(points,direction){
+  if(!Array.isArray(points)||points.length<2||!['eastbound','westbound'].includes(direction))return null;
+  if(!Array.isArray(points[0])||!Array.isArray(points.at(-1)))return null;
+  const [t0,x0,v0]=points[0],[t1,x1,v1]=points.at(-1);
+  const sign=direction==='eastbound'?1:-1,dt=t1-t0,dx=sign*(x1-x0);
+  if(![t0,x0,v0,t1,x1,v1].every(Number.isFinite)||dt<=0||dx<=0||
+    Math.min(v0,v1)<0||Math.max(v0,v1)>maxSpeed||Math.abs(v0-v1)>maxAcceleration*dt+1e-8)return null;
+  const env=envelope(v0,v1,dt,maxAcceleration);
+  if(dx<env.min-1e-7||dx>env.max+1e-7)return null;
+  function at(time){
+   if(!Number.isFinite(time)||time<t0||time>t1)return null;
+   if(time===t0)return [x0,x0];
+   if(time===t1)return [x1,x1];
+   const t=time-t0;
+   let lo=0,hi=0;
+   for(let i=1;i<env.knots.length;i++){
+    const a=env.knots[i-1],b=env.knots[i],span=Math.min(t,b.t)-a.t;
+    if(span<=0)break;
+    const u=span/(b.t-a.t);
+    lo+=span*(a.lo+0.5*u*(b.lo-a.lo));
+    hi+=span*(a.hi+0.5*u*(b.hi-a.hi));
+   }
+   const low=Math.max(lo,dx-(env.max-hi),0);
+   const high=Math.max(low,Math.min(hi,dx-(env.min-lo),dx));
+   return sign===1?[x0+low,x0+high]:[x0-high,x0-low];
+  }
+  return {at,start:t0,end:t1};
+ }
+ // Rounded 90th-percentile local track residuals from the first 20 minutes
+ // of the November 13 morning peak. See docs/florida-gap-position-ranges.md.
+ const allowanceMeters={eastbound:1.6,westbound:2.5};
+ function estimatedPositions(points,direction){
+  const physical=positionRange(points,direction);
+  if(!physical)return null;
+  const padding=withinCalibration(points)?allowanceMeters[direction]:0;
+  return {...physical,padding,at(time){
+   const limits=physical.at(time);
+   if(!limits || !padding)return limits;
+   const extra=padding*taperedAllowance(time,physical.start,physical.end);
+   return [limits[0]-extra,limits[1]+extra];
+  }};
+ }
+ const api={profile,points,positionRange,taperedAllowance,withinCalibration,estimatedPositions,allowanceMeters};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WestboundMotion=api;
 })(globalThis);

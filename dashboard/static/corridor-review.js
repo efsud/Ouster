@@ -47,6 +47,15 @@ const CorridorReview = (() => {
         ? tierName(item.tier)+' · '+info.distanceMeters.toFixed(1)+' m in '+info.elapsedSeconds.toFixed(1)+' s · '+
           (info.margin==null?'no competing candidate':'rival margin '+info.margin.toFixed(2))+'.'+exposure[info.accessExposure]+' Identity unverified.'
         : 'Co-observed for '+(item.end-item.start).toFixed(1)+' s. Identity unverified.';
+      if(item.path){
+        const range=WestboundMotion.estimatedPositions(item.path.points,item.direction);
+        if(range){
+          const [low,high]=range.at((range.start+range.end)/2);
+          detail.textContent+=' If these tracks belong to one vehicle, the shaded position range halfway through the gap is '+
+            low.toFixed(1)+'–'+high.toFixed(1)+' m along the corridor (width '+(high-low).toFixed(1)+' m).';
+          detail.textContent+=range.padding?' Includes a local-track allowance of up to '+range.padding.toFixed(1)+' m per side.':' Based on motion limits only.';
+        }else detail.textContent+=' Position range unavailable for these endpoints.';
+      }
       if(flanks.some(f=>!f.length))detail.textContent+=' Geographic flank data are incomplete.';
       post({summaries,pins,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
         flanks,tier:item.tier,clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});

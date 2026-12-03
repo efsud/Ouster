@@ -7,7 +7,7 @@ const peakTitle=peakTitles[frozenId];
 const peakReview=Boolean(peakTitle && !new URLSearchParams(location.search).has('new-matches'));
 if(peakReview){
  el('curb-review').hidden=false;
- el('uncertain-label').textContent='3. Adjacent matches · higher evidence in teal, ambiguous in purple';
+ el('uncertain-label').textContent='3. Adjacent matches · higher evidence in teal, ambiguous in gray';
 }
 if(frozenId){
  document.title='Florida · Frozen study hour';
@@ -337,6 +337,20 @@ function renderGapAudit(audit){
  const caveat=document.createElement('p');caveat.textContent='Link counts are fragment endpoints, not unique vehicles. The experimental layer can use a different class pool and does not reduce the baseline unmatched count. Unknown movements, clock conflicts and ambiguous identities remain unresolved; a fully connected drawing would not prove accurate KPIs.';host.append(caveat);
 }
 
+function paintPositionRange(c,x,y,range){
+ if(!range)return;
+ const upper=[],lower=[];
+ for(let i=0;i<=64;i++){
+  const t=i===64?range.end:range.start+(range.end-range.start)*i/64;
+  const [lo,hi]=range.at(t),px=x(data.start+t);
+  upper.push([px,y(hi)]);lower.push([px,y(lo)]);
+ }
+ c.save();c.globalAlpha=.18;c.fillStyle='#666666';c.beginPath();
+ c.moveTo(...upper[0]);
+ for(const point of upper.slice(1).concat(lower.reverse()))c.lineTo(...point);
+ c.closePath();c.fill();c.restore();
+}
+
 function paintReconstruction(c,x,y,selected){
  if(!reconstruction||reconstruction.state!=='ready'||reconstruction.snapshot_generated_at!==data.generated_at)return;
  const counts=[0,0,0];let groupCount=0,grayCount=0;const allowed=['all','vehicles'].includes(el('objects').value);
@@ -355,10 +369,11 @@ function paintReconstruction(c,x,y,selected){
     if(!matches)continue;
    }
    const uncertain=path.layer==='uncertain_between';
+   if(peakReview&&uncertain&&path===focusedMatch)paintPositionRange(c,x,y,WestboundMotion.estimatedPositions(path.points,path.direction));
    let seen=false,distance=0;
    for(let i=1;i<path.points.length;i++){
     const a=path.points[i-1],b=path.points[i],ta=data.start+a[0],tb=data.start+b[0],length=Math.hypot(x(tb)-x(ta),y(b[1])-y(a[1]));
-    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?((compareMatches||peakReview)?(path.review?.tier==='stronger'?'#007c75':'#7925a8'):'#858e96'):path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?((compareMatches||peakReview)?(path===focusedMatch?4:2.1):1.3):1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?((compareMatches||peakReview)&&path.review?(path.review.tier==='stronger'?'Stronger candidate':'Ambiguous candidate')+' · identity unverified':'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs'):'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
+    if(tb>=view[0]&&ta<=view[1]){seen=true;c.strokeStyle=uncertain?((compareMatches||peakReview)?(path.review?.tier==='stronger'?'#007c75':'#666666'):'#858e96'):path.speed_available===false?'#64748b':color(b[2]);c.lineWidth=uncertain?((compareMatches||peakReview)?(path===focusedMatch?4:2.1):1.3):1.8;c.globalAlpha=uncertain?.7:1;c.setLineDash(uncertain?[6,5]:group?[8,5]:[3,4]);c.lineDashOffset=-distance;c.beginPath();c.moveTo(x(ta),y(a[1]));c.lineTo(x(tb),y(b[1]));c.stroke();points.push({x:x(tb),y:y(b[1]),time:tb,speed:b[2],speedAvailable:path.speed_available!==false,name:uncertain?((compareMatches||peakReview)&&path.review?(path.review.tier==='stronger'?'Stronger candidate':'Ambiguous candidate')+' · identity unverified':'UNCERTAIN cross-intersection match · may be a different vehicle · visual only, excluded from KPIs'):'EST '+(group?'between intersections · identity unverified':'within intersection'+((path.identity||'').startsWith('unverified')?' · identity unverified':''))+' · '+({'bounded_stationary_latent_position':'stationary position estimate','endpoint_envelope_grid_retry_v1':'refined endpoint time grid'}[path.estimation_model]||({'same_id_monotone_continuity_v1':'same-ID connection','kinematic_same_id_lateral_v1':'same-ID lateral-motion estimate','color_slope_chronological_v1':'same-color constant-slope proposal'}[path.method]||path.method))+(path.exact_endpoint_interpolation===false?' · stationary estimate; endpoint residual ≤'+(100*Math.max(...(path.endpoint_position_residual_m||[0]).map(Math.abs))).toFixed(1)+' cm':'')+(path.object_id?' · object ID '+path.object_id:'')+(path.speed_available===false?' · timing uncertain; speed unavailable':'')+(path.warnings?.includes('long_gap_motion_unobserved')?' · long gap; intervening motion unobserved':'')});}distance+=length;
    }if(seen){counts[group]++;if(path.speed_available===false&&!uncertain)grayCount++;if(path.method==='trajectory_group_anchor_v1')groupCount++;}
   }
  }
