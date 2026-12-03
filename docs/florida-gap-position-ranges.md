@@ -45,4 +45,4 @@ node scripts/summarize_florida_position_ranges.cjs \
   data/reconstruction/corridor-access-peaks-20261203 "$out/aggregate.json"
 ```
 
-For the next association experiment, test whether a travel-time ranking based on the two endpoint speeds can distinguish competing vehicles better than the existing preference for shorter elapsed time. Check identity precision and recovery separately in both directions. Reserve additional dates for assessment when available.
+The subsequent [endpoint-speed experiment](florida-endpoint-speed-review.md) compared the travel-time ranking and reviewed ambiguous connections in both peaks.

@@ -399,12 +399,19 @@ async function refreshReconstruction(){
      }
      sourceLayers=reconstruction;
      accessReview=FloridaAccess.review(data,sourceLayers,accessInventory);
-     uncertainConnections=UncertainConnections.build(data,sourceLayers,{access:accessReview,corridorRecovery:peakReview});
+     uncertainConnections=UncertainConnections.build(data,sourceLayers,{access:accessReview,corridorRecovery:peakReview,endpointSpeeds:peakReview});
      uncertainVersion=key;
      reconstruction=accessReview.layers;
      renderAccess(accessReview,uncertainConnections.links);
      if(compareMatches)updateMatchComparison();
-     if(peakReview)CorridorReview.update(uncertainConnections);
+     if(peakReview){
+      let support=null;
+      try{
+       const response=await fetch('/sr436-speed-support.json?v=1');
+       if(response.ok)support=await response.json();
+      }catch{/* Without the validated snapshot policy, retain the previous tiers. */}
+      CorridorReview.update(uncertainConnections,support);
+     }
     }else reconstruction=accessReview.layers;
    }
    el('uncertain-layer').disabled=!aligned;

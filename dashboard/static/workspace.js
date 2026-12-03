@@ -88,7 +88,11 @@ function archiveCaption(text){
 }
 function displayMatches(message){
  clearHistoricalLayer();
- if(!map || (!message.summaries?.length && !message.pins?.length))return;
+ if(!map)return;
+ if(!message.summaries?.length && !message.pins?.length){
+  if(message.speedOnly)archiveCaption('Nov 13 · '+(recording==='am'?'7–9 AM':'4–6 PM')+' EST · '+message.direction+(message.speedReady?' · 0 endpoint-speed promotions in this selection':' · endpoint-speed validation unavailable'));
+  return;
+ }
  const item=message.item, direction=message.direction, bounds=L.latLngBounds([]);
  const focus=recording+'|'+direction+'|'+message.summaries.map(g=>g.sites.join()).join('/');
  historicalLayer=L.layerGroup().addTo(map);
@@ -102,15 +106,16 @@ function displayMatches(message){
    if(!group[tier])continue;
    const n=mapText(String(group[tier]));n.className=tier;n.title=desc;chip.append(n);
   }
-  const title=group.names.join(' → ')+' · '+direction+' · '+group.stronger+' higher-evidence, '+group.ambiguous+' ambiguous, '+group.overlap+' co-observed';
+  const title=group.names.join(' → ')+' · '+direction+' · '+(message.speedOnly?group.stronger+' promoted by endpoint speeds':group.stronger+' higher-evidence, '+group.ambiguous+' ambiguous, '+group.overlap+' co-observed');
   L.marker(center,{icon:L.divIcon({html:chip,className:'block-match-marker',iconSize:null}),title,alt:title})
    .bindTooltip(mapText(title)).on('click',()=>workspaceFrame.contentWindow.postMessage({type:'sr436-inspect-block',
      capture:message.capture,block:group.sites.slice().sort().join('|')},location.origin)).addTo(historicalLayer);
  }
  const period=recording==='am'?'7–9 AM':'4–6 PM';
  let caption='Nov 13 · '+period+' EST · '+direction+' · teal higher evidence · gray ambiguous · blue-gray co-observed';
+ if(message.speedOnly)caption='Nov 13 · '+period+' EST · '+direction+' · promoted by endpoint speeds';
  if(item){
-  const [a,b]=item.flanks, tier=item.tier==='stronger'?'Higher evidence':item.overlap?'Co-observed':'Ambiguous';
+  const [a,b]=item.flanks, tier=item.speedPromoted?'Higher evidence · endpoint speeds':item.tier==='stronger'?'Higher evidence':item.overlap?'Co-observed':'Ambiguous';
   const color=item.tier==='stronger'?'#007c75':item.overlap?'#536c76':'#666666';
   const title='Nov 13 '+item.clock+' EST · '+tier+' · identity unverified';
   caption='Nov 13 · '+item.clock+' EST · '+item.names.join(' → ')+' · '+tier;
@@ -159,6 +164,11 @@ function syncWorkspaceFigures(){
  if(state.publicLive){clearHistoricalLayer();workspaceFrame.removeAttribute('src');return;}
  let url=region==='Florida'?'/florida_rolling.html?embed=workspace&between=1':'/finch_rolling.html?embed=workspace&between=1';
  if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':peakCodes[recording] && initialQuery.get('block')==='palm-boston'?'&block=palm-boston':'');
+ if(available&&peakCodes[recording]&&initialQuery.get('review')==='speed'){
+  url+='&review=speed&direction='+(initialQuery.get('direction')==='westbound'?'westbound':'eastbound');
+  const n=Number(initialQuery.get('speedMatch'));
+  if(Number.isSafeInteger(n)&&n>0)url+='&speedMatch='+n;
+ }
  if(workspaceFrame.getAttribute('src')!==url){
   clearHistoricalLayer();lastHistoricalView=null;workspaceFrame.src=url;
  }

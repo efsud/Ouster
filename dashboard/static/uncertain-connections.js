@@ -9,7 +9,7 @@
  const median=xs=>{const s=xs.slice().sort((a,b)=>a-b),n=s.length;return n?s[Math.floor(n/2)]:0;};
  const quantile=(xs,q)=>{const s=xs.slice().sort((a,b)=>a-b);return s[Math.floor((s.length-1)*q)];};
  const key=(site,index)=>site+'|'+index;
- function endpoint(track,departure){
+ function endpoint(track,departure,checkSpeed){
   const p=track.points;if(!p||p.length<3)return null;
   const anchor=p[departure?p.length-1:0];if(!anchor.slice(0,2).every(Number.isFinite))return null;
   const slopes=[];let span=0;
@@ -21,7 +21,7 @@
   }
   if(slopes.length<2||span<.5)return null;
   const v=median(slopes);if(Math.abs(v)>35)return null;
-  return {t:anchor[0],x:anchor[1],v};
+  return {t:anchor[0],x:anchor[1],v,stableSpeed:checkSpeed && slopes.length>=3 && span>=1.2 && median(slopes.map(x=>Math.abs(x-v)))<=1.5};
  }
  function reservations(snapshot,layers){
   const used={departure:new Set(),arrival:new Set()},index=new Map();
@@ -49,14 +49,14 @@
   }
   return used;
  }
- function endpoints(site,direction,departure,used){
+ function endpoints(site,direction,departure,used,checkSpeed){
   const sign=direction==='eastbound'?1:-1,side=departure?'departure':'arrival',out=[];
   for(const [i,tr] of site.tracks.entries()){
    if(tr.method||tr.direction!==direction||!vehicles.has(String(tr.class_type))||used[side].has(key(site.id,i)))continue;
    const m=tr.movement,unknown=!m||m.state==='unknown';
    const flag=departure?'can_match_next':'can_match_previous',route=departure?'outgoing_direction':'incoming_direction';
    if(!unknown&&(m[flag]===false||(m[route]&&m[route]!==direction)))continue;
-   const e=endpoint(tr,departure);if(!e||e.v*sign<-.7)continue;
+   const e=endpoint(tr,departure,checkSpeed);if(!e||e.v*sign<-.7)continue;
    out.push({...e,v:Math.max(0,e.v*sign)*sign,site:site.id,index:i,unknown,
     class_type:String(tr.class_type),source_key:tr.source_key||[],shape:tr[departure?'shape_end':'shape_start']});
   }
@@ -109,7 +109,43 @@
   }
   return true;
  }
- function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true,corridorRecovery=false}={}){
+ // Score elapsed time against the travel time implied by the two flank speeds.
+ // All alternatives share a downstream clock perturbation in each comparison.
+ const offsets=[-.5,0,.5];
+ function speedScores(a,b,m){
+  const mean=(m.v0+m.v1)/2;
+  const predicted=m.dx/Math.max(.1,mean);
+  const timeScale=Math.max(.5,Math.min(2,.12*predicted));
+  return offsets.map(offset=>Math.abs(m.dt+offset-predicted)/timeScale+Math.abs(m.v0-m.v1)/3);
+ }
+ function keepSpeedRivals(map,key,edge){
+  let best=map.get(key);
+  if(!best){best=offsets.map(()=>[]);map.set(key,best);}
+  for(let i=0;i<offsets.length;i++){
+   const list=best[i];list.push(edge);list.sort((a,b)=>a.speedScores[i]-b.speedScores[i]);
+   if(list.length>2)list.pop();
+  }
+ }
+ function speedReview(edge,departures,arrivals,review,cost,consistentSize,sites){
+  const {a,b,m}=edge;
+  const rivals=[departures.get(a.index),arrivals.get(b.index)];
+  const margins=rivals.map(lists=>Math.min(...lists.map((list,i)=>{
+   const rival=list.find(r=>r!==edge);
+   return rival?rival.speedScores[i]-edge.speedScores[i]:Infinity;
+  })));
+  const margin=Math.min(...margins),predicted=m.v0+m.v1>0?2*m.dx/(m.v0+m.v1):null;
+  const error=predicted===null?null:Math.abs(m.dt-predicted);
+  let reason='passes';
+  if(review.tier==='stronger')reason='previously_higher';
+  else if(review.accessExposure!=='clear'||(sites[0]==='OBC-AG-SA-C257225'&&sites[1]==='OBC-AG-SA-C257206'))reason='access';
+  else if(!review.sameClass||!consistentSize||cost>2||(review.margin!==null&&review.margin<0))reason='prior_evidence';
+  else if(!a.stableSpeed||!b.stableSpeed||Math.min(m.v0,m.v1)<3||m.dt<1.5||m.dt>12)reason='flank_or_duration';
+  else if(error===null||error>Math.max(.6,.12*m.dt)||Math.abs(m.v0-m.v1)>2.5)reason='speed_agreement';
+  else if(!Number.isFinite(margin)||margin<1)reason='rivals';
+  return {reason,departureMps:m.v0,arrivalMps:m.v1,predictedSeconds:predicted,
+   rivalMargins:margins.map(v=>Number.isFinite(v)?v:null)};
+ }
+ function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true,corridorRecovery=false,endpointSpeeds=false,rankBySpeed=false}={}){
   const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':access&&corridorRecovery?'access_aware_corridor_v7':access&&curbRecovery?'access_aware_westbound_v6':'access_aware_assignment_v5',kpi_eligible:false};
   if(!snapshot?.sites||layers?.state!=='ready'||snapshot.generated_at!==layers.snapshot_generated_at)return result;
   const mapped=!previous&&!legacy&&access;
@@ -124,7 +160,9 @@
     direction==='westbound' && !mapped.inventory.mouths.some(m=>m.pair===1 && m.direction===direction));
    const expand=Boolean(mapped && corridorRecovery && !continuousCurb);
    const ranges=expand?accessTools.mouthRanges(snapshot,mapped.inventory,up,down,direction):[];
-   const departures=endpoints(up,direction,true,used),arrivals=endpoints(down,direction,false,used);
+   const checkSpeed=Boolean(mapped && corridorRecovery && (endpointSpeeds||rankBySpeed));
+   const speedDepartures=new Map(),speedArrivals=new Map();
+   const departures=endpoints(up,direction,true,used,checkSpeed),arrivals=endpoints(down,direction,false,used,checkSpeed);
    const aa=departures.filter(e=>!mapped?.blocked?.departure.has(key(e.site,e.index)));
    const bb=arrivals.filter(e=>!mapped?.blocked?.arrival.has(key(e.site,e.index))).sort((a,b)=>a.t-b.t||a.index-b.index);
    const bestByArrival=new Map(),bestByDeparture=new Map(),recoveryEdges=[];
@@ -147,6 +185,11 @@
      if(!m)continue;
      const priority=previous?cost:cost+.12*m.dt;
      const edge={a,b,cost,m,priority};
+     if(checkSpeed){
+      edge.speedScores=speedScores(a,b,m);
+      if(rankBySpeed)edge.priority=edge.speedScores[1];
+      if(endpointSpeeds){keepSpeedRivals(speedDepartures,a.index,edge);keepSpeedRivals(speedArrivals,b.index,edge);}
+     }
      if(original){
       options.push(edge);baselineFeasible.add(a.index);
      }else recoveryEdges.push(edge);
@@ -181,6 +224,7 @@
     const review={accessExposure,tier:stronger?'stronger':'ambiguous',margin:Number.isFinite(margin)?margin:null,
      alternativeCosts:alternativeCosts.map(value=>Number.isFinite(value)?value:null),
      peakAcceleration:recovered?m.peakAcceleration:null,sameClass:a.class_type===b.class_type,elapsedSeconds:m.dt,distanceMeters:m.dx};
+    if(checkSpeed && endpointSpeeds)review.endpointSpeed=speedReview(edge,speedDepartures,speedArrivals,review,cost,consistentSize,[up.id,down.id]);
     used.departure.add(ak);used.arrival.add(bk);count++;if(cost>4.5)aboveOpenCutoff++;
     result.paths.push({recovery:recovered?'bounded_acceleration':null,sites:[up.id,down.id],direction,class_type:a.class_type,points,
      layer:'uncertain_between',method:recovered?(continuousCurb?'westbound_bounded_acceleration_v1':'corridor_bounded_acceleration_v1'):mapped?'access_aware_assignment_v5':result.method,identity:'unverified_best_guess',kpi_eligible:false,
@@ -211,5 +255,13 @@
   }
   return result;
  }
- const api={build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.UncertainConnections=api;
+ function speedSupport(policy,capture,version){
+  const entry=policy?.method==='endpoint_travel_time_rivals_v1' && policy.captures?.[capture];
+  return entry && entry.snapshot===version && Array.isArray(entry.blocks)?entry.blocks:null;
+ }
+ function qualifiesForPromotion(path,blocks){
+  return !!blocks && path.review.tier==='ambiguous' && !path.mouthReview &&
+   path.review.accessExposure==='clear' && path.review.endpointSpeed?.reason==='passes' && blocks.includes(path.sites.join('|'));
+ }
+ const api={build,speedSupport,qualifiesForPromotion};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.UncertainConnections=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

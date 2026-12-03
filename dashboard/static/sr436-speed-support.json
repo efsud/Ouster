@@ -1,0 +1,19 @@
+{
+  "method": "endpoint_travel_time_rivals_v1",
+  "captures": {
+    "20261113T140000Z": {
+      "snapshot": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "blocks": [
+        "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+        "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+        "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+        "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+        "OBC-AG-SA-C257227|OBC-AG-SA-C257225"
+      ]
+    },
+    "20261113T230000Z": {
+      "snapshot": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "blocks": []
+    }
+  }
+}

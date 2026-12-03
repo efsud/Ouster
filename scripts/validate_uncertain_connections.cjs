@@ -30,6 +30,17 @@ if(curbProxy || corridorProxy){
   models.after=(s,l)=>require(modules.after).build(s,l,{access:access.review(s,l,inventory),corridorRecovery:true});
  }
 }
+const speedProxy=args['endpoint-speed']==='yes';
+if(speedProxy){
+ if(!corridorProxy || args.layers)throw Error('Use the corridor proxy without field layers for the speed comparison');
+ const {build}=require(modules.after),access=require('../dashboard/static/florida-access.js');
+ const inventory=require('../dashboard/static/sr436-access.json');
+ const options=(s,l)=>({access:access.review(s,l,inventory),corridorRecovery:true});
+ models.before=(s,l)=>build(s,l,options(s,l));
+ models.after=(s,l)=>build(s,l,{...options(s,l),endpointSpeeds:true});
+ models.reranked=(s,l)=>build(s,l,{...options(s,l),rankBySpeed:true});
+}
+const speedProxyRows=[];
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const vehicles=new Set(['1','2','3','4','5','6','7','8','9','15']);
 const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
@@ -123,7 +134,7 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
   s.transform_manifest=snapshot.transform_manifest;
  }
  const inputHash=hash(JSON.stringify(s));
- const priorPairs=new Set();
+ const priorPairs=new Set(),priorTiers=new Map();
  for(const [name,build] of Object.entries(models)){
   const r=build(s,l),rowTiers={},matchedPairs=new Set(),errors=[],usedA=new Set(),usedB=new Set();let correct=0,wrong=0;
   const rangeStats={gaps:0,unavailable:0,samples:0,inside:0,totalWidth:0,sumGapCurrentMAE:0,sumGapMidpointMAE:0};
@@ -136,7 +147,11 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
    const rightIdentity=ai[ix]===bi[iy]&&truth.has(ai[ix]);
    const pairKey=ix+'|'+iy;
    matchedPairs.add(pairKey);
-   if(name==='before')priorPairs.add(pairKey);
+   if(name==='before'){priorPairs.add(pairKey);priorTiers.set(pairKey,p.review?.tier);}
+   if(speedProxy && name==='after'){
+    assert.equal(p.review.tier,priorTiers.get(pairKey));
+    if(p.review.tier==='ambiguous')speedProxyRows.push([direction,endpoints[0].id,endpoints[1].id,site.id,ai[ix],p.review.endpointSpeed.reason,rightIdentity?1:0]);
+   }
    if((curbProxy||corridorProxy) && name==='after'){
     const added=corridorProxy?!priorPairs.has(pairKey):Boolean(p.recovery);
     for(const group of [p.review.tier,added?'added':'previous',(added?'added_':'previous_')+p.review.tier]){
@@ -151,6 +166,7 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
     if(truth.get(ai[ix]).length)errors.push(mean(truth.get(ai[ix]).map(v=>Math.abs(interpolate(p.points,v[0])-v[1]))));
    }else wrong++;
   }
+  if(speedProxy && name==='after')assert.equal(priorPairs.size,matchedPairs.size);
   if(corridorProxy && name==='after')assert([...priorPairs].every(p=>matchedPairs.has(p)));
   assert.equal(hash(JSON.stringify(s)),inputHash);
   rows.push({site:site.id,link:endpoints?.map(s=>s.id),tiers:rowTiers,direction,width_m:width,model:name,position_range:testRanges&&name==='after'?rangeStats:undefined,departures:a.length,arrivals:b.length,
@@ -168,6 +184,7 @@ const by_width=Object.fromEntries(widths.map(w=>[w,Object.fromEntries(Object.key
 const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:Object.fromEntries(Object.entries(modules).map(([k,p])=>[k,hash(fs.readFileSync(p))])),
  corridor_policy_proxy:corridorProxy,curb_policy_proxy:curbProxy, evaluation:(corridorProxy?'Same-sensor masks at both endpoints for each adjacent directed link, scored under its mapped-access policy.':curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
  relative_time_window_s:tail,tier_counts:tierCounts,widths_m:widths,totals,by_width,rows};
+if(speedProxy)report.speed_proxy=speedProxyRows;
 if(testRanges){
  const groups={eastbound:[],westbound:[]};
  for(const [key,error] of localTrackErrors)groups[key.split('|')[1]].push(error);

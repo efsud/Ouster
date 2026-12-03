@@ -26,6 +26,27 @@ const CorridorReview = (() => {
         o.lng+(x*Math.cos(rad)-y*Math.sin(rad))/(111320*Math.cos(o.lat*Math.PI/180))];
     });
   }
+  let supportedBlocks=null;
+  function showSpeedEvidence(path){
+    if(UncertainConnections.qualifiesForPromotion(path,supportedBlocks)){
+      path.review.tier='stronger';
+      path.review.speedPromoted=true;
+    }
+  }
+  function speedDetails(path){
+    const test=path.review.endpointSpeed;
+    if(!test)return '';
+    const times=test.predictedSeconds==null?'':', speed-implied '+test.predictedSeconds.toFixed(2)+' s versus '+path.review.elapsedSeconds.toFixed(2)+' s elapsed';
+    const margins=test.rivalMargins.map(x=>x==null?'no rival':x.toFixed(2)).join(' / ');
+    let note=' Endpoint speeds '+test.departureMps.toFixed(1)+' → '+test.arrivalMps.toFixed(1)+' m/s'+times+'. Rival score margins (departure / arrival) '+margins+'.';
+    if(path.review.speedPromoted)return ' Promoted from ambiguous by the endpoint-speed test.'+note;
+    if(path.review.tier==='stronger')return ' Higher-evidence before the speed test.'+note;
+    const reason={access:'Mapped-access evidence prevents promotion.',prior_evidence:'Earlier fit, class, size or rival checks limit the evidence.',
+      flank_or_duration:'Flank quality, speed or gap duration falls outside the test limits.',speed_agreement:'Endpoint speeds or travel time disagree.',
+      rivals:'Speeds do not separate this pair from rivals on the tested clock offsets, or there is no rival to compare.',
+      passes:'This peak and direction or block has insufficient validation support.'};
+    return note+' '+(!supportedBlocks?'Speed validation is unavailable for this recording.':(reason[test.reason]||'No speed promotion.'));
+  }
   function select(zoom=false) {
     const value=el('curb-item').value;
     selected=value===''?null:visible[Number(value)];
@@ -38,7 +59,7 @@ const CorridorReview = (() => {
   const pins=PalmBostonAccess.display(active,visible,selected);
     if(!selected) {
       detail.textContent='';
-      post({summaries,pins,direction:el('direction').value});
+      post({summaries,pins,speedOnly:el('curb-scope').value==='speed',speedReady:!!supportedBlocks,direction:el('direction').value});
     } else {
       const item=selected, info=item.path?.review;
       const flanks=item.sites.map((id,i)=>flank(sites.get(id),sites.get(id).tracks[item.indices[i]],i===0));
@@ -48,6 +69,7 @@ const CorridorReview = (() => {
           (info.margin==null?'no competing candidate':'rival margin '+info.margin.toFixed(2))+'.'+exposure[info.accessExposure]+' Identity unverified.'
         : 'Co-observed for '+(item.end-item.start).toFixed(1)+' s. Identity unverified.';
       if(item.path){
+        detail.textContent+=speedDetails(item.path);
         const range=WestboundMotion.estimatedPositions(item.path.points,item.direction);
         if(range){
           const [low,high]=range.at((range.start+range.end)/2);
@@ -57,8 +79,8 @@ const CorridorReview = (() => {
         }else detail.textContent+=' Position range unavailable for these endpoints.';
       }
       if(flanks.some(f=>!f.length))detail.textContent+=' Geographic flank data are incomplete.';
-      post({summaries,pins,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
-        flanks,tier:item.tier,clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});
+      post({summaries,pins,speedOnly:el('curb-scope').value==='speed',speedReady:!!supportedBlocks,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
+        flanks,tier:item.tier,speedPromoted:Boolean(item.path?.review.speedPromoted),clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});
       if(zoom)view=[Math.max(data.start,data.start+item.start-8),Math.min(data.end,data.start+item.end+8)];
     }
     draw();
@@ -75,13 +97,14 @@ const CorridorReview = (() => {
     const scope=el('curb-scope').value,tier=el('curb-tier').value;
     visible=items.filter(i=>{
       const group=counts.get(block(i.sites));
-      if(!group||i.direction!==direction||(tier!=='all'&&i.tier!==tier)||(scope==='new'&&!i.added)||(scope==='west'&&!i.priorWest))return false;
+      if(!group||i.direction!==direction||(tier!=='all'&&i.tier!==tier)||(scope==='speed'&&!i.path?.review.speedPromoted)||(scope==='new'&&!i.added)||(scope==='west'&&!i.priorWest))return false;
       group[i.tier]++; return true;
     });
     matches=visible.filter(i=>i.path).map(i=>i.path);
     summaries=[...counts.values()].filter(g=>g.stronger+g.ambiguous+g.overlap);
     const total=t=>summaries.reduce((n,g)=>n+g[t],0);
-    el('curb-counts').textContent=total('stronger')+' higher-evidence · '+total('ambiguous')+' ambiguous · '+total('overlap')+' co-observed';
+    el('curb-counts').textContent=total('stronger')+' higher-evidence · '+total('ambiguous')+' ambiguous · '+total('overlap')+' co-observed'+(scope==='speed'?' · promoted by endpoint speeds':'');
+    if(scope==='speed'&&!supportedBlocks)el('curb-counts').textContent='Endpoint-speed validation unavailable for this recording.';
     const picker=el('curb-item'),opts=document.createDocumentFragment();
     opts.append(new Option(pair?'Block overview':'Choose a block to inspect a match',''));
     if(pair)visible.forEach((i,n)=>opts.append(new Option(clock(data.start+i.start)+' · '+tierName(i.tier),String(n))));
@@ -94,9 +117,11 @@ const CorridorReview = (() => {
     if(data)view=[data.start,data.end];
     updateGroupControls();filter();
   }
-  function update(result) {
+  function update(result,support) {
     links=result.links;
     PalmBostonAccess.attach(result,data,sourceLayers,frozenId);
+    supportedBlocks=UncertainConnections.speedSupport(support,frozenId,data.version);
+    for(const p of result.paths)showSpeedEvidence(p);
     for(const site of data.sites)sites.set(site.id,site);
     items=result.paths.map(p=>({tier:p.review.tier,added:p.method==='corridor_bounded_acceleration_v1',
       priorWest:p.method==='westbound_bounded_acceleration_v1',path:p,sites:p.sites,direction:p.direction,start:p.points[0][0],end:p.points.at(-1)[0],
@@ -110,7 +135,15 @@ const CorridorReview = (() => {
     picker.onchange=()=>choosePair(picker.value);
     el('curb-tier').onchange=filter;el('curb-scope').onchange=filter;
     el('curb-item').onchange=()=>select(true);el('curb-inspect').onclick=()=>select(true);
-    if(new URLSearchParams(location.search).get('block')==='palm-boston'){
+    const query=new URLSearchParams(location.search);
+    if(query.get('review')==='speed'){
+      const direction=query.get('direction')==='westbound'?'westbound':'eastbound';
+      el('direction').value=direction;el('curb-scope').value='speed';el('curb-review').open=true;
+      const n=Number(query.get('speedMatch'));
+      const chosen=Number.isSafeInteger(n)&&n>0?items.filter(i=>i.direction===direction&&i.path?.review.speedPromoted)[n-1]:null;
+      choosePair(chosen?block(chosen.sites):'');
+      if(chosen){el('curb-item').value=String(visible.indexOf(chosen));select(true);}
+    }else if(query.get('block')==='palm-boston'){
       el('direction').value='eastbound';el('curb-review').open=true;
       choosePair(block(PalmBostonAccess.ids));
     } else if(new URLSearchParams(location.search).get('westbound')==='1') {
