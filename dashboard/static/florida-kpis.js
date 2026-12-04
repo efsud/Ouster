@@ -22,6 +22,13 @@ function support(h,k){
  if(k==='queue')return n+' · pooled approach-seconds';
  return n+' · '+fmt(k==='control'?h.controlN:h.stoppedN,'volume')+' traversals';
 }
+function cardReading(group,k){
+ if(Number.isFinite(group.hour.v[k]))return {value:group.hour.v[k],sample:group.hour,label:'Full hour'};
+ const i=group.bins.findLastIndex(bin=>Number.isFinite(bin.v[k]));
+ if(i<0)return {value:null,sample:group.hour,label:'No qualifying interval'};
+ const start=product.start+300*i;
+ return {value:group.bins[i].v[k],sample:group.bins[i],label:'Latest eligible 5 min · '+clock(start)+'–'+clock(start+300)};
+}
 function figure(card,k,g,keys){
  const area=element('div',null,'figure'),plot=svg('svg',{viewBox:'0 0 350 113',preserveAspectRatio:'none',role:'img','aria-label':metrics.find(m=>m[0]===k)[1]+' by five-minute interval',tabindex:0});
  area.append(plot);card.append(area);
@@ -39,7 +46,8 @@ function figure(card,k,g,keys){
   bins.forEach((b,i)=>{
    const v=b.v[k];if(!Number.isFinite(v)){pen=false;return;}
    d+=(pen?' L':' M')+x(i)+' '+y(v);pen=true;
-   plot.append(svg('circle',{cx:x(i),cy:y(v),r:2.1,fill:series[key][1]}));
+   const isolated=!Number.isFinite(bins[i-1]?.v[k])&&!Number.isFinite(bins[i+1]?.v[k]);
+   plot.append(svg('circle',{cx:x(i),cy:y(v),r:isolated?3.8:2.1,fill:series[key][1]}));
   });
   if(d)plot.append(svg('path',{d,fill:'none',stroke:series[key][1],'stroke-width':key==='corridor'?2.5:1.7}));
  }
@@ -62,11 +70,18 @@ function render(){
  const keys=scope==='compare'?Object.keys(series):[scope],primary=scope==='compare'?'corridor':scope;
  el('legend').replaceChildren(...keys.map(k=>{const label=element('span',series[k][0]);const swatch=element('i');swatch.style.background=series[k][1];label.prepend(swatch);return label;}));
  const h=g[primary].hour,eligible=Object.values(product.estimates).reduce((n,r)=>n+r.admitted,0);
- el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Cards show hourly values. Each point covers five minutes.';
+ const group=g[primary],intervals=group.bins.filter(b=>Object.values(b.v).some(Number.isFinite)).length;
+ const noHourlyCoverage=h.used.volume===0;
+ el('coverage').hidden=!noHourlyCoverage;
+ if(noHourlyCoverage){
+  el('coverage').textContent='Hourly KPIs unavailable. Recorded frame coverage was '+(h.coverage*100).toFixed(1)+'%. Each approach needs 80% to report an hourly value. '+(intervals?'Data qualified in '+intervals+' of 12 five-minute intervals.':'None of the 12 five-minute intervals had sufficient data.');
+ }
+ el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
   top.append(element('h3',title),element('span',unit,'unit'));
-  card.append(top,element('div',fmt(h.v[k],k),'value'),element('div',support(h,k),'support'));figure(card,k,g,keys);return card;
+  const reading=cardReading(group,k);
+  card.append(top,element('div',reading.label,'period'),element('div',fmt(reading.value,k),'value'),element('div',support(reading.sample,k),'support'));figure(card,k,g,keys);return card;
  }));
  const q=el('quality');q.replaceChildren();
  q.append(element('p',product.observedFragments.toLocaleString()+' observed directional vehicle fragments · '+(100*h.coverage).toFixed(1)+'% of expected approach-seconds received frames. Lane visibility and upstream queue tails are unverified. '+h.smallSample+' of '+h.expected+' approaches have fewer than 15 complete entry-to-stop traversals over the hour.'));
@@ -89,20 +104,22 @@ async function refresh(){
  try{
   const r=await fetch('/florida-kpi-hour.json',{cache:'no-store'});if(!r.ok)throw Error('Waiting for the first matched trajectory and estimate hour.');
   const value=await r.json(),now=Date.now()/1000;
-  if(!value?.modes||value.end+1800<now)throw Error('The previous hour has expired. Waiting for the next reconstruction.');
+  if(!value?.modes?.inclusive?.corridor||!Array.isArray(value.token)||!Number.isFinite(value.end))throw Error('Waiting for a valid Florida KPI recording.');
   const changed=value.token.join('|')!==product?.token.join('|');product=value;
   el('range').textContent=date(value.end)+' · '+clock(value.start)+'–'+clock(value.end);
-  el('freshness').textContent='Latest complete 60 minutes · ends '+Math.max(0,Math.floor((now-value.end)/60))+' min ago';
+  const age=Math.max(0,Math.floor((now-value.end)/60));
+  el('freshness').textContent=(age>=30?'Delayed update · showing saved recording':'Latest published recording')+' · ended '+age+' min ago';
   if(changed)render();
  }catch(error){
-  if(!product || product.end+1800<Date.now()/1000){
-   product=null;el('range').textContent='Waiting for data';el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('note').textContent='No current hour to display.';
-  }
-  el('freshness').textContent=error.message;
+  if(!product){el('range').textContent='Waiting for data';el('note').textContent='No KPI recording has loaded. Retrying automatically.';}
+  el('freshness').textContent=product?'Update unavailable · showing the recording that ended at '+clock(product.end)+' on '+date(product.end):error.message;
  }finally{reading=false;}
 }
 for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>{
  scope=b.dataset.scope;for(const v of document.querySelectorAll('[data-scope]'))v.setAttribute('aria-pressed',String(v===b));render();
 };
 el('inclusive').onchange=render;
+const savedPreview=new Image();
+savedPreview.onload=()=>{el('saved-figures').hidden=false;};
+savedPreview.src=el('saved-figures').href;
 refresh();setInterval(refresh,15000);

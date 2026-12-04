@@ -12,3 +12,4 @@ test-results/
 .venv-deepctm/
 .venv-mgctm/
 /dashboard/static/florida-kpi-hour.json
+/dashboard/static/florida-kpi-saved.png
