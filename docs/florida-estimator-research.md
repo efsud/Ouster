@@ -1,5 +1,39 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 4, 2026 · Can vehicle dimensions corroborate a cross-sensor match?
+
+A tight length-and-width check passed **10,036 of 11,324 proposed peak handoffs (88.6%)**. It also passed **8,790 of 11,324 deliberately impossible handoffs (77.6%)**. In 8,235 comparisons both downstream candidates passed for the same upstream vehicle. Vehicle size has some discrimination in aggregate. Passing this check alone offers little reason to upgrade an individual gray connection. The map keeps the current evidence tiers. [Results for every directed block and hour](validation/florida-shape-controls.json)
+
+| Recording, local time | Direction | Comparisons | Broad size agreement, original / decoy | Tight size agreement, original / decoy |
+| --- | --- | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 3,099 | 94.3% / 85.7% | 87.1% / 74.6% |
+| Nov 13, 07:00–09:00 | Westbound | 1,639 | 93.2% / 81.9% | 87.2% / 72.3% |
+| Nov 13, 16:00–18:00 | Eastbound | 4,136 | 97.2% / 91.2% | 91.8% / 82.2% |
+| Nov 13, 16:00–18:00 | Westbound | 2,450 | 93.0% / 88.0% | 86.1% / 77.3% |
+| Nov 24, 13:16–14:16 | Eastbound | 1,673 | 93.7% / 88.5% | 86.9% / 80.2% |
+| Nov 24, 13:16–14:16 | Westbound | 910 | 91.4% / 84.0% | 82.1% / 71.1% |
+| Dec 3, 22:35–23:35 | Eastbound | 165 | 99.4% / 97.6% | 95.2% / 89.7% |
+| Dec 3, 22:35–23:35 | Westbound | 143 | 97.2% / 90.9% | 95.8% / 85.3% |
+
+**How the control works.** Replay the access-screened production assignments on each retained recording. Use only adjacent gap proposals with both anchors confirmed against the measured track fragments. Exclude co-observations and preserve the deployed turn exclusions and endpoint reservations. Keep each original downstream assignment, then compare it to a second downstream vehicle from the same directed block, upstream/downstream SDK class combination and original pair's mapped-access exposure category. An earlier arrival may be similar in size but cannot follow the later departure.
+
+Each recording hour is evaluated separately. Both ends of the original target gap must lie within minutes 30–50. Both ends of the earlier donor gap must lie within minutes 0–20. Pair by chronological rank within each stratum, sampling equal-sized subsets across each window without replacement or reference to vehicle dimensions. The donor has already arrived at least ten minutes before the target departure on the plotting clock. Require at least five minutes of reversal on the receipt clock as well. These are checks on fixed proposals. The matcher never receives the decoys.
+
+The broad benchmark uses the 1.0 m length and 0.4 m width tolerances already used by one recovery pass. The candidate halves both limits to 0.5 m and 0.2 m. Compare the measured endpoint medians and require at least three samples with positive, finite length and width for each of the three fragments. Both rules use the same denominator. We applied one fixed rule to the successive recording hours and later dates without fitting or tuning.
+
+**Coverage and regressions.** All six blocks contributed in both directions in every hour. Of 13,131 target proposals across the four November 13 windows, 11,324 (86.2%) had a stratum-matched donor. All had sufficient dimensions and receipt ordering. Tightening the check improved the original-minus-decoy pass-rate difference in 42 of 48 peak block-direction-hours, tied in three, and worsened it in three. On westbound Boston Ave → Palm Springs Dr in the second morning hour, the difference fell from 11/65 to 7/65. On eastbound Renaissance Dr → Essex Ave that hour, the broad rule passed 119/137 in each group. The tight rule passed 101 original pairs and **106 decoys**. The later December eastbound aggregate still accepted 148 of 165 impossible controls.
+
+**Interpretation and next evidence.** The original assignments have unknown identities and their existing matching cost can already favor similar lengths. Earlier donors are explicitly wrong as continuations and have no travel-time competition with the target. The table measures how often a dimension check passes under those two conditions. Field precision, recall and the probability that a particular original match is correct remain unknown. To reassess map tiers, the next comparison needs independently reviewed, synchronized upstream and downstream observations spanning actual sensor boundaries, including side entrances, exits and difficult westbound links. Use those labels once on disjoint dated examples, with a denominator that includes missed vehicles for recall. More unlabeled positions or another replay of the same controls cannot supply those identities.
+
+Reproduce the aggregate from the repository root. The last two arguments add the later local recording. The report records both input SHA-256 digests for every replay. Only aggregate results are tracked in Git.
+
+```sh
+node --test dashboard/tests/test_florida_shape_controls.js
+node scripts/audit_florida_shape_controls.cjs data/frozen/florida /tmp/florida-shape-controls.json \
+  data/reconstruction/shape-controls/20261204T043551Z/snapshot.json \
+  data/reconstruction/shape-controls/20261204T043551Z/reconstruction.json
+```
+
 ## December 3, 2026 · Acceleration at the two visible ends of a gap
 
 Giving a gap curve the acceleration measured on each visible flank increased mean position error in every directed block in both November 13 peak samples. The result repeated in a later December 3 evening recording. The live map keeps its deployed curves and evidence tiers. Ambiguous links remain gray. [Aggregate results for all blocks, directions and mask widths](validation/florida-flank-acceleration.json)
