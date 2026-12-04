@@ -19,6 +19,7 @@ LAYERS = ROOT / 'data/reconstruction/word-v1-collection/layers.json'
 OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
 FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
 SIGNAL_HOUR = ROOT / 'dashboard/static/florida-kpi-signal-hour.json'
+SCHEMA_VERSION = 2
 METRICS = ('control', 'stopped', 'queue', 'aog', 'split', 'volume', 'discharge')
 
 
@@ -53,6 +54,11 @@ def all_seven_supported(product):
             value = hour['v'].get(metric)
             if type(value) not in (float, int) or not math.isfinite(value) or hour['used'].get(metric, 0) <= 0:
                 return False
+        if hour.get('pairedArrivals', 0) <= 0 or not all(
+            isinstance(hour['v'].get(k), (int, float)) and math.isfinite(hour['v'][k])
+            for k in ('upstreamAog', 'pairedStopAog')
+        ):
+            return False
         if any(hour.get(k, 0) <= 0 for k in ('controlN', 'stoppedN', 'arrivals', 'cycles', 'laneGreen')):
             return False
     return True
@@ -81,16 +87,17 @@ def store_product(product, *, archive_only=False):
             def ordering(p):
                 # At the same end time prefer the full frame/phase source over
                 # a later replay that only preserved observed track receipts.
-                return (p['end'], p.get('coverageSource') != 'recorded_track_receipts', p['token'][1])
+                return (p['end'], p.get('coverageSource') != 'recorded_track_receipts', p['token'][1], p.get('schemaVersion', 1))
             best = max(candidates, key=ordering)
             if not full or ordering(full) < ordering(best):
                 replace_json(FULL_HOUR, best)
             supported = [p for p in candidates if all_seven_supported(p)]
             if supported:
                 best = max(supported, key=ordering)
-                if not SIGNAL_HOUR.exists() or ordering(read(SIGNAL_HOUR)) < ordering(best):
+                signal = read(SIGNAL_HOUR) if SIGNAL_HOUR.exists() else None
+                if not signal or not all_seven_supported(signal) or ordering(signal) < ordering(best):
                     replace_json(SIGNAL_HOUR, best)
-        if not archive_only and (not live or live['token'] < product['token']):
+        if not archive_only and (not live or (live['token'], live.get('schemaVersion', 1)) < (product['token'], product.get('schemaVersion', 1))):
             replace_json(OUTPUT, product)
 
 
@@ -227,11 +234,13 @@ def publish(window=WINDOW,layers=LAYERS):
     del header
     if OUTPUT.exists():
         old=read(OUTPUT)
-        if old.get('token')==token:
+        if old.get('token')==token and old.get('schemaVersion',1)>=SCHEMA_VERSION:
             store_product(old, archive_only=True)
             return
-        if old['token'] > token and SIGNAL_HOUR.exists() and read(SIGNAL_HOUR)['token'] >= token:
-            return
+        if old['token'] > token and SIGNAL_HOUR.exists():
+            saved=read(SIGNAL_HOUR)
+            if saved['token'] >= token and all_seven_supported(saved):
+                return
     attrs=road_attributes()
     try:
         snap=read(window)

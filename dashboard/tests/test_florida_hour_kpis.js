@@ -5,7 +5,7 @@ const site={id:'A',station_m:0},snap={sites:[site]};
 function evaluateOne(fragments,{green='G'.repeat(3600),coverage='1'.repeat(3600),edges=[],inclusive=true}={}){
  const nodes=fragments.map((points,id)=>({site:'A',id,tr:{source_key:['s',String(id),'2'],direction:'eastbound',class_type:'2',movement:{turn:'straight'},points}}));
  const next=new Map(),incoming=new Set();
- for(const [a,b,p] of edges){next.set(a,{b,path:{direction:'eastbound',points:p},sites:['A']});incoming.add(b);}
+ for(const [a,b,p,props] of edges){next.set(a,{b,path:{direction:'eastbound',points:p,...props},sites:['A']});incoming.add(b);}
  return [...evaluate(snap,{nodes,next,incoming},{'A|eastbound':{lanes:2,mph:40,covered:coverage,states:green}},inclusive).values()][0];
 }
 const trip=[[1,-75,10],[3,-65,5],[5,-60,2.5],[7,-60,0],[9,-45,7.5],[11,-25,10],[13,-5,10],[15,5,5]];
@@ -36,4 +36,53 @@ test('split failure uses complete green-end cycles and a queue anchored at the s
  const a=evaluateOne([[[88,-11,0],[90,-11,0],[92,-11,0]]],{green});
  const h=summarize([a],0,120);assert.equal(h.cycles,1);assert.equal(h.v.split,100);
  assert.equal(summarize([a],60,120).v.split,null);
+});
+
+test('upstream projection and stop line classify the same timed through vehicles',()=>{
+ const a=evaluateOne([trip],{green:'R'.repeat(8)+'G'.repeat(3592)});
+ const h=summarize([a],0,300);
+ assert.equal(h.upstreamGreen,0);assert.equal(h.pairedStopGreen,1);
+ assert.equal(h.v.upstreamAog,0);assert.equal(h.v.pairedStopAog,100);
+ assert.deepEqual(h.arrivalCounts,[{approach:'A|eastbound',arrivals:1,green:1,paired:1,upstreamGreen:0,pairedStopGreen:1}]);
+ for(const k of ['control','stopped','volume','queue','aog','pairedStopAog','upstreamAog','discharge'])
+  assert.deepEqual(h.contributors[k],['A|eastbound']);
+ assert.deepEqual(h.contributors.split,[]);
+ for(const change of [e=>{e.entryTimed=false;},e=>{e.ent=null;},e=>{e.ent=e.near+1;}]){
+  const copy=structuredClone(a);change(copy.events.find(e=>e.near!=null));
+  const missing=summarize([copy],0,300);
+  assert.equal(missing.v.aog,100);assert.equal(missing.v.upstreamAog,null);assert.equal(missing.pairedArrivals,0);
+  assert.deepEqual(missing.contributors.upstreamAog,[]);
+ }
+ for(const modify of [a=>{a.attr.mph=null;},a=>{a.attr.states='G'.repeat(5)+'?'+'G'.repeat(3594);}]){
+  const copy=structuredClone(a);modify(copy);
+  const missing=summarize([copy],0,300);
+  assert.equal(missing.v.pairedStopAog,null);assert.equal(missing.v.aog,100);
+ }
+});
+test('paired events use the near-line bin and pool directional counts',()=>{
+ const a=evaluateOne([trip]);
+ const b=structuredClone(a);b.site={id:'B'};b.d='westbound';
+ const event={ent:296,near:305,nearTimed:true,entryTimed:true,through:true};
+ a.events=[event];a.attr.states='R'.repeat(300)+'G'.repeat(3300);
+ b.events=[event,{...event,ent:297,near:307}];
+ assert.equal(summarize([a,b],0,300).pairedArrivals,0);
+ const h=summarize([a,b],300,600);
+ assert.equal(h.pairedArrivals,3);assert.equal(h.upstreamGreen,2);assert.equal(h.pairedStopGreen,3);
+ assert.equal(h.v.upstreamAog,100*2/3);
+ assert.deepEqual(h.contributors.upstreamAog,['A|eastbound','B|westbound']);
+ const end=structuredClone(b);end.events=[{...event,ent:3598,near:3599}];
+ assert.equal(summarize([end],3300,3600).pairedArrivals,0);
+});
+
+test('a linked estimate can supply an upstream gate when its timing is usable',()=>{
+ const start=[[-2,-90,5],[0,-80,5]],end=trip.slice(1);
+ const bridge=[start.at(-1),end[0]];
+ const count=(inclusive,uncertain)=>{
+  const a=evaluateOne([start,end],{inclusive,edges:[[0,1,bridge,{timing_uncertain:uncertain}]]});
+  return summarize([a],0,300);
+ };
+ assert.equal(count(false,false).pairedArrivals,0);
+ assert.equal(count(true,false).pairedArrivals,1);
+ const uncertain=count(true,true);
+ assert.equal(uncertain.arrivals,1);assert.equal(uncertain.pairedArrivals,0);
 });

@@ -1,8 +1,13 @@
 'use strict';
 const metrics=[
  ['control','Control delay','s/vehicle'],['stopped','Stopped delay','s/vehicle'],['queue','95th-percentile queue','m'],
- ['aog','Arrivals on green','%'],['split','Split failure','% of cycles'],['volume','Approach volume','veh/h'],
+ ['split','Split failure','% of cycles'],['volume','Approach volume','veh/h'],
  ['discharge','Queue discharge','veh/h/lane of green']
+];
+const arrivalMeasures=[
+ ['upstreamAog','Upstream projection','upstreamGreen','pairedArrivals'],
+ ['pairedStopAog','Stop line · paired','pairedStopGreen','pairedArrivals'],
+ ['aog','Stop line · all','greenArrivals','arrivals']
 ];
 const series={corridor:['Whole corridor','#00645c'],eastbound:['Eastbound','#b04c1d'],westbound:['Westbound','#28639f']};
 const el=id=>document.getElementById(id);
@@ -11,7 +16,7 @@ const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month
 const fmt=(n,k)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:['volume','discharge'].includes(k)?0:1}):'—';
 let product=null,scope='compare',reading=false;
 let liveHour=null,fullHour=null,liveReachable=false,fullReachable=false,displayedAsFull=false;
-let signalHour=null,signalReachable=false;
+let signalHour=null,signalReachable=false,auditedHour=null;
 const rangeText=p=>date(p.start)+' · '+clock(p.start)+'–'+(date(p.start)===date(p.end)?'':date(p.end)+' · ')+clock(p.end);
 const ns='http://www.w3.org/2000/svg';
 function element(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
@@ -34,11 +39,11 @@ function cardReading(group,k){
  return {value:group.bins[i].v[k],sample:group.bins[i],label:'Latest eligible 5 min · '+clock(start)+'–'+clock(start+300)};
 }
 function figure(card,k,g,keys){
- const area=element('div',null,'figure'),plot=svg('svg',{viewBox:'0 0 350 113',preserveAspectRatio:'none',role:'img','aria-label':metrics.find(m=>m[0]===k)[1]+' by five-minute interval',tabindex:0});
+ const area=element('div',null,'figure'),plot=svg('svg',{viewBox:'0 0 350 113',preserveAspectRatio:'none',role:'img','aria-label':[...metrics,...arrivalMeasures].find(m=>m[0]===k)[1]+' by five-minute interval',tabindex:0});
  area.append(plot);card.append(area);
  const readout=element('div','','readout');card.append(readout);
  const vals=keys.flatMap(key=>g[key].bins.map(b=>b.v[k])).filter(Number.isFinite);
- const pct=['aog','split'].includes(k),lo=pct?0:Math.min(0,...vals),hi=pct?100:Math.max(1,...vals)*1.05;
+ const pct=['aog','pairedStopAog','upstreamAog','split'].includes(k),lo=pct?0:Math.min(0,...vals),hi=pct?100:Math.max(1,...vals)*1.05;
  const x=i=>39+(i+.5)*303/12,y=v=>83-(v-lo)/(hi-lo)*69;
  for(const v of [lo,(lo+hi)/2,hi]){
   plot.append(svg('line',{x1:39,x2:342,y1:y(v),y2:y(v),stroke:'#deE7e5'}),svg('text',{x:34,y:y(v)+3,'text-anchor':'end',fill:'#587075','font-size':10},fmt(v,k)));
@@ -60,13 +65,79 @@ function figure(card,k,g,keys){
  let bin=0;
  function inspect(i){
   bin=Math.max(0,Math.min(11,i));marker.setAttribute('x1',x(bin));marker.setAttribute('x2',x(bin));marker.setAttribute('visibility','visible');
-  readout.textContent=clock(product.start+300*bin)+'–'+clock(product.start+300*(bin+1))+' · '+keys.map(key=>series[key][0]+' '+fmt(g[key].bins[bin].v[k],k)+' ('+g[key].bins[bin].used[k]+'/'+g[key].bins[bin].expected+' approaches)').join(' · ');
+  const method=arrivalMeasures.find(m=>m[0]===k);
+  const readings=keys.map(key=>{
+   const b=g[key].bins[bin];
+   const count=method&&b[method[3]]>0?' ('+b[method[2]]+'/'+b[method[3]]+')':'';
+   return series[key][0]+' '+fmt(b.v[k],k)+count;
+  });
+  const sourcePeriod=g[keys[0]].bins[bin];
+  readout.textContent=clock(product.start+300*bin)+'–'+clock(product.start+300*(bin+1))+' · '+readings.join(' · ')+' · '+sourceText(sourcePeriod,k);
  }
  plot.addEventListener('pointermove',e=>{const r=plot.getBoundingClientRect();inspect(Math.floor(((e.clientX-r.left)/r.width*350-39)/303*12));});
  plot.addEventListener('focus',()=>inspect(bin));
  plot.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();inspect(bin+(e.key==='ArrowRight'?1:-1));}});
  function clear(){readout.textContent='';marker.setAttribute('visibility','hidden');}
  plot.addEventListener('pointerleave',clear);plot.addEventListener('blur',clear);
+}
+function sourceText(period,k){
+ const ids=period.contributors?.[k];
+ if(!Array.isArray(ids))return 'Intersection details unavailable for this recording.';
+ if(!ids.length)return 'No qualifying intersections.';
+ return ['eastbound','westbound'].map(dir=>{
+  const names=product.sites.filter(site=>ids.includes(site.id+'|'+dir)).map(site=>site.name.split(' &')[0]);
+  return names.length?series[dir][0]+' · '+names.join(', '):'';
+ }).filter(Boolean).join(' / ');
+}
+function tableHeading(table,labels){
+ const tr=table.createTHead().insertRow();
+ for(const label of labels){const th=element('th',label);th.scope='col';tr.append(th);}
+}
+function rowHeading(tr,label){
+ const th=element('th',label);th.scope='row';tr.append(th);
+}
+function arrivalCell(row,numerator,denominator,rate){
+ const cell=row.insertCell();
+ if(!(denominator>0)||!Number.isFinite(rate)){cell.textContent='—';return;}
+ cell.append(element('strong',fmt(rate,'aog')+'%'),element('small',numerator.toLocaleString()+' / '+denominator.toLocaleString()));
+}
+function renderArrivals(g,keys,primary){
+ const section=el('arrivals-on-green');
+ section.hidden=false;section.replaceChildren(element('h2','Arrivals on green'));
+ section.append(element('p','The upstream estimate projects each through vehicle from the entry gate to the stop line at the mapped free-flow speed. The paired stop-line result uses those same vehicles. The all-arrivals result includes every eligible stop-line crossing.','scope-note'));
+ const totals=element('table',null,'arrival-table');
+ totals.createCaption().textContent='Full hour · green / classified arrivals';
+ tableHeading(totals,['Scope',...arrivalMeasures.map(m=>m[1])]);
+ const tbody=totals.createTBody();
+ for(const key of keys){
+  const h=g[key].hour,tr=tbody.insertRow();rowHeading(tr,series[key][0]);
+  for(const [k,,num,den] of arrivalMeasures)arrivalCell(tr,h[num],h[den],h.v[k]);
+ }
+ const box=element('div',null,'scroll');box.append(totals);section.append(box);
+ const plots=element('div',null,'arrival-plots');
+ for(const [k,title] of arrivalMeasures){
+  const column=element('div');
+  column.append(element('h3',title+' (%)'));figure(column,k,g,keys);plots.append(column);
+ }
+ section.append(plots);
+ const period=g[primary].hour,rows=period.arrivalCounts;
+ if(!Array.isArray(rows)||!rows.length){
+  section.append(element('p',Array.isArray(rows)?'No intersections contributed hourly arrival counts.':'This earlier recording has no saved intersection breakdown or upstream comparison.','scope-note'));
+  return;
+ }
+ const sources=element('table',null,'arrival-table source-table');
+ sources.createCaption().textContent='Contributing intersections · full hour';
+ tableHeading(sources,['Intersection and direction',...arrivalMeasures.map(m=>m[1])]);
+ const body=sources.createTBody();
+ for(const row of rows){
+  const [id,direction]=row.approach.split('|');
+  const name=product.sites.find(site=>site.id===id)?.name.split(' &')[0]||id;
+  const tr=body.insertRow();rowHeading(tr,name+' · '+series[direction][0]);
+  for(const [num,den] of [[row.upstreamGreen,row.paired],[row.pairedStopGreen,row.paired],[row.green,row.arrivals]]){
+   tr.insertCell().textContent=den>0?num.toLocaleString()+' / '+den.toLocaleString():'—';
+  }
+ }
+ const scroller=element('div',null,'scroll');scroller.append(sources);section.append(scroller);
 }
 function render(){
  if(!product)return;
@@ -84,17 +155,18 @@ function render(){
   el('coverage').hidden=false;
   el('coverage').textContent='This archived hour retains recorded trajectories from all seven sites. Signal states for this hour are unavailable, so arrivals on green, split failure and queue discharge have no values.';
  }
- if(el('hour-choice').value==='signal'){
+ if(['signal','audited'].includes(el('hour-choice').value)){
   el('coverage').hidden=false;
   el('coverage').textContent='Approaches contributing signal data · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
  }
  el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
+ renderArrivals(g,keys,primary);
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
   top.append(element('h3',title),element('span',unit,'unit'));
   const reading=cardReading(group,k);
   card.append(top);
-  if(scope==='compare'&&el('hour-choice').value==='signal'){
+  if(scope==='compare'&&displayedAsFull){
    const values=element('dl',null,'hourly-comparison');
    for(const key of keys){
     const block=element('div'),label=element('dt',series[key][0]);
@@ -105,12 +177,15 @@ function render(){
   }else{
    card.append(element('div',reading.label,'period'),element('div',fmt(reading.value,k),'value'),element('div',support(reading.sample,k),'support'));
   }
-  figure(card,k,g,keys);return card;
+  figure(card,k,g,keys);
+  const details=element('details',null,'contributors');
+  details.append(element('summary','Contributing intersections'),element('p',sourceText(reading.sample,k)));
+  card.append(details);return card;
  }));
  const q=el('quality');q.replaceChildren();
  q.append(element('p',product.observedFragments.toLocaleString()+' observed directional vehicle fragments · '+(100*h.coverage).toFixed(1)+'% of expected approach-seconds received frames. Lane visibility and upstream queue tails are unverified. '+h.smallSample+' of '+h.expected+' approaches have fewer than 15 complete entry-to-stop traversals over the hour.'));
  q.append(element('p','The virtual entry, stop and exit gates lie 70, 10 and 0 m upstream of each sensor origin in the travel direction. Control delay uses the mapped speed limit over 60 m. Stopped delay integrates speed at or below 2.5 m/s through the exit. Queue extent uses a 12 m maximum spacing from the virtual stop line and between successive slow vehicles. Adjacent lanes are pooled. Stationary-only tracks can be missing and a queue can extend beyond the 60 m analysis area. Both effects can understate queues and split failures.'));
- q.append(element('p','Signal figures use recorded phase changes on the receipt clock and inferred through-phase assignments. Indicated green approximates effective green. Arrival uses the first forward crossing within 3 m of the virtual stop line. Queue discharge requires a stopped-to-moving transition and a stop-line crossing in the same green. Green seconds are weighted by mapped lanes. Explicit turn-only lanes are excluded where tagged. Other sites use the directional lane count as a provisional denominator. Missing phase assignments, queues, lanes or green exposure can leave blanks.'));
+ q.append(element('p','Signal figures use recorded phase changes on the receipt clock and inferred through-phase assignments. Indicated green approximates effective green. Stop-line arrival uses the first forward crossing within 3 m of the virtual stop line. Upstream arrival adds 60 m divided by the directional mapped speed to the entry time. Pairs require timed gates and a known indication at both times within the recorded hour. Each pair belongs to the five-minute interval of its near-line crossing. Queue discharge requires a stopped-to-moving transition and a stop-line crossing in the same green. Green seconds are weighted by mapped lanes. Explicit turn-only lanes are excluded where tagged. Other sites use the directional lane count as a provisional denominator. Missing phase assignments, queues, lanes or green exposure can leave blanks.'));
  q.append(element('p','Volume sums approach entries, so a vehicle traversing several intersections can contribute at each. Means use individual traversals, queue percentiles pool approach-seconds, and percentages pool their eligible arrivals or cycles. A site needs at least 80% frame coverage for its period. That does not establish 80% lane visibility. Bins below 15 traversals remain exploratory. No independent count or signal benchmark has been applied.'));
  const table=element('table');const head=table.createTHead().insertRow();
  for(const label of ['Estimate source','Considered','Included','Competing or duplicate','Unresolved','Access-screened'])head.append(element('th',label));
@@ -135,19 +210,22 @@ async function fetchHour(url){
 function showHour(force=false){
  const choice=el('hour-choice').value;
  const wantsSignal=choice==='signal',wantsFull=choice==='full';
- const selected=wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
+ const wantsAudit=choice==='audited';
+ const selected=wantsAudit?auditedHour:wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
  if(!selected){
   product=null;el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
-  el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
-  el('note').textContent=wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
+  el('arrivals-on-green').hidden=true;el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
+  el('note').textContent=wantsAudit?'The saved audit hour is unavailable on this computer.':wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
  }
- const usingFull=wantsSignal||Boolean(wantsFull&&fullHour);
- const changed=selected.token.join('|')!==product?.token.join('|')||usingFull!==displayedAsFull;
+ const usingFull=wantsAudit||wantsSignal||Boolean(wantsFull&&fullHour);
+ const changed=selected.token.join('|')!==product?.token.join('|')||selected.schemaVersion!==product?.schemaVersion||usingFull!==displayedAsFull;
  displayedAsFull=usingFull;
  product=selected;
  el('range').textContent=rangeText(selected);
  const age=Math.max(0,Math.floor((Date.now()/1000-selected.end)/60));
- if(usingFull){
+ if(wantsAudit){
+  el('freshness').textContent='Saved traffic-theory audit hour';
+ }else if(usingFull){
   let status=wantsSignal?'Most recent full hour with all seven hourly KPIs':'Most recent usable trajectory hour';
   if(liveHour&&liveHour.end>selected.end)status+=' · latest recording ends '+date(liveHour.end)+' at '+clock(liveHour.end);
   else if(age>=30)status+=' · saved recording';
@@ -179,4 +257,11 @@ el('hour-choice').onchange=()=>showHour(true);
 const savedPreview=new Image();
 savedPreview.onload=()=>{el('saved-figures').hidden=false;};
 savedPreview.src=el('saved-figures').href;
+if(new URLSearchParams(location.search).get('window')==='audited')el('hour-choice').value='audited';
+fetchHour('/florida-kpi-audited-hour.json').then(hour=>{
+ auditedHour=hour;
+ const option=el('hour-choice').querySelector('[value="audited"]');
+ option.textContent='Audited hour · '+rangeText(hour);option.hidden=false;
+ if(el('hour-choice').value==='audited')showHour(true);
+}).catch(()=>{});
 refresh();setInterval(refresh,15000);

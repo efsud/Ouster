@@ -85,8 +85,12 @@ class FullHourTests(unittest.TestCase):
             hour['v'].update(dict.fromkeys(kpi.METRICS, 0))
             for metric in kpi.METRICS:
                 hour['used'].setdefault(metric, 1)
-            hour.update(controlN=1, stoppedN=1, arrivals=1, cycles=1, laneGreen=150)
+            hour.update(controlN=1, stoppedN=1, arrivals=1, cycles=1, laneGreen=150, pairedArrivals=1)
+            hour['v'].update(upstreamAog=0, pairedStopAog=0)
         self.assertTrue(kpi.all_seven_supported(good))
+        missing = copy.deepcopy(good)
+        missing['modes']['inclusive']['westbound']['hour']['pairedArrivals'] = 0
+        self.assertFalse(kpi.all_seven_supported(missing))
         for field, key, value in [('v', 'aog', None), ('v','split',float('nan')), ('used','discharge',0)]:
             missing = copy.deepcopy(good)
             missing['modes']['inclusive']['westbound']['hour'][field][key] = value
@@ -99,6 +103,11 @@ class FullHourTests(unittest.TestCase):
             root = Path(folder)
             with patch.multiple(kpi, WINDOW=root/'source', OUTPUT=root/'live', FULL_HOUR=root/'full',
                                 SIGNAL_HOUR=root/'signals'):
+                # A newer legacy archive lacks the upstream figures. Upgrade the signal slot
+                # from an eligible backfill while preserving the newer live recording.
+                legacy = dict(copy.deepcopy(good), start=2400, end=6000, token=[6000, 1])
+                legacy['modes']['inclusive']['westbound']['hour'].pop('pairedArrivals')
+                kpi.replace_json(kpi.SIGNAL_HOUR, legacy)
                 kpi.replace_json(kpi.FULL_HOUR, good)
                 newer = recording(6000)  # good trajectories, insufficient signals
                 kpi.store_product(newer)
@@ -114,3 +123,21 @@ class FullHourTests(unittest.TestCase):
                 kpi.store_product(broken)
                 self.assertEqual(kpi.read(kpi.OUTPUT), broken)
                 self.assertEqual(kpi.read(kpi.SIGNAL_HOUR), valid)
+
+    def test_republication_upgrades_all_slots_at_the_same_generation(self):
+        good = recording(5000)
+        for group in good['modes']['inclusive'].values():
+            h = group['hour']
+            h['v'].update(dict.fromkeys((*kpi.METRICS, 'upstreamAog', 'pairedStopAog'), 0))
+            for metric in kpi.METRICS:
+                h['used'].setdefault(metric, 1)
+            h.update(controlN=2, stoppedN=2, arrivals=2, cycles=1, laneGreen=50, pairedArrivals=2)
+        upgraded = dict(good, schemaVersion=2)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            with patch.multiple(kpi, WINDOW=root/'source', OUTPUT=root/'live', FULL_HOUR=root/'full', SIGNAL_HOUR=root/'signal'):
+                kpi.store_product(good)
+                kpi.store_product(upgraded)
+                kpi.store_product(good)
+                for path in (kpi.OUTPUT, kpi.FULL_HOUR, kpi.SIGNAL_HOUR):
+                    self.assertEqual(kpi.read(path), upgraded)

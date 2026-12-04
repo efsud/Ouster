@@ -14,4 +14,5 @@ test-results/
 /dashboard/static/florida-kpi-hour.json
 /dashboard/static/florida-kpi-full-hour.json
 /dashboard/static/florida-kpi-signal-hour.json
+/dashboard/static/florida-kpi-audited-hour.json
 /dashboard/static/florida-kpi-saved.png
