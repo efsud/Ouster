@@ -10,6 +10,8 @@ const clock=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour
 const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}).format(t*1000);
 const fmt=(n,k)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:['volume','discharge'].includes(k)?0:1}):'—';
 let product=null,scope='compare',reading=false;
+let liveHour=null,fullHour=null,liveReachable=false,fullReachable=false,displayedAsFull=false;
+const rangeText=p=>date(p.start)+' · '+clock(p.start)+'–'+(date(p.start)===date(p.end)?'':date(p.end)+' · ')+clock(p.end);
 const ns='http://www.w3.org/2000/svg';
 function element(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
 function svg(tag,attrs,text){const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!=null)x.textContent=text;return x;}
@@ -24,6 +26,7 @@ function support(h,k){
 }
 function cardReading(group,k){
  if(Number.isFinite(group.hour.v[k]))return {value:group.hour.v[k],sample:group.hour,label:'Full hour'};
+ if(displayedAsFull)return {value:null,sample:group.hour,label:'No hourly estimate'};
  const i=group.bins.findLastIndex(bin=>Number.isFinite(bin.v[k]));
  if(i<0)return {value:null,sample:group.hour,label:'No qualifying interval'};
  const start=product.start+300*i;
@@ -76,6 +79,10 @@ function render(){
  if(noHourlyCoverage){
   el('coverage').textContent='Hourly KPIs unavailable. Recorded frame coverage was '+(h.coverage*100).toFixed(1)+'%. Each approach needs 80% to report an hourly value. '+(intervals?'Data qualified in '+intervals+' of 12 five-minute intervals.':'None of the 12 five-minute intervals had sufficient data.');
  }
+ if(product.coverageSource==='recorded_track_receipts'){
+  el('coverage').hidden=false;
+  el('coverage').textContent='This archived hour retains recorded trajectories from all seven sites. Signal states for this hour are unavailable, so arrivals on green, split failure and queue discharge have no values.';
+ }
  el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
@@ -99,26 +106,56 @@ function render(){
  }
  const gt=element('div',null,'scroll');gt.append(geo);q.append(gt);
 }
+async function fetchHour(url){
+ const response=await fetch(url,{cache:'no-store'});
+ if(!response.ok)throw Error('Unavailable recording');
+ const hour=await response.json();
+ if(!Array.isArray(hour.token)||!Number.isFinite(hour.start)||!Number.isFinite(hour.end)||Math.abs(hour.end-hour.start-3600)>.01||
+    !['inclusive','observed'].every(mode=>Object.keys(series).every(k=>hour.modes?.[mode]?.[k]?.bins?.length===12)))
+  throw Error('Incomplete KPI product');
+ return hour;
+}
+function showHour(force=false){
+ const wantsFull=el('hour-choice').value==='full';
+ const selected=wantsFull?(fullHour||liveHour):liveHour;
+ if(!selected){
+  product=null;el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
+  el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
+  el('note').textContent='No recording has loaded for this window.';return;
+ }
+ const usingFull=Boolean(wantsFull&&fullHour);
+ const changed=selected.token.join('|')!==product?.token.join('|')||usingFull!==displayedAsFull;
+ displayedAsFull=usingFull;
+ product=selected;
+ el('range').textContent=rangeText(selected);
+ const age=Math.max(0,Math.floor((Date.now()/1000-selected.end)/60));
+ if(wantsFull&&fullHour){
+  let status='Most recent usable full hour';
+  if(liveHour&&liveHour.end>selected.end)status+=' · latest recording ends '+date(liveHour.end)+' at '+clock(liveHour.end)+' with incomplete coverage';
+  else if(age>=30)status+=' · saved recording';
+  if(!fullReachable||!liveReachable)status+=' · update unavailable';
+  el('freshness').textContent=status;
+ }else{
+  const status=wantsFull?'No usable full hour available · latest recording':(age>=30?'Delayed update · latest saved recording':'Latest recording');
+  el('freshness').textContent=status+' · ended '+age+' min ago'+(liveReachable?'':' · update unavailable');
+ }
+ if(changed||force)render();
+}
 async function refresh(){
  if(reading)return;reading=true;
  try{
-  const r=await fetch('/florida-kpi-hour.json',{cache:'no-store'});if(!r.ok)throw Error('Waiting for the first matched trajectory and estimate hour.');
-  const value=await r.json(),now=Date.now()/1000;
-  if(!value?.modes?.inclusive?.corridor||!Array.isArray(value.token)||!Number.isFinite(value.end))throw Error('Waiting for a valid Florida KPI recording.');
-  const changed=value.token.join('|')!==product?.token.join('|');product=value;
-  el('range').textContent=date(value.end)+' · '+clock(value.start)+'–'+clock(value.end);
-  const age=Math.max(0,Math.floor((now-value.end)/60));
-  el('freshness').textContent=(age>=30?'Delayed update · showing saved recording':'Latest published recording')+' · ended '+age+' min ago';
-  if(changed)render();
- }catch(error){
-  if(!product){el('range').textContent='Waiting for data';el('note').textContent='No KPI recording has loaded. Retrying automatically.';}
-  el('freshness').textContent=product?'Update unavailable · showing the recording that ended at '+clock(product.end)+' on '+date(product.end):error.message;
+  const [live,full]=await Promise.allSettled([fetchHour('/florida-kpi-hour.json'),fetchHour('/florida-kpi-full-hour.json')]);
+  liveReachable=live.status==='fulfilled';fullReachable=full.status==='fulfilled';
+  if(liveReachable)liveHour=live.value;
+  if(fullReachable)fullHour=full.value;
+  showHour();
  }finally{reading=false;}
 }
 for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>{
  scope=b.dataset.scope;for(const v of document.querySelectorAll('[data-scope]'))v.setAttribute('aria-pressed',String(v===b));render();
 };
 el('inclusive').onchange=render;
+el('hour-choice').onchange=()=>showHour(true);
 const savedPreview=new Image();
 savedPreview.onload=()=>{el('saved-figures').hidden=false;};
 savedPreview.src=el('saved-figures').href;

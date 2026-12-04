@@ -16,10 +16,58 @@ ROOT = Path(__file__).resolve().parents[1]
 WINDOW = ROOT / 'data/florida-rolling/snapshot.json'
 LAYERS = ROOT / 'data/reconstruction/word-v1-collection/layers.json'
 OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
+FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def usable_hour(product):
+    if abs(product['end'] - product['start'] - 3600) > .01:
+        return False
+    expected_sites = {site['id'] for site in read(ROOT / 'config/sr436.json')['sites']}
+    if {site['id'] for site in product['sites']} != expected_sites:
+        return False
+    for scope, directions in [('corridor', 2), ('eastbound', 1), ('westbound', 1)]:
+        group = product['modes']['inclusive'][scope]
+        expected = directions * len(expected_sites)
+        if len(group['bins']) != 12 or any(
+            period['expected'] != expected or period['used']['volume'] != expected
+            for period in [group['hour'], *group['bins']]
+        ):
+            return False
+    return True
+
+
+def replace_json(path, product):
+    with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as f:
+        temp = Path(f.name)
+        try:
+            json.dump(product, f, separators=(',', ':'), allow_nan=False)
+            f.flush()
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def store_product(product, *, archive_only=False):
+    # A delayed reconstruction can still supply the most recent usable hour
+    # even when a newer, incomplete recording already occupies the live slot.
+    with (WINDOW.parent / 'kpi-publication.lock').open('a') as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX)
+        live = read(OUTPUT) if OUTPUT.exists() else None
+        candidates = [p for p in (live, product) if p and usable_hour(p)]
+        if candidates:
+            def ordering(p):
+                # At the same end time prefer the full frame/phase source over
+                # a later replay that only preserved observed track receipts.
+                return (p['end'], p.get('coverageSource') != 'recorded_track_receipts', p['token'][1])
+            best = max(candidates, key=ordering)
+            if not FULL_HOUR.exists() or ordering(read(FULL_HOUR)) < ordering(best):
+                replace_json(FULL_HOUR, best)
+        if not archive_only and (not live or live['token'] < product['token']):
+            replace_json(OUTPUT, product)
 
 
 def road_attributes():
@@ -136,11 +184,12 @@ def publish(window=WINDOW,layers=LAYERS):
     start,end=header['start'],header['end']
     token=[end,header['generated_at']]
     del header
-    if end+1800 < time.time():
-        return
     if OUTPUT.exists():
         old=read(OUTPUT)
-        if old.get('token')==token or old.get('end',0)>end:
+        if old.get('token')==token:
+            store_product(old, archive_only=True)
+            return
+        if old['token'] > token and FULL_HOUR.exists() and read(FULL_HOUR)['token'] >= token:
             return
     attrs=road_attributes()
     try:
@@ -152,6 +201,12 @@ def publish(window=WINDOW,layers=LAYERS):
     except (OSError,sqlite3.Error,ValueError):
         for attr in attrs.values():
             attr.pop('states',None)
+    product = calculate_product(window, layers, token, attrs)
+    if product:
+        store_product(product)
+
+
+def calculate_product(window, layers, token, attrs):
     context=json.dumps(dict(token=token,attrs=attrs))
     node=shutil.which('node')
     if not node:
@@ -159,16 +214,35 @@ def publish(window=WINDOW,layers=LAYERS):
     process=subprocess.run([node,str(ROOT/'scripts/florida_hour_kpis.cjs'),str(window),str(layers)],
                            input=context,text=True,capture_output=True,check=True)
     product=json.loads(process.stdout)
-    if not product or product['token']!=token:
-        return
-    with (WINDOW.parent/'kpi-publication.lock').open('a') as guard:
-        fcntl.flock(guard,fcntl.LOCK_EX)
-        if OUTPUT.exists() and read(OUTPUT).get('end',0)>end:
-            return
-        with tempfile.NamedTemporaryFile('w',dir=OUTPUT.parent,delete=False) as f:
-            json.dump(product,f,separators=(',',':'),allow_nan=False)
-            temp=f.name
-        os.replace(temp,OUTPUT)
+    return product if product and product['token']==token else None
+
+
+def restore_snapshot(window, layers):
+    """Restore a retained trajectory hour with its matching reconstruction."""
+    snapshot = read(window)
+    header = read(layers)
+    token = [snapshot['end'], header['generated_at']]
+    if abs(snapshot['end'] - snapshot['start'] - 3600) > .01:
+        raise ValueError('A 60-minute snapshot is required')
+    attrs = road_attributes()
+    for site in snapshot['sites']:
+        covered = ['0'] * 3600
+        for track in site['tracks']:
+            if track.get('method'):
+                continue
+            for t in track.get('original_receipt_offsets_s', []):
+                # Archive offsets are rounded to microseconds. Skip ambiguous
+                # second boundaries instead of assigning coverage by rounding.
+                if 0 <= t < 3600 and abs(t - round(t)) > .0000005:
+                    covered[int(t)] = '1'
+        for direction in ['eastbound', 'westbound']:
+            attrs[site['id']+'|'+direction]['covered'] = ''.join(covered)
+    del snapshot, header
+    product = calculate_product(window, layers, token, attrs)
+    if not product or not usable_hour(product):
+        raise ValueError('This snapshot and reconstruction do not qualify as a usable full hour')
+    product['coverageSource'] = 'recorded_track_receipts'
+    store_product(product, archive_only=True)
 
 
 def current_hour():
@@ -195,10 +269,17 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--watch',action='store_true')
     group.add_argument('--current',action='store_true',help='Compute a fresh 60-minute window ending at the last complete minute')
+    group.add_argument('--restore-hour', nargs=2, type=Path, metavar=('SNAPSHOT','LAYERS'),
+                       help='Restore an archived hour with original track receipts and matching estimate layers')
     args=parser.parse_args()
     sys.path.insert(0,str(ROOT))
     folder=ROOT/'data/florida-rolling'
     folder.mkdir(parents=True,exist_ok=True)
+    if args.restore_hour:
+        restore_snapshot(*args.restore_hour)
+        return
+    if OUTPUT.exists():
+        store_product(read(OUTPUT), archive_only=True)
     lock_name='kpi-watcher.lock' if args.watch else 'kpi-publisher.lock'
     with (folder/lock_name).open('a') as lock:
         try:
