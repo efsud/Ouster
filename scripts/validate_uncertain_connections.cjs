@@ -64,6 +64,9 @@ function interpolate(p,t){
  const a=p[j-1],b=p[j],u=(t-a[0])/(b[0]-a[0]);return a[1]+u*(b[1]-a[1]);
 }
 const testRanges=args['position-range']==='yes';
+const testFlank=args['flank-shape']==='yes', flankRows=[];
+if(testFlank && !corridorProxy)throw Error('The flank-shape study requires the directed corridor replay');
+const flankShape=testFlank?require('./florida_flank_shape.cjs'):null;
 const {positionRange,withinCalibration,taperedAllowance}=require('../dashboard/static/westbound-motion.js');
 const localTrackErrors=new Map();
 function scoreRange(path,hidden,stats,source){
@@ -162,6 +165,10 @@ for(const {site,direction,endpoints} of trials)for(const width of widths){
    }
    if(rightIdentity){
     correct++;
+    if(testFlank && name==='after'){
+     const paired=flankShape.score(p,a[ix].points,b[iy].points,truth.get(ai[ix]));
+     if(paired)flankRows.push({site:site.id,direction,track:ai[ix],block:endpoints.map(e=>e.id).join('>'),width,...paired});
+    }
     if(testRanges && name==='after')scoreRange(p,truth.get(ai[ix]),rangeStats,[site.id,direction,ai[ix]].join('|'));
     if(truth.get(ai[ix]).length)errors.push(mean(truth.get(ai[ix]).map(v=>Math.abs(interpolate(p.points,v[0])-v[1]))));
    }else wrong++;
@@ -185,6 +192,8 @@ const report={snapshot:args.snapshot,snapshot_sha256:hash(bytes),module_sha256:O
  corridor_policy_proxy:corridorProxy,curb_policy_proxy:curbProxy, evaluation:(corridorProxy?'Same-sensor masks at both endpoints for each adjacent directed link, scored under its mapped-access policy.':curbProxy?'Westbound masks at Hattaway and Renaissance with the continuous-curb policy.':'Spatial masks at seven sites in both directions.')+' Selected 20-minute window of the supplied snapshot. Anonymous fragment IDs; hidden points, shapes and full-track movement labels are withheld. One-to-one matching among competing fragments. Each width is a separate trial and may reuse the same vehicle. A matched pair with no interior recorded sample is scored for identity only, not position error. Not an independent recording or a cross-sensor identity test.',
  relative_time_window_s:tail,tier_counts:tierCounts,widths_m:widths,totals,by_width,rows};
 if(speedProxy)report.speed_proxy=speedProxyRows;
+if(testFlank)report.flank_shape={start_epoch:snapshot.start+from,end_epoch:snapshot.start+from+1200,
+ frames_in_source:Object.fromEntries(ordered.map(s=>[s.id,s.frames])),paired:flankRows};
 if(testRanges){
  const groups={eastbound:[],westbound:[]};
  for(const [key,error] of localTrackErrors)groups[key.split('|')[1]].push(error);
