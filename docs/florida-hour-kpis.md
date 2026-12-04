@@ -4,6 +4,8 @@ Open **Florida corridor KPIs** from the Florida map or the Ouster menu. The tab 
 
 **Include estimated trajectories** is selected initially. Turning it off recomputes the display from the observed-fragment series for the identical window and gates. All numbers on this tab are provisional. The published Florida products provide approximate corridor stations. The user-confirmed sensor origin gives a reference from which to define virtual gates, but there is no surveyed stop-bar or lane-polygon registration. The observed-fragment comparison uses the same provisional geometry.
 
+The December 3 audit compares the seven figures with cumulative-count delay, an upstream arrival-on-green estimate, and the observed queue and discharge samples. [Read the traffic-theory audit](validation/florida-kpi-theory-2026-12-03.md)
+
 ## Seven Tier-1 figures
 
 The calculation follows the seven Tier-1 definitions in the supplied KPI specification with explicit substitutions for missing field inputs. In each travel direction the virtual entry, stop and exit are 70, 10 and 0 m upstream of the sensor reference. Forward gate crossings are interpolated within a trajectory segment. An object already inside the approach contributes only to events it actually spans. [Project specification](kpi-specification.tex)
