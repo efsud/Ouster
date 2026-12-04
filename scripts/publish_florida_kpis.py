@@ -138,12 +138,28 @@ def road_attributes():
     return out
 
 
+def receipt_phase_sites(db_path, config, end, sites):
+    """Compare movements and signal polls on their common receipt clock."""
+    from deepctm.florida_rolling import build
+    sites = [site for site in sites if site['region'] == 'Florida']
+    axes = read(config/'reconstruction/corridor-road-axes.json')
+    interval = read(config/'reconstruction/frame-journal.json')['figure_processing_interval_s']
+    db = sqlite3.connect(db_path.resolve().as_uri()+'?mode=ro', uri=True, timeout=20)
+    try:
+        db.execute('BEGIN')
+        receipt = build(db, sites, end, time_basis='receipt', road_axes=axes, processing_interval_s=interval)
+        return {site['id']: site for site in receipt['sites']}
+    finally:
+        db.close()
+
+
 def phase_context(start, end, attrs, hour_sites, *, archived_db=None):
     try:
         learned = {} if archived_db else read(ROOT / 'data/signal-estimates.json').get('sites', {})
     except (OSError,ValueError):
         learned = {}
-    sites = {s['id']:s for s in read(ROOT/'config/sites.json')['sites']}
+    from dashboard.server import sites as configured_sites
+    sites = {} if archived_db else {s['id']:s for s in configured_sites()}
     source = archived_db or ROOT/'data/florida-rolling/buffer.sqlite3'
     db = sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)
     try:
@@ -162,7 +178,7 @@ def phase_context(start, end, attrs, hour_sites, *, archived_db=None):
             info = learned.get(sid, {})
             mapping = info.get('directions', {}).get('E' if direction=='eastbound' else 'W', {})
             phases = mapping.get('phase_numbers', [])
-            sensor = sites[sid]
+            sensor = sites.get(sid, {})
             geom = [sensor.get('preview_rotation_deg'), sensor.get('preview_mirror_y', False)]
             current = (str(phases[0]) if mapping.get('accepted') and len(phases)==1 and info.get('geometry_key')==geom
                        and abs(info.get('updated_at',0)-end)<=1800 else None)
@@ -221,8 +237,20 @@ def publish(window=WINDOW,layers=LAYERS):
         snap=read(window)
         if snap.get('end')!=end:
             return
-        phase_context(start,end,attrs,{s['id']:s for s in snap['sites']})
-        del snap
+        hour_sites = {s['id']:s for s in snap['sites']}
+        if snap.get('time_basis', 'receipt') != 'receipt':
+            # The display clock can correct packet bursts. Use raw receipts to
+            # compare vehicle releases with polling times from the same hour.
+            from dashboard.server import sites as configured_sites
+            try:
+                hour_sites = receipt_phase_sites(WINDOW.parent/'buffer.sqlite3', ROOT/'config', end, configured_sites())
+            except (OSError, sqlite3.Error, ValueError):
+                pass  # The normal live assignment still requires same-session evidence.
+            except ModuleNotFoundError as exc:
+                if exc.name != 'numpy':
+                    raise
+        phase_context(start, end, attrs, hour_sites)
+        del snap, hour_sites
     except (OSError,sqlite3.Error,ValueError):
         for attr in attrs.values():
             attr.pop('states',None)
@@ -272,7 +300,6 @@ def restore_snapshot(window, layers):
 
 def restore_frozen_hour(folder):
     """Recover signals and movement assignments from the same sealed recording."""
-    from deepctm.florida_rolling import build
     manifest = read(folder/'manifest.json')
     start, end = manifest['start'], manifest['end']
     if manifest['region'] != 'Florida' or abs(end-start-3600) > .01:
@@ -284,16 +311,10 @@ def restore_frozen_hour(folder):
             if hashlib.file_digest(stream, 'sha256').hexdigest() != manifest['checksums'][name]:
                 raise ValueError(f'Frozen recording checksum failed for {name}')
     db_path = folder/'raw.sqlite3'
-    sites = [s for s in read(folder/inputs[3])['sites'] if s['region']=='Florida']
-    db = sqlite3.connect(db_path.resolve().as_uri()+'?mode=ro', uri=True)
-    try:
-        receipt = build(db, sites, end, time_basis='receipt', road_axes=read(folder/inputs[4]),
-                        processing_interval_s=read(folder/inputs[5])['figure_processing_interval_s'])
-    finally:
-        db.close()
+    hour_sites = receipt_phase_sites(db_path, folder/'source/config', end, read(folder/inputs[3])['sites'])
     attrs = road_attributes()
-    phase_context(start, end, attrs, {s['id']:s for s in receipt['sites']}, archived_db=db_path)
-    del receipt
+    phase_context(start, end, attrs, hour_sites, archived_db=db_path)
+    del hour_sites
     window, layers = folder/'snapshot.json', folder/'reconstruction.json'
     token = [end, read(layers)['generated_at']]
     product = calculate_product(window, layers, token, attrs)

@@ -1,4 +1,5 @@
 import copy
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,6 +55,28 @@ class FullHourTests(unittest.TestCase):
                 self.assertEqual(kpi.read(kpi.FULL_HOUR), next_hour)
                 self.assertEqual(kpi.read(kpi.OUTPUT), next_hour)
                 self.assertFalse(kpi.SIGNAL_HOUR.exists())
+
+    def test_receipt_clock_evidence_for_corrected_trajectories(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            window, layers = root/'window', root/'layers'
+            snapshot_site = {'id': 'x', 'tracks': []}
+            replayed = {'x': {'id': 'x', 'movement_summary': {'movements': []}}}
+            kpi.replace_json(layers, {'start': 0, 'end': 3600, 'generated_at': 3610})
+            for basis, replay_fails in [('receipt', False), ('receipt_debursted', False), ('receipt_debursted', True)]:
+                with self.subTest(basis=basis, replay_fails=replay_fails):
+                    kpi.replace_json(window, {'end': 3600, 'time_basis': basis, 'sites': [snapshot_site]})
+                    with (patch.object(kpi, 'OUTPUT', root/'absent'),
+                          patch.object(kpi, 'road_attributes', return_value={}),
+                          patch.object(kpi, 'receipt_phase_sites', return_value=replayed) as replay,
+                          patch.object(kpi, 'phase_context') as signals,
+                          patch.object(kpi, 'calculate_product', return_value=None)):
+                        if replay_fails:
+                            replay.side_effect = sqlite3.OperationalError('raw frames unavailable')
+                        kpi.publish(window, layers)
+                        self.assertEqual(replay.called, basis != 'receipt')
+                        expected = replayed if basis != 'receipt' and not replay_fails else {'x': snapshot_site}
+                        signals.assert_called_once_with(0, 3600, {}, expected)
 
     def test_seven_metrics_require_hourly_evidence_in_each_scope(self):
         good = recording(5000)
