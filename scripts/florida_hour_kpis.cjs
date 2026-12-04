@@ -92,6 +92,8 @@ function evaluate(s,net,attrs,inclusive){
    const local=chain.filter(o=>o.obs&&o.sites[0]===site.id);
    if(local.length&&local.every(o=>o.p.stationary_context))continue;
    const knownTurns=local.map(o=>o.p.movement?.turn).filter(Boolean);
+   const entryTurn = knownTurns.length && knownTurns.every(turn => turn === knownTurns[0]) &&
+    ['straight','left','right'].includes(knownTurns[0]) ? knownTurns[0] : 'unknown';
    const through=knownTurns.includes('straight')&&!knownTurns.some(turn=>turn!=='straight');
    const id=local.find(o=>o.p.source_key)?.p.source_key?.slice(0,2).join('|')??('chain:'+node.id);
    let ent=null,entryTimed=false,arrival=null,near=null,nearTimed=false,leave=null,stopped=0,speedKnown=true,release=null,crossRelease=null,previousSpeed=null,last=null;
@@ -110,7 +112,7 @@ function evaluate(s,net,attrs,inclusive){
      const et=at(entry),st=at(stop),ex=at(exit),app=at(stop-3);
      if(near===null&&app!==null){near=app;nearTimed=!p.timing_uncertain;}
      if(et!==null && !a.entryIds.has(id)){
-      a.events.push({entry:et});a.entryIds.add(id);
+      a.events.push({entry:et,turn:entryTurn});a.entryIds.add(id);
      }
      if(ent===null && et!==null){ent=et;entryTimed=!p.timing_uncertain;}
      if(arrival===null && st!==null)arrival=st;
@@ -167,9 +169,22 @@ function evaluate(s,net,attrs,inclusive){
  return approaches;
 }
 const names=['control','stopped','queue','aog','upstreamAog','pairedStopAog','split','volume','discharge'];
+// Integrate the number of paired vehicles between gates. Include the entire
+// traversal for the cohort whose stop crossings fall in this reporting period.
+function occupancyArea(traversals){
+ const edges=traversals.flatMap(e=>[[e.ent,1],[e.arrival,-1]]).sort((a,b)=>a[0]-b[0]);
+ let vehicles=0,area=0,previous=edges[0]?.[0]??0;
+ for(const [t,change] of edges){
+  area+=vehicles*(t-previous);
+  previous=t;vehicles+=change;
+ }
+ return area;
+}
 function summarize(list,lo,hi){
  const delays=[],stopped=[],queues=[],arrivalCounts=[];
  const contributors=Object.fromEntries(names.map(k=>[k,[]]));
+ const audit={occupancyVehicleSeconds:0,freeFlowVehicleSeconds:0,stoppedOutsideTraversal:0,
+  queueSeconds:0,positiveQueueSeconds:0,turns:[]};
  let pairedArrivals=0,upstreamGreen=0,pairedStopGreen=0;
  let entries=0,greenArr=0,arrivals=0,failures=0,cycles=0,departures=0,laneGreen=0,covered=0,validTraversals=0;
  for(const a of list){
@@ -181,9 +196,20 @@ function summarize(list,lo,hi){
   const events=a.events.filter(e=>e.arrival!=null&&e.arrival>=lo&&e.arrival<hi);
   const valid=events.filter(e=>e.ent!==null&&e.ent<=e.arrival);
   validTraversals+=valid.length;
-  entries+=a.events.filter(e=>e.entry>=lo&&e.entry<hi).length;contributors.volume.push(approach);
+  const entering=a.events.filter(e=>e.entry>=lo&&e.entry<hi);
+  entries+=entering.length;contributors.volume.push(approach);
+  const turns={approach,straight:0,left:0,right:0,unknown:0};
+  for(const e of entering)turns[e.turn??'unknown']++;
+  audit.turns.push(turns);
+  if(valid.length && speed>0){
+   audit.occupancyVehicleSeconds+=occupancyArea(valid);
+   audit.freeFlowVehicleSeconds+=valid.length*(stop-entry)/speed;
+  }
   if(valid.length&&speed>0){contributors.control.push(approach);for(const e of valid)delays.push(e.arrival-e.ent-(stop-entry)/speed);}
   const full=valid.filter(e=>e.leave!==null&&e.stopped!==null);
+  audit.stoppedOutsideTraversal+=full.filter(e=>e.stopped<0||e.stopped>e.leave-e.ent+1e-7).length;
+  audit.queueSeconds+=visible.length;
+  audit.positiveQueueSeconds+=visible.filter(q=>q>0).length;
   if(full.length){contributors.stopped.push(approach);stopped.push(...full.map(e=>e.stopped));}
   if(visible.length){contributors.queue.push(approach);queues.push(...visible);}
   const color=t=>a.attr.states?.[Math.floor(t)]??'?';
@@ -225,7 +251,7 @@ function summarize(list,lo,hi){
  return {v:{control:mean(delays),stopped:mean(stopped),queue:p95(queues),aog:arrivals?100*greenArr/arrivals:null,
   upstreamAog:pairedArrivals?100*upstreamGreen/pairedArrivals:null,pairedStopAog:pairedArrivals?100*pairedStopGreen/pairedArrivals:null,
   split:cycles?100*failures/cycles:null,volume:used.volume?entries*3600/(hi-lo):null,discharge:laneGreen?departures*3600/laneGreen:null},
-  used,contributors,arrivalCounts,pairedArrivals,upstreamGreen,pairedStopGreen,controlN:delays.length,stoppedN:stopped.length,coverage:covered/(list.length*(hi-lo)),validTraversals,cycles,arrivals,greenArrivals:greenArr,nonGreenArrivals:arrivals-greenArr,failures,departures,entries,laneGreen,expected:list.length,
+  audit,used,contributors,arrivalCounts,pairedArrivals,upstreamGreen,pairedStopGreen,controlN:delays.length,stoppedN:stopped.length,coverage:covered/(list.length*(hi-lo)),validTraversals,cycles,arrivals,greenArrivals:greenArr,nonGreenArrivals:arrivals-greenArr,failures,departures,entries,laneGreen,expected:list.length,
   smallSample:list.filter(a=>a.events.filter(e=>e.ent!=null&&e.arrival>=lo&&e.arrival<hi).length<15).length};
 }
 function calculate(s,layers,ctx){
@@ -240,7 +266,7 @@ function calculate(s,layers,ctx){
   }
   modes[inclusive?'inclusive':'observed']=groups;
  }
- return {schemaVersion:2,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
+ return {schemaVersion:3,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
   estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,
    directions:Object.fromEntries(directions.map(d=>{const {states,covered,...attr}=ctx.attrs[site.id+'|'+d]||{};return [d,attr];}))})),modes};
 }

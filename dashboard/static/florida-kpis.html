@@ -1,14 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Florida corridor KPIs · Ouster</title><link rel="stylesheet" href="/florida-kpis.css"><script src="/florida-kpis.js" defer></script></head>
-<body><header><div class="brand"><span aria-hidden="true">◉</span> OUSTER</div><a href="/?region=Florida">Live map ↗</a></header>
-<main><div class="intro"><div><p class="eyebrow">FLORIDA &nbsp;/&nbsp; SR-436</p><h1>Corridor performance</h1><p class="place">Altamonte Springs · Cranes Roost to Boston Ave</p></div><div class="window"><span>Recorded hour · America/New_York</span><strong id="range">Loading…</strong><small id="freshness" role="status"></small></div></div>
-<section class="toolbar" aria-label="Figure controls"><div class="scopes" role="group" aria-label="Corridor scope"><button data-scope="compare" aria-pressed="true">Compare all</button><button data-scope="corridor" aria-pressed="false">Whole corridor</button><button data-scope="eastbound" aria-pressed="false">Eastbound</button><button data-scope="westbound" aria-pressed="false">Westbound</button></div><label class="check"><input type="checkbox" id="inclusive" checked> Include estimated trajectories</label></section>
-<p><label>Recording window <select id="hour-choice"><option value="signal" selected>Most recent full hour with all seven KPIs</option><option value="full">Most recent usable trajectory hour</option><option value="live">Latest recording</option><option value="audited" hidden>Saved audit hour</option></select></label></p>
-<div class="figure-heading"><h2>Five-minute performance</h2><div id="legend" class="legend"></div></div>
-<p id="coverage" class="coverage" role="status" hidden></p>
-<a id="saved-figures" href="/florida-kpi-saved.png" target="_blank" rel="noopener" hidden>Open exported full-hour figures ↗</a>
-<p class="scope-note" id="note">Waiting for the Florida one-hour product.</p><section id="arrivals-on-green" class="metric arrivals" aria-label="Arrivals on green" hidden></section>
-<div id="charts" aria-live="off"></div>
-<details id="methods"><summary>Calculation, coverage and trajectory sources</summary><div id="quality"></div></details>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SR-436 corridor performance · Ouster</title>
+  <link rel="stylesheet" href="/florida-kpis.css">
+  <script src="/florida-kpi-checks.js" defer></script>
+  <script src="/florida-kpis.js" defer></script>
+</head>
+<body>
+<header class="mast"><div><strong>Ouster</strong><span>Florida traffic studies</span></div><a href="/?region=Florida">Back to live map ↗</a></header>
+<main>
+  <div class="intro">
+    <div><p class="eyebrow">Altamonte Springs, Florida</p><h1>SR-436 corridor performance</h1><p class="place">Seven intersections along State Road 436, from Cranes Roost to Boston Avenue.</p></div>
+    <div class="window"><span>Recording · America/New_York</span><strong id="range">Loading…</strong><small id="freshness" role="status"></small></div>
+  </div>
+  <section class="toolbar" aria-label="Figure controls">
+    <div class="settings"><label class="window-choice">Recording window<select id="hour-choice"><option value="signal" selected>Most recent full hour with all seven KPIs</option><option value="full">Most recent usable trajectory hour</option><option value="live">Latest recording</option><option value="audited" hidden>Saved audit hour</option></select></label>
+    <label class="check"><input type="checkbox" id="inclusive" checked> Include estimated trajectories</label></div>
+    <div class="view-row"><div class="scopes" role="group" aria-label="Corridor scope"><button data-scope="compare" aria-pressed="true">Compare all</button><button data-scope="corridor" aria-pressed="false">Whole corridor</button><button data-scope="eastbound" aria-pressed="false">Eastbound</button><button data-scope="westbound" aria-pressed="false">Westbound</button></div>
+    <nav aria-label="Report sections"><a href="#figures">Figures</a><a href="#checks">Consistency checks</a><a href="#calculations">Calculation guide</a></nav></div>
+  </section>
+  <section id="figures" aria-labelledby="figure-title">
+    <div class="figure-heading"><h2 id="figure-title">The recorded hour</h2><div id="legend" class="legend"></div></div>
+    <p id="coverage" class="coverage" role="status" hidden></p>
+    <a id="saved-figures" href="/florida-kpi-saved.png" target="_blank" rel="noopener" hidden>Open saved figure export ↗</a>
+    <p class="scope-note" id="note">Waiting for the Florida one-hour recording.</p>
+    <section id="arrivals-on-green" class="metric arrivals" aria-label="Arrivals on green" hidden></section>
+    <div id="charts" aria-live="off"></div>
+  </section>
+  <section id="checks" class="report-section" aria-labelledby="checks-title">
+    <div class="section-line"><h2 id="checks-title">Do the figures agree?</h2><label>Check period <select id="check-period"><option value="-1">Full hour</option></select></label></div>
+    <p class="section-deck">Each equation uses the same geography, time window and eligible vehicles on both sides. A discrepancy identifies where to inspect the calculation or its inputs.</p>
+    <div id="check-results" aria-live="polite">Waiting for the selected recording.</div>
+    <h3>How much do the estimates change the result?</h3>
+    <div id="sensitivity" class="scroll"></div>
+    <h3>Traffic balance between two intersections</h3>
+    <p class="equation">Vehicles at end − vehicles at start = upstream entries + side entries − downstream exits − side exits.</p>
+    <p class="section-deck">This requires independently counted crossings at both ends and every side access, plus the number of vehicles inside the same directed block at both boundaries of the window. Those data are unavailable here. A correctly balanced corridor total can still contain missed vehicles or incorrect matches.</p>
+  </section>
+  <section id="calculations" class="report-section" aria-labelledby="guide-title">
+    <h2 id="guide-title">How the seven measures are calculated</h2>
+    <p class="section-deck">Distances follow the direction of travel. The entry is 70 m upstream of the sensor origin, the virtual stop line is 10 m upstream and the exit is at the origin. Gate times use linear interpolation between adjacent positions. The stop bars and lanes still need surveying.</p>
+    <dl class="guide">
+      <div id="formula-control"><dt>Control delay <small>seconds per vehicle</small></dt><dd><b>Mean of [(stop time − entry time) − 60 / free-flow speed].</b> Each vehicle must cross both gates. Free-flow speed is the mapped directional speed limit in m/s (mph × 0.44704). Negative excess times are retained. This measures delay on the 60 m segment.</dd></div>
+      <div id="formula-stopped"><dt>Stopped delay <small>seconds per vehicle</small></dt><dd><b>Sum of stopped or crawling seconds / complete timed traversals.</b> For each trip, clip each speed interval to entry through exit (70 m) and count its duration if speed ≤ 2.5 m/s. Eligible trips need a stop-line crossing and usable speeds, including trips with zero stopped time. Both delay measures are grouped by stop-line crossing time.</dd></div>
+      <div id="formula-queue"><dt>Visible queue <small>95th percentile, metres</small></dt><dd><b>95th percentile of queue lengths across covered approach-seconds.</b> Each second, start at the virtual stop line and follow vehicles at ≤ 2.5 m/s upstream while each successive gap is ≤ 12 m. Known turns are excluded. A covered second with no anchored queue contributes zero. Sort all lengths and interpolate at index 0.95 × (n − 1), counting from zero. The footprint caps the visible tail at 60 m.</dd></div>
+      <div id="formula-aog"><dt>Arrivals on green <small>percent of classified through arrivals</small></dt><dd><b>100 × green arrivals / arrivals with a known signal.</b> For the stop-line measure, read the inferred through indication at the first crossing 3 m before the virtual line. Upstream, evaluate the signal at entry time + 60 / free-flow speed. The paired columns require usable timing and known indications at both times for the same vehicles. The all-arrivals column uses every eligible near-line crossing. Group by near-line time.</dd></div>
+      <div id="formula-split"><dt>Split failure <small>percent of complete cycles</small></dt><dd><b>100 × cycles with a positive visible queue at green end / eligible complete cycles.</b> Use consecutive green ends within the reporting window, continuous known phase, a covered endpoint and frame coverage for at least 80% of the cycle. A queue outside the sensor footprint can be missed.</dd></div>
+      <div id="formula-volume"><dt>Approach volume <small>vehicles per hour</small></dt><dd><b>3,600 × forward entry crossings / window seconds.</b> Count a local identity once per approach in the recording. A five-minute count is multiplied by 12. Sum entries across intersections and directions. One trip can contribute at multiple intersections.</dd></div>
+      <div id="formula-discharge"><dt>Queue discharge <small>vehicles per lane-hour of green</small></dt><dd><b>3,600 × qualifying queued departures / covered green lane-seconds.</b> A through vehicle must go from ≤ 2.5 m/s to moving and cross the virtual stop line in the same uninterrupted indicated green. Pool covered green seconds × mapped directional lanes across eligible approaches with through crossings. This observed release rate also includes green time under light demand.</dd></div>
+    </dl>
+    <p class="section-deck">A period needs frames in at least 80% of its seconds at an approach. Signal measures also need at least 80% known phase time there. Missing evidence gives a blank. Keep the hourly and five-minute denominators separate because coverage can change and cycles can cross a bin boundary.</p>
+    <p class="references"><a href="https://ops.fhwa.dot.gov/trafficanalysistools/tat_vol4/app_h.htm">FHWA guide to delay components ↗</a> <a href="https://ops.fhwa.dot.gov/publications/fhwahop13031/chap4.htm">FHWA signal performance measures ↗</a></p>
+  </section>
+  <details id="methods"><summary>Recording coverage, geometry and trajectory sources</summary><div id="quality"></div></details>
+</main>
+</body>
+</html>

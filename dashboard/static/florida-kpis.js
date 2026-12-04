@@ -103,7 +103,8 @@ function arrivalCell(row,numerator,denominator,rate){
 }
 function renderArrivals(g,keys,primary){
  const section=el('arrivals-on-green');
- section.hidden=false;section.replaceChildren(element('h2','Arrivals on green'));
+ const heading=element('div',null,'top');heading.append(element('h2','Arrivals on green'),calculationLink('aog'));
+ section.hidden=false;section.replaceChildren(heading);
  section.append(element('p','The upstream estimate projects each through vehicle from the entry gate to the stop line at the mapped free-flow speed. The paired stop-line result uses those same vehicles. The all-arrivals result includes every eligible stop-line crossing.','scope-note'));
  const totals=element('table',null,'arrival-table');
  totals.createCaption().textContent='Full hour · green / classified arrivals';
@@ -139,6 +140,68 @@ function renderArrivals(g,keys,primary){
  }
  const scroller=element('div',null,'scroll');scroller.append(sources);section.append(scroller);
 }
+function calculationLink(key){
+ const link=element('a','Calculation','calc-link');
+ link.href='#formula-'+key;
+ return link;
+}
+function renderChecks(){
+ if(!product)return;
+ const mode=el('inclusive').checked?'inclusive':'observed';
+ const groups=product.modes[mode], key=scope==='compare'?'corridor':scope;
+ const selector=el('check-period');
+ if(selector.dataset.start!==String(product.start)){
+  const options=[new Option('Full hour','-1')];
+  for(let i=0;i<12;i++)options.push(new Option(clock(product.start+300*i)+'–'+clock(product.start+300*(i+1)),String(i)));
+  selector.replaceChildren(...options);selector.dataset.start=String(product.start);
+ }
+ const bin=Number(selector.value), periodLabel=selector.selectedOptions[0].textContent;
+ const rows=FloridaKpiChecks.inspect(groups,key,bin);
+ const review=rows.filter(r=>r.state==='Review').length;
+ const unavailable=rows.filter(r=>r.state==='Unavailable').length;
+ const warning=rows.filter(r=>r.state==='Check labels').length;
+ const result=el('check-results');
+ const headline=review?review+' arithmetic or range checks need review.':'No discrepancy in the available arithmetic and range checks.';
+ const available=rows.length-unavailable;
+ result.replaceChildren(element('p',series[key][0]+' · '+periodLabel+' · '+
+  (mode==='inclusive'?'Estimates included':'Observations only'),'period'),
+  element('p',(available?headline:'No checks have sufficient data.')+' '+available+' of '+rows.length+' checks have inputs.'+
+   (warning?' Some approach entries need movement labels.':''),'check-summary'));
+ const table=element('table',null,'audit-table');
+ tableHeading(table,['Check','Result','Evidence']);
+ const body=table.createTBody();
+ for(const row of rows){
+  const tr=body.insertRow();rowHeading(tr,row.name);
+  const state=tr.insertCell();state.textContent=row.state;
+  if(['Review','Check labels'].includes(row.state))state.className='attention';
+  const detail=tr.insertCell();detail.textContent=row.detail;
+  if(row.approaches?.length)detail.append(element('small',row.approaches.map(({id,unknown,total})=>{
+   const [site,dir]=id.split('|');return (product.sites.find(s=>s.id===site)?.name.split(' &')[0]||site)+' '+dir+' ('+unknown+'/'+total+' unclassified)';
+  }).join(', ')));
+ }
+ const scroll=element('div',null,'scroll');scroll.append(table);result.append(scroll);
+ if(auditedHour?.schemaVersion>=3 && !groups[key].hour.audit){
+  const link=element('a','Open the saved hour with trajectory-level checks');
+  link.href='?window=audited#checks';result.append(link);
+ }
+ const trend=element('p',null,'trend');trend.append(element('strong','Queue and delay over the hour. '),
+  FloridaKpiChecks.queueDelayTrend(groups[key]));result.append(trend);
+ const impact=element('table',null,'impact-table');
+ impact.createCaption().textContent=series[key][0]+' · '+periodLabel;
+ tableHeading(impact,['Measure','Observed only','With estimates','Change']);
+ const ibody=impact.createTBody();
+ for(const [metric,title,unit] of [...metrics,...arrivalMeasures.map(([k,title])=>[k,title,'%'])]){
+  const value=m=>{const g=product.modes[m][key];return (bin<0?g.hour:g.bins[bin]).v[metric];};
+  const o=value('observed'),n=value('inclusive'),tr=ibody.insertRow();
+  const percent=['aog','pairedStopAog','upstreamAog','split'].includes(metric);
+  rowHeading(tr,title+' ('+unit+')');
+  for(const v of [o,n])tr.insertCell().textContent=fmt(v,metric);
+  const delta=Number.isFinite(o)&&Number.isFinite(n)?n-o:null;
+  tr.insertCell().textContent=delta===null?'—':(delta>0?'+':'')+fmt(delta,metric)+(percent?' pp':'');
+ }
+ el('sensitivity').replaceChildren(impact,element('p','The columns use the same recording. Joining fragments can change the eligible vehicles and sample sizes. Percentage changes are in percentage points (pp).','scope-note'));
+}
+
 function render(){
  if(!product)return;
  const g=product.modes[el('inclusive').checked?'inclusive':'observed'];
@@ -160,6 +223,7 @@ function render(){
   el('coverage').textContent='Approaches contributing signal data · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
  }
  el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
+ renderChecks();
  renderArrivals(g,keys,primary);
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
@@ -180,7 +244,8 @@ function render(){
   figure(card,k,g,keys);
   const details=element('details',null,'contributors');
   details.append(element('summary','Contributing intersections'),element('p',sourceText(reading.sample,k)));
-  card.append(details);return card;
+  const footer=element('div',null,'card-footer');footer.append(details,calculationLink(k));
+  card.append(footer);return card;
  }));
  const q=el('quality');q.replaceChildren();
  q.append(element('p',product.observedFragments.toLocaleString()+' observed directional vehicle fragments · '+(100*h.coverage).toFixed(1)+'% of expected approach-seconds received frames. Lane visibility and upstream queue tails are unverified. '+h.smallSample+' of '+h.expected+' approaches have fewer than 15 complete entry-to-stop traversals over the hour.'));
@@ -214,6 +279,8 @@ function showHour(force=false){
  const selected=wantsAudit?auditedHour:wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
  if(!selected){
   product=null;el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
+  el('check-results').textContent='No recording is available for these checks.';el('sensitivity').replaceChildren();
+  el('check-period').replaceChildren(new Option('Full hour','-1'));delete el('check-period').dataset.start;
   el('arrivals-on-green').hidden=true;el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
   el('note').textContent=wantsAudit?'The saved audit hour is unavailable on this computer.':wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
  }
@@ -253,6 +320,7 @@ for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>{
  scope=b.dataset.scope;for(const v of document.querySelectorAll('[data-scope]'))v.setAttribute('aria-pressed',String(v===b));render();
 };
 el('inclusive').onchange=render;
+el('check-period').onchange=renderChecks;
 el('hour-choice').onchange=()=>showHour(true);
 const savedPreview=new Image();
 savedPreview.onload=()=>{el('saved-figures').hidden=false;};
@@ -262,6 +330,6 @@ fetchHour('/florida-kpi-audited-hour.json').then(hour=>{
  auditedHour=hour;
  const option=el('hour-choice').querySelector('[value="audited"]');
  option.textContent='Audited hour · '+rangeText(hour);option.hidden=false;
- if(el('hour-choice').value==='audited')showHour(true);
+ if(el('hour-choice').value==='audited')showHour(true);else renderChecks();
 }).catch(()=>{});
 refresh();setInterval(refresh,15000);

@@ -86,3 +86,48 @@ test('a linked estimate can supply an upstream gate when its timing is usable',(
  const uncertain=count(true,true);
  assert.equal(uncertain.arrivals,1);assert.equal(uncertain.pairedArrivals,0);
 });
+
+const {inspect,queueDelayTrend}=require('../static/florida-kpi-checks.js');
+test('paired cumulative-count area includes the full crossing if entry preceded the bin',()=>{
+ const a=evaluateOne([trip]);
+ const e=a.events.find(e=>e.arrival!=null);
+ a.events=[{...e,ent:296,arrival:306,leave:308,stopped:2},{...e,ent:304,arrival:310,leave:312,stopped:0}];
+ const h=summarize([a],300,600);
+ assert.equal(h.audit.occupancyVehicleSeconds,16);
+ assert.equal(h.audit.stoppedOutsideTraversal,0);
+ assert(Math.abs((16-h.audit.freeFlowVehicleSeconds)/2-h.v.control)<1e-9);
+});
+
+test('period checks distinguish bad totals, missing evidence, true zeros and uncertain entry movements',()=>{
+ const a=evaluateOne([trip]), b={...a,d:'westbound'};
+ const groups=Object.fromEntries(Object.entries({corridor:[a,b],eastbound:[a],westbound:[b]}).map(([key,apps])=>[
+  key,{hour:summarize(apps,0,3600),bins:Array.from({length:12},(_,i)=>summarize(apps,i*300,(i+1)*300))}]));
+ const byName=(name,scope='corridor',bin=-1)=>inspect(groups,scope,bin).find(r=>r.name===name);
+ assert.equal(byName('Delay from cumulative counts').state,'Agrees');
+ assert.equal(byName('Pooled control delay').state,'Agrees');
+ assert.equal(byName('Turning movements at entry').state,'Within 5%');
+ assert.equal(byName('Visible queue length').state,'Within bounds');
+ assert.equal(byName('Failed cycles').state,'Unavailable');
+ assert.equal(byName('Approach entry rate','eastbound',2).state,'Agrees');
+ assert.equal(byName('Upstream arrivals on green','eastbound',2).state,'Unavailable');
+ const h=groups.corridor.hour;
+ h.entries++;h.arrivalCounts[0].pairedStopGreen+=2;
+ assert.equal(byName('Entries across directions').state,'Review');
+ assert.equal(byName('Arrivals by intersection').state,'Review');
+ h.entries--;h.audit.turns[0].straight--;h.audit.turns[0].unknown++;
+ assert.equal(byName('Turning movements at entry').state,'Check labels');
+ h.v.queue=1;
+ assert.equal(byName('Visible queue length').state,'Review');
+ delete h.audit;
+ assert.equal(byName('Delay from cumulative counts').state,'Unavailable');
+});
+
+test('correlation requires variation and matching contributors',()=>{
+ const bin=(x,y)=>({v:{control:x,queue:y},controlN:15,contributors:{control:['A'],queue:['A']}});
+ const group={bins:[bin(2,0),bin(3,0),bin(5,0)]};
+ assert.match(queueDelayTrend(group),/undefined/);
+ group.bins.forEach(b=>b.v.queue=b.v.control*2);
+ assert.match(queueDelayTrend(group),/r = 1 across 3/);
+ group.bins[0].contributors.queue=['B'];
+ assert.match(queueDelayTrend(group),/differ/);
+});
