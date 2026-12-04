@@ -1,6 +1,7 @@
 """Publish compact, estimate-inclusive Florida KPIs from matching live-hour products."""
 import argparse
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -17,6 +18,8 @@ WINDOW = ROOT / 'data/florida-rolling/snapshot.json'
 LAYERS = ROOT / 'data/reconstruction/word-v1-collection/layers.json'
 OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
 FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
+SIGNAL_HOUR = ROOT / 'dashboard/static/florida-kpi-signal-hour.json'
+METRICS = ('control', 'stopped', 'queue', 'aog', 'split', 'volume', 'discharge')
 
 
 def read(path):
@@ -40,6 +43,21 @@ def usable_hour(product):
     return True
 
 
+def all_seven_supported(product):
+    """Additional requirements for an already coverage-qualified full hour."""
+    if product.get('coverageSource') == 'recorded_track_receipts':
+        return False
+    for scope in ('corridor', 'eastbound', 'westbound'):
+        hour = product['modes']['inclusive'][scope]['hour']
+        for metric in METRICS:
+            value = hour['v'].get(metric)
+            if type(value) not in (float, int) or not math.isfinite(value) or hour['used'].get(metric, 0) <= 0:
+                return False
+        if any(hour.get(k, 0) <= 0 for k in ('controlN', 'stoppedN', 'arrivals', 'cycles', 'laneGreen')):
+            return False
+    return True
+
+
 def replace_json(path, product):
     with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as f:
         temp = Path(f.name)
@@ -57,15 +75,21 @@ def store_product(product, *, archive_only=False):
     with (WINDOW.parent / 'kpi-publication.lock').open('a') as guard:
         fcntl.flock(guard, fcntl.LOCK_EX)
         live = read(OUTPUT) if OUTPUT.exists() else None
-        candidates = [p for p in (live, product) if p and usable_hour(p)]
+        full = read(FULL_HOUR) if FULL_HOUR.exists() else None
+        candidates = [p for p in (full, live, product) if p and usable_hour(p)]
         if candidates:
             def ordering(p):
                 # At the same end time prefer the full frame/phase source over
                 # a later replay that only preserved observed track receipts.
                 return (p['end'], p.get('coverageSource') != 'recorded_track_receipts', p['token'][1])
             best = max(candidates, key=ordering)
-            if not FULL_HOUR.exists() or ordering(read(FULL_HOUR)) < ordering(best):
+            if not full or ordering(full) < ordering(best):
                 replace_json(FULL_HOUR, best)
+            supported = [p for p in candidates if all_seven_supported(p)]
+            if supported:
+                best = max(supported, key=ordering)
+                if not SIGNAL_HOUR.exists() or ordering(read(SIGNAL_HOUR)) < ordering(best):
+                    replace_json(SIGNAL_HOUR, best)
         if not archive_only and (not live or live['token'] < product['token']):
             replace_json(OUTPUT, product)
 
@@ -114,13 +138,14 @@ def road_attributes():
     return out
 
 
-def phase_context(start, end, attrs, hour_sites):
+def phase_context(start, end, attrs, hour_sites, *, archived_db=None):
     try:
-        learned = read(ROOT / 'data/signal-estimates.json').get('sites', {})
+        learned = {} if archived_db else read(ROOT / 'data/signal-estimates.json').get('sites', {})
     except (OSError,ValueError):
         learned = {}
     sites = {s['id']:s for s in read(ROOT/'config/sites.json')['sites']}
-    db = sqlite3.connect('file:'+str(ROOT/'data/florida-rolling/buffer.sqlite3')+'?mode=ro',uri=True)
+    source = archived_db or ROOT/'data/florida-rolling/buffer.sqlite3'
+    db = sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)
     try:
         coverage={}
         for key, attr in attrs.items():
@@ -189,7 +214,7 @@ def publish(window=WINDOW,layers=LAYERS):
         if old.get('token')==token:
             store_product(old, archive_only=True)
             return
-        if old['token'] > token and FULL_HOUR.exists() and read(FULL_HOUR)['token'] >= token:
+        if old['token'] > token and SIGNAL_HOUR.exists() and read(SIGNAL_HOUR)['token'] >= token:
             return
     attrs=road_attributes()
     try:
@@ -245,6 +270,39 @@ def restore_snapshot(window, layers):
     store_product(product, archive_only=True)
 
 
+def restore_frozen_hour(folder):
+    """Recover signals and movement assignments from the same sealed recording."""
+    from deepctm.florida_rolling import build
+    manifest = read(folder/'manifest.json')
+    start, end = manifest['start'], manifest['end']
+    if manifest['region'] != 'Florida' or abs(end-start-3600) > .01:
+        raise ValueError('Expected a frozen Florida 60-minute recording')
+    inputs = ('raw.sqlite3', 'snapshot.json', 'reconstruction.json', 'source/config/sites.json',
+              'source/config/reconstruction/corridor-road-axes.json', 'source/config/reconstruction/frame-journal.json')
+    for name in inputs:
+        with (folder/name).open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != manifest['checksums'][name]:
+                raise ValueError(f'Frozen recording checksum failed for {name}')
+    db_path = folder/'raw.sqlite3'
+    sites = [s for s in read(folder/inputs[3])['sites'] if s['region']=='Florida']
+    db = sqlite3.connect(db_path.resolve().as_uri()+'?mode=ro', uri=True)
+    try:
+        receipt = build(db, sites, end, time_basis='receipt', road_axes=read(folder/inputs[4]),
+                        processing_interval_s=read(folder/inputs[5])['figure_processing_interval_s'])
+    finally:
+        db.close()
+    attrs = road_attributes()
+    phase_context(start, end, attrs, {s['id']:s for s in receipt['sites']}, archived_db=db_path)
+    del receipt
+    window, layers = folder/'snapshot.json', folder/'reconstruction.json'
+    token = [end, read(layers)['generated_at']]
+    product = calculate_product(window, layers, token, attrs)
+    if not product or not usable_hour(product) or not all_seven_supported(product):
+        raise ValueError('The sealed recording does not support all seven hourly KPIs in both directions')
+    product['coverageSource'] = 'frozen_frames_and_phases'
+    store_product(product, archive_only=True)
+
+
 def current_hour():
     # Use the same snapshot and reconstruction functions as the two existing producers.
     from deepctm.florida_rolling import build_current_hour
@@ -271,15 +329,22 @@ def main():
     group.add_argument('--current',action='store_true',help='Compute a fresh 60-minute window ending at the last complete minute')
     group.add_argument('--restore-hour', nargs=2, type=Path, metavar=('SNAPSHOT','LAYERS'),
                        help='Restore an archived hour with original track receipts and matching estimate layers')
+    group.add_argument('--restore-frozen-hour', type=Path, metavar='FOLDER',
+                       help='Restore all seven KPIs from a sealed Florida hour with raw frames and phase records')
     args=parser.parse_args()
     sys.path.insert(0,str(ROOT))
     folder=ROOT/'data/florida-rolling'
     folder.mkdir(parents=True,exist_ok=True)
+    if args.restore_frozen_hour:
+        restore_frozen_hour(args.restore_frozen_hour)
+        return
     if args.restore_hour:
         restore_snapshot(*args.restore_hour)
         return
     if OUTPUT.exists():
         store_product(read(OUTPUT), archive_only=True)
+    elif FULL_HOUR.exists():
+        store_product(read(FULL_HOUR), archive_only=True)
     lock_name='kpi-watcher.lock' if args.watch else 'kpi-publisher.lock'
     with (folder/lock_name).open('a') as lock:
         try:

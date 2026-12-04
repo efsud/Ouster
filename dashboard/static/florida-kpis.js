@@ -11,6 +11,7 @@ const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month
 const fmt=(n,k)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:['volume','discharge'].includes(k)?0:1}):'—';
 let product=null,scope='compare',reading=false;
 let liveHour=null,fullHour=null,liveReachable=false,fullReachable=false,displayedAsFull=false;
+let signalHour=null,signalReachable=false;
 const rangeText=p=>date(p.start)+' · '+clock(p.start)+'–'+(date(p.start)===date(p.end)?'':date(p.end)+' · ')+clock(p.end);
 const ns='http://www.w3.org/2000/svg';
 function element(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
@@ -83,6 +84,10 @@ function render(){
   el('coverage').hidden=false;
   el('coverage').textContent='This archived hour retains recorded trajectories from all seven sites. Signal states for this hour are unavailable, so arrivals on green, split failure and queue discharge have no values.';
  }
+ if(el('hour-choice').value==='signal'){
+  el('coverage').hidden=false;
+  el('coverage').textContent='Hourly signal coverage · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
+ }
  el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
@@ -116,24 +121,25 @@ async function fetchHour(url){
  return hour;
 }
 function showHour(force=false){
- const wantsFull=el('hour-choice').value==='full';
- const selected=wantsFull?(fullHour||liveHour):liveHour;
+ const choice=el('hour-choice').value;
+ const wantsSignal=choice==='signal',wantsFull=choice==='full';
+ const selected=wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
  if(!selected){
   product=null;el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
   el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
-  el('note').textContent='No recording has loaded for this window.';return;
+  el('note').textContent=wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
  }
- const usingFull=Boolean(wantsFull&&fullHour);
+ const usingFull=wantsSignal||Boolean(wantsFull&&fullHour);
  const changed=selected.token.join('|')!==product?.token.join('|')||usingFull!==displayedAsFull;
  displayedAsFull=usingFull;
  product=selected;
  el('range').textContent=rangeText(selected);
  const age=Math.max(0,Math.floor((Date.now()/1000-selected.end)/60));
- if(wantsFull&&fullHour){
-  let status='Most recent usable full hour';
-  if(liveHour&&liveHour.end>selected.end)status+=' · latest recording ends '+date(liveHour.end)+' at '+clock(liveHour.end)+' with incomplete coverage';
+ if(usingFull){
+  let status=wantsSignal?'Most recent full hour with all seven hourly KPIs':'Most recent usable trajectory hour';
+  if(liveHour&&liveHour.end>selected.end)status+=' · latest recording ends '+date(liveHour.end)+' at '+clock(liveHour.end);
   else if(age>=30)status+=' · saved recording';
-  if(!fullReachable||!liveReachable)status+=' · update unavailable';
+  if(!(wantsSignal?signalReachable:fullReachable)||!liveReachable)status+=' · update unavailable';
   el('freshness').textContent=status;
  }else{
   const status=wantsFull?'No usable full hour available · latest recording':(age>=30?'Delayed update · latest saved recording':'Latest recording');
@@ -144,10 +150,12 @@ function showHour(force=false){
 async function refresh(){
  if(reading)return;reading=true;
  try{
-  const [live,full]=await Promise.allSettled([fetchHour('/florida-kpi-hour.json'),fetchHour('/florida-kpi-full-hour.json')]);
+  const [live,full,signal]=await Promise.allSettled([fetchHour('/florida-kpi-hour.json'),fetchHour('/florida-kpi-full-hour.json'),fetchHour('/florida-kpi-signal-hour.json')]);
   liveReachable=live.status==='fulfilled';fullReachable=full.status==='fulfilled';
   if(liveReachable)liveHour=live.value;
   if(fullReachable)fullHour=full.value;
+  signalReachable=signal.status==='fulfilled';
+  if(signalReachable)signalHour=signal.value;
   showHour();
  }finally{reading=false;}
 }
