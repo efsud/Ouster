@@ -86,14 +86,26 @@ function render(){
  }
  if(el('hour-choice').value==='signal'){
   el('coverage').hidden=false;
-  el('coverage').textContent='Hourly signal coverage · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
+  el('coverage').textContent='Approaches contributing signal data · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
  }
  el('note').textContent='Provisional · Virtual approach gates and inferred through phases. '+(el('inclusive').checked?eligible.toLocaleString()+' gap estimates included across the network.':'Observed fragments only.')+' Each point covers five minutes.';
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
   top.append(element('h3',title),element('span',unit,'unit'));
   const reading=cardReading(group,k);
-  card.append(top,element('div',reading.label,'period'),element('div',fmt(reading.value,k),'value'),element('div',support(reading.sample,k),'support'));figure(card,k,g,keys);return card;
+  card.append(top);
+  if(scope==='compare'&&el('hour-choice').value==='signal'){
+   const values=element('dl',null,'hourly-comparison');
+   for(const key of keys){
+    const block=element('div'),label=element('dt',series[key][0]);
+    label.style.color=series[key][1];
+    block.append(label,element('dd',fmt(g[key].hour.v[k],k)));values.append(block);
+   }
+   card.append(element('div','Full hour','period'),values,element('div','Whole corridor · '+support(h,k),'support'));
+  }else{
+   card.append(element('div',reading.label,'period'),element('div',fmt(reading.value,k),'value'),element('div',support(reading.sample,k),'support'));
+  }
+  figure(card,k,g,keys);return card;
  }));
  const q=el('quality');q.replaceChildren();
  q.append(element('p',product.observedFragments.toLocaleString()+' observed directional vehicle fragments · '+(100*h.coverage).toFixed(1)+'% of expected approach-seconds received frames. Lane visibility and upstream queue tails are unverified. '+h.smallSample+' of '+h.expected+' approaches have fewer than 15 complete entry-to-stop traversals over the hour.'));
