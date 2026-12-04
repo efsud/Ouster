@@ -1,0 +1,15 @@
+{
+  "file": "Ouster_Corridor_Observatory_Silent_No_Intro.mp4",
+  "duration_s": 115.72,
+  "removed_opening_seconds": 3.48,
+  "frames": 2893,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25,
+  "audio_streams": 0,
+  "subtitles": "Burned-in retained; 17 sidecar cues shifted by 3.48 seconds",
+  "full_decode": "passed",
+  "size_bytes": 17203441
+}

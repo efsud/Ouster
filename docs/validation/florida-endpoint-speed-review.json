@@ -1,0 +1,751 @@
+{
+  "am": {
+    "capture": "20261113T140000Z",
+    "snapshot": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+    "window_seconds": [
+      3600,
+      7200
+    ],
+    "directions": {
+      "eastbound": {
+        "eligible_speed_tests": {
+          "correct": 87,
+          "wrong": 2,
+          "uniqueDepartures": 89,
+          "lower95": 0.9217221314006668
+        },
+        "other_ambiguous": {
+          "correct": 7361,
+          "wrong": 4798,
+          "uniqueDepartures": 12159,
+          "lower95": 0.5966754400853096
+        },
+        "supported": true,
+        "baseline": {
+          "correct": 61767,
+          "wrong": 12150,
+          "eligible": 80891
+        },
+        "speed_ranked": {
+          "correct": 61223,
+          "wrong": 12690,
+          "eligible": 80891
+        }
+      },
+      "westbound": {
+        "eligible_speed_tests": {
+          "correct": 10,
+          "wrong": 2,
+          "uniqueDepartures": 12,
+          "lower95": 0.5519636426153274
+        },
+        "other_ambiguous": {
+          "correct": 2258,
+          "wrong": 1586,
+          "uniqueDepartures": 3844,
+          "lower95": 0.5717661632607841
+        },
+        "supported": false,
+        "baseline": {
+          "correct": 20934,
+          "wrong": 5662,
+          "eligible": 26524
+        },
+        "speed_ranked": {
+          "correct": 20668,
+          "wrong": 5910,
+          "eligible": 26524
+        }
+      }
+    },
+    "blocks": [
+      {
+        "sites": [
+          "OBC-AG-SA-C257222",
+          "OBC-AG-SA-C257223"
+        ],
+        "names": [
+          "Cranes Roost",
+          "Hattaway Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 30,
+          "wrong": 0,
+          "uniqueDepartures": 30,
+          "lower95": 0.886482908609522
+        },
+        "supported": true,
+        "previousHigher": 603,
+        "previousAmbiguous": 351,
+        "promoted": 3,
+        "reasons": {
+          "flank_or_duration": 177,
+          "prior_evidence": 66,
+          "rivals": 55,
+          "promoted": 3,
+          "access": 22,
+          "speed_agreement": 28
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257223",
+          "OBC-AG-SA-C251068"
+        ],
+        "names": [
+          "Hattaway Dr",
+          "Renaissance Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 11,
+          "wrong": 1,
+          "uniqueDepartures": 12,
+          "lower95": 0.6461140782014047
+        },
+        "supported": true,
+        "previousHigher": 0,
+        "previousAmbiguous": 1249,
+        "promoted": 0,
+        "reasons": {
+          "access": 1249
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C251068",
+          "OBC-AG-SA-C257236"
+        ],
+        "names": [
+          "Renaissance Dr",
+          "Essex Ave"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 20,
+          "wrong": 1,
+          "uniqueDepartures": 21,
+          "lower95": 0.7733018341376451
+        },
+        "supported": true,
+        "previousHigher": 0,
+        "previousAmbiguous": 874,
+        "promoted": 0,
+        "reasons": {
+          "access": 870,
+          "flank_or_duration": 1,
+          "speed_agreement": 1,
+          "prior_evidence": 2
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257236",
+          "OBC-AG-SA-C257227"
+        ],
+        "names": [
+          "Essex Ave",
+          "Plaza Entrance"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 38,
+          "wrong": 1,
+          "uniqueDepartures": 39,
+          "lower95": 0.8681871352137286
+        },
+        "supported": true,
+        "previousHigher": 0,
+        "previousAmbiguous": 2063,
+        "promoted": 0,
+        "reasons": {
+          "access": 2063
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257227",
+          "OBC-AG-SA-C257225"
+        ],
+        "names": [
+          "Plaza Entrance",
+          "Palm Springs Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 37,
+          "wrong": 1,
+          "uniqueDepartures": 38,
+          "lower95": 0.8650482156319973
+        },
+        "supported": true,
+        "previousHigher": 0,
+        "previousAmbiguous": 1404,
+        "promoted": 0,
+        "reasons": {
+          "access": 1404
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257225",
+          "OBC-AG-SA-C257206"
+        ],
+        "names": [
+          "Palm Springs Dr",
+          "Boston Ave"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 0,
+          "uniqueDepartures": 0,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 3977,
+        "promoted": 0,
+        "reasons": {
+          "access": 3977
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257223",
+          "OBC-AG-SA-C257222"
+        ],
+        "names": [
+          "Hattaway Dr",
+          "Cranes Roost"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 4,
+          "wrong": 1,
+          "uniqueDepartures": 5,
+          "lower95": 0.37552826411853885
+        },
+        "supported": false,
+        "previousHigher": 98,
+        "previousAmbiguous": 613,
+        "promoted": 0,
+        "reasons": {
+          "access": 572,
+          "flank_or_duration": 21,
+          "rivals": 5,
+          "prior_evidence": 12,
+          "speed_agreement": 2,
+          "insufficient_holdout_support": 1
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C251068",
+          "OBC-AG-SA-C257223"
+        ],
+        "names": [
+          "Renaissance Dr",
+          "Hattaway Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 4,
+          "wrong": 0,
+          "uniqueDepartures": 4,
+          "lower95": 0.5100999795960008
+        },
+        "supported": false,
+        "previousHigher": 339,
+        "previousAmbiguous": 546,
+        "promoted": 0,
+        "reasons": {
+          "rivals": 34,
+          "flank_or_duration": 86,
+          "speed_agreement": 84,
+          "prior_evidence": 336,
+          "insufficient_holdout_support": 6
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257236",
+          "OBC-AG-SA-C251068"
+        ],
+        "names": [
+          "Essex Ave",
+          "Renaissance Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 0,
+          "uniqueDepartures": 0,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 2002,
+        "promoted": 0,
+        "reasons": {
+          "access": 2002
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257227",
+          "OBC-AG-SA-C257236"
+        ],
+        "names": [
+          "Plaza Entrance",
+          "Essex Ave"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 6,
+          "wrong": 0,
+          "uniqueDepartures": 6,
+          "lower95": 0.6096569663469354
+        },
+        "supported": false,
+        "previousHigher": 414,
+        "previousAmbiguous": 958,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 74,
+          "prior_evidence": 37,
+          "access": 813,
+          "rivals": 19,
+          "speed_agreement": 13,
+          "insufficient_holdout_support": 2
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257225",
+          "OBC-AG-SA-C257227"
+        ],
+        "names": [
+          "Palm Springs Dr",
+          "Plaza Entrance"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 1,
+          "wrong": 0,
+          "uniqueDepartures": 1,
+          "lower95": 0.20654329147389294
+        },
+        "supported": false,
+        "previousHigher": 315,
+        "previousAmbiguous": 126,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 21,
+          "rivals": 5,
+          "access": 80,
+          "prior_evidence": 14,
+          "speed_agreement": 6
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257206",
+          "OBC-AG-SA-C257225"
+        ],
+        "names": [
+          "Boston Ave",
+          "Palm Springs Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 1,
+          "uniqueDepartures": 1,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 438,
+        "promoted": 0,
+        "reasons": {
+          "access": 438
+        }
+      }
+    ]
+  },
+  "pm": {
+    "capture": "20261113T230000Z",
+    "snapshot": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+    "window_seconds": [
+      3600,
+      7200
+    ],
+    "directions": {
+      "eastbound": {
+        "eligible_speed_tests": {
+          "correct": 98,
+          "wrong": 5,
+          "uniqueDepartures": 103,
+          "lower95": 0.8913579718797461
+        },
+        "other_ambiguous": {
+          "correct": 6989,
+          "wrong": 6440,
+          "uniqueDepartures": 13429,
+          "lower95": 0.5119865028763801
+        },
+        "supported": false,
+        "baseline": {
+          "correct": 61503,
+          "wrong": 16633,
+          "eligible": 84053
+        },
+        "speed_ranked": {
+          "correct": 61302,
+          "wrong": 16822,
+          "eligible": 84053
+        }
+      },
+      "westbound": {
+        "eligible_speed_tests": {
+          "correct": 5,
+          "wrong": 6,
+          "uniqueDepartures": 11,
+          "lower95": 0.21270957543988048
+        },
+        "other_ambiguous": {
+          "correct": 1945,
+          "wrong": 2939,
+          "uniqueDepartures": 4884,
+          "lower95": 0.3845948707426578
+        },
+        "supported": false,
+        "baseline": {
+          "correct": 20798,
+          "wrong": 11290,
+          "eligible": 28567
+        },
+        "speed_ranked": {
+          "correct": 20435,
+          "wrong": 11628,
+          "eligible": 28567
+        }
+      }
+    },
+    "blocks": [
+      {
+        "sites": [
+          "OBC-AG-SA-C257222",
+          "OBC-AG-SA-C257223"
+        ],
+        "names": [
+          "Cranes Roost",
+          "Hattaway Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 37,
+          "wrong": 2,
+          "uniqueDepartures": 39,
+          "lower95": 0.8311406095436208
+        },
+        "supported": false,
+        "previousHigher": 1091,
+        "previousAmbiguous": 711,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 268,
+          "prior_evidence": 171,
+          "insufficient_holdout_support": 10,
+          "rivals": 165,
+          "access": 18,
+          "speed_agreement": 79
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257223",
+          "OBC-AG-SA-C251068"
+        ],
+        "names": [
+          "Hattaway Dr",
+          "Renaissance Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 19,
+          "wrong": 0,
+          "uniqueDepartures": 19,
+          "lower95": 0.8318156346315495
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 1670,
+        "promoted": 0,
+        "reasons": {
+          "access": 1670
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C251068",
+          "OBC-AG-SA-C257236"
+        ],
+        "names": [
+          "Renaissance Dr",
+          "Essex Ave"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 32,
+          "wrong": 0,
+          "uniqueDepartures": 32,
+          "lower95": 0.8928172849426365
+        },
+        "supported": false,
+        "previousHigher": 2,
+        "previousAmbiguous": 1826,
+        "promoted": 0,
+        "reasons": {
+          "access": 1823,
+          "flank_or_duration": 3
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257236",
+          "OBC-AG-SA-C257227"
+        ],
+        "names": [
+          "Essex Ave",
+          "Plaza Entrance"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 36,
+          "wrong": 3,
+          "uniqueDepartures": 39,
+          "lower95": 0.7967862687194474
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 2832,
+        "promoted": 0,
+        "reasons": {
+          "access": 2832
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257227",
+          "OBC-AG-SA-C257225"
+        ],
+        "names": [
+          "Plaza Entrance",
+          "Palm Springs Dr"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 29,
+          "wrong": 3,
+          "uniqueDepartures": 32,
+          "lower95": 0.7578150066422117
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 1601,
+        "promoted": 0,
+        "reasons": {
+          "access": 1601
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257225",
+          "OBC-AG-SA-C257206"
+        ],
+        "names": [
+          "Palm Springs Dr",
+          "Boston Ave"
+        ],
+        "direction": "eastbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 0,
+          "uniqueDepartures": 0,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 3855,
+        "promoted": 0,
+        "reasons": {
+          "access": 3855
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257223",
+          "OBC-AG-SA-C257222"
+        ],
+        "names": [
+          "Hattaway Dr",
+          "Cranes Roost"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 4,
+          "wrong": 0,
+          "uniqueDepartures": 4,
+          "lower95": 0.5100999795960008
+        },
+        "supported": false,
+        "previousHigher": 115,
+        "previousAmbiguous": 1099,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 35,
+          "access": 1000,
+          "rivals": 6,
+          "speed_agreement": 11,
+          "prior_evidence": 47
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C251068",
+          "OBC-AG-SA-C257223"
+        ],
+        "names": [
+          "Renaissance Dr",
+          "Hattaway Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 4,
+          "wrong": 0,
+          "uniqueDepartures": 4,
+          "lower95": 0.5100999795960008
+        },
+        "supported": false,
+        "previousHigher": 308,
+        "previousAmbiguous": 1307,
+        "promoted": 0,
+        "reasons": {
+          "rivals": 61,
+          "prior_evidence": 951,
+          "speed_agreement": 172,
+          "flank_or_duration": 119,
+          "insufficient_holdout_support": 4
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257236",
+          "OBC-AG-SA-C251068"
+        ],
+        "names": [
+          "Essex Ave",
+          "Renaissance Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 0,
+          "uniqueDepartures": 0,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 2200,
+        "promoted": 0,
+        "reasons": {
+          "access": 2200
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257227",
+          "OBC-AG-SA-C257236"
+        ],
+        "names": [
+          "Plaza Entrance",
+          "Essex Ave"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 2,
+          "uniqueDepartures": 2,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 584,
+        "previousAmbiguous": 1408,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 151,
+          "prior_evidence": 165,
+          "access": 934,
+          "rivals": 81,
+          "speed_agreement": 75,
+          "insufficient_holdout_support": 2
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257225",
+          "OBC-AG-SA-C257227"
+        ],
+        "names": [
+          "Palm Springs Dr",
+          "Plaza Entrance"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 0,
+          "wrong": 1,
+          "uniqueDepartures": 1,
+          "lower95": 0
+        },
+        "supported": false,
+        "previousHigher": 380,
+        "previousAmbiguous": 227,
+        "promoted": 0,
+        "reasons": {
+          "flank_or_duration": 33,
+          "rivals": 18,
+          "access": 110,
+          "prior_evidence": 45,
+          "speed_agreement": 21
+        }
+      },
+      {
+        "sites": [
+          "OBC-AG-SA-C257206",
+          "OBC-AG-SA-C257225"
+        ],
+        "names": [
+          "Boston Ave",
+          "Palm Springs Dr"
+        ],
+        "direction": "westbound",
+        "local_holdout": {
+          "correct": 1,
+          "wrong": 4,
+          "uniqueDepartures": 5,
+          "lower95": 0.036223160969787456
+        },
+        "supported": false,
+        "previousHigher": 0,
+        "previousAmbiguous": 439,
+        "promoted": 0,
+        "reasons": {
+          "access": 439
+        }
+      }
+    ]
+  }
+}

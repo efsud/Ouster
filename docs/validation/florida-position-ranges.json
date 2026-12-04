@@ -1,0 +1,281 @@
+{
+  "calibration": {
+    "window_s": [
+      0,
+      1200
+    ],
+    "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+    "directions": {
+      "eastbound": {
+        "tracks": 3664,
+        "physical_only": 728,
+        "with_allowance": 3303,
+        "allowance_m": 1.6
+      },
+      "westbound": {
+        "tracks": 1074,
+        "physical_only": 227,
+        "with_allowance": 978,
+        "allowance_m": 2.5
+      }
+    }
+  },
+  "holdouts": {
+    "am": {
+      "window_s": [
+        4800,
+        6000
+      ],
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "directions": {
+        "eastbound": {
+          "tracks": 3716,
+          "physical_only": 710,
+          "with_allowance": 3373,
+          "directed_blocks": 6,
+          "masked_gap_trials": 18278,
+          "no_physical_range": 0,
+          "mean_absolute_error_m": {
+            "current": 0.6831,
+            "physical_midpoint": 0.9431
+          }
+        },
+        "westbound": {
+          "tracks": 1282,
+          "physical_only": 295,
+          "with_allowance": 1264,
+          "directed_blocks": 6,
+          "masked_gap_trials": 6531,
+          "no_physical_range": 0,
+          "mean_absolute_error_m": {
+            "current": 0.5938,
+            "physical_midpoint": 0.855
+          }
+        }
+      }
+    },
+    "pm": {
+      "window_s": [
+        4800,
+        6000
+      ],
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "directions": {
+        "eastbound": {
+          "tracks": 4204,
+          "physical_only": 1021,
+          "with_allowance": 3805,
+          "directed_blocks": 6,
+          "masked_gap_trials": 20201,
+          "no_physical_range": 0,
+          "mean_absolute_error_m": {
+            "current": 0.68,
+            "physical_midpoint": 0.9572
+          }
+        },
+        "westbound": {
+          "tracks": 1439,
+          "physical_only": 457,
+          "with_allowance": 1425,
+          "directed_blocks": 6,
+          "masked_gap_trials": 7129,
+          "no_physical_range": 0,
+          "mean_absolute_error_m": {
+            "current": 0.5742,
+            "physical_midpoint": 0.8711
+          }
+        }
+      }
+    }
+  },
+  "field_replay": {
+    "am": {
+      "capture": "20261113T140000Z",
+      "source_sha256": {
+        "snapshot.json": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+        "reconstruction.json": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908"
+      },
+      "method": "access_aware_corridor_v7",
+      "blocks": {
+        "OBC-AG-SA-C257222 → OBC-AG-SA-C257223": {
+          "direction": "eastbound",
+          "links": 954,
+          "physical_only": 218,
+          "with_allowance": 736,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257223 → OBC-AG-SA-C257222": {
+          "direction": "westbound",
+          "links": 711,
+          "physical_only": 99,
+          "with_allowance": 612,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257223 → OBC-AG-SA-C251068": {
+          "direction": "eastbound",
+          "links": 1249,
+          "physical_only": 31,
+          "with_allowance": 1218,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C251068 → OBC-AG-SA-C257223": {
+          "direction": "westbound",
+          "links": 885,
+          "physical_only": 76,
+          "with_allowance": 809,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C251068 → OBC-AG-SA-C257236": {
+          "direction": "eastbound",
+          "links": 874,
+          "physical_only": 54,
+          "with_allowance": 820,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257236 → OBC-AG-SA-C251068": {
+          "direction": "westbound",
+          "links": 2002,
+          "physical_only": 1814,
+          "with_allowance": 188,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257236 → OBC-AG-SA-C257227": {
+          "direction": "eastbound",
+          "links": 2063,
+          "physical_only": 125,
+          "with_allowance": 1938,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257227 → OBC-AG-SA-C257236": {
+          "direction": "westbound",
+          "links": 1372,
+          "physical_only": 197,
+          "with_allowance": 1175,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257227 → OBC-AG-SA-C257225": {
+          "direction": "eastbound",
+          "links": 1404,
+          "physical_only": 335,
+          "with_allowance": 1069,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257225 → OBC-AG-SA-C257227": {
+          "direction": "westbound",
+          "links": 441,
+          "physical_only": 121,
+          "with_allowance": 320,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257225 → OBC-AG-SA-C257206": {
+          "direction": "eastbound",
+          "links": 3977,
+          "physical_only": 3210,
+          "with_allowance": 767,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257206 → OBC-AG-SA-C257225": {
+          "direction": "westbound",
+          "links": 438,
+          "physical_only": 425,
+          "with_allowance": 13,
+          "unavailable": 0
+        }
+      }
+    },
+    "pm": {
+      "capture": "20261113T230000Z",
+      "source_sha256": {
+        "snapshot.json": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+        "reconstruction.json": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868"
+      },
+      "method": "access_aware_corridor_v7",
+      "blocks": {
+        "OBC-AG-SA-C257222 → OBC-AG-SA-C257223": {
+          "direction": "eastbound",
+          "links": 1802,
+          "physical_only": 291,
+          "with_allowance": 1511,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257223 → OBC-AG-SA-C257222": {
+          "direction": "westbound",
+          "links": 1214,
+          "physical_only": 135,
+          "with_allowance": 1079,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257223 → OBC-AG-SA-C251068": {
+          "direction": "eastbound",
+          "links": 1670,
+          "physical_only": 28,
+          "with_allowance": 1642,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C251068 → OBC-AG-SA-C257223": {
+          "direction": "westbound",
+          "links": 1615,
+          "physical_only": 271,
+          "with_allowance": 1344,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C251068 → OBC-AG-SA-C257236": {
+          "direction": "eastbound",
+          "links": 1828,
+          "physical_only": 113,
+          "with_allowance": 1715,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257236 → OBC-AG-SA-C251068": {
+          "direction": "westbound",
+          "links": 2200,
+          "physical_only": 1954,
+          "with_allowance": 246,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257236 → OBC-AG-SA-C257227": {
+          "direction": "eastbound",
+          "links": 2832,
+          "physical_only": 131,
+          "with_allowance": 2701,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257227 → OBC-AG-SA-C257236": {
+          "direction": "westbound",
+          "links": 1992,
+          "physical_only": 208,
+          "with_allowance": 1784,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257227 → OBC-AG-SA-C257225": {
+          "direction": "eastbound",
+          "links": 1601,
+          "physical_only": 279,
+          "with_allowance": 1322,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257225 → OBC-AG-SA-C257227": {
+          "direction": "westbound",
+          "links": 607,
+          "physical_only": 112,
+          "with_allowance": 495,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257225 → OBC-AG-SA-C257206": {
+          "direction": "eastbound",
+          "links": 3855,
+          "physical_only": 3112,
+          "with_allowance": 743,
+          "unavailable": 0
+        },
+        "OBC-AG-SA-C257206 → OBC-AG-SA-C257225": {
+          "direction": "westbound",
+          "links": 439,
+          "physical_only": 402,
+          "with_allowance": 37,
+          "unavailable": 0
+        }
+      }
+    }
+  }
+}
