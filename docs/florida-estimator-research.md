@@ -1,5 +1,38 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 7, 2026 · How precisely can a proposed handoff time an entry?
+
+Across the two November 13 peaks, **20,501 of 20,670 estimated downstream entries (99.2%) stayed in the same five-minute interval under the existing motion limits. Only 7,848 (38.0%) could be placed in a particular second.** This answers a timing question conditional on pairing the correct vehicle, the plotted clock and the approximate gate position. It gives no field-verified entries or movement counts. [Results for every directed block and recording hour](validation/florida-gate-bins.json)
+
+| Recording (Florida local time) | Direction | Estimated entries inside a gap | Five-minute interval retained | Individual second retained |
+| --- | --- | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 5,113 | 5,083 (99.4%) | 2,648 (51.8%) |
+| Nov 13, 07:00–09:00 | Westbound | 3,885 | 3,859 (99.3%) | 797 (20.5%) |
+| Nov 13, 16:00–18:00 | Eastbound | 7,159 | 7,126 (99.5%) | 3,790 (52.9%) |
+| Nov 13, 16:00–18:00 | Westbound | 4,513 | 4,433 (98.2%) | 613 (13.6%) |
+| Nov 24, 13:16–14:16 | Eastbound | 3,244 | 3,215 (99.1%) | 1,183 (36.5%) |
+| Nov 24, 13:16–14:16 | Westbound | 1,976 | 1,955 (98.9%) | 300 (15.2%) |
+| Dec 3, 22:35–23:35 | Eastbound | 306 | 304 (99.3%) | 135 (44.1%) |
+| Dec 3, 22:35–23:35 | Westbound | 372 | 371 (99.7%) | 62 (16.7%) |
+
+**Comparison.** The deployed path assigns a timestamp by interpolating between its stored positions. The candidate reports the same time bin only when the recorded anchors and published position bounds support that bin. For an internal bin boundary before the estimated crossing, even the furthest downstream position must still be upstream of the gate. For a boundary after the crossing, even the furthest upstream position must already be past it. A bound that touches the gate leaves the bin unresolved, since a vehicle could dwell there. When the recorded anchors already lie within a bin, all forward paths between them cross in that bin. This alone explains 20,143 of the five-minute results. The motion envelope resolves another 358. An inconclusive outer bound does not prove that a particular alternative time is attainable. [Position range assumptions and directional allowances](florida-gap-position-ranges.md)
+
+**Population and timing.** Replay the original access-screened assignments. Check both input file hashes, both endpoint times and positions against their recorded fragments, one-to-one use, direction and turn exclusions. Include the virtual entry gate 70 m upstream of the receiving sensor only when it lies strictly between the projected anchors. The baseline assigns every such candidate crossing to one wall-clock bin. All six blocks contributed in both directions in each peak hour. Use the same rule without fitting across successive hours and the two later dated samples. Assign each comparison to the recording hour of its downstream anchor. Align bins to clock seconds and five-minute marks, including for recordings starting mid-minute. These are events on proposed gap paths. Observed crossings and KPI network deduplication have different denominators.
+
+**Where uncertainty matters.** On westbound Essex to Renaissance, the rule retained a particular second for just 8 of 1,119 estimated entries from 16:00–17:00 and 9 of 1,081 from 17:00–18:00. Even on that block it retained five-minute placement for 2,156 of the 2,200 afternoon entries. The difference matters for evaluating an indication near a phase change. A signal that stays the same across several possible crossing times can still yield a stable classification. These results alone do not establish arrivals on green.
+
+**Numerical check.** For the peak paths, linear interpolation between stored model samples put 243 crossings just outside the position envelope at the interpolated instant (largest excess 0.452 m). We recovered the continuous model segment from its endpoint positions and derivatives and solved for the gate by bisection. All continuous-curve crossings lay inside the envelope to numerical tolerance. The maximum timestamp shift was below 0.207 s. It changed 52 one-second bins and zero five-minute bins. All 52 bins were already unresolved under the candidate rule. This identifies a sampling effect in the modeled time. It does not measure the vehicle's true crossing time.
+
+**Decision and next evidence.** Keep the timing rule as a research diagnostic. The aggregate supports reporting sensitivity at the time scale used for a KPI. It supplies no new evidence for promoting map identities. Validating field timing now needs an independently timed entry detector or synchronized video at a surveyed gate; validating signal classification also needs a synchronized phase record. Include turning and missed vehicles when collecting identity labels. Repeating this audit on the same paths cannot resolve those questions.
+
+Reproduce the comparison from the Ouster checkout using the locally retained Florida snapshots.
+
+```sh
+node --test dashboard/tests/test_florida_gate_bins.js dashboard/tests/test_gap_position_range.js
+node scripts/audit_florida_gate_bins.cjs data/frozen/florida \
+  data/reconstruction/shape-controls/20261204T043551Z /tmp/florida-gate-bins.json
+```
+
 ## December 4, 2026 · Can vehicle dimensions corroborate a cross-sensor match?
 
 A tight length-and-width check passed **10,036 of 11,324 proposed peak handoffs (88.6%)**. It also passed **8,790 of 11,324 deliberately impossible handoffs (77.6%)**. In 8,235 comparisons both downstream candidates passed for the same upstream vehicle. Vehicle size has some discrimination in aggregate. Passing this check alone offers little reason to upgrade an individual gray connection. The map keeps the current evidence tiers. [Results for every directed block and hour](validation/florida-shape-controls.json)

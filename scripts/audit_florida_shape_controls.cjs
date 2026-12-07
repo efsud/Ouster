@@ -141,4 +141,4 @@ function main(args) {
 }
 
 if (require.main === module) main(process.argv.slice(2));
-module.exports = {rankPairs, scoreHour};
+module.exports = {rankPairs, scoreHour, readVerified};
