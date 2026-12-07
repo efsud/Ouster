@@ -65,6 +65,10 @@ body.embedded-figure{-webkit-font-smoothing:antialiased;background:#f6f9f8;color
 }
 
 .embedded-layer-heading,.embedded-layer-status{padding:4px 7px;margin:0;font-size:11px;color:#41665f}
+#curb-comparison h4{margin:.4rem 0}
+#curb-comparison table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+#curb-comparison th,#curb-comparison td{padding:4px 6px;text-align:right;border-bottom:1px solid #d9e0e2}
+#curb-comparison th:first-child,#curb-comparison td:first-child{text-align:left}
 .embedded-figure #curb-review{margin:0;padding:6px 10px;min-width:0;border:0}
 .embedded-figure #curb-review summary{font-size:13px;font-weight:700}
 .embedded-figure #curb-review label{display:inline-flex;flex-direction:column;gap:3px;font-size:11px;margin:2px 4px 2px 0}

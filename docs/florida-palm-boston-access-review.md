@@ -34,3 +34,15 @@ mkdir -p /tmp/palm-boston-review
 .venv-deepctm/bin/python scripts/recheck_palm_boston.py . am /tmp/palm-boston-review --publish
 .venv-deepctm/bin/python scripts/recheck_palm_boston.py . pm /tmp/palm-boston-review --publish
 ```
+
+## Sensitivity of Boston eastbound entries and delay
+
+The morning replay includes two Boston arrivals that could continue the same Palm Springs departure at 07:32:06 EST. The alternative Boston fragment had no assigned incoming link. To evaluate the ambiguity, keep all other assignments fixed. Replay the five-minute interval from 07:30 to 07:35 EST on November 13, 2026 with the accepted connection, with the feasible curve ending on the alternative arrival, and with the departure left unmatched. Each replay retains both Boston observations. Boston received frames in each of the 300 seconds.
+
+| Assignment | Boston entries | Timed traversals | Mean control delay (s/vehicle) |
+| --- | ---: | ---: | ---: |
+| Car A | 184 | 178 | 9.0629 |
+| Car B | 184 | 178 | 9.0625 |
+| Unmatched | 183 | 177 | 9.1163 |
+
+Both cars first appear downstream of the virtual entry line, 70 m upstream of the sensor station. Either estimated path crosses that line once. Timing uses the crossing of the virtual stop line 10 m upstream and subtracts 3.3554 s of free-flow travel over the intervening 60 m at 40 mph. The two trips have small negative signed delays. Omitting the link removes that one timed traversal and raises the average. The four decimal places expose the sensitivity of the calculation. The projected gates and the identity of the arriving car remain provisional.

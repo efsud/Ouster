@@ -410,6 +410,7 @@ async function refreshReconstruction(){
        const response=await fetch('/sr436-speed-support.json?v=1');
        if(response.ok)support=await response.json();
       }catch{/* Without the validated snapshot policy, retain the previous tiers. */}
+      await CorridorReview.loadComparison();
       CorridorReview.update(uncertainConnections,support);
      }
     }else reconstruction=accessReview.layers;

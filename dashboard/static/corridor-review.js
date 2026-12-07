@@ -4,6 +4,51 @@
 const CorridorReview = (() => {
   let links=[], items=[], visible=[], matches=[], summaries=[], selected=null;
   const sites=new Map();
+  const queryParams=new URLSearchParams(location.search);
+  const comparisonKey=queryParams.get('compare')==='1' && queryParams.get('block')==='palm-boston'
+    ? queryParams.get('match') : null;
+  let savedComparison=null;
+  async function loadComparison(){
+    savedComparison=null;
+    if(!comparisonKey || !/^\d+-\d+$/.test(comparisonKey))return;
+    try{
+      const response=await fetch('/florida-match-comparisons/'+frozenId+'-'+comparisonKey+'.json');
+      if(!response.ok)return;
+      const report=await response.json();
+      const scenarios=['A','B','Unmatched'];
+      if(!Array.isArray(report.results) || report.results.length!==scenarios.length ||
+         !report.results.every((r,i)=>r.name===scenarios[i] && Number.isInteger(r.entries) && r.entries>=0 &&
+           Number.isInteger(r.traversals) && r.traversals>=0 && Number.isFinite(r.meanDelay)))return;
+      if(!Array.isArray(report.objectIds) || report.objectIds.length!==3 ||
+         report.objectIds[1]===report.objectIds[2] || !Number.isFinite(report.from) ||
+         !Number.isFinite(report.to) || report.from<data.start || report.to>data.end || report.from>=report.to)return;
+      if(report.capture===frozenId && report.snapshotHash===data.version &&
+         report.generation===sourceLayers.generated_at && report.match.join('-')===comparisonKey &&
+         PalmBostonAccess.isPair(report.sites))savedComparison=report;
+    }catch{/* The selected ordinary match is available even without a saved replay. */}
+  }
+  function displayComparison(item){
+    const panel=el('curb-comparison'),table=el('comparison-table');
+    panel.hidden=!(comparisonKey && item?.path && PalmBostonAccess.isPair(item.sites) && item.indices.join('-')===comparisonKey);
+    if(panel.hidden)return null;
+    const period=el('comparison-period'),report=savedComparison;
+    table.hidden=true;
+    period.textContent='A three-case replay is unavailable for this recording and match.';
+    if(!report)return null;
+    const origin=sites.get(item.sites[0]),destination=sites.get(item.sites[1]);
+    const tracks=[origin.tracks[item.indices[0]],destination.tracks[item.indices[1]],destination.tracks[report.alternative]];
+    if(!tracks.every((track,i)=>track && track.direction===item.direction &&
+      String(track.source_key?.[1])===report.objectIds[i]))return null;
+    const body=table.tBodies[0];body.replaceChildren();
+    for(const result of report.results){
+      const row=body.insertRow();
+      const scenario=result.name==='Unmatched'?'Leave unmatched':'Match to '+result.name+' · '+report.objectIds[result.name==='A'?1:2];
+      for(const text of [scenario,result.entries,result.traversals,result.meanDelay.toFixed(4)])row.insertCell().textContent=text;
+    }
+    table.hidden=false;
+    period.textContent=clock(report.from)+'–'+clock(report.to)+' (America/New_York). Each case changes only this departure.';
+    return {ids:report.objectIds.slice(1),rivalFlank:flank(destination,tracks[2],false)};
+  }
   const boxes=()=>[...el('sites').querySelectorAll('input')];
   const tierName=t=>({stronger:'Higher evidence',ambiguous:'Ambiguous',overlap:'Co-observed'})[t];
   const block=ids=>ids.slice().sort().join('|');
@@ -54,6 +99,7 @@ const CorridorReview = (() => {
     overlapExample=selected?.overlap||null;
     el('curb-inspect').disabled=!selected;
     const detail=el('curb-detail');
+    const comparison=displayComparison(selected);
   const active=el('curb-pair').value===block(PalmBostonAccess.ids) && el('direction').value==='eastbound' &&
     el('uncertain-layer').checked && ['vehicles','all'].includes(el('objects').value);
   const pins=PalmBostonAccess.display(active,visible,selected);
@@ -80,7 +126,7 @@ const CorridorReview = (() => {
       }
       if(flanks.some(f=>!f.length))detail.textContent+=' Geographic flank data are incomplete.';
       post({summaries,pins,speedOnly:el('curb-scope').value==='speed',speedReady:!!supportedBlocks,direction:el('direction').value,item:{sites:item.sites,names:item.sites.map(siteName),
-        flanks,tier:item.tier,speedPromoted:Boolean(item.path?.review.speedPromoted),clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});
+        flanks,comparison,tier:item.tier,speedPromoted:Boolean(item.path?.review.speedPromoted),clock:clock(data.start+item.start),overlap:Boolean(item.overlap)}});
       if(zoom)view=[Math.max(data.start,data.start+item.start-8),Math.min(data.end,data.start+item.end+8)];
     }
     draw();
@@ -162,6 +208,6 @@ const CorridorReview = (() => {
        event.data.capture!==frozenId||!links.some(l=>block(l.sites)===event.data.block))return;
     el('curb-review').open=true;choosePair(event.data.block);
   });
-  return {update, paths:()=>matches, filter, clear:()=>post({summaries:[]}),
+  return {loadComparison,update, paths:()=>matches, filter, clear:()=>post({summaries:[]}),
     sitesChanged:()=>{el('curb-pair').value='';filter();}};
 })();

@@ -73,6 +73,7 @@ const requested=initialQuery.get('peak') || (oldWestLink && initialQuery.get('we
 let recording=Object.hasOwn(recordings,requested)?requested:'rolling';
 let historicalLayer=null,historicalCaption=null,lastHistoricalView=null;
 function clearHistoricalLayer(){
+ document.body.classList.remove('show-match-comparison');
  if(historicalLayer){historicalLayer.remove();historicalLayer=null;}
  if(historicalCaption){historicalCaption.remove();historicalCaption=null;}
 }
@@ -96,7 +97,9 @@ function displayMatches(message){
   return;
  }
  const item=message.item, direction=message.direction, bounds=L.latLngBounds([]);
- const focus=recording+'|'+direction+'|'+message.summaries.map(g=>g.sites.join()).join('/');
+ const comparing=Boolean(item?.comparison);
+ document.body.classList.toggle('show-match-comparison',comparing);
+ const focus=(comparing?item.comparison.ids.join('-'):'')+'|'+recording+'|'+direction+'|'+message.summaries.map(g=>g.sites.join()).join('/');
  historicalLayer=L.layerGroup().addTo(map);
  for(const group of message.summaries){
   if(!group.origins?.every(validPoint)||group.origins.length!==2)continue;
@@ -122,11 +125,29 @@ function displayMatches(message){
   const title='Nov 13 '+item.clock+' EST · '+tier+' · identity unverified';
   caption='Nov 13 · '+item.clock+' EST · '+item.names.join(' → ')+' · '+tier;
   for(const [part,i] of [[a,0],[b,1]]){
-   if(!part.length||part.length>64||!part.every(validPoint))continue;
+   if((i===1 && item.comparison) || !part.length||part.length>64||!part.every(validPoint))continue;
    for(const p of part)bounds.extend(p);
    L.polyline(part,{color,weight:6,opacity:.95}).bindTooltip(mapText(title+' · '+item.names[i]+' observed')).addTo(historicalLayer);
    L.circleMarker(i?part[0]:part.at(-1),{radius:5,color,fillColor:'white',fillOpacity:1,weight:3})
     .bindTooltip(mapText(item.names[i]+(i?' arrival':' departure'))).addTo(historicalLayer);
+  }
+  if(item.comparison && b.length){
+   const other=item.comparison.rivalFlank;
+   const arrivals=[
+    {label:'A',points:b,color:'#226a8a',direction:'bottom',id:item.comparison.ids[0]},
+    {label:'B',points:other,color:'#b45120',direction:'top',id:item.comparison.ids[1]}
+   ];
+   for(const car of arrivals){
+    if(!car.points.length || car.points.length>64 || !car.points.every(validPoint))continue;
+    car.points.forEach(p=>bounds.extend(p));
+    const label='Car '+car.label+' · Boston track '+car.id;
+    L.polyline(car.points,{color:car.color,weight:5})
+     .bindTooltip(mapText(label+' · observed')).addTo(historicalLayer);
+    L.circleMarker(car.points[0],{radius:4,color:car.color,weight:2,fillColor:'white',fillOpacity:1})
+     .bindTooltip(mapText('Car '+car.label),{permanent:true,direction:car.direction})
+     .bindPopup(mapText(label+' · first sampled position')).addTo(historicalLayer);
+   }
+   caption='Nov 13 · '+item.clock+' EST · Gray dashed gap to A';
   }
   if(a.length && b.length && !item.overlap)L.polyline([a.at(-1),b[0]],{color,weight:4,dashArray:'6 6'})
    .bindTooltip(mapText(title+' · schematic gap')).addTo(historicalLayer);
@@ -145,7 +166,12 @@ function displayMatches(message){
   if(!item)caption='Nov 13 · '+period+' EST · Palm Springs → Boston · '+(message.summaries[0]?.stronger||0)+' higher-evidence · numbered accesses';
  }
  archiveCaption(caption);
- if(bounds.isValid() && focus!==lastHistoricalView)map.fitBounds(bounds,{padding:[30,28],maxZoom:18,animate:false});
+ const focusBounds=comparing?L.latLngBounds([...item.flanks[1],...item.comparison.rivalFlank]):bounds;
+ if(focusBounds.isValid() && focus!==lastHistoricalView){
+  map.invalidateSize({pan:false});
+  map.fitBounds(focusBounds,{padding:[32,40],maxZoom:comparing?20:18,animate:false});
+  if(comparing && location.hash==='#map' && window.matchMedia('(max-width:620px)').matches)window.scrollTo(0,0);
+ }
  lastHistoricalView=focus;
 }
 window.addEventListener('message',event=>{
@@ -156,7 +182,9 @@ window.addEventListener('message',event=>{
   const next=Object.keys(recordings).find(k=>recordings[k]===msg.capture);
   if(!next)return;
   const url=new URL(location.href);url.searchParams.delete('westboundPeak');url.searchParams.set('region','Florida');
-  if(next!==recording){url.searchParams.delete('match');initialQuery.delete('match');}
+  if(next!==recording){
+   for(const field of ['match','compare']){url.searchParams.delete(field);initialQuery.delete(field);}
+  }
   recording=next;oldWestLink=false;
   if(next==='rolling')url.searchParams.delete('peak');else url.searchParams.set('peak',next);
   history.replaceState(null,'',url);syncWorkspaceFigures();
@@ -171,7 +199,10 @@ function syncWorkspaceFigures(){
  // Fragment indices refer to the frozen recording in the incoming link.
  const match=initialQuery.get('match');
  if(available && peakCodes[recording] && recording===requested && initialQuery.get('block')==='palm-boston' &&
-    /^\d+-\d+$/.test(match||''))url+='&match='+match;
+    /^\d+-\d+$/.test(match||'')){
+  url+='&match='+match;
+  if(initialQuery.get('compare')==='1')url+='&compare=1';
+ }
  if(available&&peakCodes[recording]&&initialQuery.get('review')==='speed'){
   url+='&review=speed&direction='+(initialQuery.get('direction')==='westbound'?'westbound':'eastbound');
   const n=Number(initialQuery.get('speedMatch'));

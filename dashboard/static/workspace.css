@@ -158,3 +158,14 @@ body.workspace-layout{--ink:#203741;--muted:#6b8089;--line:#dfe9e9;--teal:#16847
 .workspace-history:has(.florida-kpi-link:not([hidden])){display:flex;flex-direction:column}
 .workspace-history:has(.florida-kpi-link:not([hidden])) iframe{flex:1;min-height:0}
 .florida-kpi-link:not([hidden]){display:block;align-self:flex-end;margin:4px 12px;padding:4px 6px;font-size:12px;font-weight:600;color:#18625c}
+
+@media(max-width:850px){
+ .workspace-layout.show-match-comparison .inventory{display:none}
+ .show-match-comparison .westbound-archive-label{max-width:min(78vw,300px)}
+}
+@media(max-width:620px){
+ .workspace-layout.show-match-comparison .workspace-rotation{display:none}
+ .workspace-layout.show-match-comparison .workspace-topbar{height:auto}
+ .workspace-layout.show-match-comparison .workspace-left{height:365px;grid-template-rows:365px}
+ .workspace-layout.show-match-comparison #live-phase-panel{display:none}
+}
