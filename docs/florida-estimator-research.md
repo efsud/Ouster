@@ -1,5 +1,43 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 7, 2026 · Can arrival order identify the next car?
+
+A rule that requires cars to arrive in their departure order would discard **at least 6,049 of the 38,025 existing gap matches (15.9%)** across the November 13 peaks. Even on westbound Renaissance Drive to Hattaway Drive, which has no mapped mid-block entrance or exit, the rule would discard at least **106 of 885 morning links** and **395 of 1,615 afternoon links**. The evidence favors keeping order as a diagnostic. Using it to force the next arrival onto a departure would assign identities the sensors cannot establish. [Results by directed block and recording hour](validation/florida-fifo-order.json)
+
+| Recording, Florida local time | Direction | Existing matches | Maximum retained in order | Minimum lost | Local reversals / time-resolved neighboring pairs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 10,521 | 8,798 | 1,723 (16.4%) | 221 / 5,603 |
+| Nov 13, 07:00–09:00 | Westbound | 5,849 | 5,151 | 698 (11.9%) | 78 / 3,581 |
+| Nov 13, 16:00–18:00 | Eastbound | 13,588 | 11,481 | 2,107 (15.5%) | 316 / 6,397 |
+| Nov 13, 16:00–18:00 | Westbound | 8,067 | 6,546 | 1,521 (18.9%) | 183 / 4,088 |
+| Nov 24, 13:16–14:16 | Eastbound | 5,018 | 4,207 | 811 (16.2%) | 159 / 2,994 |
+| Nov 24, 13:16–14:16 | Westbound | 2,847 | 2,480 | 367 (12.9%) | 69 / 1,871 |
+| Dec 3, 22:35–23:35 | Eastbound | 536 | 514 | 22 (4.1%) | 47 / 883 |
+| Dec 3, 22:35–23:35 | Westbound | 500 | 460 | 40 (8.0%) | 31 / 575 |
+| Dec 7, 07:55–08:55 | Eastbound | 0 | 0 | — | No resolved pair |
+| Dec 7, 07:55–08:55 | Westbound | 0 | 0 | — | No resolved pair |
+
+**Comparison.** Replay the deployed access-screened assignments on each of the six adjacent blocks in each direction. Verify both source hashes, matching time windows, recorded endpoints, one-to-one endpoint use and turn exclusions. The baseline keeps those pairs. The candidate keeps the largest subset whose downstream first-seen times do not reverse the order of upstream last-seen times. Equal times at either sensor are ties. The calculation allows the most favorable ordering of ties. It sorts by departure time and, within a tie, arrival time, then finds the longest nondecreasing subsequence of arrivals. This gives an exact minimum number of deletions from the existing assignments. It does not select replacement cars. Each recording hour is evaluated separately by arrival time, allowing the rule to restart at hourly boundaries. A single ordering across both hours could lose additional pairs.
+
+**Is order preserved even where both vehicles are visible?** At each receiving intersection, follow measured passenger-car tracks in the same direction across two common longitudinal stations, 50 and 20 m upstream of its sensor origin. Require one forward crossing of each station in the same continuous fragment, a consistent passenger-car classification, and a unique qualifying traversal per session and object. Every crossing has a recorded sample on either side. Gaps exceeding 1.5 s on the plotted or receipt clock interrupt a passage. Compare consecutive qualifying cars from the same sensor session whose upstream bracket midpoints are within five seconds. Require the two receipt-time brackets to be separated by at least 0.5 s at **each** station to call a direction of order. Tied upstream midpoints and overlapping or closely spaced brackets remain unresolved.
+
+Across the peaks, the sensors supplied 59,389 qualifying passages and 55,145 nearby comparisons. In 19,669 comparisons the time brackets established order at both stations. Of those, **798 (4.1%) reversed order** over the 30 m section. The other 35,476 nearby comparisons were unresolved. All lanes are pooled, neighboring comparisons can share a vehicle, and the two virtual stations are approximate. These are recorded order reversals within sensor coverage. Their cause, including lane-specific motion and tracking errors, cannot be determined from these observations. The rate does not estimate cross-sensor identity accuracy.
+
+**Where an order constraint costs most.** All 48 peak block-direction-hours lost existing matches. The largest proportional loss was eastbound Palm Springs to Boston from 08:00–09:00, with 576 of 2,017 assignments excluded (28.6%). Westbound Renaissance to Hattaway lost 230 of 840 from 16:00–17:00 (27.4%). A car can be last seen earlier at one position and first seen later at a different position. Side traffic, lane changes, detection coverage, incorrect pairings and clock uncertainty can also affect the order at fragment ends. The comparison identifies conflicts with a proposed constraint, not which particular pairing is wrong.
+
+**Later recordings.** The same rules were used unchanged on November 24, December 3 and a newly pinned December 7 window. The December 7 snapshot and ready reconstruction cover 07:55:39–08:55:39 EST and agree on generation and window. A read-only check of the rolling frame store found actual receipts at all seven sites within that window. The snapshot was sparse. It supplied six qualifying local passages, one temporally unresolved neighboring pair, and zero eligible adjacent gap assignments. That hour provides no estimate of the order rule's performance. The aggregate identifies both archived inputs by SHA-256.
+
+**Decision.** Retain the existing map assignments and evidence tiers. Order alone neither resolves the ambiguous Boston cars nor justifies forcing every departure to match on a continuous curb. A lane-specific ordering study would need synchronized observations of both ends, independently matched vehicles, lane assignments, and a count of missed or turning vehicles. The current recordings cannot yield field precision or recall for this rule.
+
+Reproduce with the pinned local inputs. Only aggregate counts and file digests are published.
+
+```sh
+node --test dashboard/tests/test_florida_fifo.js dashboard/tests/test_florida_gate_bins.js
+node scripts/audit_florida_fifo.cjs data/frozen/florida \
+  data/reconstruction/shape-controls/20261204T043551Z \
+  data/reconstruction/fifo-order/20261207T135539Z /tmp/florida-fifo-order.json
+```
+
 ## December 7, 2026 · How precisely can a proposed handoff time an entry?
 
 Across the two November 13 peaks, **20,501 of 20,670 estimated downstream entries (99.2%) stayed in the same five-minute interval under the existing motion limits. Only 7,848 (38.0%) could be placed in a particular second.** This answers a timing question conditional on pairing the correct vehicle, the plotted clock and the approximate gate position. It gives no field-verified entries or movement counts. [Results for every directed block and recording hour](validation/florida-gate-bins.json)

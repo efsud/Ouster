@@ -5,10 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {estimatedPositions} = require('../dashboard/static/westbound-motion.js');
 const {crossing} = require('./florida_hour_kpis.cjs');
-const {review} = require('../dashboard/static/florida-access.js');
-const {build} = require('../dashboard/static/uncertain-connections.js');
-const inventory = require('../dashboard/static/sr436-access.json');
-const {readVerified} = require('./audit_florida_shape_controls.cjs');
+const {readHandoffs} = require('./verified_florida_handoffs.cjs');
 const reference = require('../docs/validation/florida-shape-controls.json').runs;
 
 function gateTimes(points, sign, gate) {
@@ -57,47 +54,17 @@ function emptyRow(hour, direction, block) {
 }
 
 function evaluate(dir, ref) {
-  const snapshot = readVerified(path.join(dir,'snapshot.json'), ref.snapshot_sha256).data;
-  const layers = readVerified(path.join(dir,'reconstruction.json'), ref.reconstruction_sha256).data;
-  assert.equal(layers.snapshot_generated_at,snapshot.generated_at);
-  assert.equal(layers.state,'ready');
-  assert(snapshot.transform_manifest);
-  for (const k of ['start','end']) {
-    assert.equal(snapshot[k],ref[k]);
-    assert.equal(layers[k],ref[k]);
-  }
-  const access = review(snapshot,layers,inventory);
-  const assigned = build(snapshot,layers,{access,corridorRecovery:true});
-  assert.equal(assigned.paths.length,ref.paths);
-  assert.equal(assigned.links.length,12);
-  const sites = new Map(snapshot.sites.map(s=>[s.id,s]));
-  const hours = (snapshot.end-snapshot.start)/3600;
-  assert(Number.isInteger(hours) && hours>0);
+  const {snapshot, assigned, sites, hours} = readHandoffs(dir, ref);
   const rows = [];
   const byLink = new Map();
   for (const link of assigned.links) {
-    const [from,to] = link.sites;
-    assert.equal(inventory.sites.indexOf(to)-inventory.sites.indexOf(from),link.direction==='eastbound'?1:-1);
     const block = link.sites.map(id=>sites.get(id).name.split(' &')[0]).join(' → ');
     const hourly = Array.from({length:hours},(_,h)=>emptyRow(h+1,link.direction,block));
     byLink.set(link.sites.join('|'),hourly);
     rows.push(...hourly);
   }
-  const used = {departure:new Set(),arrival:new Set()};
   for (const p of assigned.paths) {
-    for (const [side,site,observed,end] of [
-      ['departure',p.sites[0],-1,0],['arrival',p.sites[1],0,-1],
-    ]) {
-      const indices = p.endpoint_provenance[side].source_fragment_indices;
-      assert.equal(indices.length,1);
-      const tr = sites.get(site).tracks[indices[0]], key = site+'|'+indices[0];
-      assert(!tr.method && !used[side].has(key) && !access.blocked[side].has(key));
-      assert.equal(tr.direction,p.direction);
-      assert.deepEqual(tr.points.at(observed).slice(0,2),p.points.at(end).slice(0,2));
-      used[side].add(key);
-    }
     const end = p.points.at(-1)[0];
-    assert(p.points[0][0]>=0 && end<=hours*3600);
     const row = byLink.get(p.sites.join('|'))[Math.min(hours-1,Math.floor(end/3600))];
     row.gaps++;
     const sign = p.direction==='eastbound'?1:-1;
