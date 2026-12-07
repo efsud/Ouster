@@ -155,8 +155,9 @@ window.addEventListener('message',event=>{
  if(msg?.type==='sr436-select-recording'){
   const next=Object.keys(recordings).find(k=>recordings[k]===msg.capture);
   if(!next)return;
-  recording=next;oldWestLink=false;
   const url=new URL(location.href);url.searchParams.delete('westboundPeak');url.searchParams.set('region','Florida');
+  if(next!==recording){url.searchParams.delete('match');initialQuery.delete('match');}
+  recording=next;oldWestLink=false;
   if(next==='rolling')url.searchParams.delete('peak');else url.searchParams.set('peak',next);
   history.replaceState(null,'',url);syncWorkspaceFigures();
  } else if(msg?.type==='sr436-match-review' && peakCodes[recording]===msg.capture)displayMatches(msg);
@@ -167,6 +168,10 @@ function syncWorkspaceFigures(){
  if(state.publicLive){clearHistoricalLayer();workspaceFrame.removeAttribute('src');return;}
  let url=region==='Florida'?'/florida_rolling.html?embed=workspace&between=1':'/finch_rolling.html?embed=workspace&between=1';
  if(available && recording!=='rolling')url+='&frozen='+recordings[recording]+(oldWestLink?'&westbound=1':peakCodes[recording] && initialQuery.get('block')==='palm-boston'?'&block=palm-boston':'');
+ // Fragment indices refer to the frozen recording in the incoming link.
+ const match=initialQuery.get('match');
+ if(available && peakCodes[recording] && recording===requested && initialQuery.get('block')==='palm-boston' &&
+    /^\d+-\d+$/.test(match||''))url+='&match='+match;
  if(available&&peakCodes[recording]&&initialQuery.get('review')==='speed'){
   url+='&review=speed&direction='+(initialQuery.get('direction')==='westbound'?'westbound':'eastbound');
   const n=Number(initialQuery.get('speedMatch'));

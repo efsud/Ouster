@@ -146,6 +146,11 @@ const CorridorReview = (() => {
     }else if(query.get('block')==='palm-boston'){
       el('direction').value='eastbound';el('curb-review').open=true;
       choosePair(block(PalmBostonAccess.ids));
+      const match=query.get('match');
+      if(match){
+        const index=visible.findIndex(item=>item.path && item.indices.join('-')===match);
+        if(index>=0){el('curb-item').value=String(index);select(true);}
+      }
     } else if(new URLSearchParams(location.search).get('westbound')==='1') {
       el('direction').value='westbound';
       el('curb-review').open=true;
