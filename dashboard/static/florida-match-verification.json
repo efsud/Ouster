@@ -35,6 +35,18 @@
     ],
     "snapshotSha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
     "reconstructionSha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 5113,
+        "fiveMinute": 5083,
+        "oneSecond": 2648
+      },
+      "westbound": {
+        "crossings": 3885,
+        "fiveMinute": 3859,
+        "oneSecond": 797
+      }
+    },
     "checkedMapLinks": {
       "eastbound": 10521,
       "westbound": 5849
@@ -76,6 +88,18 @@
     ],
     "snapshotSha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
     "reconstructionSha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 7159,
+        "fiveMinute": 7126,
+        "oneSecond": 3790
+      },
+      "westbound": {
+        "crossings": 4513,
+        "fiveMinute": 4433,
+        "oneSecond": 613
+      }
+    },
     "checkedMapLinks": {
       "eastbound": 13588,
       "westbound": 8067
@@ -117,6 +141,18 @@
     ],
     "snapshotSha256": "b6b64675e3a39199d5579daba84f051f0579ce4e6d5db8250b70e42d8eae2b01",
     "reconstructionSha256": "bbae610f3f00324c5b3cfc7bfa5d94065373bd4733c94da05afa2dc76b07e8a9",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 306,
+        "fiveMinute": 304,
+        "oneSecond": 135
+      },
+      "westbound": {
+        "crossings": 372,
+        "fiveMinute": 371,
+        "oneSecond": 62
+      }
+    },
     "checkedMapLinks": {
       "eastbound": 536,
       "westbound": 500

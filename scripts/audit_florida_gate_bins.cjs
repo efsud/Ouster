@@ -54,7 +54,12 @@ function emptyRow(hour, direction, block) {
 }
 
 function evaluate(dir, ref) {
-  const {snapshot, assigned, sites, hours} = readHandoffs(dir, ref);
+  const replay=readHandoffs(dir,ref);
+  return {label:ref.label,start:ref.start,end:ref.end,
+    snapshot_sha256:ref.snapshot_sha256,reconstruction_sha256:ref.reconstruction_sha256,rows:gateRows(replay)};
+}
+
+function gateRows({snapshot, assigned, sites, hours}) {
   const rows = [];
   const byLink = new Map();
   for (const link of assigned.links) {
@@ -96,9 +101,7 @@ function evaluate(dir, ref) {
   for (const row of rows) for (const group of [row.oneSecond,row.fiveMinute]) {
     assert.equal(row.interior,row.missingRange+group.anchors+group.envelope+group.unresolved);
   }
-  return {label:ref.label,start:ref.start,end:ref.end,
-    snapshot_sha256:ref.snapshot_sha256,reconstruction_sha256:ref.reconstruction_sha256,
-    rows:rows.sort((a,b)=>a.hour-b.hour)};
+  return rows.sort((a,b)=>a.hour-b.hour);
 }
 
 function main(args) {
@@ -113,4 +116,4 @@ function main(args) {
   fs.writeFileSync(output,JSON.stringify({method:'downstream_entry_bin_envelope_v1',runs},null,2)+'\n');
 }
 if (require.main===module) main(process.argv.slice(2));
-module.exports={gateTimes,classifyBin};
+module.exports={gateTimes,classifyBin,gateRows};

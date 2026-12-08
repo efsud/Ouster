@@ -32,6 +32,26 @@ cmp /tmp/florida-match-verification.json dashboard/static/florida-match-verifica
 ~~~
 
 
+### What the verification found
+
+Pooling the two November 13 peaks gives 49,989 correct pairs out of 65,001 proposed (76.9% precision) and 58,755 eligible original tracks (85.1% recall). Afternoon westbound had the lowest precision. Of 8,899 proposed pairs there, 4,984 recovered the sensor track and 3,915 joined different fragments. These are tests on 40 m masks. The proportion of correct identities between physical sensors remains unknown.
+
+The **Matching accuracy** section also reports crossing-time sensitivity on the real map links. In the two peaks, 20,670 of the 38,025 replayed adjacent links crossed the downstream virtual entry gate inside the estimated gap. The measured endpoints or tested motion bounds put 20,501 of these crossings in one five-minute bin and 7,848 in one specific second. The table breaks these figures out by peak and direction. A stable bin depends on the proposed pairing, clocks and gate. Side-road volumes and the number of vehicles physically on the block at the window boundaries remain unknown.
+
+For the December 7 signal-supported hour, 21:39:50–22:39:50 EST, the masked test recovered 4,184 of 5,144 proposed pairs and 4,184 of 4,774 eligible original tracks. With estimates, gate occupancy gave (65,762.77 − 21,367.22) / 6,368 = 6.97 seconds of mean approach delay. Observations alone gave 5.73 seconds across 4,884 eligible traversals. Approach entries rose from 5,883 to 7,048 with estimates. Renaissance westbound and Boston eastbound exceeded 5% unclassified entry movements. Reassigning two arrivals can leave the sum of travel times unchanged.
+
+### Replaying the stopped-time and green-arrival checks
+
+Two additional checks run when the source data support them. The stopped-time check orders the start and end of every clipped slow interval (speed ≤ 2.5 m/s), integrates the number of slow vehicles over time and divides by complete timed traversals. It includes the entire entry-to-exit slow time for the same vehicles selected by stop crossing, even if entry preceded the reporting bin. The signal check counts individual transitions between projected and near-line indications. On the same paired vehicles, the increase in green arrivals equals switches to green minus switches away from green. Both are internal event-accounting checks. Records lacking the interval or transition totals show the check as unavailable.
+
+The [archived frame and phase replay](http://127.0.0.1:8773/florida-kpis.html?window=replay#checks) on this installation spans November 24, 13:16:39–14:16:39 EST. Including estimates, the slow-count integral was 115,639.95 vehicle-seconds over 15,998 complete trips, reproducing 7.23 s/vehicle. For 10,680 paired arrivals the green count rose from 9,490 to 10,482. Exactly 1,006 changed to green and 14 changed away, giving the same increase of 992. These counts use sensor-inferred indications. Inspect each direction separately using the scope controls.
+
+To reproduce this optional local replay from the sealed source, run the command below. The publisher verifies the archived trajectory, reconstruction, raw database and configuration hashes before replaying. The recording selector identifies the source interval, and the default option continues to select the latest qualifying hour.
+
+~~~sh
+.venv-deepctm/bin/python scripts/publish_florida_kpis.py --restore-frozen-hour data/frozen/florida/20261124T194525Z
+~~~
+
 ## Seven Tier-1 figures
 
 The calculation follows the seven Tier-1 definitions in the supplied KPI specification with explicit substitutions for missing field inputs. In each travel direction the virtual entry, stop and exit are 70, 10 and 0 m upstream of the sensor reference. Forward gate crossings are interpolated within a trajectory segment. An object already inside the approach contributes only to events it actually spans. [Project specification](kpi-specification.tex)

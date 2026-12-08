@@ -131,3 +131,32 @@ test('correlation requires variation and matching contributors',()=>{
  group.bins[0].contributors.queue=['B'];
  assert.match(queueDelayTrend(group),/differ/);
 });
+
+test('integrated slow-vehicle counts include overlapping, fractional and cross-bin intervals from the stop cohort',()=>{
+ const shifted=(start)=>trip.map(([t,x,v])=>[start+t,x,v]);
+ const a=evaluateOne([shifted(294.75),shifted(296.25)]);
+ const makeGroups=()=>({eastbound:{hour:summarize([a],300,600)}});
+ const groups=makeGroups(),h=groups.eastbound.hour;
+ assert.equal(h.stoppedN,2);assert.equal(h.audit.slowVehicleSeconds,8);
+ const status=()=>inspect(groups,'eastbound').find(r=>r.name==='Stopped delay from slow-vehicle counts').state;
+ assert.equal(status(),'Agrees');
+ h.audit.slowVehicleSeconds-=1;assert.equal(status(),'Review');
+ delete h.audit.slowVehicleSeconds;assert.equal(status(),'Unavailable');
+ const zero=evaluateOne([trip.map(([t,x])=>[t,x,10])]);
+ const z=summarize([zero],0,300);assert.equal(z.audit.slowVehicleSeconds,0);assert.equal(z.stoppedN,1);
+ const broken=trip.map(([t,x,v],i)=>[t+(i>=4?5:0),x,v]);
+ const censored=summarize([evaluateOne([broken])],0,300);
+ assert.equal(censored.stoppedN,0);assert.equal(censored.audit.slowVehicleSeconds,0);
+});
+
+test('the same through arrivals explain both green switches and the net change',()=>{
+ const a=evaluateOne([trip]);
+ const b=evaluateOne([trip],{green:'R'.repeat(8)+'G'.repeat(3592)});
+ const c=evaluateOne([trip],{green:'G'.repeat(8)+'R'.repeat(3592)});
+ const h=summarize([a,b,c],0,300),groups={eastbound:{hour:h}};
+ const status=()=>inspect(groups,'eastbound').find(r=>r.name==='Green changes for the same arrivals').state;
+ assert.deepEqual([h.pairedArrivals,h.upstreamGreen,h.pairedStopGreen,h.audit.toGreen,h.audit.fromGreen],[3,2,2,1,1]);
+ assert.equal(status(),'Agrees');
+ h.audit.toGreen++;assert.equal(status(),'Review');
+ delete h.audit.toGreen;assert.equal(status(),'Unavailable');
+});

@@ -19,7 +19,8 @@ LAYERS = ROOT / 'data/reconstruction/word-v1-collection/layers.json'
 OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
 FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
 SIGNAL_HOUR = ROOT / 'dashboard/static/florida-kpi-signal-hour.json'
-SCHEMA_VERSION = 4
+REPLAY_HOUR = ROOT / 'dashboard/static/florida-kpi-replay-hour.json'
+SCHEMA_VERSION = 5
 METRICS = ('control', 'stopped', 'queue', 'aog', 'split', 'volume', 'discharge')
 
 
@@ -331,6 +332,7 @@ def restore_frozen_hour(folder):
         raise ValueError('The sealed recording does not support all seven hourly KPIs in both directions')
     product['coverageSource'] = 'frozen_frames_and_phases'
     store_product(product, archive_only=True)
+    replace_json(REPLAY_HOUR, product)
 
 
 def current_hour():

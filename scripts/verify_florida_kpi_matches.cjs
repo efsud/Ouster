@@ -137,6 +137,7 @@ if (require.main===module) {
   const fs=require('node:fs'), path=require('node:path');
   const {readHandoffs}=require('./verified_florida_handoffs.cjs');
   const {readVerified}=require('./audit_florida_shape_controls.cjs');
+  const {gateRows}=require('./audit_florida_gate_bins.cjs');
   const refs=require('../docs/validation/florida-fifo-order.json').runs;
   const [frozen, auditDir, output]=process.argv.slice(2);
   if (!output) throw Error('Usage: node verify_florida_kpi_matches.cjs FROZEN_ROOT AUDITED_HOUR_DIR OUTPUT_JSON');
@@ -147,11 +148,22 @@ if (require.main===module) {
   ];
   const runs=windows.map(([dir,start])=>{
     const ref=refs.find(r=>r.start===start);
-    const {snapshot,assigned}=readHandoffs(dir,ref);
+    const replay=readHandoffs(dir,ref);
+    const {snapshot,assigned}=replay;
+    const rows=gateRows(replay);
+    const gateTiming={};
+    for(const direction of directions){
+      const totals={crossings:0,fiveMinute:0,oneSecond:0};
+      for(const row of rows.filter(r=>r.direction===direction)){
+        totals.crossings+=row.interior;
+        for(const key of ['fiveMinute','oneSecond'])totals[key]+=row[key].anchors+row[key].envelope;
+      }
+      gateTiming[direction]=totals;
+    }
     const generation=readVerified(path.join(dir,'reconstruction.json'),ref.reconstruction_sha256).data.generated_at;
     return {...verify(snapshot), token:[ref.end,generation], snapshotSha256:ref.snapshot_sha256,
       reconstructionSha256:ref.reconstruction_sha256,
-      checkedMapLinks:Object.fromEntries(directions.map(d=>[d,assigned.paths.filter(p=>p.direction===d).length]))};
+      gateTiming,checkedMapLinks:Object.fromEntries(directions.map(d=>[d,assigned.paths.filter(p=>p.direction===d).length]))};
   });
   fs.writeFileSync(output,JSON.stringify(runs,null,2)+'\n');
 }

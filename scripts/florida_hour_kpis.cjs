@@ -97,6 +97,7 @@ function evaluate(s,net,attrs,inclusive){
     ['straight','left','right'].includes(knownTurns[0]) ? knownTurns[0] : 'unknown';
    const through=knownTurns.includes('straight')&&!knownTurns.some(turn=>turn!=='straight');
    const id=local.find(o=>o.p.source_key)?.p.source_key?.slice(0,2).join('|')??('chain:'+node.id);
+   let slowIntervals=[];
    let ent=null,entryTimed=false,arrival=null,near=null,nearTimed=false,leave=null,stopped=0,speedKnown=true,release=null,crossRelease=null,previousSpeed=null,last=null;
    for(const {p,sites,obs} of chain){
     if(!sites.includes(site.id)||p.direction!==d)continue;
@@ -106,7 +107,7 @@ function evaluate(s,net,attrs,inclusive){
      if(!(dt>0))continue;
      const x=sign*(u[1]-site.station_m),y=sign*(v[1]-site.station_m);
      if((obs&&dt>3)||(last!==null&&Math.abs(u[0]-last)>.07)){
-      if(leave===null){ent=null;entryTimed=false;arrival=null;near=null;nearTimed=false;stopped=0;previousSpeed=null;release=null;crossRelease=null;speedKnown=true;}
+      if(leave===null){ent=null;entryTimed=false;arrival=null;near=null;nearTimed=false;stopped=0;previousSpeed=null;release=null;crossRelease=null;speedKnown=true;slowIntervals=[];}
      }
      last=v[0];if(obs&&dt>3)continue;
      const at=g=>crossing([u[0],x],[v[0],y],g);
@@ -124,7 +125,12 @@ function evaluate(s,net,attrs,inclusive){
      const lo=Math.max(u[0],ent??u[0]),hi=Math.min(v[0],leave??v[0]);
      if(ent!==null&&hi>lo){
       if(!valid)speedKnown=false;
-      else if(speed<=crawl)stopped+=hi-lo;
+      else if(speed<=crawl){
+       stopped+=hi-lo;
+       const prior=slowIntervals.at(-1);
+       if(prior && prior[1]===lo)prior[1]=hi;
+       else slowIntervals.push([lo,hi]);
+      }
      }
      if(!valid || speed<=crawl)release=null;
      else if(previousSpeed!==null && previousSpeed<=crawl && x>=entry && x<=stop)release=u[0];
@@ -139,7 +145,7 @@ function evaluate(s,net,attrs,inclusive){
     }
    }
    if(arrival!==null||near!==null){
-    const e={arrival,near,nearTimed,ent,entryTimed,leave,stopped:speedKnown?stopped:null,through,release:crossRelease};
+    const e={arrival,near,nearTimed,ent,entryTimed,leave,stopped:speedKnown?stopped:null,slowIntervals,through,release:crossRelease};
     const prior=a.arrivalsById.get(id);
     // Prefer a single uninterrupted traversal with more of its own observed or modeled gates.
     // Never join two partial event summaries solely because the local ID recurs.
@@ -173,7 +179,10 @@ const names=['control','stopped','queue','aog','upstreamAog','pairedStopAog','sp
 // Integrate the number of paired vehicles between gates. Include the entire
 // traversal for the cohort whose stop crossings fall in this reporting period.
 function occupancyArea(traversals){
- const edges=traversals.flatMap(e=>[[e.ent,1],[e.arrival,-1]]).sort((a,b)=>a[0]-b[0]);
+ return integratedCount(traversals.map(e=>[e.ent,e.arrival]));
+}
+function integratedCount(intervals){
+ const edges=intervals.flatMap(([start,end])=>[[start,1],[end,-1]]).sort((a,b)=>a[0]-b[0]);
  let vehicles=0,area=0,previous=edges[0]?.[0]??0;
  for(const [t,change] of edges){
   area+=vehicles*(t-previous);
@@ -185,7 +194,7 @@ function summarize(list,lo,hi){
  const delays=[],stopped=[],queues=[],arrivalCounts=[];
  const contributors=Object.fromEntries(names.map(k=>[k,[]]));
  const audit={occupancyVehicleSeconds:0,freeFlowVehicleSeconds:0,stoppedOutsideTraversal:0,
-  queueSeconds:0,positiveQueueSeconds:0,turns:[]};
+  queueSeconds:0,positiveQueueSeconds:0,slowVehicleSeconds:0,toGreen:0,fromGreen:0,turns:[]};
  let pairedArrivals=0,upstreamGreen=0,pairedStopGreen=0;
  let entries=0,greenArr=0,arrivals=0,failures=0,cycles=0,departures=0,laneGreen=0,covered=0,validTraversals=0;
  for(const a of list){
@@ -209,6 +218,7 @@ function summarize(list,lo,hi){
   if(valid.length&&speed>0){contributors.control.push(approach);for(const e of valid)delays.push(e.arrival-e.ent-(stop-entry)/speed);}
   const full=valid.filter(e=>e.leave!==null&&e.stopped!==null);
   audit.stoppedOutsideTraversal+=full.filter(e=>e.stopped<0||e.stopped>e.leave-e.ent+1e-7).length;
+  audit.slowVehicleSeconds+=integratedCount(full.flatMap(e=>e.slowIntervals));
   audit.queueSeconds+=visible.length;
   audit.positiveQueueSeconds+=visible.filter(q=>q>0).length;
   if(full.length){contributors.stopped.push(approach);stopped.push(...full.map(e=>e.stopped));}
@@ -231,6 +241,8 @@ function summarize(list,lo,hi){
     counts.paired++;
     if(indication==='G')counts.upstreamGreen++;
     if(stopIsGreen)counts.pairedStopGreen++;
+    if(indication!=='G' && stopIsGreen)audit.toGreen++;
+    if(indication==='G' && !stopIsGreen)audit.fromGreen++;
    }
    arrivalCounts.push(counts);
    contributors.aog.push(approach);
@@ -267,7 +279,7 @@ function calculate(s,layers,ctx){
   }
   modes[inclusive?'inclusive':'observed']=groups;
  }
- return {schemaVersion:4,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
+ return {schemaVersion:5,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
   matchVerification:verify(s),
   estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,
    directions:Object.fromEntries(directions.map(d=>{const {states,covered,...attr}=ctx.attrs[site.id+'|'+d]||{};return [d,attr];}))})),modes};

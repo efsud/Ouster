@@ -61,6 +61,14 @@ const FloridaKpiChecks = (() => {
     ' non-green = '+format(p.arrivals)+' classified. All three comparisons also reconcile to the saved intersection rows.');
    if(!matches) rows.at(-1).detail='The green/non-green partition, paired subset or contributing intersection totals disagree.';
   } else unavailable('Arrivals by intersection','No classified arrivals with an intersection breakdown.');
+  if(!p.pairedArrivals || a?.toGreen==null || a?.fromGreen==null)
+   unavailable('Green changes for the same arrivals',p.pairedArrivals?'Individual phase changes were not retained for this recording.':'No through arrivals classified at both gates.');
+  else {
+   const plausible=whole(a.fromGreen) && whole(a.toGreen) && a.fromGreen<=p.upstreamGreen && a.toGreen<=p.pairedArrivals-p.upstreamGreen;
+   if(!plausible)add('Green changes for the same arrivals','Review','Switch counts exceed the available starting green or non-green arrivals.');
+   else compare('Green changes for the same arrivals',p.pairedStopGreen-p.upstreamGreen,a.toGreen-a.fromGreen,
+    format(a.toGreen)+' switched to green − '+format(a.fromGreen)+' switched away from green');
+  }
   rate('Failed cycles','split',p.failures,p.cycles,100,'complete cycles',true);
   rate('Queued discharge','discharge',p.departures,p.laneGreen,3600,'green lane-seconds');
   const missing='This recording has no saved trajectory audit inputs for this check.';
@@ -71,6 +79,10 @@ const FloridaKpiChecks = (() => {
   if(!a || !p.stoppedN) unavailable('Stopped time within each trip',a?'No complete timed traversal.':missing);
   else add('Stopped time within each trip',a.stoppedOutsideTraversal===0?'Within bounds':'Review',
    format(a.stoppedOutsideTraversal)+' of '+format(p.stoppedN)+' trips have stopped time outside [0, entry-to-exit duration].');
+  if(!p.stoppedN || !number(a?.slowVehicleSeconds))
+   unavailable('Stopped delay from slow-vehicle counts',p.stoppedN?'Slow intervals were not retained for this recording.':'No complete timed traversals.');
+  else compare('Stopped delay from slow-vehicle counts',v.stopped,a.slowVehicleSeconds/p.stoppedN,
+   format(a.slowVehicleSeconds)+' slow vehicle-seconds / '+format(p.stoppedN)+' complete traversals');
   if(number(v.queue) && a && !a.queueSeconds) add('Visible queue length','Review','A percentile is present without covered samples.');
   else if(!number(v.queue) && a?.queueSeconds>0) add('Visible queue length','Review','Covered samples exist but the percentile is missing.');
   else if(!number(v.queue)) unavailable('Visible queue length','No covered queue sample.');

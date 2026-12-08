@@ -16,7 +16,7 @@ const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month
 const fmt=(n,k)=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:['volume','discharge'].includes(k)?0:1}):'—';
 let product=null,scope='compare',reading=false;
 let liveHour=null,fullHour=null,liveReachable=false,fullReachable=false,displayedAsFull=false;
-let signalHour=null,signalReachable=false,auditedHour=null;
+let signalHour=null,signalReachable=false,auditedHour=null,replayHour=null;
 const rangeText=p=>date(p.start)+' · '+clock(p.start)+'–'+(date(p.start)===date(p.end)?'':date(p.end)+' · ')+clock(p.end);
 const ns='http://www.w3.org/2000/svg';
 function element(tag,text,cls){const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
@@ -184,6 +184,10 @@ function renderChecks(){
   const link=element('a','Open the saved hour with trajectory-level checks');
   link.href='?window=audited#checks';result.append(link);
  }
+ if(replayHour && product.schemaVersion<5){
+  const link=element('a','Inspect the slow-vehicle and paired-signal checks for the '+date(replayHour.start)+' replay.');
+  link.href='?window=replay#checks';result.append(link);
+ }
  const trend=element('p',null,'trend');trend.append(element('strong','Queue and delay over the hour. '),
   FloridaKpiChecks.queueDelayTrend(groups[key]));result.append(trend);
  const impact=element('table',null,'impact-table');
@@ -203,10 +207,9 @@ function renderChecks(){
 }
 
 let referenceRuns = null;
-function verificationTable(runs, keys, showMapLinks) {
+function verificationTable(runs, keys) {
  const table=element('table',null,'arrival-table');
  const headings=['Recording and direction','Precision','Recall','Position error','Stop-time error','Approach-delay error'];
- if(showMapLinks) headings.push('Actual map links checked');
  tableHeading(table,headings);
  const body=table.createTBody();
  const count=n=>n.toLocaleString('en-US');
@@ -228,12 +231,44 @@ function verificationTable(runs, keys, showMapLinks) {
   const delayN=sum('delayCases'), delayCell=row.insertCell();
   delayCell.append(element('strong',delayN?(sum('sumAbsoluteDelayError')/delayN).toFixed(2)+' s':'—'),
    element('small',Number.isInteger(delayN)?count(delayN)+' scored, '+count(sum('wrongDelayCases'))+' wrongly paired':'Unavailable for this generation'));
-  if(showMapLinks) {
-   const n=key==='corridor'?run.checkedMapLinks.eastbound+run.checkedMapLinks.westbound:run.checkedMapLinks[key];
-   row.insertCell().textContent=count(n);
-  }
+
  }
  const box=element('div',null,'scroll');box.append(table);return box;
+}
+const countText=x=>x.toLocaleString('en-US');
+const percentText=(x,total)=>total?(100*x/total).toFixed(1)+'%':'—';
+function matchingSummary(runs,scopeKey,period){
+ const directions=scopeKey==='corridor'?['eastbound','westbound']:[scopeKey];
+ let correct=0, proposed=0, eligible=0;
+ for(const run of runs)for(const d of directions){
+  const row=run.byDirection[d];correct+=row.correct;proposed+=row.proposed;eligible+=row.eligible;
+ }
+ const lead=element('p',null,'check-summary');
+ lead.append(element('strong',series[scopeKey][0]+' · '+period+'. '));
+ lead.append(proposed?countText(correct)+' of '+countText(proposed)+' proposed pairs rejoined the original track in the 40 m test ('+percentText(correct,proposed)+' precision). ':'The test proposed no pairs. ');
+ lead.append(eligible?countText(eligible-correct)+' of '+countText(eligible)+' eligible original tracks were missed ('+percentText(correct,eligible)+' recall).':'There were no original tracks with two eligible ends.');
+ return lead;
+}
+function peakVerification(runs,scopeKey,keys){
+ const notes=element('details',null,'contributors');
+ notes.append(element('summary','How precisely do the actual map links place an entry crossing?'));
+ notes.append(element('p','Each row counts adjacent map links with recorded endpoints that passed the direction, access and one-to-one checks. Some estimated links cross the downstream entry gate inside the gap. A time bin is stable if the measured endpoints or the tested motion bounds put the crossing in that same bin throughout. The result assumes the proposed identity, clocks and virtual gate.'));
+ const table=element('table',null,'audit-table');tableHeading(table,['Recording and direction','Map links checked','Entry inside gap','Stable five-minute bin','Stable one-second bin']);
+ const body=table.createTBody();
+ for(const run of runs)for(const key of keys){
+  const dirs=key==='corridor'?['eastbound','westbound']:[key];
+  const tr=body.insertRow();rowHeading(tr,rangeText(run)+' · '+series[key][0]);
+  tr.insertCell().textContent=countText(dirs.reduce((s,d)=>s+run.checkedMapLinks[d],0));
+  if(!dirs.every(d=>run.gateTiming?.[d])){
+   for(let i=0;i<3;i++)tr.insertCell().textContent='Unavailable';
+   continue;
+  }
+  const sum=k=>dirs.reduce((s,d)=>s+run.gateTiming[d][k],0);
+  const crosses=sum('crossings');tr.insertCell().textContent=countText(crosses);
+  for(const k of ['fiveMinute','oneSecond'])tr.insertCell().textContent=crosses?countText(sum(k))+' / '+countText(crosses)+' ('+percentText(sum(k),crosses)+')':'—';
+ }
+ const box=element('div',null,'scroll');box.append(table);notes.append(box);
+ return [matchingSummary(runs,scopeKey,'both peaks'),verificationTable(runs,keys),notes];
 }
 function renderVerification(){
  const keys=scope==='compare'?Object.keys(series):[scope];
@@ -242,7 +277,7 @@ function renderVerification(){
   r.token[0]===product.token[0] && r.token[1]===product.token[1]);
  const run=product?.matchVerification || exact;
  if(run?.protocol==='stop-line-mask-40m-v1' && run.start===product?.start && run.end===product?.end)
-  container.replaceChildren(verificationTable([run],keys,false));
+  container.replaceChildren(matchingSummary([run],scope==='compare'?'corridor':scope,'selected hour'),verificationTable([run],keys));
  else {
   const note=element('p',product?'This recording generation has no saved matching test. ':'No recording is available for an hourly matching test. ','scope-note');
   note.append(Object.assign(element('a','Open the December 3 audited hour.'),{href:'?window=audited#matching-verification'}));
@@ -261,15 +296,20 @@ function renderVerification(){
    note.append('Gate counts give '+checked.toFixed(2)+' s of mean approach delay across '+n.toLocaleString('en-US')+
     ' traversals. The figure uses '+period.v.control.toFixed(2)+' s. ');
   }
-  note.append('The matching test always uses the original observed fragments. ',
+  const observed=product.modes.observed[key].hour, inclusive=product.modes.inclusive[key].hour;
+  if(observed.used.volume && inclusive.used.volume && Number.isFinite(observed.v.control) && Number.isFinite(inclusive.v.control)){
+   note.append('Adding the estimates changes approach entries from '+observed.entries.toLocaleString('en-US')+
+    ' to '+inclusive.entries.toLocaleString('en-US')+' and mean delay from '+observed.v.control.toFixed(2)+' to '+
+    inclusive.v.control.toFixed(2)+' s. ');
+  }
+  note.append('Swapping two downstream identities can preserve both the count and the mean delay. ',
    Object.assign(element('a','See the KPI consistency and sensitivity checks.'),{href:'#checks'}));
   container.append(note);
  }
  if(referenceRuns===null)return;
  if(!referenceRuns.length){peaks.textContent='The saved peak verification could not be loaded.';return;}
  const peakRuns=referenceRuns.filter(r=>r.end-r.start===7200);
- peaks.replaceChildren(verificationTable(peakRuns,keys,true),
-  element('p','Both complete two-hour peaks, America/New_York. Actual map links passed endpoint, direction, access-exclusion and one-to-one checks. The precision and recall columns come from the separate masked test.','scope-note'));
+ peaks.replaceChildren(...peakVerification(peakRuns,scope==='compare'?'corridor':scope,keys));
 }
 function render(){
  renderVerification();
@@ -288,7 +328,7 @@ function render(){
   el('coverage').hidden=false;
   el('coverage').textContent='This archived hour retains recorded trajectories from all seven sites. Signal states for this hour are unavailable, so arrivals on green, split failure and queue discharge have no values.';
  }
- if(['signal','audited'].includes(el('hour-choice').value)){
+ if(['signal','audited','replay'].includes(el('hour-choice').value)){
   el('coverage').hidden=false;
   el('coverage').textContent='Approaches contributing signal data · arrivals on green '+h.used.aog+'/'+h.expected+', split failure '+h.used.split+'/'+h.expected+', queue discharge '+h.used.discharge+'/'+h.expected+'. Five-minute points require their own evidence.';
  }
@@ -346,21 +386,24 @@ function showHour(force=false){
  const choice=el('hour-choice').value;
  const wantsSignal=choice==='signal',wantsFull=choice==='full';
  const wantsAudit=choice==='audited';
- const selected=wantsAudit?auditedHour:wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
+ const wantsReplay=choice==='replay';
+ const selected=wantsReplay?replayHour:wantsAudit?auditedHour:wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
  if(!selected){
   product=null;renderVerification();el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
   el('check-results').textContent='No recording is available for these checks.';el('sensitivity').replaceChildren();
   el('check-period').replaceChildren(new Option('Full hour','-1'));delete el('check-period').dataset.start;
   el('arrivals-on-green').hidden=true;el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
-  el('note').textContent=wantsAudit?'The saved audit hour is unavailable on this computer.':wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
+  el('note').textContent=wantsReplay?'The archived frame and phase replay is unavailable on this computer.':wantsAudit?'The saved audit hour is unavailable on this computer.':wantsSignal?'No saved full hour with all seven hourly KPIs in both directions has loaded. You can select another recording window.':'No recording has loaded for this window.';return;
  }
- const usingFull=wantsAudit||wantsSignal||Boolean(wantsFull&&fullHour);
+ const usingFull=wantsReplay||wantsAudit||wantsSignal||Boolean(wantsFull&&fullHour);
  const changed=selected.token.join('|')!==product?.token.join('|')||selected.schemaVersion!==product?.schemaVersion||usingFull!==displayedAsFull;
  displayedAsFull=usingFull;
  product=selected;
  el('range').textContent=rangeText(selected);
  const age=Math.max(0,Math.floor((Date.now()/1000-selected.end)/60));
- if(wantsAudit){
+ if(wantsReplay){
+  el('freshness').textContent='Replayed from archived frames and phase records';
+ }else if(wantsAudit){
   el('freshness').textContent='Saved traffic-theory audit hour';
  }else if(usingFull){
   let status=wantsSignal?'Most recent full hour with all seven hourly KPIs':'Most recent usable trajectory hour';
@@ -395,7 +438,15 @@ el('hour-choice').onchange=()=>showHour(true);
 const savedPreview=new Image();
 savedPreview.onload=()=>{el('saved-figures').hidden=false;};
 savedPreview.src=el('saved-figures').href;
-if(new URLSearchParams(location.search).get('window')==='audited')el('hour-choice').value='audited';
+const requestedWindow=new URLSearchParams(location.search).get('window');
+if(['audited','replay'].includes(requestedWindow))el('hour-choice').value=requestedWindow;
+fetchHour('/florida-kpi-replay-hour.json').then(hour=>{
+ if(hour.coverageSource!=='frozen_frames_and_phases'||hour.schemaVersion<5)return;
+ replayHour=hour;
+ const option=el('hour-choice').querySelector('[value="replay"]');
+ option.textContent='Archived replay · '+rangeText(hour);option.hidden=false;
+ if(el('hour-choice').value==='replay')showHour(true);else renderChecks();
+}).catch(()=>{});
 fetchHour('/florida-kpi-audited-hour.json').then(hour=>{
  auditedHour=hour;
  const option=el('hour-choice').querySelector('[value="audited"]');
