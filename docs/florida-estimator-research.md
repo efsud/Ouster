@@ -1,5 +1,36 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 8, 2026 · Can a connection predict the last second of visible motion at each end?
+
+**A poor fit helps prioritize pairs for review. Automatically dropping every flagged pair costs more correct links than it removes incorrect ones across the two peaks.** On recorded tracks with known local identities, the filter raised pooled precision from **76.9% to 79.8%** and reduced recall from **85.1% to 79.4%**. It flagged 6,549 proposed pairs, including 3,217 incorrect pairs and 3,332 correct pairs. Among pairs we could test, 49.1% of flagged pairs were wrong versus 21.1% of pairs that passed. [Aggregate counts by block, hour and direction](validation/florida-flank-holdback.json)
+
+| November 13 peak (EST) | Direction | Masked precision, current → filter | Masked recall, current → filter | Actual map pairs flagged / checked |
+| --- | --- | ---: | ---: | ---: |
+| 07:00–09:00 | Eastbound | 83.9% → 86.4% | 87.3% → 81.0% | 1,338 / 10,521 |
+| 07:00–09:00 | Westbound | 72.8% → 75.6% | 90.2% → 84.2% | 1,025 / 5,849 |
+| 16:00–18:00 | Eastbound | 78.8% → 82.0% | 83.9% → 78.5% | 1,862 / 13,588 |
+| 16:00–18:00 | Westbound | 56.0% → 59.4% | 76.7% → 72.9% | 1,363 / 8,067 |
+
+**The candidate.** Begin with the production access-screened one-to-one pairs. At the departure end, hide the final second of observed positions. At the arrival end, hide the first second. Fit one cubic across the wider gap using the first outward sample at least 1.0 s and at most 1.5 s from each original end. Estimate the two outer slopes from the remaining observations with the production endpoint estimator. Require at least two hidden samples per side and retain the production cubic limits of 0–35 m/s forward speed and 6 m/s² acceleration magnitude. Compare its predicted corridor station to each withheld observation at that observation’s time. Flag the pair if **either side’s mean absolute position error exceeds 2 m**. The one-second and two-metre thresholds were fixed before the comparison. The original matcher saw the edge samples when it selected the pair, but the wider curve was fitted without them.
+
+Only a scored disagreement removes a pair in the candidate comparison. A fragment with too few measurements or an infeasible wider cubic keeps its original assignment. The filter never reroutes a departure to a new arrival. In the report, candidate precision equals (correct − vetoedCorrect) / (proposed − vetoed), and recall uses the same numerator divided by all eligible true pairs. A zero denominator leaves a metric unavailable.
+
+**Recorded-track check.** Hide the 40 m stop-line band from the established [masked-track test](florida-hour-kpis.md) and select pairs without source IDs. The one-second check uses only the remaining visible fragments. Of 65,001 peak proposals, 51,079 had a scoreable refit. Among those, 6,549 were flagged and 44,530 passed. Precision increased in all 44 peak block-direction-hours with primary proposals. The largest recall loss was eastbound Essex → Plaza Entrance, 17:00–18:00. The filter discarded 219 correct pairs among 1,477 eligible reference tracks, a decline of 14.8 percentage points. On afternoon westbound links it discarded 672 wrong pairs and 248 correct pairs. On morning eastbound links it discarded 931 wrong pairs and 1,464 correct pairs.
+
+Renaissance → Hattaway westbound again lacked scorable primary mask proposals across the four peak hours. A supplementary replay used recorded Hattaway tracks with that same block policy. Precision rose from 75.3% to 79.2% in the morning and from 62.2% to 65.6% in the afternoon. Recall fell from 81.4% to 69.6% and from 70.3% to 66.4%, respectively. These cases stay outside the pooled totals because Hattaway provides primary reference tracks for another block.
+
+**What the check says about real connections.** Across all six adjacent blocks in both travel directions, 5,588 of 38,025 proposed map links (14.7%) exceeded the threshold. Another 32,005 passed, 90 lacked usable flanks and 342 had an infeasible outer cubic. All original proposals were replayed against checksum-pinned recordings with their observed endpoints and access exclusions. An incorrect identity, real speed changes and tracking or alignment error can produce similar residuals. The field counts measure disagreement with the fitted curve. The recordings do not independently identify the vehicles through these gaps.
+
+**Later recordings.** We evaluated each dated window in chronological order with the same rule. It increased precision and reduced recall in both directions on November 24, December 3, December 7 evening and December 8 morning. The December 7 morning archive had no eligible pairs. In a new **December 8, 14:12:31–15:12:31 America/New_York** replay, eastbound precision rose from 76.5% to 80.4% and recall fell from 84.6% to 77.8%. Westbound precision rose from 56.4% to 58.9% and recall fell from 79.3% to 72.1%. This window had 245,570 frame receipts across seven sensors. Its retained snapshot and ready reconstruction agreed on generation and window and used the same geometry manifest as the morning replay. The new hour contains 1,420 flagged actual pairs out of 7,565. The November peaks have also been used in earlier development.
+
+**Decision.** Keep the current assignments, evidence tiers and gray ambiguous links. The residual can guide independent review, especially of afternoon westbound matches. To decide whether the flag should change map assignments, sample both flagged and passing pairs on the same blocks and verify them against synchronized observations across the gap, including turns and through vehicles. This replay measures the trade-off on single-sensor identities. It cannot measure identity accuracy across physical sensors.
+
+~~~sh
+node --test dashboard/tests/test_florida_flank_holdback.js dashboard/tests/test_florida_kpi_matches.js
+node --max-old-space-size=4096 scripts/audit_florida_flank_holdback.cjs . /tmp/florida-flank-holdback.json
+cmp /tmp/florida-flank-holdback.json docs/validation/florida-flank-holdback.json
+~~~
+
 ## December 8, 2026 · Do matches that survive a clock shift deserve more confidence?
 
 **A half-second stability rule selected a less accurate subset.** Across both November 13 peaks, precision on the 40 m masked tracks fell from 76.9% to 54.0% and recall from 85.1% to 6.4%. The filter kept only 3,771 of 49,989 correct proposals (7.5%), while retaining 3,213 of 15,012 incorrect proposals (21.4%). On the actual map, 9,155 of 38,025 pairs (24.1%) survived both time shifts. Those 9,155 have no independently verified vehicle identity. [Aggregate results by recording, hour, block and direction](validation/florida-clock-stability.json)
