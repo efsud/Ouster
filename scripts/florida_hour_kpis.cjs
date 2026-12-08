@@ -71,11 +71,11 @@ function network(s,layers){
  for(const link of s.spatial_estimates?.links||[])for(const p of link.paths||[])add('Spatial hypotheses',{...p,direction:link.direction},link.sites);
  return {nodes,next,incoming,audit,screen:access.audit};
 }
-function evaluate(s,net,attrs,inclusive,blocks){
+function evaluate(s,net,attrs,inclusive,blocks,seconds=3600){
  const approaches=new Map();
  for(const site of s.sites)for(const d of directions){
   const k=site.id+'|'+d,attr=attrs[k]||{};
-  approaches.set(k,{site,d,attr,events:[],arrivalsById:new Map(),entryIds:new Set(),stops:Array.from({length:3600},()=>[]),queue:[],cycles:[]});
+  approaches.set(k,{site,d,attr,events:[],arrivalsById:new Map(),entryIds:new Set(),stops:Array.from({length:seconds},()=>[]),queue:[],cycles:[]});
  }
  for(const node of net.nodes){
   if(inclusive&&net.incoming.has(node.id))continue;
@@ -87,7 +87,7 @@ function evaluate(s,net,attrs,inclusive,blocks){
    chain.push({p:edge.path,sites:edge.sites,obs:false});
    current=net.nodes[edge.b];
   }
-  if(blocks)collectBlockTrips(chain,blocks);
+  if(blocks)collectBlockTrips(chain,blocks,seconds);
   const keys=new Set(chain.flatMap(part=>part.sites.map(sid=>sid+'|'+part.p.direction)));
   for(const k of keys){
    const a=approaches.get(k);if(!a)continue;
@@ -139,7 +139,7 @@ function evaluate(s,net,attrs,inclusive,blocks){
      if(st!==null&&release!==null&&valid&&speed>crawl&&!p.timing_uncertain)crossRelease=release;
      previousSpeed=valid?speed:null;
      if(valid&&speed<=crawl && !knownTurns.some(turn=>turn!=='straight')){
-      for(let t=Math.max(0,Math.ceil(u[0]));t<Math.min(3600,v[0]);t++){
+      for(let t=Math.max(0,Math.ceil(u[0]));t<Math.min(seconds,v[0]);t++){
        const pos=x+(y-x)*(t-u[0])/dt;
        if(pos>=entry&&pos<=stop)a.stops[t].push(stop-pos);
       }
@@ -160,7 +160,7 @@ function evaluate(s,net,attrs,inclusive,blocks){
   for(const e of a.arrivalsById.values())a.events.push(e);
   delete a.arrivalsById;
   let lastEnd=null;
-  for(let t=0;t<3600;t++){
+  for(let t=0;t<seconds;t++){
    if(a.attr.covered?.[t]!=='1'){a.queue[t]=null;}
    else{
     let tail=0;for(const gap of a.stops[t].sort((x,y)=>x-y)){if(gap-tail>12)break;tail=gap;}
@@ -270,20 +270,24 @@ function summarize(list,lo,hi){
   smallSample:list.filter(a=>a.events.filter(e=>e.ent!=null&&e.arrival>=lo&&e.arrival<hi).length<15).length};
 }
 function calculate(s,layers,ctx){
+ const seconds=ctx.liveMap?600:3600;
  if(layers.state!=='ready'||s.generated_at!==layers.snapshot_generated_at||s.start!==layers.start||s.end!==layers.end||
-  Math.abs(s.end-s.start-3600)>.01||ctx.token[0]!==s.end||ctx.token[1]!==layers.generated_at)return null;
+  Math.abs(s.end-s.start-seconds)>.01||ctx.token[0]!==s.end||ctx.token[1]!==layers.generated_at)return null;
  const net=network(s,layers),modes={},spatial={};
  for(const inclusive of [false,true]){
   const blocks=makeBlocks(s,ctx.attrs);
-  const approaches=evaluate(s,net,ctx.attrs,inclusive,blocks);
+  const approaches=evaluate(s,net,ctx.attrs,inclusive,blocks,seconds);
   const a=[...approaches.values()],groups={};
-  spatial[inclusive?'inclusive':'observed']=summarizeSpatial(s,approaches,blocks,summarize);
+  spatial[inclusive?'inclusive':'observed']=summarizeSpatial(s,approaches,blocks,summarize,ctx.liveMap?[seconds-300,seconds]:null);
+  if(ctx.liveMap)continue;
   for(const scope of ['corridor',...directions]){
    const list=scope==='corridor'?a:a.filter(v=>v.d===scope);
    groups[scope]={hour:summarize(list,0,3600),bins:Array.from({length:12},(_,i)=>summarize(list,i*300,(i+1)*300))};
   }
   modes[inclusive?'inclusive':'observed']=groups;
  }
+ if(ctx.liveMap)return {kind:'live-directional-heatmap',spatial,token:ctx.token,start:s.end-300,end:s.end,
+  published:Date.now()/1000,sites:s.sites.map(site=>({id:site.id,origin:s.transform_manifest?.sites?.[site.id]?.origin??null}))};
  return {schemaVersion:6,spatial,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
   matchVerification:verify(s),
   estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,station:site.station_m,

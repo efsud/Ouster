@@ -20,6 +20,16 @@ def recording(end, generation=1):
 
 
 class FullHourTests(unittest.TestCase):
+    def test_live_heatmap_follows_received_data(self):
+        from scripts.publish_florida_live_heatmap import latest_complete_minute
+        receiving = {'ingestion_state': 'receiving', 'buffer_end': 1278.5}
+        self.assertEqual(latest_complete_minute(receiving, 1281), 1260)
+        self.assertIsNone(latest_complete_minute(receiving, 1460))
+        self.assertIsNone(latest_complete_minute(receiving, 1100))
+        self.assertIsNone(latest_complete_minute(dict(receiving, ingestion_state='offline'), 1281))
+        self.assertIsNone(latest_complete_minute(dict(receiving, buffer_end=None), 1281))
+
+
     def test_each_site_direction_and_five_minute_period_must_qualify(self):
         good = recording(5000)
         self.assertTrue(kpi.usable_hour(good))

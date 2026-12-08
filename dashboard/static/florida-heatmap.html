@@ -4,11 +4,11 @@
 <link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-heatmap.css"><link rel="stylesheet" href="/florida-navigation.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-heatmap.js"></script>
 </head><body data-florida-page="heat"><main class="atlas">
-<header><div><p class="location">SR-436 &nbsp;/&nbsp; Altamonte Springs, Florida</p><h1>Corridor KPI heatmap</h1></div>
-<div class="recording"><span>Recording · America/New_York</span><strong id="time">Loading recording…</strong><small id="fresh" role="status"></small><button id="follow" hidden>Follow recording updates</button></div></header>
+<header><div><p class="location">SR-436 &nbsp;/&nbsp; Altamonte Springs, Florida</p><h1>Directional KPI heatmaps</h1></div>
+<div class="recording"><span>Recording · America/New_York</span><strong id="time">Loading recording…</strong><small id="fresh" role="status"></small><button id="follow" hidden>Return to live</button></div></header>
 <section class="settings" aria-label="Analysis settings">
-<label>Recording window<select id="window"><option value="signal">Most recent signal-supported hour</option><option value="live">Latest recording</option><option value="full">Most recent usable trajectory hour</option><option value="replay">Archived frame and phase replay</option><option value="audited">December 3 audited hour</option></select></label>
-<label>Direction<select id="direction"><option value="corridor">Both directions</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label>
+<label>Recording window<select id="window"><option value="stream">Live · trailing five minutes</option><option value="signal">Most recent signal-supported hour</option><option value="live">Latest hourly recording</option><option value="full">Most recent usable trajectory hour</option><option value="replay">Archived frame and phase replay</option><option value="audited">December 3 audited hour</option></select></label>
+<label>Show maps<select id="direction"><option value="corridor">Eastbound and westbound</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label>
 <label>Period<select id="period"><option value="-1">Full hour</option></select></label>
 <label class="check"><input id="inclusive" type="checkbox" checked> Include matched trajectories</label>
 </section>
@@ -17,9 +17,17 @@
 <div class="map-heading"><div><h2 id="metric-title">Control delay</h2><p id="definition"></p></div>
 <label id="arrival-options" hidden>Arrival measure<select id="arrival"><option value="aog">Near stop line · all</option><option value="pairedStopAog">Near stop line · paired</option><option value="upstreamAog">Upstream projection · paired</option></select></label>
 <button id="fit" type="button">Fit corridor</button></div>
-<div id="atlas-map" aria-label="Florida corridor KPI map"></div>
+<div class="direction-maps" id="maps">
+<section id="panel-eastbound" class="direction-panel" aria-labelledby="title-eastbound">
+<header><h3 id="title-eastbound">Eastbound →</h3><p>Cranes Roost to Boston Ave</p></header>
+<div class="atlas-map" id="atlas-eastbound" aria-label="Eastbound Florida corridor KPI map"></div>
+<p class="coverage" id="coverage-eastbound"></p></section>
+<section id="panel-westbound" class="direction-panel" aria-labelledby="title-westbound">
+<header><h3 id="title-westbound">← Westbound</h3><p>Boston Ave to Cranes Roost</p></header>
+<div class="atlas-map" id="atlas-westbound" aria-label="Westbound Florida corridor KPI map"></div>
+<p class="coverage" id="coverage-westbound"></p></section></div>
 <div class="map-key" id="legend"></div><p id="notice" role="status"></p>
 </section>
-<section aria-labelledby="values-title"><div class="values-head"><h2 id="values-title">Values on the map</h2><p id="sources"></p></div>
+<section aria-labelledby="values-title"><div class="values-head"><h2 id="values-title">Values on the map</h2></div>
 <div class="table-grid" id="values"></div></section>
 </main></body></html>

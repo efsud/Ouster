@@ -78,3 +78,28 @@ test('pools both directions by trips; requires simultaneous reception for each d
   west.covered = ['1'.repeat(240) + '0'.repeat(60), '0'.repeat(60) + '1'.repeat(240)];
   assert.equal(period(west, 0, 300).samples, 0);
 });
+
+test('live directional maps use context before the rolling interval without counting its volume', () => {
+  const {calculate} = require('../../scripts/florida_hour_kpis.cjs');
+  const points = [[295,-80,5],[297,-70,5],[299,-55,8],[301,-35,10],[303,-15,10],[305,5,10]];
+  const track = {points, direction:'eastbound', class_type:'2', movement:{turn:'straight'}, source_key:['s','a','2']};
+  const site = {id:'A',name:'A',station_m:0,tracks:[track]};
+  const snap = {start:1200,end:1800,generated_at:1800,sites:[site]};
+  const layer = {start:1200,end:1800,state:'ready',snapshot_generated_at:1800,generated_at:1810,
+                 within_intersection:[],between_intersections:[]};
+  const eligible = {lanes:2,mph:40,covered:'1'.repeat(600),states:'G'.repeat(600)};
+  const ctx = {liveMap:true,token:[1800,1810],attrs:{'A|eastbound':eligible}};
+  const result = calculate(snap,layer,ctx);
+  assert.equal(result.start,1500);
+  assert.equal(result.end,1800);
+  for (const mode of ['inclusive','observed']) {
+    const a = result.spatial[mode].sites.A;
+    assert.deepEqual(Object.keys(a), ['eastbound','westbound']);
+    assert.equal(a.eastbound.live.v.volume,0);
+    assert.equal(a.eastbound.live.controlN,1);
+    assert.equal(a.eastbound.live.v.aog,100);
+    assert.equal(a.westbound.live.v.volume,null);
+  }
+  assert.equal(calculate(snap,layer,{...ctx,liveMap:false}),null);
+  assert.equal(calculate(snap,layer,{...ctx,token:[1801,1810]}),null);
+});

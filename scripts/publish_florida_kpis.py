@@ -146,7 +146,7 @@ def road_attributes():
     return out
 
 
-def receipt_phase_sites(db_path, config, end, sites):
+def receipt_phase_sites(db_path, config, end, sites, *, window_seconds=3600):
     """Compare movements and signal polls on their common receipt clock."""
     from deepctm.florida_rolling import build
     sites = [site for site in sites if site['region'] == 'Florida']
@@ -155,7 +155,7 @@ def receipt_phase_sites(db_path, config, end, sites):
     db = sqlite3.connect(db_path.resolve().as_uri()+'?mode=ro', uri=True, timeout=20)
     try:
         db.execute('BEGIN')
-        receipt = build(db, sites, end, time_basis='receipt', road_axes=axes, processing_interval_s=interval)
+        receipt = build(db, sites, end, window_seconds=window_seconds, time_basis='receipt', road_axes=axes, processing_interval_s=interval)
         return {site['id']: site for site in receipt['sites']}
     finally:
         db.close()
@@ -269,8 +269,8 @@ def publish(window=WINDOW,layers=LAYERS):
         store_product(product)
 
 
-def calculate_product(window, layers, token, attrs):
-    context=json.dumps(dict(token=token,attrs=attrs))
+def calculate_product(window, layers, token, attrs, *, live_map=False):
+    context=json.dumps(dict(token=token,attrs=attrs,liveMap=live_map))
     node=shutil.which('node')
     if not node:
         raise SystemExit('Node is required for the existing dashboard trajectory matcher.')

@@ -15,7 +15,7 @@ function makeBlocks(s,attrs){
   return {from:left.id,to:right.id,routes};
  });
 }
-function collectBlockTrips(chain,blocks){
+function collectBlockTrips(chain,blocks,seconds=3600){
  const directionsUsed=new Set(chain.map(o=>o.p.direction));
  for(const direction of directionsUsed){
   const sign=direction==='eastbound'?1:-1;
@@ -55,7 +55,7 @@ function collectBlockTrips(chain,blocks){
       else if(speed<=2.5)slow+=duration;
      }
      if(finish!==null){
-      if(enter>=0 && finish<3600 && finish>enter)route.trips.push({finish,estimated,
+      if(enter>=0 && finish<seconds && finish>enter)route.trips.push({finish,estimated,
        delay:route.mph===null?null:finish-enter-(route.end-route.start)/(route.mph*.44704),stopped:speedKnown?slow:null});
       break scan;
      }
@@ -87,10 +87,14 @@ function blockPeriod(routes,lo,hi){
  return {v:{volume:samples?samples*3600/(hi-lo):null,control:controlN?delay/controlN:null,stopped:stoppedN?stopped/stoppedN:null},
   samples,estimated,controlN,stoppedN,used,expected:routes.length};
 }
-function summarizeSpatial(s,approaches,blocks,summarize){
+function summarizeSpatial(s,approaches,blocks,summarize,livePeriod=null){
  function group(east,west,period){
   const result={};
   for(const [scope,items] of [['corridor',[east,west]],['eastbound',[east]],['westbound',[west]]]){
+   if(livePeriod){
+    if(scope!=='corridor')result[scope]={live:period(items,...livePeriod)};
+    continue;
+   }
    result[scope]={hour:period(items,0,3600),bins:Array.from({length:12},(_,i)=>period(items,i*binSeconds,(i+1)*binSeconds))};
   }
   return result;

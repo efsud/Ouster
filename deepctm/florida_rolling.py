@@ -29,7 +29,7 @@ def purge(db,now):
     db.execute('DELETE FROM frames WHERE received < ?',(now-RETENTION,))
     db.execute('DELETE FROM phase_samples WHERE received < ?',(now-RETENTION,));db.commit()
 
-def build_current_hour(folder,entries,region,end):
+def build_current_hour(folder,entries,region,end,*,window_seconds=WINDOW):
     reader=sqlite3.connect(f'file:{folder}/buffer.sqlite3?mode=ro',uri=True,timeout=20)
     try:
         reader.execute('PRAGMA query_only=ON')
@@ -43,7 +43,7 @@ def build_current_hour(folder,entries,region,end):
         timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
         timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
         basis='receipt_debursted' if timing.get('enabled') else 'receipt'
-        return build(reader,entries,end,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
+        return build(reader,entries,end,window_seconds=window_seconds,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
     finally:reader.close()
 
 def geometry(sites,road_axes=None):
