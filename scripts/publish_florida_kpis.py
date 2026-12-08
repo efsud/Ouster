@@ -335,12 +335,13 @@ def restore_frozen_hour(folder):
     replace_json(REPLAY_HOUR, product)
 
 
-def current_hour():
+def current_hour(end=None):
     # Use the same snapshot and reconstruction functions as the two existing producers.
     from deepctm.florida_rolling import build_current_hour
     from deepctm.reconstruction_layers import configured_layers
     from dashboard.server import sites
-    end=math.floor(time.time()/60)*60
+    if end is None:
+        end=math.floor(time.time()/60)*60
     folder=LAYERS.parent
     report=read(Path(read(folder/'status.json')['report']))
     with tempfile.TemporaryDirectory(prefix='sr436-kpi-') as temp:

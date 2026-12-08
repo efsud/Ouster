@@ -1,4 +1,4 @@
-"""Publish the most recent five minutes of directional KPIs from the Florida frame buffer."""
+"""Follow Florida receipts and publish rolling hourly or five-minute KPIs."""
 import argparse
 import fcntl
 import json
@@ -18,6 +18,7 @@ from scripts import publish_florida_kpis as kpis
 BUFFER = kpis.WINDOW.parent
 OUTPUT = kpis.OUTPUT.with_name('florida-kpi-live-map.json')
 CONTEXT_SECONDS = 600
+HOUR_STEP = 300
 
 
 def latest_complete_minute(status, now):
@@ -57,20 +58,29 @@ def publish(end):
     kpis.replace_json(OUTPUT, product)
 
 
-def run(watch):
+def run(watch, *, hour=False):
     BUFFER.mkdir(parents=True, exist_ok=True)
-    with (BUFFER / 'live-heatmap.lock').open('a') as lock:
+    output = kpis.OUTPUT if hour else OUTPUT
+    lock_name = 'live-hour-heatmap.lock' if hour else 'live-heatmap.lock'
+    update = kpis.current_hour if hour else publish
+    step = HOUR_STEP if hour else 60
+    with (BUFFER / lock_name).open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return
-        last = kpis.read(OUTPUT)['end'] if OUTPUT.exists() else 0
+        last = 0
+        output_mtime = None
         while True:
             try:
+                # The normal hourly publisher can also supply a newer result.
+                if output.exists() and output.stat().st_mtime_ns != output_mtime:
+                    version = output.stat().st_mtime_ns
+                    last = max(last, kpis.read(output)['end'])
+                    output_mtime = version
                 end = latest_complete_minute(kpis.read(BUFFER / 'status.json'), time.time())
-                if end is not None and end > last:
-                    publish(end)
-                    last = end
+                if end is not None and end - last >= step:
+                    update(end)
             except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
                 if not watch:
                     raise
@@ -83,4 +93,6 @@ def run(watch):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--watch', action='store_true')
-    run(parser.parse_args().watch)
+    parser.add_argument('--hour', action='store_true', help='Publish the trailing hour using the full-hour KPI calculation')
+    args = parser.parse_args()
+    run(args.watch, hour=args.hour)

@@ -7,9 +7,9 @@
 <header><div><p class="location">SR-436 &nbsp;/&nbsp; Altamonte Springs, Florida</p><h1>Directional KPI heatmaps</h1></div>
 <div class="recording"><span>Recording · America/New_York</span><strong id="time">Loading recording…</strong><small id="fresh" role="status"></small><button id="follow" hidden>Return to live</button></div></header>
 <section class="settings" aria-label="Analysis settings">
-<label>Recording window<select id="window"><option value="stream">Live · trailing five minutes</option><option value="signal">Most recent signal-supported hour</option><option value="live">Latest hourly recording</option><option value="full">Most recent usable trajectory hour</option><option value="replay">Archived frame and phase replay</option><option value="audited">December 3 audited hour</option></select></label>
+<label>Recording window<select id="window"><option value="stream">Live recording</option><option value="signal">Most recent signal-supported hour</option><option value="live">Latest hourly recording</option><option value="full">Most recent usable trajectory hour</option><option value="replay">Archived frame and phase replay</option><option value="audited">December 3 audited hour</option></select></label>
 <label>Show maps<select id="direction"><option value="corridor">Eastbound and westbound</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label>
-<label>Period<select id="period"><option value="-1">Full hour</option></select></label>
+<label>Period<select id="period"><option value="-1" selected>Last hour</option><option value="5m">Last five minutes</option></select></label>
 <label class="check"><input id="inclusive" type="checkbox" checked> Include matched trajectories</label>
 </section>
 <div id="choices" aria-label="Select a KPI" role="group"></div>

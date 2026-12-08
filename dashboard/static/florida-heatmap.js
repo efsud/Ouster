@@ -9,7 +9,7 @@
   volume:['Approach volume','veh/h','Circles count approach entries. Lines count trips traced across the complete block per hour.'],
   discharge:['Queue discharge','veh/green lane-h','Detected queued departures per covered lane-hour of green.']
  };
- const files={stream:'live-map',signal:'signal-hour',live:'hour',full:'full-hour',replay:'replay-hour',audited:'audited-hour'};
+ const files={stream:'hour',stream5:'live-map',signal:'signal-hour',live:'hour',full:'full-hour',replay:'replay-hour',audited:'audited-hour'};
  const warm=['#f9dfb0','#f2b76f','#e68b51','#ce6340','#ac4140','#7b2734'];
  const cool=['#c7e4db','#93cdbf','#65ad9d','#408e82','#286d64','#164c49'];
  const $=id=>document.getElementById(id), e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -30,6 +30,7 @@
  const names={eastbound:'Eastbound',westbound:'Westbound'};
  const views={};
  let initialBin=qs.get('bin');
+ let livePeriod=qs.get('period')==='5m'?'5m':'-1';
  for(const direction of directions){
   const target=$('atlas-'+direction);
   const map=L.map(target,{zoomSnap:.25,zoomAnimation:false,fadeAnimation:false,scrollWheelZoom:false,minZoom:12,maxZoom:19}).setView([28.663,-81.378],16);
@@ -181,7 +182,8 @@
  }
  function valid(d,slot){
   if(!Number.isFinite(d?.start)||!Number.isFinite(d.end)||!Array.isArray(d.token))return false;
-  if(slot==='stream')return d.kind==='live-directional-heatmap'&&d.end-d.start===300&&d.spatial?.inclusive?.sites&&d.spatial?.observed?.sites;
+  if(slot==='stream5')return d.kind==='live-directional-heatmap'&&d.end-d.start===300&&d.spatial?.inclusive?.sites&&d.spatial?.observed?.sites;
+  if(slot==='stream'&&(!d.spatial?.inclusive?.sites||!d.spatial?.observed?.sites))return false;
   return Math.abs(d.end-d.start-3600)<.01&&d.modes?.inclusive?.corridor?.bins?.length===12&&d.modes?.observed?.corridor?.bins?.length===12;
  }
  function matches(d){return !pin||(d?.token?.[0]===pin[0]&&d?.token?.[1]===pin[1]);}
@@ -193,11 +195,18 @@
   const stream=$('window').value==='stream';
   const rangeId=[$('window').value,p?.start].join('|');
   if(periodStart!==rangeId){
-   const prev=$('period').value;
-   $('period').replaceChildren(new Option(stream?'Trailing five minutes':'Full hour','-1'));
-   if(p&&!stream)for(let i=0;i<12;i++)$('period').add(new Option(clock(p.start+i*300)+'–'+clock(p.start+(i+1)*300),String(i)));
-   select('period',p&&initialBin!==null?initialBin:prev);if(p)initialBin=null;
-   $('period').disabled=stream;periodStart=rangeId;
+   const period=$('period');
+   if(stream){
+    period.replaceChildren(new Option('Last hour','-1'),new Option('Last five minutes','5m'));
+    period.value=livePeriod;
+   }else{
+    const prev=period.value;
+    period.replaceChildren(new Option('Full hour','-1'));
+    if(p)for(let i=0;i<12;i++)period.add(new Option(clock(p.start+i*300)+'–'+clock(p.start+(i+1)*300),String(i)));
+    select('period',p&&initialBin!==null?initialBin:prev);
+   }
+   if(p)initialBin=null;
+   periodStart=rangeId;
   }
   $('follow').hidden=stream;
   $('time').textContent=p?dateFormat.format(p.start*1000)+' · '+clock(p.start)+'–'+(dateFormat.format(p.end*1000)!==dateFormat.format(p.start*1000)?dateFormat.format(p.end*1000)+' · ':'')+clock(p.end):(stream?'Waiting for live recording':'Recording unavailable');
@@ -206,15 +215,17 @@
  function freshness(slot,p){
   if(pin){status('Pinned to the selected KPI figure','pinned');return;}
   const age=Math.max(0,Math.floor(Date.now()/1000-p.end));
-  if(slot==='stream'){
+  if(slot==='stream'||slot==='stream5'){
    const lag=age<60?age+' s':Math.floor(age/60)+' min';
-   status((age>150?'Delayed':'Live')+' · window ended '+lag+' ago · checks every 10 s',age>150?'delayed':'live');
+   const delayed=age>(slot==='stream5'?150:900);
+   status((delayed?'Delayed':'Live')+' · window ended '+lag+' ago · checks every 10 s',delayed?'delayed':'live');
   }else{
    status(slot==='audited'||slot==='replay'?'Archived recording':'Published hour · ended '+Math.floor(age/60)+' min ago','saved');
   }
  }
  async function refresh(){
-  const id=++requestId,slot=$('window').value;
+  const id=++requestId,source=$('window').value;
+  const slot=source==='stream'&&livePeriod==='5m'?'stream5':source;
   if(shownSlot!==slot){shownSlot=slot;show(null);status('Loading recording…','pending');}
   try{
    let p=null;
@@ -235,13 +246,21 @@
   pin=null;initialBin=null;
   const url=new URL(location.href);
   for(const key of ['end','generation','bin'])url.searchParams.delete(key);
-  url.searchParams.set('window',$('window').value);history.replaceState(null,'',url);
+  url.searchParams.set('window',$('window').value);
+  if($('window').value==='stream'&&livePeriod==='5m')url.searchParams.set('period','5m');
+  else url.searchParams.delete('period');
+  history.replaceState(null,'',url);
   refresh();
  }
  $('window').onchange=changeWindow;
  $('follow').onclick=()=>{$('window').value='stream';changeWindow();};
  $('direction').onchange=()=>{render();fit();};
- for(const id of ['period','inclusive','arrival'])$(id).onchange=render;
+ $('period').onchange=()=>{
+  if($('window').value!=='stream'){render();return;}
+  livePeriod=$('period').value;
+  changeWindow();
+ };
+ for(const id of ['inclusive','arrival'])$(id).onchange=render;
  fetch('/sr436-heatmap-roads.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(g=>{
   geometry=g;
   for(const view of Object.values(views)){

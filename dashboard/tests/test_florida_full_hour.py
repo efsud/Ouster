@@ -30,6 +30,28 @@ class FullHourTests(unittest.TestCase):
         self.assertIsNone(latest_complete_minute(dict(receiving, buffer_end=None), 1281))
 
 
+    def test_live_hour_respects_latest_hour_and_five_minute_worker_stays_independent(self):
+        from scripts import publish_florida_live_heatmap as heatmap
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with (patch.object(heatmap, 'BUFFER', folder), patch.object(heatmap, 'OUTPUT', folder/'short'),
+                  patch.object(kpi, 'OUTPUT', folder/'hour'), patch.object(kpi, 'current_hour') as hourly,
+                  patch.object(heatmap, 'publish') as short, patch.object(heatmap.time, 'time', return_value=1805)):
+                status = {'ingestion_state': 'receiving', 'buffer_end': 1804}
+                kpi.replace_json(folder/'status.json', status)
+                kpi.replace_json(kpi.OUTPUT, {'end': 1560})
+                kpi.replace_json(heatmap.OUTPUT, {'end': 1740})
+                heatmap.run(False, hour=True)
+                hourly.assert_not_called()
+                heatmap.run(False)
+                short.assert_called_once_with(1800)
+                kpi.replace_json(kpi.OUTPUT, {'end': 1500})
+                heatmap.run(False, hour=True)
+                hourly.assert_called_once_with(1800)
+                kpi.replace_json(folder/'status.json', dict(status, ingestion_state='offline'))
+                heatmap.run(False, hour=True)
+                hourly.assert_called_once()
+
     def test_each_site_direction_and_five_minute_period_must_qualify(self):
         good = recording(5000)
         self.assertTrue(kpi.usable_hour(good))

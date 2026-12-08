@@ -8,4 +8,5 @@ kpi_python=./.venv-deepctm/bin/python
 [[ -x "$kpi_python" ]] || kpi_python=./.venv/bin/python
 nohup "$kpi_python" scripts/publish_florida_kpis.py --watch > data/florida-rolling/kpi-publisher.log 2>&1 &
 nohup "$kpi_python" scripts/publish_florida_live_heatmap.py --watch >> data/florida-rolling/live-heatmap.log 2>&1 &
+nohup nice -n 5 "$kpi_python" scripts/publish_florida_live_heatmap.py --hour --watch >> data/florida-rolling/live-hour-heatmap.log 2>&1 &
 ./.venv/bin/python -m dashboard.server --port 8773
