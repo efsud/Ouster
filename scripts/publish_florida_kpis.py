@@ -20,7 +20,7 @@ OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
 FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
 SIGNAL_HOUR = ROOT / 'dashboard/static/florida-kpi-signal-hour.json'
 REPLAY_HOUR = ROOT / 'dashboard/static/florida-kpi-replay-hour.json'
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 METRICS = ('control', 'stopped', 'queue', 'aog', 'split', 'volume', 'discharge')
 
 

@@ -103,7 +103,7 @@ function arrivalCell(row,numerator,denominator,rate){
 }
 function renderArrivals(g,keys,primary){
  const section=el('arrivals-on-green');
- const heading=element('div',null,'top');heading.append(element('h2','Arrivals on green'),calculationLink('aog'));
+ const heading=element('div',null,'top');const title=element('h2');title.append(heatmapLink('aog','Arrivals on green'));heading.append(title,calculationLink('aog'));
  section.hidden=false;section.replaceChildren(heading);
  section.append(element('p','The upstream estimate projects each through vehicle from the entry gate to the stop line at the mapped free-flow speed. The paired stop-line result uses those same vehicles. The all-arrivals result includes every eligible stop-line crossing.','scope-note'));
  const totals=element('table',null,'arrival-table');
@@ -118,7 +118,7 @@ function renderArrivals(g,keys,primary){
  const plots=element('div',null,'arrival-plots');
  for(const [k,title] of arrivalMeasures){
   const column=element('div');
-  column.append(element('h3',title+' (%)'));figure(column,k,g,keys);plots.append(column);
+  const name=element('h3');name.append(heatmapLink(k,title+' (%)'));column.append(name);figure(column,k,g,keys);plots.append(column);
  }
  section.append(plots);
  const period=g[primary].hour,rows=period.arrivalCounts;
@@ -139,6 +139,17 @@ function renderArrivals(g,keys,primary){
   }
  }
  const scroller=element('div',null,'scroll');scroller.append(sources);section.append(scroller);
+}
+function heatmapLink(key,label,bin=-1){
+ const scopeKey=scope==='compare'?'corridor':scope;
+ const query=new URLSearchParams({metric:key,direction:scopeKey,window:el('hour-choice').value,
+  mode:el('inclusive').checked?'inclusive':'observed',end:product.end,generation:product.token[1]});
+ if(bin>=0)query.set('bin',String(bin));
+ const link=element('a',label,'map-kpi-link');
+ link.href='/florida-heatmap.html?'+query;
+ link.title='View this KPI on the Florida map';
+ link.addEventListener('click',()=>{try{sessionStorage.setItem('sr436-map-hour',JSON.stringify(product));}catch{}});
+ return link;
 }
 function calculationLink(key){
  const link=element('a','Calculation','calc-link');
@@ -337,8 +348,8 @@ function render(){
  renderArrivals(g,keys,primary);
  el('charts').replaceChildren(...metrics.map(([k,title,unit])=>{
   const card=element('article',null,'metric'),top=element('div',null,'top');
-  top.append(element('h3',title),element('span',unit,'unit'));
   const reading=cardReading(group,k);
+  const name=element('h3');name.append(heatmapLink(k,title,group.bins.indexOf(reading.sample)));top.append(name,element('span',unit,'unit'));
   card.append(top);
   if(scope==='compare'&&displayedAsFull){
    const values=element('dl',null,'hourly-comparison');

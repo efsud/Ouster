@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs');
+const {makeBlocks,collectBlockTrips,summarizeSpatial}=require('./florida_spatial_kpis.cjs');
 const {verify}=require('./verify_florida_kpi_matches.cjs');
 const {review}=require('../dashboard/static/florida-access.js');
 const {build}=require('../dashboard/static/uncertain-connections.js');
@@ -70,7 +71,7 @@ function network(s,layers){
  for(const link of s.spatial_estimates?.links||[])for(const p of link.paths||[])add('Spatial hypotheses',{...p,direction:link.direction},link.sites);
  return {nodes,next,incoming,audit,screen:access.audit};
 }
-function evaluate(s,net,attrs,inclusive){
+function evaluate(s,net,attrs,inclusive,blocks){
  const approaches=new Map();
  for(const site of s.sites)for(const d of directions){
   const k=site.id+'|'+d,attr=attrs[k]||{};
@@ -86,6 +87,7 @@ function evaluate(s,net,attrs,inclusive){
    chain.push({p:edge.path,sites:edge.sites,obs:false});
    current=net.nodes[edge.b];
   }
+  if(blocks)collectBlockTrips(chain,blocks);
   const keys=new Set(chain.flatMap(part=>part.sites.map(sid=>sid+'|'+part.p.direction)));
   for(const k of keys){
    const a=approaches.get(k);if(!a)continue;
@@ -270,18 +272,22 @@ function summarize(list,lo,hi){
 function calculate(s,layers,ctx){
  if(layers.state!=='ready'||s.generated_at!==layers.snapshot_generated_at||s.start!==layers.start||s.end!==layers.end||
   Math.abs(s.end-s.start-3600)>.01||ctx.token[0]!==s.end||ctx.token[1]!==layers.generated_at)return null;
- const net=network(s,layers),modes={};
+ const net=network(s,layers),modes={},spatial={};
  for(const inclusive of [false,true]){
-  const a=[...evaluate(s,net,ctx.attrs,inclusive).values()],groups={};
+  const blocks=makeBlocks(s,ctx.attrs);
+  const approaches=evaluate(s,net,ctx.attrs,inclusive,blocks);
+  const a=[...approaches.values()],groups={};
+  spatial[inclusive?'inclusive':'observed']=summarizeSpatial(s,approaches,blocks,summarize);
   for(const scope of ['corridor',...directions]){
    const list=scope==='corridor'?a:a.filter(v=>v.d===scope);
    groups[scope]={hour:summarize(list,0,3600),bins:Array.from({length:12},(_,i)=>summarize(list,i*300,(i+1)*300))};
   }
   modes[inclusive?'inclusive':'observed']=groups;
  }
- return {schemaVersion:5,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
+ return {schemaVersion:6,spatial,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
   matchVerification:verify(s),
-  estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,
+  estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,station:site.station_m,
+   origin:s.transform_manifest?.sites?.[site.id]?.origin??null,
    directions:Object.fromEntries(directions.map(d=>{const {states,covered,...attr}=ctx.attrs[site.id+'|'+d]||{};return [d,attr];}))})),modes};
 }
 if(require.main===module)console.log(JSON.stringify(calculate(read(process.argv[2]),read(process.argv[3]),read(0))));

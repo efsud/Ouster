@@ -121,3 +121,20 @@ For an immediate one-off calculation, use the repository's scientific Python env
 ```
 
 The local product is excluded from Git. Tests cover gate timing and sign, censored and joined trajectories, stopped delay, same-green release, split-cycle boundaries, missing phase information and missing coverage. Software and replay checks do not establish field performance.
+
+## Florida network heatmap
+
+The left panel opens the [live map and trajectories](http://127.0.0.1:8773/?region=Florida), [corridor KPIs](http://127.0.0.1:8773/florida-kpis.html), and [KPI heatmap](http://127.0.0.1:8773/florida-heatmap.html). Click a KPI heading to map its recording generation, direction and trajectory mode. Compare all opens both directions pooled together. The map also offers all twelve five-minute intervals. Follow recording updates releases a pinned figure. The live selector shows the time of the published recording in America/New_York and checks for an update every 30 seconds.
+
+The seven circles mark the user-confirmed sensor origins. Their values come from the same approach events and denominators as the corridor figures. The six road segments identify adjacent pairs on the retained OpenStreetMap network. Select a circle, a segment, or its table row to see the underlying value and its sample size. The two color scales span the available intersection and block values separately for the selected view. A missing sample leaves a gray mark. A measured zero has a numeric value and a color.
+
+| Selected KPI | At each intersection | Between adjacent intersections |
+| --- | --- | --- |
+| Control delay | Mean excess time from entry to virtual stop line | Mean block travel time less block length divided by the mapped speed limit. Requires agreeing positive limits at both ends. Block excess time can include non-signal causes. |
+| Stopped delay | Mean time at or below 2.5 m/s from entry through exit | Mean seconds at or below the same threshold during a complete block traversal with usable speeds. A modeled path supplies modeled speeds. |
+| Approach volume | Entry-gate crossings per reporting hour | Complete traced block traversals per reporting hour. Vehicles entering or leaving partway, or lost across a blind block, do not count as complete traversals. |
+| Visible queue, arrivals on green, split failure, queue discharge | The same queue, timed arrival, cycle, or queued-departure samples used in the figures, pooled at the selected site | These measures need the local stop line, queue or through phase. The map displays them at approaches only. |
+
+A directional block begins at the upstream origin (approach exit) and ends at the virtual entry gate 70 m before the next origin. Its colored road identifies the pair. Each vehicle chain must cross both gates in order and within the recording. Its downstream crossing assigns it to a five-minute interval. A connected chain contributes once per directed block. Separate fragments, backward returns before entry, broken endpoints and unmodeled observation gaps over three seconds cannot complete a traversal. Both sensors must report frames in the same seconds for at least 80% of the selected period. An absence of complete traces leaves the block unavailable because its traffic could be unobserved.
+
+Including estimates uses the same one-to-one reconstruction as the figures, with local and cross-sensor matches. The block table gives both the eligible sample size for the chosen KPI and the number of completed traces using an estimated portion inside that block. Both-direction delay weights individual eligible trips equally. A block rate measures traced traffic, so adding it to approach entries would count some vehicles twice. Link geometry and cross-sensor identity remain provisional. Older aggregates without spatial summaries show only the intersection values recoverable from retained local counts.
