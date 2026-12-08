@@ -202,7 +202,77 @@ function renderChecks(){
  el('sensitivity').replaceChildren(impact,element('p','The columns use the same recording. Joining fragments can change the eligible vehicles and sample sizes. Percentage changes are in percentage points (pp).','scope-note'));
 }
 
+let referenceRuns = null;
+function verificationTable(runs, keys, showMapLinks) {
+ const table=element('table',null,'arrival-table');
+ const headings=['Recording and direction','Precision','Recall','Position error','Stop-time error','Approach-delay error'];
+ if(showMapLinks) headings.push('Actual map links checked');
+ tableHeading(table,headings);
+ const body=table.createTBody();
+ const count=n=>n.toLocaleString('en-US');
+ for(const run of runs) for(const key of keys) {
+  const rows=key==='corridor'?Object.values(run.byDirection):[run.byDirection[key]];
+  const sum=field=>rows.reduce((v,r)=>v+r[field],0);
+  const row=body.insertRow(), th=element('th',rangeText(run));th.scope='row';
+  th.append(element('small',series[key][0]));row.append(th);
+  const correct=sum('correct');
+  for(const denominator of ['proposed','eligible']) {
+   const n=sum(denominator), cell=row.insertCell();
+   cell.append(element('strong',n?(100*correct/n).toFixed(1)+'%':'—'),element('small',count(correct)+' / '+count(n)));
+  }
+  for(const [field,denominator,unit,places] of [
+   ['sumPositionMAE','positionCases','m',2],['sumAbsoluteSeconds','timed','s',3]]) {
+   const n=sum(denominator), cell=row.insertCell();
+   cell.append(element('strong',n?(sum(field)/n).toFixed(places)+' '+unit:'—'),element('small',count(n)+' scored'));
+  }
+  const delayN=sum('delayCases'), delayCell=row.insertCell();
+  delayCell.append(element('strong',delayN?(sum('sumAbsoluteDelayError')/delayN).toFixed(2)+' s':'—'),
+   element('small',Number.isInteger(delayN)?count(delayN)+' scored, '+count(sum('wrongDelayCases'))+' wrongly paired':'Unavailable for this generation'));
+  if(showMapLinks) {
+   const n=key==='corridor'?run.checkedMapLinks.eastbound+run.checkedMapLinks.westbound:run.checkedMapLinks[key];
+   row.insertCell().textContent=count(n);
+  }
+ }
+ const box=element('div',null,'scroll');box.append(table);return box;
+}
+function renderVerification(){
+ const keys=scope==='compare'?Object.keys(series):[scope];
+ const container=el('matching-selected'), peaks=el('matching-peaks');
+ const exact=product && referenceRuns?.find(r=>r.start===product.start && r.end===product.end &&
+  r.token[0]===product.token[0] && r.token[1]===product.token[1]);
+ const run=product?.matchVerification || exact;
+ if(run?.protocol==='stop-line-mask-40m-v1' && run.start===product?.start && run.end===product?.end)
+  container.replaceChildren(verificationTable([run],keys,false));
+ else {
+  const note=element('p',product?'This recording generation has no saved matching test. ':'No recording is available for an hourly matching test. ','scope-note');
+  note.append(Object.assign(element('a','Open the December 3 audited hour.'),{href:'?window=audited#matching-verification'}));
+  container.replaceChildren(note);
+ }
+ if(product){
+  const key=scope==='compare'?'corridor':scope;
+  const mode=el('inclusive').checked?'inclusive':'observed';
+  const period=product.modes[mode][key].hour;
+  const label=mode==='inclusive'?'Estimates included':'Observations only';
+  const note=element('p',null,'scope-note');
+  note.append(element('strong',label+' · '+series[key][0]+'. '));
+  const area=period.audit, n=period.controlN;
+  if(area && n>0 && Number.isFinite(area.occupancyVehicleSeconds) && Number.isFinite(area.freeFlowVehicleSeconds) && Number.isFinite(period.v.control)) {
+   const checked=(area.occupancyVehicleSeconds-area.freeFlowVehicleSeconds)/n;
+   note.append('Gate counts give '+checked.toFixed(2)+' s of mean approach delay across '+n.toLocaleString('en-US')+
+    ' traversals. The figure uses '+period.v.control.toFixed(2)+' s. ');
+  }
+  note.append('The matching test always uses the original observed fragments. ',
+   Object.assign(element('a','See the KPI consistency and sensitivity checks.'),{href:'#checks'}));
+  container.append(note);
+ }
+ if(referenceRuns===null)return;
+ if(!referenceRuns.length){peaks.textContent='The saved peak verification could not be loaded.';return;}
+ const peakRuns=referenceRuns.filter(r=>r.end-r.start===7200);
+ peaks.replaceChildren(verificationTable(peakRuns,keys,true),
+  element('p','Both complete two-hour peaks, America/New_York. Actual map links passed endpoint, direction, access-exclusion and one-to-one checks. The precision and recall columns come from the separate masked test.','scope-note'));
+}
 function render(){
+ renderVerification();
  if(!product)return;
  const g=product.modes[el('inclusive').checked?'inclusive':'observed'];
  const keys=scope==='compare'?Object.keys(series):[scope],primary=scope==='compare'?'corridor':scope;
@@ -278,7 +348,7 @@ function showHour(force=false){
  const wantsAudit=choice==='audited';
  const selected=wantsAudit?auditedHour:wantsSignal?signalHour:wantsFull?(fullHour||liveHour):liveHour;
  if(!selected){
-  product=null;el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
+  product=null;renderVerification();el('range').textContent='Waiting for data';el('freshness').textContent='Recording unavailable · retrying automatically';
   el('check-results').textContent='No recording is available for these checks.';el('sensitivity').replaceChildren();
   el('check-period').replaceChildren(new Option('Full hour','-1'));delete el('check-period').dataset.start;
   el('arrivals-on-green').hidden=true;el('charts').replaceChildren();el('legend').replaceChildren();el('quality').replaceChildren();el('coverage').hidden=true;
@@ -332,4 +402,11 @@ fetchHour('/florida-kpi-audited-hour.json').then(hour=>{
  option.textContent='Audited hour · '+rangeText(hour);option.hidden=false;
  if(el('hour-choice').value==='audited')showHour(true);else renderChecks();
 }).catch(()=>{});
+fetch('/florida-match-verification.json',{cache:'no-cache'}).then(r=>{
+ if(!r.ok)throw Error('Missing replay');
+ return r.json();
+}).then(runs=>{
+ if(!Array.isArray(runs)||runs.length!==3||!runs.every(r=>r.protocol==='stop-line-mask-40m-v1' && r.byDirection?.eastbound && r.byDirection?.westbound && r.checkedMapLinks))throw Error('Incomplete replay');
+ referenceRuns=runs;
+}).catch(()=>{referenceRuns=[];}).finally(renderVerification);
 refresh();setInterval(refresh,15000);

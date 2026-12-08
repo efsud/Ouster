@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs');
+const {verify}=require('./verify_florida_kpi_matches.cjs');
 const {review}=require('../dashboard/static/florida-access.js');
 const {build}=require('../dashboard/static/uncertain-connections.js');
 const inventory=require('../dashboard/static/sr436-access.json');
@@ -266,7 +267,8 @@ function calculate(s,layers,ctx){
   }
   modes[inclusive?'inclusive':'observed']=groups;
  }
- return {schemaVersion:3,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
+ return {schemaVersion:4,token:ctx.token,start:s.start,end:s.end,published:Date.now()/1000,observedFragments:net.nodes.length,
+  matchVerification:verify(s),
   estimates:net.audit,accessScreen:Object.fromEntries(Object.entries(net.screen).filter(([k])=>k!=='endpoints')),sites:s.sites.map(site=>({name:site.name,id:site.id,
    directions:Object.fromEntries(directions.map(d=>{const {states,covered,...attr}=ctx.attrs[site.id+'|'+d]||{};return [d,attr];}))})),modes};
 }

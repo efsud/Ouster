@@ -19,7 +19,7 @@ LAYERS = ROOT / 'data/reconstruction/word-v1-collection/layers.json'
 OUTPUT = ROOT / 'dashboard/static/florida-kpi-hour.json'
 FULL_HOUR = ROOT / 'dashboard/static/florida-kpi-full-hour.json'
 SIGNAL_HOUR = ROOT / 'dashboard/static/florida-kpi-signal-hour.json'
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 METRICS = ('control', 'stopped', 'queue', 'aog', 'split', 'volume', 'discharge')
 
 

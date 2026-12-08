@@ -19,7 +19,7 @@
     <div class="settings"><label class="window-choice">Recording window<select id="hour-choice"><option value="signal" selected>Most recent full hour with all seven KPIs</option><option value="full">Most recent usable trajectory hour</option><option value="live">Latest recording</option><option value="audited" hidden>Saved audit hour</option></select></label>
     <label class="check"><input type="checkbox" id="inclusive" checked> Include estimated trajectories</label></div>
     <div class="view-row"><div class="scopes" role="group" aria-label="Corridor scope"><button data-scope="compare" aria-pressed="true">Compare all</button><button data-scope="corridor" aria-pressed="false">Whole corridor</button><button data-scope="eastbound" aria-pressed="false">Eastbound</button><button data-scope="westbound" aria-pressed="false">Westbound</button></div>
-    <nav aria-label="Report sections"><a href="#figures">Figures</a><a href="#checks">Consistency checks</a><a href="#calculations">Calculation guide</a></nav></div>
+    <nav aria-label="Report sections"><a href="#figures">Figures</a><a href="#matching-verification">Matching accuracy</a><a href="#checks">Consistency checks</a><a href="#calculations">Calculation guide</a></nav></div>
   </section>
   <section id="figures" aria-labelledby="figure-title">
     <div class="figure-heading"><h2 id="figure-title">The recorded hour</h2><div id="legend" class="legend"></div></div>
@@ -28,6 +28,21 @@
     <p class="scope-note" id="note">Waiting for the Florida one-hour recording.</p>
     <section id="arrivals-on-green" class="metric arrivals" aria-label="Arrivals on green" hidden></section>
     <div id="charts" aria-live="off"></div>
+  </section>
+  <section id="matching-verification" class="report-section" aria-labelledby="verification-title">
+    <h2 id="verification-title">How accurate is the trajectory matching?</h2>
+    <p class="section-deck"><strong>Accuracy between real sensors remains unknown.</strong> No independently identified vehicles span the blind blocks. We tested the adjacent-intersection matcher by hiding 40 m of recorded road around each virtual stop line and asking it to reconnect the fragments.</p>
+    <h3>Selected recording</h3>
+    <div id="matching-selected" aria-live="polite">Loading the selected hour.</div>
+    <h3>November 13 peak recordings</h3>
+    <div id="matching-peaks">Loading the peak replay.</div>
+    <details class="contributors"><summary>How to read the verification</summary>
+      <p><b>Precision</b> is the share of proposed pairs that recover the original sensor track. <b>Recall</b> is the share of original tracks with two usable ends that the matcher correctly rejoins. One-sided fragments remain in the candidate pool. Results are pooled by counts. Each reference fragment enters one trial.</p>
+      <p>The test runs on complete tracks within consecutive 20-minute intervals at seven sites. It withholds local IDs, full-track turn and size information, and interior positions. It uses the production adjacent-link assignment and mapped-access policy for a neighboring block. Turns inside real blind blocks, clock offsets between sensors and gaps of other lengths can change field performance.</p>
+      <p>Position error is the mean of each correctly linked fragment’s mean absolute error at withheld samples. Stop-line timing error is the mean absolute difference from a crossing bracketed by two withheld samples. Both use the local plot clock. Those two errors are conditional on a correct pair. Approach-delay error also scores wrong pairs when the original departure has a measured entry and hidden stop crossing. With the same entry time and free-flow reference, the stop-time difference equals the delay difference. Unmatched departures have no estimated delay and are reflected in recall. The percentages apply to the adjacent matcher only.</p>
+      <p>In a separate within-sensor test on November 24, supplying the local identity gave 3.39 m mean position error over 2,393 time gaps from 1,235 distinct sensor-local identities. Straight-line interpolation gave 6.67 m. This measures the estimated path when the identity is supplied.</p>
+    </details>
+    <p class="scope-note">In the Boston eastbound replay, either of two candidate arrivals produced 184 entries and 9.06 s mean delay. Leaving the connection out gave 183 entries and 9.12 s. Both candidates remain ambiguous. <a href="/?region=Florida&amp;peak=am&amp;block=palm-boston">Inspect the morning replay</a>.</p>
   </section>
   <section id="checks" class="report-section" aria-labelledby="checks-title">
     <div class="section-line"><h2 id="checks-title">Do the figures agree?</h2><label>Check period <select id="check-period"><option value="-1">Full hour</option></select></label></div>

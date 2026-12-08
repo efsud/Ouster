@@ -6,6 +6,32 @@ Open **Florida corridor KPIs** from the Florida map or the Ouster menu. The tab 
 
 The December 3 audit compares the seven figures with cumulative-count delay, an upstream arrival-on-green estimate, and the observed queue and discharge samples. [Read the traffic-theory audit](validation/florida-kpi-theory-2026-12-03.md)
 
+## Matching accuracy below the KPI figures
+
+Open [Matching accuracy](http://127.0.0.1:8773/florida-kpis.html#matching-verification) for the selected hour or [the December 3 audited hour](http://127.0.0.1:8773/florida-kpis.html?window=audited#matching-verification). The report follows corridor and direction selection. Switching estimates on or off changes the KPI delay check. Matching performance uses the same measured reference in both modes.
+
+The replay below uses both complete November 13 peaks at seven sites. The separate field replay checked recorded endpoints, one-to-one use and access exclusions for 38,025 actual adjacent map links. Independent identities through those blind blocks are unavailable. The accuracy denominators below come from masking continuous single-sensor vehicle fragments. They differ from the number of actual map links.
+
+| Peak (America/New_York) | Direction | Correct / proposed (precision) | Correct / eligible (recall) |
+| --- | --- | ---: | ---: |
+| 07:00–09:00 | Eastbound | 20,123 / 23,984 (83.9%) | 20,123 / 23,042 (87.3%) |
+| 07:00–09:00 | Westbound | 5,275 / 7,250 (72.8%) | 5,275 / 5,848 (90.2%) |
+| 16:00–18:00 | Eastbound | 19,607 / 24,868 (78.8%) | 19,607 / 23,367 (83.9%) |
+| 16:00–18:00 | Westbound | 4,984 / 8,899 (56.0%) | 4,984 / 6,498 (76.7%) |
+
+For each 20-minute interval, hide a 40 m band centered on the virtual stop line. Use recorded vehicle fragments entirely inside the interval with strictly increasing time, steps at most 1.5 s apart and at most 0.3 m backward displacement per step. Give the deployed adjacent matcher the two visible flanks as separate views, withholding source IDs, hidden positions, complete-track movement labels and size. Keep one-sided fragments as competitors. Each source site and direction uses its outgoing adjacent block policy, with the terminal site using its incoming block. Each eligible fragment enters once. Correctness means recovering the original recorded fragment across the mask. This tests neither true sensor-clock offsets nor real access turns in a blind block. Peak recordings have been used in prior method development.
+
+Position error is the mean, over correct pairs with hidden samples, of each pair’s mean absolute longitudinal error. Stop-crossing time error uses linear interpolation between consecutive hidden recorded positions on the original track, compared with the reconstructed crossing, for correct pairs only. For approach-delay error, retain proposed pairs whose departing source fragment also has an observed entry and hidden stop crossing. Compare estimated and recorded delay for that departure even when assigned to the wrong arrival. The shared upstream entry time and reference speed cancel in the difference. Report the mean absolute error, the paired sample and how many were wrong. New hourly products attach aggregate results to the same generation as the figures. Historical results are shown as the selected hour only when start, end and generation token agree. A recording with no eligible reference pairs yields an unavailable recall.
+
+Reproduce the aggregate artifact from the pinned local recordings:
+
+~~~sh
+node scripts/verify_florida_kpi_matches.cjs data/frozen/florida \
+  data/reconstruction/shape-controls/20261204T043551Z /tmp/florida-match-verification.json
+cmp /tmp/florida-match-verification.json dashboard/static/florida-match-verification.json
+~~~
+
+
 ## Seven Tier-1 figures
 
 The calculation follows the seven Tier-1 definitions in the supplied KPI specification with explicit substitutions for missing field inputs. In each travel direction the virtual entry, stop and exit are 70, 10 and 0 m upstream of the sensor reference. Forward gate crossings are interpolated within a trajectory segment. An object already inside the approach contributes only to events it actually spans. [Project specification](kpi-specification.tex)
