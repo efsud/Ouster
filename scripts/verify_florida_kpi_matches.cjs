@@ -44,7 +44,7 @@ function positionError(curve, hidden) {
   return sum / hidden.length;
 }
 
-function trial(snapshot, site, up, down, direction, tracks, tally, onCorrect) {
+function trial(snapshot, site, up, down, direction, tracks, tally, onCorrect, selectPaths) {
   const sign = direction==='eastbound' ? 1 : -1;
   const gate = site.station_m-sign*10;
   const left = [], right = [], references = new Map();
@@ -70,9 +70,11 @@ function trial(snapshot, site, up, down, direction, tracks, tally, onCorrect) {
   });
   const views={sites:[view(up,left),view(down,right)],generated_at:1,transform_manifest:snapshot.transform_manifest};
   const layers={state:'ready',snapshot_generated_at:1,within_intersection:[],between_intersections:[]};
-  const result=build(views,layers,{access:review(views,layers,inventory),corridorRecovery:true});
+  const access=review(views,layers,inventory);
+  const result=build(views,layers,{access,corridorRecovery:true});
+  const paths=selectPaths?selectPaths(views,layers,access,result.paths):result.paths;
   const usedLeft=new Set(),usedRight=new Set();
-  for (const path of result.paths) {
+  for (const path of paths) {
     const prov=path.endpoint_provenance;
     const a=prov.departure.source_fragment_indices[0], b=prov.arrival.source_fragment_indices[0];
     assert(!usedLeft.has(a) && !usedRight.has(b)); usedLeft.add(a); usedRight.add(b);
@@ -105,7 +107,29 @@ function trial(snapshot, site, up, down, direction, tracks, tally, onCorrect) {
   }
 }
 
-function verify(snapshot, {onCorrect}={}) {
+function runSiteTrials(snapshot,site,up,down,direction,{onCorrect,selectPaths,onTrial}={},tally=totals()) {
+  const length=snapshot.end-snapshot.start, batches=Math.round(length/trialSeconds);
+  const sign=direction==='eastbound'?1:-1;
+  const groups=Array.from({length:batches},()=>[]);
+  for (const tr of site.tracks) {
+    if (tr.method || tr.direction!==direction || !vehicles.has(String(tr.class_type))) continue;
+    const p=tr.points;
+    if (p.length<3 || !p.every(([t,x],i)=>Number.isFinite(t)&&Number.isFinite(x)&&(!i ||
+        (t>p[i-1][0] && t-p[i-1][0]<=1.5 && sign*(x-p[i-1][1])>=-.3)))) continue;
+    const b=Math.floor(p[0][0]/trialSeconds);
+    if (b<0 || b>=batches || p.at(-1)[0]>Math.min(length,(b+1)*trialSeconds)) continue;
+    groups[b].push(tr);
+  }
+  for (const [batch,tracks] of groups.entries()) {
+    const before=onTrial && {...tally};
+    trial(snapshot,site,up,down,direction,tracks,tally,onCorrect,selectPaths);
+    if(onTrial)onTrial({from:up.id,to:down.id,hour:1+Math.floor(batch*trialSeconds/3600),
+      eligible:tally.eligible-before.eligible,proposed:tally.proposed-before.proposed,correct:tally.correct-before.correct});
+  }
+  return tally;
+}
+
+function verify(snapshot, {onCorrect,selectPaths,onTrial}={}) {
   const sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
   if (sites.length!==inventory.sites.length || sites.some((s,i)=>s.id!==inventory.sites[i])) return null;
   const length=snapshot.end-snapshot.start;
@@ -117,21 +141,11 @@ function verify(snapshot, {onCorrect}={}) {
     // Exactly one block policy per source site/direction; the terminal uses its inbound block.
     const pairIndex=Math.max(0,Math.min(sites.length-2,direction==='eastbound'?siteIndex:siteIndex-1));
     const [up,down]=sign===1?sites.slice(pairIndex,pairIndex+2):sites.slice(pairIndex,pairIndex+2).reverse();
-    const groups=Array.from({length:batches},()=>[]);
-    for (const tr of site.tracks) {
-      if (tr.method || tr.direction!==direction || !vehicles.has(String(tr.class_type))) continue;
-      const p=tr.points;
-      if (p.length<3 || !p.every(([t,x],i)=>Number.isFinite(t)&&Number.isFinite(x)&&(!i ||
-          (t>p[i-1][0] && t-p[i-1][0]<=1.5 && sign*(x-p[i-1][1])>=-.3)))) continue;
-      const b=Math.floor(p[0][0]/trialSeconds);
-      if (b<0 || b>=batches || p.at(-1)[0]>Math.min(length,(b+1)*trialSeconds)) continue;
-      groups[b].push(tr);
-    }
-    for (const tracks of groups) trial(snapshot,site,up,down,direction,tracks,byDirection[direction],onCorrect);
+    runSiteTrials(snapshot,site,up,down,direction,{onCorrect,selectPaths,onTrial},byDirection[direction]);
   }
   return {protocol:'stop-line-mask-40m-v1',start:snapshot.start,end:snapshot.end,byDirection};
 }
-module.exports={verify,usableFlank};
+module.exports={verify,usableFlank,runSiteTrials};
 
 if (require.main===module) {
   const fs=require('node:fs'), path=require('node:path');

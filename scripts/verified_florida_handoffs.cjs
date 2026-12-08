@@ -49,7 +49,7 @@ function readHandoffs(dir, ref) {
       used[side].add(key);
     }
   }
-  return {snapshot, assigned, sites, hours};
+  return {snapshot, layers, access, assigned, sites, hours};
 }
 
 module.exports = {readHandoffs};

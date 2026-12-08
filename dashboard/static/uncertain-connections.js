@@ -145,11 +145,12 @@
   return {reason,departureMps:m.v0,arrivalMps:m.v1,predictedSeconds:predicted,
    rivalMargins:margins.map(v=>Number.isFinite(v)?v:null)};
  }
- function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true,corridorRecovery=false,endpointSpeeds=false,rankBySpeed=false}={}){
+ function build(snapshot,layers,{previous=false,legacy=false,access=null,curbRecovery=true,corridorRecovery=false,endpointSpeeds=false,rankBySpeed=false,reservationSnapshot=snapshot}={}){
   const result={paths:[],overlaps:[],links:[],method:previous?'uncertain_endpoint_assignment_v2':legacy?'uncertain_endpoint_assignment_v4':access&&corridorRecovery?'access_aware_corridor_v7':access&&curbRecovery?'access_aware_westbound_v6':'access_aware_assignment_v5',kpi_eligible:false};
   if(!snapshot?.sites||layers?.state!=='ready'||snapshot.generated_at!==layers.snapshot_generated_at)return result;
   const mapped=!previous&&!legacy&&access;
-  const used=reservations(snapshot,mapped?access.layers:layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
+  // Replay clock perturbations without changing endpoints reserved by the recorded layers.
+  const used=reservations(reservationSnapshot,mapped?access.layers:layers),sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
   for(let k=0;k<sites.length-1;k++)for(const direction of ['eastbound','westbound']){
    const sign=direction==='eastbound'?1:-1,[up,down]=sign===1?[sites[k],sites[k+1]]:[sites[k+1],sites[k]];
    if(mapped && (!mapped.inventory.sites.includes(up.id) || !mapped.inventory.sites.includes(down.id) ||

@@ -1,5 +1,34 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 8, 2026 · Do matches that survive a clock shift deserve more confidence?
+
+**A half-second stability rule selected a less accurate subset.** Across both November 13 peaks, precision on the 40 m masked tracks fell from 76.9% to 54.0% and recall from 85.1% to 6.4%. The filter kept only 3,771 of 49,989 correct proposals (7.5%), while retaining 3,213 of 15,012 incorrect proposals (21.4%). On the actual map, 9,155 of 38,025 pairs (24.1%) survived both time shifts. Those 9,155 have no independently verified vehicle identity. [Aggregate results by recording, hour, block and direction](validation/florida-clock-stability.json)
+
+| November 13 peak (EST) | Direction | Masked precision, current → filtered | Masked recall, current → filtered | Actual pairs retained / proposed |
+| --- | --- | ---: | ---: | ---: |
+| 07:00–09:00 | Eastbound | 83.9% → 67.3% | 87.3% → 4.9% | 2,215 / 10,521 |
+| 07:00–09:00 | Westbound | 72.8% → 43.0% | 90.2% → 7.8% | 1,549 / 5,849 |
+| 16:00–18:00 | Eastbound | 78.8% → 63.3% | 83.9% → 5.8% | 2,855 / 13,588 |
+| 16:00–18:00 | Westbound | 56.0% → 39.4% | 76.7% → 12.7% | 2,536 / 8,067 |
+
+**How the clock test works.** Take the existing access-screened, one-to-one assignment as the baseline. In a disposable copy, shift every recorded track sample at alternating sensors by +0.25 or −0.25 s. Reverse those shifts in a second copy. Each adjacent pair therefore sees relative offsets of +0.5 and −0.5 s. This was a fixed sensitivity test. The actual relative clock errors are unknown. Keep the track cohort, measured positions, speeds, geometry, observed turn exclusions and previously reserved endpoints fixed. For each copy rebuild feasible edges, competition, coincident-track checks and bounded-acceleration recovery. Retain an original pair only if both replays select the exact same two source fragments. Substitute no new pair. A zero-offset replay reproduces the original identities on every recording. The earlier [endpoint-speed study](florida-endpoint-speed-review.md) tested speed-score rankings on eligible rivals. Here the time change can also remove or create feasible rivals and alter the full assignment.
+
+**What was scored.** For the same recorded tracks and the same 20-minute cohorts as the [dashboard verification](florida-hour-kpis.md), hide 40 m and withhold local IDs. Precision counts correct retained pairs over retained proposals. Recall uses the same eligible two-ended references in both methods. On actual blind blocks the reported measure is retention of the original proposed pairs. The three field counts distinguish a pair retained under both clock scenarios, under just one, or under neither. The last two can include loss of feasibility, a different competitor, or a change to overlap handling. The test cannot assign a unique cause to each lost pair.
+
+**Where the rule failed.** Precision fell in 42 of 44 peak block-direction-hours with scorable primary proposals. In the other two it rose by less than one percentage point. Recall fell in all 44. The largest precision loss was westbound Essex → Renaissance, 07:00–08:00, from 949/1,424 (66.6%) to 30/104 (28.8%). The four Renaissance → Hattaway westbound hours had real field proposals but no scorable primary masks at the normally assigned source. A separate test using Hattaway's measured tracks and that same westbound block policy gave 1,149/1,525 (75.3%) to 160/267 (59.9%) in the morning and 1,296/2,084 (62.2%) to 219/448 (48.9%) in the afternoon. These receiver cases stay outside the pooled counts because Hattaway observations also enter another block's primary cohort.
+
+**Later recordings.** With the rule fixed, masked precision fell from 71.1% to 49.9% on November 24, from 83.2% to 64.5% on December 3, and from 79.2% to 56.6% on December 7 in the evening. The December 7 morning archive supplied no eligible pairs. A new December 8 replay, **08:12:27–09:12:27 America/New_York**, had 249,174 frame receipts across all seven sites in a read-only window query. The snapshot and ready reconstruction agreed on their window and generation, with the same geometry manifest as December 7 evening. Eastbound precision fell from 82.7% to 65.9%, westbound from 70.0% to 42.5%. Corresponding recalls fell from 88.2% to 4.7% and from 88.1% to 8.3%. Only 1,483 of the 5,722 actual December 8 pairs survived both shifts. All input file digests and aggregate denominators are in the report. The November peaks have been used in earlier method development.
+
+**Decision.** Retain the current estimator and its gray ambiguous links. Clock-shift survival does not qualify a pair for promotion on these data. To estimate actual clock offsets, collect a common timed event or synchronized reference visible to adjacent sensors. To measure field identity precision and recall, independently identify vehicles at both ends, including turns and through traffic. Repeating this perturbation on the same endpoints cannot supply those labels.
+
+From the Ouster repository, reproduce the aggregate with the private pinned recordings in their original locations.
+
+~~~sh
+node --test dashboard/tests/test_florida_clock_stability.js dashboard/tests/test_florida_kpi_matches.js
+node --max-old-space-size=4096 scripts/audit_florida_clock_stability.cjs . /tmp/florida-clock-stability.json
+cmp /tmp/florida-clock-stability.json docs/validation/florida-clock-stability.json
+~~~
+
 ## December 7, 2026 · Can a moving gap conceal a two-second stop?
 
 Keep the current paths on the map. Across both November 13 peaks, 19,722 proposed gaps crossed part of the receiving approach without any time at or below 2.5 m/s there on the plotted path. For **1,867 of them (9.5%)**, another forward path fits the same endpoint times, positions and fitted speeds while standing still for at least two seconds in that footprint. This is conditional on the proposed pairing and geometry. It gives a count of possible alternative paths. Actual stops inside these gaps remain unknown. [Results by recording, hour, block and direction](validation/florida-hidden-stops.json)
