@@ -44,7 +44,7 @@ function positionError(curve, hidden) {
   return sum / hidden.length;
 }
 
-function trial(snapshot, site, up, down, direction, tracks, tally) {
+function trial(snapshot, site, up, down, direction, tracks, tally, onCorrect) {
   const sign = direction==='eastbound' ? 1 : -1;
   const gate = site.station_m-sign*10;
   const left = [], right = [], references = new Map();
@@ -93,7 +93,9 @@ function trial(snapshot, site, up, down, direction, tracks, tally) {
     assert(hidden); tally.correct++;
     if (hidden.length) {
       tally.positionCases++;
-      tally.sumPositionMAE += positionError(path.points,hidden);
+      const error=positionError(path.points,hidden);
+      tally.sumPositionMAE += error;
+      onCorrect?.(path,hidden,site.station_m,error);
     }
     // Both reference points bracketing the gate must have been withheld.
     if (referenceTime!==null) {
@@ -103,7 +105,7 @@ function trial(snapshot, site, up, down, direction, tracks, tally) {
   }
 }
 
-function verify(snapshot) {
+function verify(snapshot, {onCorrect}={}) {
   const sites=snapshot.sites.slice().sort((a,b)=>a.station_m-b.station_m);
   if (sites.length!==inventory.sites.length || sites.some((s,i)=>s.id!==inventory.sites[i])) return null;
   const length=snapshot.end-snapshot.start;
@@ -125,7 +127,7 @@ function verify(snapshot) {
       if (b<0 || b>=batches || p.at(-1)[0]>Math.min(length,(b+1)*trialSeconds)) continue;
       groups[b].push(tr);
     }
-    for (const tracks of groups) trial(snapshot,site,up,down,direction,tracks,byDirection[direction]);
+    for (const tracks of groups) trial(snapshot,site,up,down,direction,tracks,byDirection[direction],onCorrect);
   }
   return {protocol:'stop-line-mask-40m-v1',start:snapshot.start,end:snapshot.end,byDirection};
 }

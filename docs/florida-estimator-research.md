@@ -1,5 +1,38 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 7, 2026 · Can a moving gap conceal a two-second stop?
+
+Keep the current paths on the map. Across both November 13 peaks, 19,722 proposed gaps crossed part of the receiving approach without any time at or below 2.5 m/s there on the plotted path. For **1,867 of them (9.5%)**, another forward path fits the same endpoint times, positions and fitted speeds while standing still for at least two seconds in that footprint. This is conditional on the proposed pairing and geometry. It gives a count of possible alternative paths. Actual stops inside these gaps remain unknown. [Results by recording, hour, block and direction](validation/florida-hidden-stops.json)
+
+| November 13 peak, local time | Direction | Gaps with no plotted crawl in the footprint | Two-second stop possible | Possible with both ends moving | Also possible under the stricter interior test | Mean masked position error, current → alternative |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 07:00–09:00 | Eastbound | 4,952 | 302 | 273 | 40 | 1.90 → 7.40 m (15 cases) |
+| 07:00–09:00 | Westbound | 3,762 | 337 | 306 | 107 | 2.71 → 7.81 m (9 cases) |
+| 16:00–18:00 | Eastbound | 6,769 | 244 | 212 | 28 | 1.63 → 6.98 m (12 cases) |
+| 16:00–18:00 | Westbound | 4,239 | 984 | 854 | 234 | 2.21 → 10.37 m (26 cases) |
+
+**Where the tracks allow more than one interpretation.** We replayed all 38,025 access-screened links across six blocks in both directions, verifying source checksums, exclusive endpoint use and exact anchor positions and times. Of 20,670 gaps with positive spatial overlap with the receiver’s virtual 70 m entry-to-exit section, 948 already showed some crawl. The alternative allows a full stop in 2,650 gaps overall, including those 1,867 with no plotted crawl. Westbound Essex to Renaissance accounted for 672 of the 984 afternoon westbound cases. The stricter test requires both endpoint speeds above 2.5 m/s, a stop at least 5 m inside both footprint edges and acceleration magnitude at most 3 m/s². Even under those conditions, 409 cases admit a stop. The wider test includes the entry and exit boundaries. Waiting exactly at the exit can fall outside a completed KPI traversal.
+
+**Candidate and comparison.** Keep the current path unless it shows zero crawl time within the footprint and a stationary dwell of at least two seconds is feasible there. In those cases choose the admissible path with the *longest* dwell. Hold the longitudinal speed between 0 and 35 m/s and acceleration magnitude at or below 6 m/s². For a candidate stopping station, use the fastest possible motion from the first anchor to rest and from rest to the second anchor. The spare time is available for waiting. The stopping station must leave enough distance to brake and then accelerate to the required end speed. The two-second threshold is a study choice. The dashboard’s stopped-time KPI counts motion at or below 2.5 m/s and can also include creeping.
+
+For a leg of distance *d* beginning at rest and ending at speed *v*, accelerate to peak speed *p* = min(35, √(a d + v²/2)), cruise if speed reaches the cap, and brake to *v*. Reverse time for the first leg. Minimum leg time has slope 1/*p* with respect to distance, which decreases until it reaches 1/35. The combined travel time is therefore concave in the stopping station and takes a minimum at an endpoint of the admissible station interval. The implementation checks both endpoints, reconstructs the winning motion and integrates every candidate to verify its time, distance, stop location, continuous velocity and acceleration bounds. The primary alternative may brake or accelerate at the model limit.
+
+**Comparison with withheld positions.** The last column uses recorded single-sensor reference tracks. We reused the fixed 40 m masking test in consecutive 20-minute windows, evaluated only correct local pairs with hidden positions and kept all parameters fixed across dates. Of 49,989 correct peak pairs, only 62 triggered a different curve. Their mean absolute position error rose from **2.09 to 8.62 m** when the longest dwell was imposed. Only three of the 62 improved. Error increased in 23 of the 24 peak block-policy, direction and hour groups with changed cases. These masks test position conditional on identity. Some of these observations were used in earlier research. The single-sensor mask and an actual two-sensor blind gap have different lengths, access exposures and clocks.
+
+**Later recordings.** On November 24, the alternative increased mean error from 3.19 to 7.28 m on 13 changed cases. The single westbound case improved. On December 3, error increased from 2.24 to 6.19 m on seven cases. The December 7 morning archive supplied no eligible gap. A new December 7 **20:09:50–21:09:50 EST** snapshot and ready reconstruction agreed on window and generation. A read-only frame query found 248,481 received frames across all seven sites during that hour. The evening data supplied 144 possible hidden stops among 1,454 actual gap hypotheses without plotted crawl and four changed masked cases, whose mean error rose from 2.75 to 5.57 m. All times are America/New_York.
+
+**Decision.** A physically possible stop deserves uncertainty in interpreting stopped delay. Inserting the longest such stop worsened position estimates. We left the published paths, evidence tiers, colors and KPIs unchanged. The results do not identify a missed stop, queue size or cross-sensor vehicle identity. To learn *when* a vehicle actually waits, the next comparison needs an independently timed observation of the interior, including slow, stopped and continuously moving vehicles on the same blocks. Another replay of these endpoints alone cannot supply that evidence.
+
+Reproduce with the checksum-pinned archives. Only aggregates and input digests are published.
+
+~~~sh
+node --test dashboard/tests/test_florida_hidden_stops.js dashboard/tests/test_florida_kpi_matches.js
+node scripts/audit_florida_hidden_stops.cjs data/frozen/florida \
+  data/reconstruction/shape-controls/20261204T043551Z \
+  data/reconstruction/fifo-order/20261207T135539Z \
+  data/reconstruction/hidden-stops/20261208T020950Z /tmp/florida-hidden-stops.json
+~~~
+
 ## December 7, 2026 · Can arrival order identify the next car?
 
 A rule that requires cars to arrive in their departure order would discard **at least 6,049 of the 38,025 existing gap matches (15.9%)** across the November 13 peaks. Even on westbound Renaissance Drive to Hattaway Drive, which has no mapped mid-block entrance or exit, the rule would discard at least **106 of 885 morning links** and **395 of 1,615 afternoon links**. The evidence favors keeping order as a diagnostic. Using it to force the next arrival onto a departure would assign identities the sensors cannot establish. [Results by directed block and recording hour](validation/florida-fifo-order.json)
