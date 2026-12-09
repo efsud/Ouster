@@ -1,5 +1,35 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 8, 2026 · Which five-second passage times can the position measurements support?
+
+Across both November 13 peaks, the plotted curve placed 40,969 of 41,016 measurable, correctly paired single-sensor passages in the observed five-second clock bin. We tested issuing that same bin only when the model's position bounds at the two clock boundaries also supported it. The rule withheld all 47 known timing errors, along with 2,702 known correct bins. It issued a time for 38,267 of the 41,016 measurable passages. On the actual cross-sensor map it could support a bin for **25,133 of 38,025 links (66.1%)**, conditional on the proposed identity and motion assumptions. For the other 12,892 links the bounds could not resolve a single bin. [Aggregate results by block, direction and hour](validation/florida-passage-bins.json)
+
+| Recording (America/New_York) | Direction | Plotted bin correct / measurable | Bound-supported bins correct / issued | Coverage of measurable passages | Actual gap times supported / proposed |
+|---|---|---:|---:|---:|---:|
+| November 13, 07:00–09:00 | Eastbound | 15,097 / 15,114 | 14,357 / 14,357 | 95.0% | 7,492 / 10,521 |
+| November 13, 07:00–09:00 | Westbound | 4,003 / 4,005 | 3,776 / 3,776 | 94.3% | 3,853 / 5,849 |
+| November 13, 16:00–18:00 | Eastbound | 17,441 / 17,461 | 16,296 / 16,296 | 93.3% | 9,764 / 13,588 |
+| November 13, 16:00–18:00 | Westbound | 4,428 / 4,436 | 3,838 / 3,838 | 86.5% | 4,024 / 8,067 |
+| December 8, 20:01–21:01 | Eastbound | 4,833 / 4,845 | 4,558 / 4,558 | 94.1% | — |
+| December 8, 20:01–21:01 | Westbound | 1,580 / 1,582 | 1,445 / 1,445 | 91.3% | — |
+
+**What was measured.** Place a virtual gate halfway in *distance* between the measured endpoints of each gap. The current dashboard gives a passage time by interpolating its displayed positions. The candidate issues the same five-second clock bin when the outer position bounds guarantee a forward crossing inside it, including the case where both anchors are already inside that bin. A bound touching the gate at an internal clock edge is inconclusive. Bin edges fall on multiples of five Unix seconds. Across peak map links, 11,802 issued bins follow from anchor timing alone and 13,331 more from the motion bounds. The method reuses the deployed speed and acceleration limits and previously calibrated positional padding. It introduces no fitted parameter. [Position bounds and padding](florida-gap-position-ranges.md)
+
+**Reference and chronology.** Run the existing 40 m single-sensor masking protocol in consecutive 20-minute batches under the corresponding directed block's access policy. Keep only correct pairings with hidden measured positions. Two successive hidden measurements must bracket the midpoint and establish the same five-second bin. A visible return back across the gate makes the reference ambiguous. No measured passage time is interpolated. Omit the first 20 minutes of the November morning mask comparison because those observations informed the existing position padding. The actual map availability counts include the full two hours of each peak. We checked all twelve directed blocks against both peak source digests and both ready reconstructions, verifying the observed anchors and the one-to-one and access exclusions. The separate December evening snapshot used in the physical CTM check contributed 250,877 raw frames across seven sensors. Only the recorded-track masking test uses that later snapshot. The table makes no claim about actual December map coverage. November masks have been reused in earlier development.
+
+**How much timing remains unknown.** After the calibration exclusion, the hidden measurements themselves straddled a clock edge in another 4,963 peak passages. The rule issued a bin for 818 of those. Every issued bin was compatible with the bracketing observations, but either of two bins could have contained the crossing. Including these cases bounds the correct fraction among issued peak mask predictions between 38,267 / 39,085 (97.9%) and 100%. The December bounds are 6,003 / 6,144 (97.7%) and 100%. These are logical bounds for correctly paired local trajectories, not confidence intervals or field identity accuracy.
+
+**Where the rule loses information.** From Palm Springs to Boston eastbound, 17:00–18:00, it withheld 160 of 2,195 measurable local passages. Four had the wrong plotted bin and 156 already had the correct bin. In the actual westbound Boston-to-Palm-Springs gaps, only 30 of 216 afternoon first-hour passages and 38 of 235 morning second-hour passages could be assigned one bin. The primary Renaissance-to-Hattaway westbound mask supplied no measurable peak passages. A supplementary receiver-side test issued 765 / 827 measurable morning bins and 975 / 1,162 afternoon bins, all agreeing with the hidden samples. This separate sample reuses tracks from a neighboring policy and is excluded from the table totals.
+
+**Decision.** Use this result to distinguish timing uncertainty from identity uncertainty. A five-second result offers no independent evidence for promoting a gray connection or assigning a green phase. The deployed links, paths and evidence tiers retain their prior status. Field timing accuracy at the block midpoint needs a synchronized passage observation at a surveyed interior station. Field identity accuracy also needs independent correspondence at the ends and coverage of access turns. Repeating these masks cannot supply either reference.
+
+~~~sh
+out=$(mktemp -d)
+node --test dashboard/tests/test_florida_passage_bins.js dashboard/tests/test_florida_gate_bins.js
+node --max-old-space-size=4096 scripts/audit_florida_passage_bins.cjs . "$out/passage-bins.json"
+cmp "$out/passage-bins.json" docs/validation/florida-passage-bins.json
+~~~
+
 ## December 8, 2026 · Can a connection predict the last second of visible motion at each end?
 
 **A poor fit helps prioritize pairs for review. Automatically dropping every flagged pair costs more correct links than it removes incorrect ones across the two peaks.** On recorded tracks with known local identities, the filter raised pooled precision from **76.9% to 79.8%** and reduced recall from **85.1% to 79.4%**. It flagged 6,549 proposed pairs, including 3,217 incorrect pairs and 3,332 correct pairs. Among pairs we could test, 49.1% of flagged pairs were wrong versus 21.1% of pairs that passed. [Aggregate counts by block, hour and direction](validation/florida-flank-holdback.json)
