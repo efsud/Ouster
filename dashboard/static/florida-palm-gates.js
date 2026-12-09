@@ -28,6 +28,15 @@
       for(const v of list){const td=row.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v;}}
     $(host).replaceChildren(t);
   }
+  json('/florida-simulation-palm-peak-reference.local.json').then(hours=>{
+    const rows=hours.map(h=>{
+      const through=h.lateral.groups.EW;
+      return [clock(h.start)+'–'+clock(h.end),h.rawFrames.toLocaleString(),h.gates.original[70].unique.toLocaleString(),
+        h.gates.mapped[70].unique.toLocaleString(),fmt(through.median),through.original+' / '+through.mapped+' / '+through.total];
+    });
+    table('peak-positions',['Hour · ET','Raw frames','Original entries','Mapped entries','Median through offset north (m)','Through crossings inside original / mapped / broad search'],rows);
+    $('peak-evidence').hidden=false;
+  }).catch(()=>{});
   function mapView(g,mask,b){
     gates.clearLayers();const geom=data.map;if(!geom)return;
     const bearing=geom.bearing*Math.PI/180,lat=geom.origin[0],lng=geom.origin[1];

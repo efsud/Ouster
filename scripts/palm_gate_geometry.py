@@ -113,31 +113,78 @@ def lateral_evidence(snapshot, db_path, entries, geom):
                 center=geom["gates"][70]["offset"], groups=groups)
 
 
-def check_frozen(frozen):
-    """Reprocess both apertures inside one read transaction on the frozen raw stream."""
+def check_pair(snapshot, db_path, entries, original, mapped):
     import subprocess
-    import sys
     import tempfile
-    sys.path.insert(0, str(ROOT))
-    from dashboard.server import sites
-    snapshot = json.loads((frozen / "snapshot.json").read_bytes())
-    entries = [s for s in sites() if s["region"] == "Florida"]
-    old, new = raw_pair(snapshot, frozen / "raw.sqlite3", entries, local_geometry(snapshot), rebuild_original=True)
-    if new is None:
+    if mapped is None:
         raise ValueError("Paired input check failed")
     with tempfile.TemporaryDirectory() as temp:
         totals = {}
-        for label, site in (("original", old), ("mapped", new)):
+        for label, site in (("original", original), ("mapped", mapped)):
             path = Path(temp) / "site.json"
             path.write_text(json.dumps(site, separators=(",", ":")))
             script = "const {audit}=require('./scripts/palm_gate_measurements.cjs');const fs=require('fs');console.log(JSON.stringify(audit(JSON.parse(fs.readFileSync(process.argv[1]))).tallies))"
             totals[label] = json.loads(subprocess.check_output(["node", "-e", script, str(path)], cwd=ROOT))
-    return dict(start=snapshot["start"], end=snapshot["end"], rawFrames=old["raw_frames"], processed=old["frames"], gates=totals,
-                lateral=lateral_evidence(snapshot, frozen / "raw.sqlite3", entries, local_geometry(snapshot)))
+    return dict(start=snapshot["start"], end=snapshot["end"], rawFrames=original["raw_frames"],
+                processed=original["frames"], gates=totals,
+                lateral=lateral_evidence(snapshot, db_path, entries, local_geometry(snapshot)))
+
+
+def check_frozen(frozen, entries):
+    """Build each filter from the frozen raw stream including its final receipts."""
+    snapshot = json.loads((frozen / "snapshot.json").read_bytes())
+    path = frozen / "raw.sqlite3"
+    original, mapped = raw_pair(snapshot, path, entries, local_geometry(snapshot), rebuild_original=True)
+    return check_pair(snapshot, path, entries, original, mapped)
+
+
+def check_peak(capture, entries):
+    """Apply the same gates independently to every complete hour of a saved Florida capture."""
+    import gzip
+    import tempfile
+    from deepctm.florida_rolling import build_hour_from_reader
+    manifest = json.loads((capture / "manifest.json").read_bytes())
+    start, end = manifest["start"], manifest["end"]
+    if end <= start or (end-start) % 3600:
+        raise ValueError("Expected complete recording hours")
+    sources = sorted(capture.glob(PALM + "*.jsonl.gz"))
+    if not sources:
+        raise ValueError("Palm raw frames were unavailable")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "palm.sqlite3"
+        with closing(sqlite3.connect(path)) as db:
+            db.execute("CREATE TABLE frames(site TEXT,session TEXT,received REAL,payload TEXT)")
+            db.execute("CREATE TABLE phase_samples(site TEXT,session TEXT,received REAL,payload TEXT)")
+            for source in sources:
+                with gzip.open(source, "rt") as stream:
+                    for line in stream:
+                        row = json.loads(line)
+                        if row["site"] != PALM:
+                            raise ValueError("Unexpected sensor in raw capture")
+                        if start <= row["received_at"] < end and "frame" in row["payload"]:
+                            db.execute("INSERT INTO frames VALUES(?,?,?,?)",
+                                       (PALM, row["session"], row["received_at"], json.dumps(row["payload"], separators=(",",":"))))
+            db.execute("CREATE INDEX site_received ON frames(site,received)")
+            db.commit()
+            result = []
+            for hour in range(int((end-start)/3600)):
+                db.execute("BEGIN")
+                snapshot = build_hour_from_reader(db,entries,"Florida",start+(hour+1)*3600)
+                original, mapped = raw_pair(snapshot,path,entries,local_geometry(snapshot),reader=db)
+                result.append(check_pair(snapshot,path,entries,original,mapped))
+                db.commit()
+            return result
 
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(description="Audit both Palm westbound filters on a frozen Florida raw-data directory")
-    parser.add_argument("frozen", type=Path)
-    print(json.dumps(check_frozen(parser.parse_args().frozen), indent=2))
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from dashboard.server import sites
+    parser = argparse.ArgumentParser(description="Audit Palm westbound gates on recorded raw frames")
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--peak", action="store_true", help="Read a peak recorder capture with compressed JSONL frames")
+    args = parser.parse_args()
+    inventory = [site for site in sites() if site["region"]=="Florida"]
+    check = check_peak if args.peak else check_frozen
+    print(json.dumps(check(args.directory,inventory),indent=2))

@@ -16,6 +16,19 @@ Two runs read the same 35,995 raw Palm frames from the frozen November 24 hour, 
 
 A separate crossing scan first admitted points within 60 m of the sensor axis. It located each crossing between consecutive measured positions, then compared its lateral coordinate with each strip. The median position of the 961 classified through crossings was **21.8 m north**. Only **3** crossings lay inside the original strip and **all 961** lay inside the mapped strip. Of 50 classified turning crossings, 49 lay inside the original strip. Their median position was 14.6 m north. Filtering an entire track before testing its duration and continuity can exclude a vehicle whose crossing point alone passes the strip test. This explains why the point test and the fully processed original through count differ by one. Independent field counts and surveyed lane edges would be needed to measure detection accuracy.
 
+### Did the same pattern appear during the peaks?
+
+The independent November 13 raw captures cover two morning and two afternoon hours. Both filters used the current gate positions, spatial transform, motion filters and processing clock. For each hour the two runs received identical frames. A separate 60 m lateral search located the actual crossings of classified westbound through tracks.
+
+| November 13 hour (EST) | Raw Palm frames | Original entries | Mapped entries | Median through crossing north of axis | Through crossings inside original / mapped / broad search |
+|---|---:|---:|---:|---:|---:|
+| 07:00–08:00 | 35,701 | 24 | 1,261 | 21.76 m | 6 / 1,022 / 1,022 |
+| 08:00–09:00 | 35,990 | 34 | 1,282 | 21.76 m | 11 / 1,011 / 1,011 |
+| 16:00–17:00 | 35,818 | 61 | 1,493 | 21.74 m | 10 / 1,142 / 1,142 |
+| 17:00–18:00 | 35,871 | 63 | 1,611 | 21.82 m | 13 / 1,206 / 1,206 |
+
+The median lateral position varied by only 0.08 m across these hours. Entries include turning and unknown movements. The final column looks only at through vehicles as classified by the project. These November measurements give independent evidence of the selection problem. They cannot supply a corrected December volume.
+
 ### What can be recovered on December 8
 
 The retained December trajectory snapshot has already been spatially filtered. The raw December 8 frames for this hour were unavailable in the local archives. The dashboard therefore displays the original and shorter gates on the retained tracks. The corrected lateral strip remains unavailable for this historical hour.
@@ -63,6 +76,8 @@ With the same Florida configuration, installed Node runtime and project's Python
 
 ```sh
 .venv-deepctm/bin/python scripts/palm_gate_geometry.py data/frozen/florida/20261124T194525Z
+.venv-deepctm/bin/python scripts/palm_gate_geometry.py --peak data/sr436/20261113T115900Z-89fb0f
+.venv-deepctm/bin/python scripts/palm_gate_geometry.py --peak data/sr436/20261113T205900Z-7f94bd
 .venv-deepctm/bin/python scripts/publish_palm_gate_audit.py --archive --output /tmp/palm-dec8-check.json
 .venv-deepctm/bin/python scripts/watch_palm_gates.py --start 1796792937 --until 1796879337 --keep-live --background
 ```
