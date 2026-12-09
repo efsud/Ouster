@@ -52,3 +52,16 @@ test('relocating a gate preserves every physical cell density and all other coun
   }
   assert.throws(()=>simulate(d,{},'replay',{measurementGate:{approach:'0E',upstreamMetres:40}}),/boundary/);
 });
+
+test('saved-hour map keeps a real zero, missing model and unavailable intervals distinct',()=>{
+  const history=require('../static/florida-palm-history.js');
+  const header='start_new_york,end_new_york,entry_gate_m,strip,entries,ctm_entries,through_phase_seconds,frame_seconds,two_gate_trips,mean_delay_s,ctm_mean_delay_s,broad_through_crossings,inside_original_strip,inside_mapped_strip,median_through_offset_north_m';
+  const time='2026-12-09T07:05:00-05:00,2026-12-09T07:10:00-05:00';
+  const text=header+'\r\n'+time+',70,observed,0,,298,290,0,,,11,0,11,21.4\r\n'+time+',70,mapped,14,,298,290,9,3.2,,11,0,11,21.4\r\n';
+  const saved=history.read(text),start=Date.parse('2026-12-09T07:00:00-05:00')/1000;
+  const p=history.packet(saved,start,{site:'Palm',map:{},speed:17.8816});
+  assert.equal(p.gates[70].observed[1].count,0);assert.equal(p.gates[70].mapped[1].count,14);
+  assert.equal(p.gates[70].model[1],null);assert.equal(p.gates[70].observed[0].count,null);
+  assert.deepEqual(p.savedBins,[false,true,...Array(10).fill(false)]);
+  assert.equal(p.lateral.bins[1].median,21.4);
+});

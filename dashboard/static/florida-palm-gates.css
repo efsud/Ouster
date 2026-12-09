@@ -18,3 +18,5 @@ figure {margin:14px 0;background:#fffefa;padding:10px;}figure svg {width:100%;di
 .series-charts figure{min-width:0;}
 
 .start-option{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;}
+
+#start-option[hidden],#audit-hour-label[hidden]{display:none;}

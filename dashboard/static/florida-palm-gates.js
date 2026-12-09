@@ -41,7 +41,7 @@
     gates.clearLayers();const geom=data.map;if(!geom)return;
     const bearing=geom.bearing*Math.PI/180,lat=geom.origin[0],lng=geom.origin[1];
     const evidence=mask==='mapped'?data.mappedEvidence:data.evidence;
-    const segments=evidence.examples[b];
+    const segments=evidence?.examples[b]||[];
     function projected(x,y){
       const north=Math.sin(bearing)*x+Math.cos(bearing)*y,east=Math.cos(bearing)*x-Math.sin(bearing)*y;
       return [lat+north/111320,lng+east/(111320*Math.cos(lat*Math.PI/180))];
@@ -51,7 +51,7 @@
       L.circleMarker(projected(x,y),
         {radius:2.3,weight:0,fillColor:'#315895',fillOpacity:.70}).bindTooltip(clock(data.start+t)+' ET · '+(fragment.move||'unknown')).addTo(gates);
     }
-    if($('starts').checked)for(const [t,x,y] of evidence.firstSeen||[]){
+    if($('starts').checked)for(const [t,x,y] of evidence?.firstSeen||[]){
       if(Math.floor(t/300)!==b || x>=g)continue;
       L.circleMarker(projected(x,y),{radius:3.5,weight:1.6,color:'#a24a23',fillOpacity:0})
         .bindTooltip('Through fragment first seen at '+clock(data.start+t)+' ET · '+fmt(x)+' m along road').addTo(gates);
@@ -132,8 +132,8 @@
     if(!data)return;
     const mask=$('mask').value,g=Number($('gate').value),b=Number($('interval').value),trial=data.gates[g];
     const obs=trial[mask],ev=mask==='mapped'?data.mappedEvidence:data.evidence,model=trial.model||[];
-    const o=obs[b],m=model[b],selected=time=>{const btn=node('button',clock(time));btn.type='button';btn.onclick=()=>{
-      $('follow').checked=false;$('interval').value=String((time-data.start)/300);render();};return btn;};
+    const o=obs[b],m=model[b],selected=time=>{const btn=node('button',clock(time));btn.type='button';btn.disabled=Boolean(data.savedBins&&!data.savedBins[(time-data.start)/300]);btn.onclick=()=>{
+      $('follow').checked=false;$('interval').value=String((time-data.start)/300);if(data.mode==='audit')shareView();render();};return btn;};
     $('plane').textContent='Solid lines show the selected filter at each gate. Dashed lines show the other filter. The mapped westbound center at the '+g+' m gate is '+fmt(data.map.gates[g].offset)+' m north of the sensor axis.';
     mapView(g,mask,b);seriesChart('count',g,b);seriesChart('delay',g,b);
     const both=series=>[series&&series.covered?series.count:'—',fmt(series?.delay),series?.n??'—'];
@@ -142,13 +142,21 @@
       return [n+' → 10 m',...both(v.observed[b]),...both(v.mapped?.[b]),fmt(v.model?.[b]?.count),fmt(v.model?.[b]?.delay)];
     }),[70,50,30].indexOf(g));
     const metric=(title,value)=>{const el=node('div',title);el.append(node('strong',value));return el;};
-    $('metrics').replaceChildren(metric('Recorded / modeled entries',(o.covered?o.count:'—')+' / '+fmt(m?.count)),metric('Recorded / modeled delay',fmt(o.delay)+' / '+fmt(m?.delay)+' s/veh'),metric('Recorded complete trips',o.n+''));
-    $('model-note').textContent=data.modelReason||('Both series use '+(g-10)+' m and the same free-flow speed. '+(live()?'The live CTM uses current external gate counts and signal reports with frozen November physics. Missing boundary intervals have no CTM value. Each supported block restarts with a ten-minute modeled warm-up.':'The December replay uses the November calibration and the prior Boston and Plaza phase updates. The retained December tracks support a gate-distance test. Raw frames for recomputing the carriageway filter were unavailable for that hour.'));
+    $('metrics').replaceChildren(metric('Recorded / modeled entries',(o.covered?o.count:'—')+' / '+fmt(m?.count)),metric('Recorded / modeled delay',fmt(o.delay)+' / '+fmt(m?.delay)+' s/veh'),metric('Recorded complete trips',o.n!=null?String(o.n):'—'));
+    $('model-note').textContent=data.modelReason||('Both series use '+(g-10)+' m and the same free-flow speed. '+(data.mode!=='archive'?'The CTM uses the external gate counts recorded for each interval and signal reports with frozen November physics. Missing boundary intervals have no CTM value. Each supported block restarts with a ten-minute modeled warm-up.':'The December replay uses the November calibration and the prior Boston and Plaza phase updates. The retained December tracks support a gate-distance test. Raw frames for recomputing the carriageway filter were unavailable for that hour.'));
     table('hour',['Start · ET','Recorded entries','CTM entries','Recorded delay (s/veh)','CTM delay (s/veh)','Complete trips','Frame seconds','Known WB through phase (s)'],obs.map((v,i)=>[
-      selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),v.n,v.covered+'/300',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
-    $('audit').textContent=ev.startInside70+' of '+ev.fragments+' eligible westbound fragments began inside the 70 m gate, including '+ev.throughInside70+' of '+ev.through+' classified through fragments. The median starting position was '+fmt(ev.medianStart)+' m east of the origin. Totals below deduplicate each local object within the hour.';
+      selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),v.n??'—',v.covered!=null?v.covered+'/300':'—',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
     const point=data.lateral?.bins[b];
     $('live-offset').textContent=point?(point.total?('At the 70 m line this interval, '+point.total+' classified through crossings had a median lateral position '+fmt(point.median)+' m north of the axis. '+point.original+' lay inside the original strip and '+point.mapped+' inside the mapped strip. The white marker shows the median when 70 m is selected.'):'No classified through crossing at 70 m had a measurable lateral position in this interval.'):'';
+    $('track-section').hidden=!ev;$('start-option').hidden=!ev;$('point-key').hidden=!ev;
+    $('corridor-detail').hidden=!data.corridor;
+    if(data.corridor){
+      table('corridor',['Intersection','Direction','Original entries','CTM entries','Original delay (s/veh)','CTM delay (s/veh)','Complete trips','Known phase (s)'],Object.values(data.corridor).map(a=>{
+        const r=a.observed[b],v=a.model[b];return [a.name,a.dir+(a.boundary?' · input boundary':''),r.covered?r.count:'—',fmt(v?.count),fmt(r.delay),fmt(v?.delay),r.n,a.known[b]];
+      }));
+    }
+    if(!ev)return;
+    $('audit').textContent=ev.startInside70+' of '+ev.fragments+' eligible westbound fragments began inside the 70 m gate, including '+ev.throughInside70+' of '+ev.through+' classified through fragments. The median starting position was '+fmt(ev.medianStart)+' m east of the origin. Totals below deduplicate each local object within the hour.';
     const edge=data.evidence.edgeStarts;
     if(edge?.measured){
       $('edge-note').textContent='With the original filter, '+edge.withinOneMetreNorth+' of '+edge.measured+' westbound through fragments that began inside the 70 m gate had their first measured position within 1 m of the northern strip edge. The median first position was '+fmt(edge.medianOffset)+' m north of the axis, beside the 18 m cutoff.';
@@ -162,19 +170,15 @@
     table('crossings',['Gate east of sensor','Original strip · entries','Mapped strip · entries','Through / turn / unknown · selected strip'],[70,50,30,10].map(n=>{
       const v=ev.tallies[n].moves;const through=v.EW??0,unknown=v.unknown??0;
       return [n+' m',original.tallies[n].unique,road?.tallies[n].unique??'Unavailable',through+' / '+(ev.tallies[n].unique-through-unknown)+' / '+unknown];}));
-    if(data.corridor){
-      table('corridor',['Intersection','Direction','Original entries','CTM entries','Original delay (s/veh)','CTM delay (s/veh)','Complete trips','Known phase (s)'],Object.values(data.corridor).map(a=>{
-        const r=a.observed[b],v=a.model[b];return [a.name,a.dir+(a.boundary?' · input boundary':''),r.covered?r.count:'—',fmt(v?.count),fmt(r.delay),fmt(v?.delay),r.n,a.known[b]];
-      }));
-    }
     sample(ev,g,b);
   }
   function status(){
     if(!data)return;const now=Date.now()/1000;
-    const fresh=health?.state==='receiving' || health?.state==='building';
-    const isLive=live()&&fresh&&now-health.updated<125&&now-data.end<660&&now>=data.end;
+    const building=health?.state==='building'&&now-health.updated<300;
+    const fresh=(health?.state==='receiving'&&now-health.updated<125)||building;
+    const isLive=live()&&fresh&&now-data.end<660&&now>=data.end;
     $('feed').classList.toggle('stale',live()&&!isLive);
-    $('feed').textContent=(live()?(isLive?'Live · last completed five-minute window':'Last saved live hour · feed or publisher delayed'):'Recorded December 8 replay')+' · '+date(data.start)+' '+clock(data.start)+'–'+(date(data.start)===date(data.end)?'':date(data.end)+' ')+clock(data.end)+' America/New_York.';
+    $('feed').textContent=(live()?(isLive?(building?'Computing next interval · last published hour':'Live · last completed five-minute window'):'Last saved live hour · feed or publisher delayed'):(data.mode==='audit'?'Saved audit · '+data.savedBins.filter(Boolean).length+' of 12 five-minute intervals':'Recorded December 8 replay'))+' · '+date(data.start)+' '+clock(data.start)+'–'+(date(data.start)===date(data.end)?'':date(data.end)+' ')+clock(data.end)+' America/New_York.';
     if(health?.summary?.expected!==undefined){
       $('progress').textContent='Audit '+(health.auditComplete?'complete':health.state)+' · '+date(health.start)+' '+clock(health.start)+' to '+date(health.until)+' '+clock(health.until)+' ET. '+health.summary.bins+' of '+health.summary.expected+' complete five-minute intervals saved. '+health.summary.missingDue+' elapsed intervals await a publication. '+health.summary.lowCoverage+' saved intervals had less than 240 seconds of Palm reception.';
       $('checks').textContent=health.reason||'Count error uses intervals with at least 240 seconds each of Palm frame coverage and known westbound through phase. At least half of downstream crossings must have a recorded entry. Count error requires a positive observed count. Delay error also requires 15 complete recorded trips and a modeled delay. Blank cells indicate insufficient evidence.';
@@ -188,21 +192,43 @@
 
     }else $('progress').textContent='Live publisher status unavailable.';
   }
+  let geometry,preferredHour=query.get('hour'),preferredBin=query.get('bin');
+  async function readAudit(){
+    const file=await fetch('/florida-simulation-palm-day.local.csv',{cache:'no-store'});
+    if(!file.ok)throw Error('Audit export unavailable');
+    geometry??=await json('/florida-simulation-palm-archive.local.json');
+    const hours=PalmHistory.read(await file.text()),keys=Array.from(hours.keys()).sort((a,b)=>a-b);
+    const select=$('audit-hour'),requested=Number(preferredHour||select.value);
+    const hour=hours.has(requested)?requested:keys.at(-1);
+    if(!Number.isFinite(hour))throw Error('No saved five-minute intervals');
+    return {hours:keys,hour,payload:PalmHistory.packet(hours,hour,geometry)};
+  }
   async function load(reset=false){
     const gen=++version,mode=$('recording').value;
-    clearTimeout(timer);if(reset){data=null;lastView='';$('content').hidden=true;$('feed').textContent='Loading gate comparisons…';}
-    const [a,b]=await Promise.allSettled([json('/florida-simulation-palm-'+mode+'.local.json'),json('/florida-simulation-palm-status.local.json')]);
+    clearTimeout(timer);$('audit-hour-label').hidden=mode!=='audit';if(reset){data=null;lastView='';$('content').hidden=true;$('feed').textContent='Loading gate comparisons…';}
+    const [a,b]=await Promise.allSettled([mode==='audit'?readAudit():json('/florida-simulation-palm-'+mode+'.local.json'),json('/florida-simulation-palm-status.local.json')]);
     if(gen!==version)return;health=b.status==='fulfilled'?b.value:null;
-    if(a.status==='fulfilled'&&a.value.schema===1&&a.value.map&&a.value.mode===mode){
-      const p=a.value,isNew=!data||data.end!==p.end||reset;
+    let p=a.value;
+    if(mode==='audit'&&a.status==='fulfilled'){
+      const select=$('audit-hour');
+      if(Array.from(select.options,x=>Number(x.value)).join()!==p.hours.join())
+        select.replaceChildren(...p.hours.map(t=>new Option(date(t)+' · '+clock(t)+'–'+clock(t+3600),t)));
+      select.value=String(p.hour);preferredHour=select.value;p=p.payload;
+    }
+    if(a.status==='fulfilled'&&p.schema===1&&p.map&&p.mode===mode){
+      const isNew=!data||data.end!==p.end||data.revision!==p.revision||reset;
       if(isNew){
         const prev=data?data.start+300*Number($('interval').value):null;data=p;
         $('content').hidden=false;$('follow-label').hidden=!live();
         $('mask').options[1].disabled=!data.gates[70].mapped;
-        if(reset)$('mask').value=live()&&data.gates[70].mapped?'mapped':'observed';
+        if(reset)$('mask').value=mode!=='archive'&&data.gates[70].mapped?'mapped':'observed';
         if($('mask').value==='mapped'&&!data.gates[70].mapped)$('mask').value='observed';
-        const bin=reset?(live()?11:8):live()&&$('follow').checked?11:Math.max(0,Math.min(11,Math.round((prev-p.start)/300)));
-        $('interval').replaceChildren(...p.gates[70].observed.map((_,i)=>new Option(clock(p.start+i*300)+'–'+clock(p.start+(i+1)*300),i)));
+        let bin=reset?(mode==='audit'?p.savedBins.lastIndexOf(true):live()?11:8):live()&&$('follow').checked?11:Math.max(0,Math.min(11,Math.round((prev-p.start)/300)));
+        if(reset&&mode==='audit'&&preferredBin!==null&&/^(?:[0-9]|1[01])$/.test(preferredBin)&&p.savedBins[Number(preferredBin)])bin=Number(preferredBin);
+        $('interval').replaceChildren(...p.gates[70].observed.map((_,i)=>{
+          const option=new Option(clock(p.start+i*300)+'–'+clock(p.start+(i+1)*300),i);
+          option.disabled=Boolean(p.savedBins&&!p.savedBins[i]);return option;
+        }));
         $('interval').value=String(bin);render();
       }
       status();
@@ -210,13 +236,18 @@
     else $('feed').textContent='Gate comparison unavailable for this window. Waiting for a complete publication.';
     timer=setTimeout(()=>load(),20000);
   }
-  $('recording').value=query.get('source')==='archive'?'archive':'live';$('gate').value=/^(30|50|70)$/.test(query.get('gate'))?query.get('gate'):(live()?'70':'30');
+  $('recording').value=['archive','audit'].includes(query.get('source'))?query.get('source'):'live';$('gate').value=/^(30|50|70)$/.test(query.get('gate'))?query.get('gate'):($('recording').value==='archive'?'30':'70');
   function shareView(){
     const url=new URL(location.href);
-    url.searchParams.set('source',$('recording').value);url.searchParams.set('gate',$('gate').value);
+    url.searchParams.set('source',$('recording').value);
+    if($('recording').value==='audit'&&$('audit-hour').value){
+      url.searchParams.set('hour',$('audit-hour').value);url.searchParams.set('bin',$('interval').value);
+    }else{url.searchParams.delete('hour');url.searchParams.delete('bin');}
+    url.searchParams.set('gate',$('gate').value);
     history.replaceState(null,'',url);
   }
-  $('recording').onchange=()=>{$('gate').value=live()?'70':'30';shareView();load(true);};
-  $('starts').onchange=render;$('mask').onchange=render;$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;render();};
+  $('recording').onchange=()=>{preferredBin=null;$('gate').value=$('recording').value==='archive'?'30':'70';shareView();load(true);};
+  $('audit-hour').onchange=async()=>{preferredHour=$('audit-hour').value;preferredBin=null;await load(true);shareView();};
+  $('starts').onchange=render;$('mask').onchange=render;$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;if(data.mode==='audit')shareView();render();};
   $('follow').onchange=()=>{if($('follow').checked){$('interval').value='11';render();}};load(true);
 })();

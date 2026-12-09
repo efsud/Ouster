@@ -70,6 +70,8 @@ The recorder and map publisher are separate processes. The writer checks for fre
 
 The original 70 m calculation reproduced all 168 published December five-minute approach counts and all 153 available five-minute mean delays across the seven intersections. A separate scanner reproduced all 36 Palm entry bins at 70, 50 and 30 m. The CTM regression checks compare every modeled cell density when the measurement boundary moves. These checks establish consistency of the calculation. Physical lane coverage remains provisional.
 
+Select **24-hour audit · saved intervals** in the Recording selector to revisit an hour on the same gate map. Pick the saved hour and a five-minute interval. The time series, CTM comparison, gate transects and empirical through-crossing median all come from the retained audit. The live and December trajectory views additionally provide individual measured endpoint samples.
+
 Use **Download the audited Palm five-minute intervals** on the map to inspect original and mapped counts, traversals, downstream crossings, modeled results and signal and frame coverage for each accumulated interval.
 
 ### Local reproduction
