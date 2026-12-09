@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 
-from scripts.watch_palm_gates import save_bins, summary, watermark
+from scripts.watch_palm_gates import record_positions, save_bins, summary, watermark
 
 
 class PalmAuditTests(unittest.TestCase):
@@ -10,6 +10,17 @@ class PalmAuditTests(unittest.TestCase):
         self.assertEqual(watermark({"buffer_end":605,"ingestion_state":"receiving"},610),600)
         self.assertIsNone(watermark({"buffer_end":605,"ingestion_state":"receiving"},800))
         self.assertIsNone(watermark({"buffer_end":605,"ingestion_state":"stopped"},610))
+
+    def test_position_ledger_preserves_overlapping_raw_checks_and_rejects_mismatched_totals(self):
+        with sqlite3.connect(":memory:") as db:
+            sample=dict(total=2,original=0,mapped=2,median=22.,frameSeconds=300)
+            wide=dict(bins=[sample]*12,groups={"EW":{"total":24}})
+            packet=dict(start=0,end=3600,lateral=wide)
+            record_positions(db,packet,20,945)
+            record_positions(db,packet,20,945)
+            self.assertEqual([end for end, in db.execute("SELECT end FROM positions ORDER BY end")],[600,900])
+            with self.assertRaises(ValueError):
+                record_positions(db,dict(packet,lateral=dict(wide,groups={})),20,945)
 
     def test_ledger_excludes_partial_intervals_and_recovers_paired_bins_once(self):
         with sqlite3.connect(":memory:") as db:

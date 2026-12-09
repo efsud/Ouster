@@ -65,6 +65,11 @@
         .bindTooltip(label+' · '+n+' m',{permanent:true,direction:n===10?'left':'right',className:'gate-label'});
     }
     L.circleMarker(geom.origin,{radius:4,color:'#233e41'}).addTo(gates).bindTooltip('Sensor origin');
+    const measured=data.lateral?.bins[b];
+    if(g===70 && Number.isFinite(measured?.median)){
+      L.circleMarker(projected(70,measured.median),{radius:5.5,color:'#272f2f',weight:2.5,fillColor:'#fff',fillOpacity:1})
+        .addTo(gates).bindTooltip('Median through crossing · '+fmt(measured.median)+' m north');
+    }
     const scope=data.mode;
     if(lastView!==scope){
       const all=[geom.origin,...[70,10].flatMap(n=>[...geom.gates[n].legacy,...geom.gates[n].mapped])];
@@ -142,6 +147,8 @@
     table('hour',['Start · ET','Recorded entries','CTM entries','Recorded delay (s/veh)','CTM delay (s/veh)','Complete trips','Frame seconds','Known WB through phase (s)'],obs.map((v,i)=>[
       selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),v.n,v.covered+'/300',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
     $('audit').textContent=ev.startInside70+' of '+ev.fragments+' eligible westbound fragments began inside the 70 m gate, including '+ev.throughInside70+' of '+ev.through+' classified through fragments. The median starting position was '+fmt(ev.medianStart)+' m east of the origin. Totals below deduplicate each local object within the hour.';
+    const point=data.lateral?.bins[b];
+    $('live-offset').textContent=point?(point.total?('At the 70 m line this interval, '+point.total+' classified through crossings had a median lateral position '+fmt(point.median)+' m north of the axis. '+point.original+' lay inside the original strip and '+point.mapped+' inside the mapped strip. The white marker shows the median when 70 m is selected.'):'No classified through crossing at 70 m had a measurable lateral position in this interval.'):'';
     const edge=data.evidence.edgeStarts;
     if(edge?.measured){
       $('edge-note').textContent='With the original filter, '+edge.withinOneMetreNorth+' of '+edge.measured+' westbound through fragments that began inside the 70 m gate had their first measured position within 1 m of the northern strip edge. The median first position was '+fmt(edge.medianOffset)+' m north of the axis, beside the 18 m cutoff.';
@@ -171,6 +178,8 @@
     if(health?.summary?.expected!==undefined){
       $('progress').textContent='Audit '+(health.auditComplete?'complete':health.state)+' · '+date(health.start)+' '+clock(health.start)+' to '+date(health.until)+' '+clock(health.until)+' ET. '+health.summary.bins+' of '+health.summary.expected+' complete five-minute intervals saved. '+health.summary.missingDue+' elapsed intervals await a publication. '+health.summary.lowCoverage+' saved intervals had less than 240 seconds of Palm reception.';
       $('checks').textContent=health.reason||'Count error uses intervals with at least 240 seconds each of Palm frame coverage and known westbound through phase. At least half of downstream crossings must have a recorded entry. Count error requires a positive observed count. Delay error also requires 15 complete recorded trips and a modeled delay. Blank cells indicate insufficient evidence.';
+      const positions=health.summary.positions;
+      $('audit-positions').textContent=positions?.bins?('Raw crossing positions saved for '+positions.bins+' intervals. Of '+positions.total.toLocaleString()+' classified through crossings found in the broad search, '+positions.original.toLocaleString()+' were inside the original strip and '+positions.mapped.toLocaleString()+' inside the mapped strip.'):'';
       const group=health.summary.gates['70'];
       const row=(label,v)=>[label,v.bins,v.bins?v.entries:'—',v.bins?v.pairs:'—',v.countBins,fmt(v.countMAE),v.delayBins,fmt(v.delayMAE)];
       table('audit-summary',['Period / 70 m strip','Intervals','Entries','Complete trips','Count bins','Count MAE (veh)','Delay bins','Delay MAE (s/veh)'],[

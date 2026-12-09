@@ -63,7 +63,7 @@ def raw_pair(snapshot,db_path,entries,geom,rebuild_original=False,reader=None):
     return old,new if same_capture(old,new) else None
 
 
-def lateral_evidence(snapshot, db_path, entries, geom):
+def lateral_evidence(snapshot, db_path, entries, geom, reader=None):
     """Locate actual raw 70 m crossings before using either candidate lateral strip."""
     from deepctm.florida_rolling import build
     from deepctm.road_axes import road_contains
@@ -78,8 +78,10 @@ def lateral_evidence(snapshot, db_path, entries, geom):
                 weight = (x-70)/(x-xx)
                 crossings[(tuple(key), points[0][0], points[-1][0])] = (t+weight*(u-t), y+weight*(yy-y))
                 break
-    with closing(sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro", uri=True, timeout=30)) as db:
-        db.execute("BEGIN")
+    connection = nullcontext(reader) if reader is not None else closing(sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro", uri=True, timeout=30))
+    with connection as db:
+        if not db.in_transaction:
+            db.execute("BEGIN")
         result = build(db, entries, snapshot["end"], track_observer=collect, time_basis=snapshot["time_basis"],
                        processing_interval_s=snapshot["processing_interval_s"], moderate_timing_sites=snapshot["moderate_timing_sites"],
                        clock_reorder_s=snapshot.get("clock_reorder_limit_s",0.), merge_vehicle_classes=snapshot.get("merge_vehicle_classes",False),
@@ -93,7 +95,7 @@ def lateral_evidence(snapshot, db_path, entries, geom):
         candidate = crossings.get((key, track["receipt_start"], track["receipt_end"]))
         if track["direction"] != "westbound" or track["class_type"] not in {"1","2","3","4","5","6","7","8","9","15"} or not candidate:
             continue
-        if candidate[0] >= snapshot["end"]:
+        if not snapshot["start"] <= candidate[0] < snapshot["end"]:
             continue
         movement = track["movement"].get("movement") or "unknown"
         if key[:2] not in hits or candidate[0] < hits[key[:2]][0]:
@@ -109,7 +111,14 @@ def lateral_evidence(snapshot, db_path, entries, geom):
                     mapped=sum(road_contains(70,y,geom["segments"]) for y in values),
                     histogram=bins)
     groups = {label:describe([y for _,y,m in hits.values() if m==label]) for label in sorted({m for _,_,m in hits.values()})}
-    return dict(halfWidth=60, histogramEdges=list(range(-60,61,5)), rawFrames=site["raw_frames"],
+    bins = []
+    for j in range(12):
+        begin = snapshot["start"]+j*300
+        values = [y for t,y,m in hits.values() if m=="EW" and begin<=t<begin+300]
+        sample = describe(values)
+        sample["frameSeconds"] = round(60*sum(site["coverage"][j*5:j*5+5]))
+        bins.append(sample)
+    return dict(bins=bins,halfWidth=60, histogramEdges=list(range(-60,61,5)), rawFrames=site["raw_frames"],
                 center=geom["gates"][70]["offset"], groups=groups)
 
 

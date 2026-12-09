@@ -33,7 +33,22 @@ def watermark(status, now):
     return 300 * math.floor((stamp - 3) / 300)
 
 
+def record_positions(db,data,start,until):
+    db.execute("CREATE TABLE IF NOT EXISTS positions(end INTEGER PRIMARY KEY,window_end INTEGER,sample TEXT)")
+    wide = data.get("lateral")
+    if not wide:
+        return
+    if sum(b["total"] for b in wide["bins"]) != wide["groups"].get("EW", {}).get("total", 0):
+        raise ValueError("Five-minute through crossings differ from the broad-search hour")
+    for i,sample in enumerate(wide["bins"]):
+        end=data["start"]+(i+1)*300
+        if end-300>=start and end<=until:
+            db.execute("INSERT OR IGNORE INTO positions VALUES(?,?,?)",(end,data["end"],json.dumps(sample)))
+    db.commit()
+
+
 def save_bins(db, data, start, until):
+    record_positions(db,data,start,until)
     for i, observed in enumerate(data["gates"]["70"]["observed"]):
         end = data["start"] + (i + 1) * 300
         if end - 300 < start or end > until:
@@ -106,7 +121,14 @@ def summary(db, start, until):
                 corridor[key] = dict(name=a["name"], direction=a["direction"], boundary=a["boundary"],
                                      **scores(rows,key,"observed",corridor=True))
             break
-    return dict(bins=len(rows), expected=slots, corridor=corridor, missingDue=sum(t not in seen for t in due),
+    positions_by_end = [(end,json.loads(sample)) for end,sample in db.execute(
+        "SELECT end,sample FROM positions JOIN bins USING(end) WHERE end-300>=? AND end<=?",(start,until))]
+    def position_totals(records):
+        return dict(bins=len(records), **{key:sum(r[key] for _,r in records) for key in ("total","original","mapped")})
+    positions = position_totals(positions_by_end)
+    positions["peaks"] = {label:position_totals([r for r in positions_by_end if lower <= datetime.fromtimestamp(r[0]-300,ZONE).hour < upper])
+                          for label,lower,upper in (("morning",7,9),("afternoon",16,18))}
+    return dict(bins=len(rows), expected=slots, positions=positions, corridor=corridor, missingDue=sum(t not in seen for t in due),
                 lowCoverage=sum(c < 240 for _, c, _ in rows), gates=report(rows), peaks=periods)
 
 
@@ -114,20 +136,24 @@ def publish_intervals(db,start,until):
     target = PUBLIC / "florida-simulation-palm-day.local.csv"
     with tempfile.NamedTemporaryFile(mode="w", newline="", dir=target.parent, delete=False) as stream:
         writer = csv.writer(stream)
+        samples={end:json.loads(raw) for end,raw in db.execute("SELECT end,sample FROM positions")}
         writer.writerow(["start_new_york","end_new_york","publication_end_unix","entry_gate_m","strip","frame_seconds",
                          "through_phase_seconds","entries","two_gate_trips","downstream_crossings","mean_delay_s",
-                         "ctm_entries","ctm_mean_delay_s"])
+                         "ctm_entries","ctm_mean_delay_s","broad_through_crossings","inside_original_strip","inside_mapped_strip",
+                         "median_through_offset_north_m"])
         for end,window_end,raw in db.execute("SELECT end,window_end,records FROM bins WHERE end-300>=? AND end<=? ORDER BY end",(start,until)):
             record = json.loads(raw)
             times = [datetime.fromtimestamp(t,ZONE).isoformat() for t in (end-300,end)]
             for gate in GATES:
                 item=record[gate]
                 model=item["model"] or {}
+                spatial=samples.get(end,{}) if gate=="70" else {}
                 for strip in ("observed","mapped"):
                     o=item.get(strip) or {}
                     measured=o if o.get("covered") else {}
                     writer.writerow([*times,window_end,gate,strip,o.get("covered"),record.get("phaseSeconds"),
-                                     measured.get("count"),measured.get("n"),measured.get("stop"),measured.get("delay"),model.get("count"),model.get("delay")])
+                                     measured.get("count"),measured.get("n"),measured.get("stop"),measured.get("delay"),model.get("count"),model.get("delay"),
+                                     spatial.get("total"),spatial.get("original"),spatial.get("mapped"),spatial.get("median")])
     Path(stream.name).replace(target)
 
 
@@ -152,7 +178,8 @@ def final_report(status):
     for period,m in totals["peaks"].items():
         for strip,v in m.items():
             palm_row(f'{period}, 70 to 10 m, {strip}',v)
-    lines += ["", "## Original 70 m gates across the corridor", "",
+    pos=totals["positions"]
+    lines += ["", f'Across {pos["bins"]} intervals with raw lateral checks, {pos["total"]} distinct classified through crossings were located in a broad 60 m search on either side of the axis. The original strip included {pos["original"]} crossing positions and the mapped strip included {pos["mapped"]}.', "", "## Original 70 m gates across the corridor", "",
               "| Intersection | Direction | Scored count bins | Count MAE (veh) | Scored delay bins | Delay MAE (s/veh) |",
               "|---|---|---:|---:|---:|---:|"]
     for a in totals["corridor"].values():
@@ -171,6 +198,7 @@ def watch(start, until, keep_live=False):
         with sqlite3.connect(folder / f"audit-{start}.sqlite3") as db:
             db.execute("CREATE TABLE IF NOT EXISTS bins(end INTEGER PRIMARY KEY,window_end INTEGER,covered INTEGER,records TEXT)")
             db.execute("CREATE TABLE IF NOT EXISTS windows(end INTEGER PRIMARY KEY,processed REAL,frames INTEGER,modeled INTEGER)")
+            db.execute("CREATE TABLE IF NOT EXISTS positions(end INTEGER PRIMARY KEY,window_end INTEGER,sample TEXT)")
             last = db.execute("SELECT max(end) FROM windows").fetchone()[0] or 0
             first = True
             errors = 0

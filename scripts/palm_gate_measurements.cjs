@@ -153,7 +153,7 @@ function calculate(snapshot,context){
     }
   }
   return {schema:1,site:palm,mode:context.mode,start:snapshot.start,end:snapshot.end,clock:snapshot.time_basis,speed,
-    sampling:{processedFrames:site.frames,observationGaps:site.observation_gaps},map:context.map,corridor,mappedEvidence,sources:context.sources,validBoundaryBins:valid,modelReason:reason||null,evidence,gates,frames:site.raw_frames,breaks:site.fragment_break_reasons};
+    sampling:{processedFrames:site.frames,observationGaps:site.observation_gaps},map:context.map,lateral:context.lateral,corridor,mappedEvidence,sources:context.sources,validBoundaryBins:valid,modelReason:reason||null,evidence,gates,frames:site.raw_frames,breaks:site.fragment_break_reasons};
 }
 if(require.main===module){
   const [snapshot,context,out]=process.argv.slice(2);

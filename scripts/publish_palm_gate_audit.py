@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from scripts.build_plaza_gap_study import partial_channel, PLAZA, BOSTON
 from scripts.build_florida_simulation import phase_clock, runs, template
-from scripts.palm_gate_geometry import local_geometry, raw_pair
+from scripts.palm_gate_geometry import local_geometry, raw_pair, lateral_evidence
 
 PALM = "OBC-AG-SA-C257225"
 STUDY = ROOT / "data/mgctm/validation-20261124-20261208T200100"
@@ -99,6 +99,7 @@ def build(archive=False, end=None, snapshot_path=None):
     with tempfile.TemporaryDirectory(prefix="sr436-palm-") as folder:
         folder=Path(folder)
         changed = None
+        lateral = None
         if archive:
             snapshot_path = STUDY / "check-snapshot.json"
         if snapshot_path:
@@ -114,9 +115,11 @@ def build(archive=False, end=None, snapshot_path=None):
                 snapshot = build_hour_from_reader(reader, entries, "Florida", end)
                 geom = local_geometry(snapshot)
                 _, changed = raw_pair(snapshot, db_path, entries, geom, reader=reader)
+                lateral = lateral_evidence(snapshot, db_path, entries, geom, reader=reader)
             snapshot_path = folder / "tracks.json"
             snapshot_path.write_text(json.dumps(snapshot, allow_nan=False, separators=(",",":")))
         context = make_context(snapshot, archive)
+        context["lateral"] = lateral
         context["map"] = {k:v for k,v in geom.items() if k != "segments"}
         if changed is not None:
             candidate = folder / "mapped.json"
