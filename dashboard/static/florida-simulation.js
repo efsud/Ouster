@@ -130,7 +130,7 @@
         (a.street||'Unnamed / unavailable')+' · '+(a.way||'unavailable'),Object.entries(a.groups).map(([k,n])=>n+' '+k).join(', ')+' · '+a.laneBasis,
         a.phases.join(' / ')+' · '+(a.assumed?'assumed':'through provisional, turns assumed'),
         num(100*a.coverage)+'% · '+s.polls+' polls',
-        'WE'.includes(arm)?'Matched entry counts and classified turn shares · '+num(a.length)+' m':
+        'WE'.includes(arm)?'Arterial approach · '+num(a.length)+' m':
         (a.rate[0]===null?'Insufficient movement data':sumCounts(a)+' classified tracks/h · flat hourly inflow')+' · assumed 60 m'])));
     table('access',['Adjacent intersections','Eastbound access points (in / out)','Westbound access points (in / out)'],
       input.sites.slice(0,-1).map((s,i)=>[s.name+' → '+input.sites[i+1].name,...['eastbound','westbound'].map(d=>{
@@ -146,6 +146,7 @@
           m.position.map(x=>x.toFixed(6)).join(', '),cell?cell.id:'Outside modeled link'];
       }));
     $('model-summary').textContent=mesh.cells.length+' finite-storage cells, 1-second steps, and a common 10-minute warm-up. Outer arterial boundaries use the recorded five-minute entry counts. Side-street demand uses classified movement totals spread across the hour. Side-street phase assignments and turn permissions are assumptions.';
+    if(input.fitStart)$('model-summary').textContent+=' Calibrated replay uses observed outer gate counts and frozen November 24 turn shares and arterial capacity.';
   }
   const sumCounts=a=>a.turnCounts.reduce((x,y)=>x+y,0);
   function run(){
@@ -164,9 +165,12 @@
     ['arterial','side-results','fidelity','balance','sources','cells','access','mouths','fit-note','timeline','edits','stamp','pending','model-summary','preview','cell-site'].forEach(id=>$(id).replaceChildren());
     notice('Loading recording…');
     try{
-      const response=await fetch('/florida-simulation-'+$('window').value+'.local.json',{cache:'no-store'});
+      const selection=$('window').value,calibrated=selection.startsWith('fit-');
+      const asset=calibrated?'validation':selection;
+      const response=await fetch('/florida-simulation-'+asset+'.local.json',{cache:'no-store'});
       if(!response.ok)throw Error('The aggregate for this recording is unavailable. Build it locally using scripts/build_florida_simulation.py.');
-      const data=await response.json();if(current!==version)return;
+      const product=await response.json();if(current!==version)return;
+      const data=calibrated?product[selection.slice(4)].timing:product;
       input=data;mesh=E.network(input);controls();
       const format=(t)=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
       $('stamp').textContent=format(data.start)+' – '+format(data.end)+' · America/New_York';
@@ -181,5 +185,7 @@
   $('reset').onclick=()=>{for(const n of $('editor').querySelectorAll('input'))n.value=0;drawTimeline();$('pending').textContent='Edits cleared. Compare schedules to update results.';};
   $('preview').onchange=drawTimeline;$('cell-site').onchange=drawCells;
   $('side').onchange=displayResults;$('scope').onchange=displayResults;$('window').onchange=load;
+  const requested=new URLSearchParams(location.search).get('model');
+  if(requested==='fit-check'||requested==='fit-train')$('window').value=requested;
   load();
 })();

@@ -5,8 +5,8 @@
 <script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-simulation.js"></script>
 </head><body data-florida-page="simulation"><main>
 <header><div><p class="location">Florida / SR-436 · Altamonte Springs</p><h1>Signal timing study</h1>
-<p>Compare a change in green start with a transfer of green time across seven intersections.</p></div>
-<label>Recording<select id="window"><option value="hour">November 24 study hour</option><option value="check">Second recording</option></select><small id="stamp"></small></label></header>
+<p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See five-minute model errors</a></p></div>
+<label>Recording<select id="window"><option value="hour">November 24 study hour</option><option value="check">Second recording</option><option value="fit-train">Calibrated CTM · November 24</option><option value="fit-check">Calibrated CTM · December 8 validation hour</option></select><small id="stamp"></small></label></header>
 <div id="notice" role="status" aria-live="polite">Loading recording…</div>
 <section><h2>Edit signal schedules</h2><p>A positive offset starts green later. A positive transfer gives seconds to SR-436 from the side street. A negative transfer gives seconds back to the side street.</p>
 <form id="editor"><div class="scroll"><table><thead><tr><th>Intersection</th><th>Cycle</th><th>Offset (s)</th><th>Green transfer (s)</th><th>Transfer range</th><th>Through phase source</th></tr></thead><tbody id="edits"></tbody></table></div>

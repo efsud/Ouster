@@ -25,16 +25,24 @@ const FloridaSimulation = (() => {
     return t => recorded && t>=0 ? recorded[t] : schedule[mod(t-p.anchor-offset,p.cycle)];
   }
 
-  function network(input) {
+  function network(input, physics=input.physics??{}) {
+    const capacity=physics.arterialCapacityVph;
+    if(capacity!==undefined && (!Number.isFinite(capacity) || capacity<=0))
+      throw Error('A fitted capacity must be positive and finite');
     const cells=[], approaches=[], byKey=new Map(), edges=[], sources=[];
     function section(a, length, lanes, group, inside, start) {
-      const count=Math.max(1,Math.floor(length/Math.max(15,a.speed,wave))), dx=length/count;
-      if (dx<Math.max(a.speed,wave)) throw Error('Cell is shorter than the one-second CFL distance');
+      // Keep free speed and jam density fixed. Infer the backward-wave speed
+      // from the fitted per-lane capacity of the triangular diagram.
+      const q=a.main && capacity!==undefined ? capacity/3600 : null;
+      if(q!==null && q>=jam*a.speed)throw Error('Capacity exceeds the free-flow branch');
+      const w=q===null ? wave : q/(jam-q/a.speed);
+      const count=Math.max(1,Math.floor(length/Math.max(15,a.speed,w))), dx=length/count;
+      if (dx<Math.max(a.speed,w)) throw Error('Cell is shorter than the one-second CFL distance');
       const ids=[];
       for(let j=0;j<count;j++){
         const id=cells.length;
         cells.push({id,approach:a.key,group,inside,start:start+j*dx,end:start+(j+1)*dx,
-          dx,lanes,speed:a.speed,capacity:a.speed*wave*jam*lanes/(a.speed+wave),storage:dx*lanes*jam});
+          dx,lanes,speed:a.speed,wave:w,capacity:a.speed*w*jam*lanes/(a.speed+w),storage:dx*lanes*jam});
         ids.push(id);
       }
       return ids;
@@ -107,8 +115,8 @@ const FloridaSimulation = (() => {
       cycles:z.cycles,queueSamples:z.queue.length,unknownProjected:z.unclassified,approaches:rows.length};
   }
 
-  function simulate(input,edits={},mode='baseline'){
-    const {cells,edges,approaches,sources}=network(input);
+  function simulate(input,edits={},mode='baseline',options={}){
+    const {cells,edges,approaches,sources}=network(input,options.physics);
     const fixed=input.sites.map(site=>clock(site));
     const active=input.sites.map(site=>{
       const edit=edits[site.id]||{};
@@ -125,6 +133,12 @@ const FloridaSimulation = (() => {
     const entries=approaches.map(()=>new Float64Array(3)), exits=approaches.map(()=>new Float64Array(3));
     const stats=approaches.map(metrics), lastGreenEnd=approaches.map(()=>null), previous=approaches.map(()=>'?');
     let arrived=0,left=0,error=0,initial=0,measurementInput=0,measurementExit=0;
+    const fiveMinute={};
+    if(options.fiveMinute){
+      for(const a of approaches.filter(a=>a.main)){
+        fiveMinute[a.key]=Array.from({length:12},()=>({count:0,trips:0,delaySeconds:0}));
+      }
+    }
     let colors=[];
     for(let t=-warmup;t<seconds;t++){
       if(t===0){initial=sum(n)+sum(reservoir);measurementInput=arrived;measurementExit=left;}
@@ -135,11 +149,11 @@ const FloridaSimulation = (() => {
       for(const c of cells){
         const i=c.id;total[i]=n[3*i]+n[3*i+1]+n[3*i+2];
         if(c.inside && t>=0){
-          const low=total[i]>0 && wave*(c.storage-total[i])/total[i]<=2.5;
+          const low=total[i]>0 && c.wave*(c.storage-total[i])/total[i]<=2.5;
           for(let k=3*i;k<3*i+3;k++){age[k]+=tagged[k];if(low)slow[k]+=tagged[k];}
         }
         send[i]=Math.min(c.speed*total[i]/c.dx,c.capacity);
-        receive[i]=Math.max(0,Math.min(c.capacity,wave*(c.storage-total[i])/c.dx));
+        receive[i]=Math.max(0,Math.min(c.capacity,c.wave*(c.storage-total[i])/c.dx));
       }
       for(const [j,{a,m}] of sources.entries()){
         const v=a.rate[Math.max(0,Math.floor(t/300))]*a.mix[m];
@@ -161,8 +175,12 @@ const FloridaSimulation = (() => {
           const fraction=v/n[src], cohort=tagged[src]*fraction, travel=age[src]*fraction, crawl=slow[src]*fraction;
           tagDelta[src]-=cohort;ageDelta[src]-=travel;slowDelta[src]-=crawl;
           if(e.leave!==undefined){
-            const r=stats[e.leave];
-            r.trips+=cohort;r.delay+=travel-cohort*60/approaches[e.leave].speed;r.slow+=crawl;
+            const a=approaches[e.leave],r=stats[e.leave],delaySeconds=travel-cohort*60/a.speed;
+            r.trips+=cohort;r.delay+=delaySeconds;r.slow+=crawl;
+            if(options.fiveMinute && a.main && t>=0){
+              const bin=fiveMinute[a.key][Math.floor(t/300)];
+              bin.trips+=cohort;bin.delaySeconds+=delaySeconds;
+            }
           }else{
             tagDelta[dst]+=cohort;ageDelta[dst]+=travel;slowDelta[dst]+=crawl;
           }
@@ -173,7 +191,9 @@ const FloridaSimulation = (() => {
       for(const a of approaches){
         const i=a.index,r=stats[i],color=colors[a.i][a.phases[0]-1], entry=entries[i];
         if(t<0)continue;
-        r.volume+=sum(entry);
+        const count=sum(entry);
+        r.volume+=count;
+        if(options.fiveMinute && a.main)fiveMinute[a.key][Math.floor(t/300)].count+=count;
         const expected=t+1+60/a.speed;
         if(expected<seconds){
           const projected=clocks[a.i](Math.floor(expected))[a.phases[0]-1];
@@ -210,8 +230,13 @@ const FloridaSimulation = (() => {
       error=Math.max(error,Math.abs(sum(n)+sum(reservoir)+left-arrived));
     }
     if(error>1e-5)throw Error('CTM vehicle balance failed');
+    // Compute each bin directly. Differencing cumulative sums loses precision
+    // when a blocked approach discharges only a microscopic fraction of a vehicle.
+    for(const bins of Object.values(fiveMinute))for(const b of bins){
+      b.delay=b.trips>=1 ? b.delaySeconds/b.trips : null;
+    }
     const subset=fn=>summarize(approaches.filter(fn).map(a=>stats[a.index]));
-    return {corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
+    return {...(options.fiveMinute?{fiveMinute}:{}),corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
       local:Object.fromEntries(approaches.map(a=>[a.key,{...summarize([stats[a.index]]),
         backlog:sources.reduce((v,src,j)=>v+(src.a===a?reservoir[j]:0),0)}])),
       audit:{initial,entered:arrived-measurementInput,exited:left-measurementExit,final:sum(n)+sum(reservoir),

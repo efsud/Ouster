@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical CTM validation · Florida SR-436</title>
+<link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-simulation.css">
+<link rel="stylesheet" href="/florida-model-check.css">
+<script defer src="/florida-navigation.js"></script><script defer src="/florida-ctm-errors.js"></script>
+<script defer src="/florida-model-check.js"></script></head>
+<body data-florida-page="validation"><main>
+<header><div><p class="location">Florida / SR-436 · Physical CTM</p><h1>Five-minute model check</h1>
+<p>How closely does the model reproduce traffic at each intersection under recorded signals?</p></div>
+<a id="timing" href="/florida-simulation.html?model=fit-check">Test a schedule with the calibrated CTM</a></header>
+<p id="status" role="status" aria-live="polite">Loading the calibration and check recordings…</p>
+<div id="report" hidden>
+<section><div class="row"><div class="filters">
+<label>Recording<select id="period"><option value="check">Separate recording · December 8</option><option value="train">Calibration · November 24</option></select></label>
+<label>Comparison<select id="reference"><option value="observed">Observed tracks · primary</option><option value="inclusive">Include matched tracks · sensitivity</option></select></label></div>
+<button id="download" type="button">Download both dates as CSV</button></div>
+<p id="window-label"></p><div id="scores" class="scores"></div><p id="assessment"></p></section>
+<section><h2>Errors by intersection and direction</h2>
+<p>Select a result to inspect its twelve intervals. Each cell shows mean absolute error and the number of scored intervals. Boundary counts are supplied to the model.</p>
+<div class="scroll" id="matrix"></div></section>
+<section id="intervals"><div class="row"><div><h2>Five-minute intervals</h2><p>Signed error is model minus reference. Positive values indicate overprediction.</p></div>
+<div class="filters"><label>Intersection<select id="site"></select></label>
+<label>Direction<select id="direction"><option>Eastbound</option><option>Westbound</option></select></label></div></div>
+<h3 id="detail-title"></h3><div id="plots" class="plots"></div><div class="scroll" id="detail"></div>
+<p class="note">Gate entries are vehicles per interval. Mean delay is seconds per completed vehicle between the gates 70 m and 10 m upstream. The model can carry fractions of vehicles. A dash means the error is unscored. The CSV also includes raw differences and their exclusion reasons.</p></section>
+<section><h2>Calibration and coverage</h2><p id="fit"></p>
+<p>The physical network and turn shares come from November 24. The separate replay supplies its own phase polls, the two outer observed entry series and classified side-street arrival totals. Internal entry counts and delay are comparison targets.</p>
+<p>A scored bin needs at least 240 of 300 seconds of frame reception and known through signal, plus an observed entry on the same uninterrupted track for at least half of the observed stop-gate crossings. This last test screens partial gate coverage. It cannot verify visibility across every lane. An observed zero with unverified gate visibility is unscored. Delay also needs at least 15 observed complete trips and one modeled vehicle of completed flow.</p>
+<p>Renaissance Drive and Plaza Entrance retain their assumed through phase assignments. Unknown signal intervals close the modeled movement. Vehicle classes are pooled. Midblock demand, lane coverage, permissive service and side-street arrivals remain uncertain.</p>
+<details><summary>Calibration grid and conservation checks</summary><div class="scroll" id="grid"></div><p id="mass"></p></details></section>
+</div></main></body></html>
