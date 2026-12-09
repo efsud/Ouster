@@ -2,12 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal timing study · Florida SR-436</title>
 <link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-simulation.css">
-<script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-simulation.js"></script>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-ctm-views.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-ctm-map.js"></script><script defer src="/florida-ctm-figures.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-simulation.js"></script>
 </head><body data-florida-page="simulation"><main>
 <header><div><p class="location">Florida / SR-436 · Altamonte Springs</p><h1>Signal timing study</h1>
-<p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See five-minute model errors</a></p></div>
+<p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See observed and simulated five-minute KPIs</a></p></div>
 <label>Recording<select id="window"><option value="hour">November 24 study hour</option><option value="check">Second recording</option><option value="fit-train">Calibrated CTM · November 24</option><option value="fit-check">Calibrated CTM · December 8 validation hour</option></select><small id="stamp"></small></label></header>
 <div id="notice" role="status" aria-live="polite">Loading recording…</div>
+<section id="ctm-map"><div class="row"><div><h2>CTM on the corridor</h2><p>Explore five-minute mean density in the physical cells. Click a cell to inspect its dimensions, movement group and modeled traffic.</p></div><button type="button" id="map-fit">Fit corridor</button></div>
+<div class="ctm-filters">
+<label>Signal schedule<select id="map-scenario"><option value="replay">Recorded phase replay</option><option value="baseline">Fixed baseline</option><option value="offset">Offset only</option><option value="split">Green split only</option><option value="both">Offset and split</option></select></label>
+<label>Approaches<select id="map-direction"><option value="all">Both directions and side streets</option><option value="W">Eastbound SR-436</option><option value="E">Westbound SR-436</option><option value="side">Side streets</option></select></label>
+<label>Five-minute interval<select id="map-bin"></select></label></div><p class="note" id="map-message" role="status"></p>
+<div id="ctm-map-canvas" aria-label="SR-436 cell transmission model map"></div>
+<div class="ctm-legend" id="map-legend"><strong>Modeled density · veh/km/lane</strong></div>
+<label>Inspect a cell<select id="map-cell"></select></label><p id="map-detail" aria-live="polite"></p><a id="map-to-check" hidden>Compare this approach with the recording</a>
+<p class="note">Geographic placement is approximate. Turn pockets are offset for legibility. Mapped side-street tangents and outer extensions are estimates. Densities show a recorded-hour simulation.</p></section>
 <section><h2>Edit signal schedules</h2><p>A positive offset starts green later. A positive transfer gives seconds to SR-436 from the side street. A negative transfer gives seconds back to the side street.</p>
 <form id="editor"><div class="scroll"><table><thead><tr><th>Intersection</th><th>Cycle</th><th>Offset (s)</th><th>Green transfer (s)</th><th>Transfer range</th><th>Through phase source</th></tr></thead><tbody id="edits"></tbody></table></div>
 <div class="actions"><button class="primary" id="run" type="submit">Compare schedules</button><button type="button" id="reset">Clear edits</button><span id="pending" aria-live="polite"></span></div></form>
@@ -18,7 +28,9 @@
 <section><h2>Side-street effects</h2><p>Delay covers completed trips in the final 60 m. The queue measure reaches its limit at 60 m. The waiting demand view shows vehicles held outside that boundary at the end of the hour.</p>
 <label>Measure<select id="side"><option value="pair">Delay and queue together</option><option value="control">Mean control delay (s/vehicle)</option><option value="queue">95th-percentile queue (m)</option><option value="backlog">Waiting demand at hour end (vehicles)</option></select></label>
 <div class="scroll" id="side-results"></div></section>
-<section><h2>How closely does the baseline reproduce the hour?</h2><p>The trajectory reference includes matched tracks. Phase replay drives the model with the recorded sequence. The fixed baseline repeats one cycle per site. The timing experiments compare against that fixed baseline.</p>
+<section id="hourly-check"><div class="row"><div><h2>Recorded and modeled KPIs</h2><p>Each pair compares the same hour and contributing approaches under recorded signals. The model uses the full hour at those approaches. Sensor coverage and eligible trips can differ.</p></div><div class="ctm-filters"><label>Area<select id="figure-scope"><option value="corridor">Whole SR-436 corridor</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label><label>Trajectory reference<select id="figure-ref"><option value="observed">Observed tracks</option><option value="inclusive">Include matched tracks</option></select></label></div></div><div class="ctm-kpi-grid" id="hourly-cards" aria-live="polite"></div>
+<p class="note">Arterial entries can count a vehicle at multiple intersections. Open a figure’s contributor list to see where the recording supports that measure.</p></section>
+<section><h2>Fixed schedule and recorded phase replay</h2><p>This table compares all active modeled approaches with the available estimate-inclusive trajectory reference. The figures above restrict the model to contributing approaches. Phase replay drives the model with the recorded sequence. The fixed baseline repeats one cycle per site. The timing experiments compare against that fixed baseline.</p>
 <div class="scroll" id="fidelity"></div><p class="note">Gate volumes count entries at successive approaches. Queue, stopped delay, projected arrivals on green, split failure and discharge use model approximations. Signal-dependent reference values can cover fewer approaches.</p>
 <details><summary>Vehicle balance and demand held outside the network</summary><p>Starting and ending stock include waiting vehicles outside the modeled cells.</p><div class="scroll" id="balance"></div></details></section>
 <section><h2>Geometry, demand and assumptions</h2><p id="model-summary"></p>

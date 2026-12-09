@@ -34,6 +34,17 @@
   }
   function option(select,label,id){select.add(new Option(label,id));}
   let input,mesh,results,worker,version=0,loaded=false,busy=false;
+  const cellMap=FloridaCellMap.create();
+  let figures,reportPeriod,figureError;
+  function updateFigures(){
+    const saved=figures?.[$('window').value.slice(4)];
+    const box=$('hourly-cards');
+    if(!reportPeriod)box.textContent='Select a calibrated recording above to compare the seven hourly KPIs.';
+    else if(FloridaCTMFigures.matches(saved,reportPeriod))FloridaCTMFigures.render(box,saved,input.sites,$('figure-scope').value,$('figure-ref').value);
+    else box.textContent=figureError || (figures?'Hourly comparisons do not match this recording.':'Loading hourly comparisons…');
+  }
+  FloridaCTMFigures.load().then(p=>{figures=p;cellMap.setAxes(p.sideAxes);updateFigures();}).catch(e=>{figureError=e.message;updateFigures();});
+  $('figure-scope').onchange=updateFigures;$('figure-ref').onchange=updateFigures;
   function notice(text,error=false){$('notice').textContent=text;$('notice').classList.toggle('error',error);}
   function editValues(){
     return Object.fromEntries(input.sites.map((s,i)=>[s.id,{offset:$('offset-'+i).valueAsNumber,split:$('split-'+i).valueAsNumber}]));
@@ -152,16 +163,18 @@
   function run(){
     if(!input||busy||!$('editor').reportValidity())return;
     const edits=editValues(),snapshot=JSON.stringify(edits);setBusy(true);notice('Running phase replay and four timing scenarios…');
+    const generation=version;
     worker.onmessage=({data})=>{
+      if(generation!==version)return;
       setBusy(false);
       if(data.error){notice(data.error,true);return;}
-      results=data.result;displayResults();$('pending').textContent=JSON.stringify(editValues())!==snapshot?'You have new edits to compare.':'';
+      results=data.result;cellMap.setResults(results);displayResults();$('pending').textContent=JSON.stringify(editValues())!==snapshot?'You have new edits to compare.':'';
       notice('Comparison ready · all seven intersections · simulated outcomes.');
     };
     worker.postMessage({input:loaded?undefined:input,edits});loaded=true;
   }
   async function load(){
-    const current=++version;worker?.terminate();results=null;input=null;loaded=false;setBusy(false);
+    const current=++version;worker?.terminate();results=null;input=null;reportPeriod=null;loaded=false;setBusy(false);cellMap.setData(null,null);updateFigures();
     ['arterial','side-results','fidelity','balance','sources','cells','access','mouths','fit-note','timeline','edits','stamp','pending','model-summary','preview','cell-site'].forEach(id=>$(id).replaceChildren());
     notice('Loading recording…');
     try{
@@ -171,7 +184,8 @@
       if(!response.ok)throw Error('The aggregate for this recording is unavailable. Build it locally using scripts/build_florida_simulation.py.');
       const product=await response.json();if(current!==version)return;
       const data=calibrated?product[selection.slice(4)].timing:product;
-      input=data;mesh=E.network(input);controls();
+      reportPeriod=calibrated?product[selection.slice(4)]:null;
+      input=data;mesh=E.network(input);cellMap.setData(input,mesh);updateFigures();controls();
       const format=(t)=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
       $('stamp').textContent=format(data.start)+' – '+format(data.end)+' · America/New_York';
       worker=new Worker('/florida-simulation-worker.js');

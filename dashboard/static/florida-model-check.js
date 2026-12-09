@@ -5,7 +5,7 @@
   const signed=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v):'—';
   const time=t=>new Date(t*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
   const tag=(name,text,cls)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
-  let report;
+  let report,hourly,figureError,focusBin=null;
   function table(id,columns,rows){
     const t=tag('table'),h=t.createTHead().insertRow();
     for(const title of columns){const th=tag('th',title);th.scope='col';h.append(th);}
@@ -42,7 +42,7 @@
         b.type='button';b.setAttribute('aria-label',site+' '+direction+' '+k+' intervals');
         b.append(tag('small',boundary?'See input check':s.n+'/12 intervals'));
         b.classList.toggle('chosen',$('site').value===site&&$('direction').value===direction);
-        b.onclick=()=>{$('site').value=site;$('direction').value=direction;matrix();details();$('intervals').scrollIntoView();};
+        b.onclick=()=>{$('site').value=site;$('direction').value=direction;focusBin=null;show();$('intervals').scrollIntoView();};
         row.push(b);
       }
       return row;
@@ -87,6 +87,8 @@
     const site=$('site').value,dir=$('direction').value,ref=$('reference').value;
     const rows=data().rows.filter(r=>r.site===site&&r.direction===dir);
     $('detail-title').textContent=site+' · '+dir;
+    $('pairs').replaceChildren(FloridaCTMFigures.pairedPlot(rows,'count',ref,'Entry count (vehicles / 5 min)',time),
+      FloridaCTMFigures.pairedPlot(rows,'delay',ref,'Mean approach delay (seconds / vehicle)',time));
     $('plots').replaceChildren(errorPlot(rows,'count',ref,'Entry error (vehicles / 5 min)'),
       errorPlot(rows,'delay',ref,'Delay error (seconds / vehicle)'));
     function error(r,k){
@@ -104,8 +106,12 @@
   }
   function show(){
     matrix();details();
+    if(focusBin!==null)$('detail').querySelectorAll('tbody tr')[focusBin]?.classList.add('from-map');
     const p=data();
-    $('timing').href='/florida-simulation.html?model=fit-'+$('period').value;
+    $('timing').href='/florida-simulation.html?model=fit-'+$('period').value+'#ctm-map';
+    const saved=hourly?.[$('period').value];
+    if(FloridaCTMFigures.matches(saved,p))FloridaCTMFigures.render($('hourly-cards'),saved,p.timing.sites,$('figure-scope').value,$('reference').value);
+    else $('hourly-cards').textContent=figureError || (hourly?'Hourly comparisons do not match this recording.':'Loading recorded and modeled KPIs…');
     $('mass').textContent='Maximum vehicle-balance residual in this replay: '+p.audit.massResidual.toExponential(2)+' vehicles. Ending stock includes '+fmt(p.audit.originBacklog)+' vehicles waiting outside the modeled network.';
   }
   async function init(){
@@ -115,6 +121,13 @@
     if(report.version!==1||report.check.rows.length!==168||report.train.rows.length!==168)throw Error('Incomplete CTM validation report.');
     for(const name of new Set(report.check.rows.map(r=>r.site)))$('site').add(new Option(name,name));
     $('site').value='Hattaway Dr';
+    const args=new URLSearchParams(location.search);
+    if(['train','check'].includes(args.get('recording')))$('period').value=args.get('recording');
+    const fromMap=report.check.timing.sites.find(s=>s.id===args.get('site'));
+    if(fromMap && ['Eastbound','Westbound'].includes(args.get('direction'))){
+      $('site').value=fromMap.name;$('direction').value=args.get('direction');
+      if(/^(?:[0-9]|1[01])$/.test(args.get('bin')??''))focusBin=Number(args.get('bin'));
+    }
     $('fit').textContent='The November 24 fit selected '+(report.capacity?report.capacity.toLocaleString()+' vehicles/hour/lane of effective arterial capacity':'the original physical parameters')+
       '. The grid tested 1,300–2,300 vehicles/hour/lane. The objective gives equal weight to count and delay errors relative to the original November replay. '+(report.capacity===2300||report.capacity===1300?'The selected value is at the edge of this range. ':'')+'Only the November recording enters the calibration objective.';
     table('grid',['Arterial capacity (veh/h/lane)','Calibration count MAE','Calibration delay MAE','Relative joint loss'],
@@ -123,8 +136,11 @@
       const url=URL.createObjectURL(new Blob([E.csv(report)],{type:'text/csv;charset=utf-8'}));
       const link=tag('a');link.href=url;link.download='sr436-five-minute-errors.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
-    for(const id of ['site','direction','reference','period'])$(id).onchange=show;
+    for(const id of ['site','direction','reference','period','figure-scope'])$(id).onchange=()=>{if(['site','direction','period'].includes(id))focusBin=null;show();};
     $('status').textContent='';$('report').hidden=false;show();
+    if(focusBin!==null)requestAnimationFrame(()=>$('intervals').scrollIntoView());
+    try{hourly=await FloridaCTMFigures.load();}catch(e){figureError=e.message;}
+    show();
   }
   init().catch(e=>{$('status').textContent=e.message;});
 })();

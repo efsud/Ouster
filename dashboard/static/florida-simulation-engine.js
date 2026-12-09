@@ -139,6 +139,8 @@ const FloridaSimulation = (() => {
         fiveMinute[a.key]=Array.from({length:12},()=>({count:0,trips:0,delaySeconds:0}));
       }
     }
+    // Integrate beginning-of-step vehicle stock over each measured five minutes.
+    const density=options.cellDensity ? Array.from({length:12},()=>Array(cells.length).fill(0)) : null;
     let colors=[];
     for(let t=-warmup;t<seconds;t++){
       if(t===0){initial=sum(n)+sum(reservoir);measurementInput=arrived;measurementExit=left;}
@@ -146,8 +148,10 @@ const FloridaSimulation = (() => {
       colors=clocks.map(f=>f(t));
       dn.fill(0);requests.fill(0);tagDelta.fill(0);ageDelta.fill(0);slowDelta.fill(0);
       for(let i=0;i<approaches.length;i++){entries[i].fill(0);exits[i].fill(0);}
+      const densityBin=density && t>=0 ? density[Math.floor(t/300)] : null;
       for(const c of cells){
         const i=c.id;total[i]=n[3*i]+n[3*i+1]+n[3*i+2];
+        if(densityBin)densityBin[i]+=total[i];
         if(c.inside && t>=0){
           const low=total[i]>0 && c.wave*(c.storage-total[i])/total[i]<=2.5;
           for(let k=3*i;k<3*i+3;k++){age[k]+=tagged[k];if(low)slow[k]+=tagged[k];}
@@ -236,7 +240,15 @@ const FloridaSimulation = (() => {
       b.delay=b.trips>=1 ? b.delaySeconds/b.trips : null;
     }
     const subset=fn=>summarize(approaches.filter(fn).map(a=>stats[a.index]));
-    return {...(options.fiveMinute?{fiveMinute}:{}),corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
+    if(density)for(const row of density)for(const c of cells)row[c.id]*=1000/(300*c.dx*c.lanes);
+    const groupResults={};
+    for(const [key,members] of Object.entries(options.kpiGroups??{})){
+      const ids=new Set(members);
+      if(members.some(id=>!approaches.some(a=>a.main && a.key===id)))throw Error('Unknown KPI approach');
+      groupResults[key]=subset(a=>ids.has(a.key));
+    }
+    return {...(density?{cellDensity:density}:{}),...(options.kpiGroups?{groupResults}:{}),
+      ...(options.fiveMinute?{fiveMinute}:{}),corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
       local:Object.fromEntries(approaches.map(a=>[a.key,{...summarize([stats[a.index]]),
         backlog:sources.reduce((v,src,j)=>v+(src.a===a?reservoir[j]:0),0)}])),
       audit:{initial,entered:arrived-measurementInput,exited:left-measurementExit,final:sum(n)+sum(reservoir),
