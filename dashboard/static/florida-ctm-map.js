@@ -64,15 +64,30 @@ const FloridaCellMap=(()=>{
     map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
     L.control.scale({imperial:false}).addTo(map);
     const background=L.layerGroup().addTo(map),marks=L.layerGroup().addTo(map);
-    let roads,dataset,mesh,results,features=[],axes={},selection=null,loadError='';
-    function fit(){if(dataset)map.fitBounds(dataset.sites.map(s=>[s.origin.lat,s.origin.lng]),{padding:[22,25],maxZoom:18});}
+    let roads,dataset,mesh,results,gap,features=[],axes={},selection=null,loadError='';
+    map.createPane('ctm-selection').style.zIndex=399;
+    let outline;
+    function fit(){if(dataset)map.fitBounds(dataset.sites.map(s=>[s.origin.lat,s.origin.lng]),{padding:[22,25],maxZoom:18,animate:false});}
     const fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:1});
     const time=t=>new Date(t*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
     function visible(a){const dir=$('map-direction').value;return dir==='all'||(dir==='side'?['N','S'].includes(a):a===dir);}
+    function densities(scenario){
+      return scenario==='plaza' ? gap?.density : results?.[scenario]?.cellDensity;
+    }
     function inspect(id){
       selection=id;
-      const f=features[id],c=mesh.cells[id],values=results?.[$('map-scenario').value]?.cellDensity;
-      const density=values?.[Number($('map-bin').value)]?.[id];
+      if(outline)outline.remove();
+      outline=L.polyline(features[id].coords,{color:'#152c31',weight:9,opacity:.9,interactive:false,pane:'ctm-selection'}).addTo(map);
+      const f=features[id],c=mesh.cells[id],values=densities($('map-scenario').value);
+      const bin=Number($('map-bin').value),density=values?.[bin]?.[id];
+      const showGap=gap && f.site.id===gap.site && f.arm==='E' && ['plaza','replay'].includes($('map-scenario').value);
+      $('map-gap-readout').hidden=!showGap;
+      if(showGap){
+        const r=gap.rows[bin],v=x=>Number.isFinite(x)?fmt(x):'—';
+        $('map-gap-name').textContent='Plaza westbound · '+time(r.start).slice(0,5)+' ET';
+        $('map-gap-count').textContent='Entries · recorded '+v(r.recorded.count)+' / original '+v(r.before.count)+' / revised '+v(r.after.count);
+        $('map-gap-delay').textContent='Delay (s/veh) · recorded '+v(r.recorded.delay)+' / original '+v(r.before.delay)+' / revised '+v(r.after.delay);
+      }
       $('map-cell').value=String(id);
       const link=$('map-to-check'),windowId=$('window').value;
       link.hidden=!['W','E'].includes(f.arm)||!windowId.startsWith('fit-');
@@ -87,7 +102,7 @@ const FloridaCellMap=(()=>{
       marks.clearLayers();
       if(!dataset||!mesh||!roads){$('map-message').textContent=loadError||'Loading local road geometry…';return;}
       const bin=Number($('map-bin').value),scenario=$('map-scenario').value;
-      const values=results?.[scenario]?.cellDensity?.[bin];
+      const values=densities(scenario)?.[bin];
       const shown=mesh.cells.filter(c=>visible(features[c.id].arm));
       const choose=$('map-cell');
       choose.replaceChildren(...shown.map(c=>new Option(c.id+' · '+features[c.id].site.name+' · '+directions[features[c.id].arm]+' · '+c.group,String(c.id))));
@@ -104,14 +119,19 @@ const FloridaCellMap=(()=>{
       for(const [i,site] of dataset.sites.entries()){
         const point=L.circleMarker([site.origin.lat,site.origin.lng],{radius:4,color:'#173b40',fillColor:'#fff',fillOpacity:1,weight:2}).addTo(marks);
         const edge=i===0||i===dataset.sites.length-1;
+        const plazaFocus=site.id===gap?.site && ['replay','plaza'].includes(scenario);
         point.bindTooltip(site.name,{permanent:true,direction:i%2?'bottom':'top',offset:[0,i%2?7:-7],
-          className:'ctm-site-label '+(edge||i===3?'key-station':'minor-station')});
+          className:'ctm-site-label '+(edge||i===3||plazaFocus?'key-station':'minor-station')});
         point.on('click',()=>{
           const c=shown.find(c=>features[c.id].site.id===site.id && c.group==='shared');
           if(c)inspect(c.id);
         });
       }
       $('map-message').textContent=shown.length+' of '+mesh.cells.length+' cells · '+time(dataset.start+bin*300)+'–'+time(dataset.start+(bin+1)*300)+' America/New_York · '+(values?'five-minute mean simulated density':'waiting for simulation');
+      if(gap && (scenario==='plaza'||scenario==='replay')){
+        const p=gap.evidence[2][bin];
+        $('map-message').textContent+=' · Plaza phase 2: '+p.strict+' s complete'+(scenario==='plaza'?', '+p.partial+' s from partial reports':'');
+      }
       if(shown.length)inspect(shown.some(c=>c.id===selection)?selection:shown[0].id);
       else $('map-detail').textContent='No active cells for this selection.';
     }
@@ -135,10 +155,26 @@ const FloridaCellMap=(()=>{
     new ResizeObserver(()=>{map.invalidateSize({pan:false});labelScale();}).observe($('ctm-map-canvas'));
     return {
       setData(input,network){
+        if(outline){outline.remove();outline=null;}
+        gap=null;$('map-gap-readout').hidden=true;$('map-gap-option').hidden=true;$('map-gap-option').disabled=true;
+        if($('map-scenario').value==='plaza')$('map-scenario').value='replay';
         dataset=input;mesh=network;results=null;selection=null;features=[];marks.clearLayers();
         $('map-to-check').hidden=true;$('map-detail').textContent='';$('map-cell').replaceChildren();$('map-bin').replaceChildren();
         if(input)for(let i=0;i<12;i++)$('map-bin').add(new Option(time(input.start+i*300)+' – '+time(input.start+(i+1)*300),i));
         locate();if(input)fit();
+      },
+      setGap(value){
+        gap=value;$('map-gap-option').hidden=false;$('map-gap-option').disabled=false;draw();
+      },
+      focusPlaza(scenario,bin){
+        if(!gap || !mesh)return;
+        const siteIndex=dataset.sites.findIndex(site=>site.id===gap.site);
+        const cell=mesh.cells.find(c=>c.approach===siteIndex+'E' && c.group==='shared');
+        if(!cell)return;
+        $('map-direction').value='E';$('map-scenario').value=scenario;$('map-bin').value=String(bin);
+        selection=cell.id;
+        const origin=dataset.sites[siteIndex].origin;
+        map.stop();map.setView([origin.lat,origin.lng],17.25,{animate:false});draw();
       },
       setAxes(value){axes=value??{};locate();},
       setResults(value){results=value;draw();}

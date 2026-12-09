@@ -49,3 +49,16 @@
 #ctm-map-canvas:not(.ctm-full-labels) .minor-station { visibility: hidden; }
 
 #ctm-map-canvas:not(.ctm-cell-boundaries) .ctm-cell-tick { visibility: hidden; }
+
+#plaza-charts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:.8rem 0;}
+#plaza-charts figure {margin:0;padding:12px;border-top:2px solid #7e9189;background:#fffdf7;}
+#plaza-charts figcaption {font:600 16px Georgia,serif;}
+#plaza-charts svg {display:block;width:100%;height:auto;fill:#435954;font-size:12px;}
+.gap-series {display:flex;gap:1.2rem;flex-wrap:wrap;font-weight:600;}
+.gap-series span:nth-child(1){color:#864c1e}.gap-series span:nth-child(2){color:#546576}.gap-series span:nth-child(3){color:#066559}
+#plaza-intervals tr.gap-selected {background:#e3efe9;}
+#plaza-intervals button {padding:2px 7px;}
+
+#map-gap-readout:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;background:#e4ede8;border-left:3px solid #306456;font-size:13px;align-items:baseline;}
+
+.ctm-filters label, .ctm-filters select {min-width:0;max-width:100%;}

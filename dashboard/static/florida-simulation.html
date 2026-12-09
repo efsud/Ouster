@@ -3,21 +3,33 @@
 <title>Signal timing study · Florida SR-436</title>
 <link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-simulation.css">
 <link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-ctm-views.css">
-<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-ctm-map.js"></script><script defer src="/florida-ctm-figures.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-simulation.js"></script>
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-ctm-map.js"></script><script defer src="/florida-ctm-figures.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-plaza-gap.js"></script><script defer src="/florida-simulation.js"></script>
 </head><body data-florida-page="simulation"><main>
 <header><div><p class="location">Florida / SR-436 · Altamonte Springs</p><h1>Signal timing study</h1>
-<p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See observed and simulated five-minute KPIs</a></p></div>
+<p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See observed and simulated five-minute KPIs</a> · <a href="?model=fit-check&amp;gap=plaza#ctm-map">Inspect the December 8 Plaza signal gap</a></p></div>
 <label>Recording<select id="window"><option value="hour">November 24 study hour</option><option value="check">Second recording</option><option value="fit-train">Calibrated CTM · November 24</option><option value="fit-check">Calibrated CTM · December 8 validation hour</option></select><small id="stamp"></small></label></header>
 <div id="notice" role="status" aria-live="polite">Loading recording…</div>
 <section id="ctm-map"><div class="row"><div><h2>CTM on the corridor</h2><p>Explore five-minute mean density in the physical cells. Click a cell to inspect its dimensions, movement group and modeled traffic.</p></div><button type="button" id="map-fit">Fit corridor</button></div>
 <div class="ctm-filters">
-<label>Signal schedule<select id="map-scenario"><option value="replay">Recorded phase replay</option><option value="baseline">Fixed baseline</option><option value="offset">Offset only</option><option value="split">Green split only</option><option value="both">Offset and split</option></select></label>
+<label>Signal schedule<select id="map-scenario"><option value="replay">Original recorded-phase replay</option><option value="plaza" id="map-gap-option" hidden disabled>Revised replay · Plaza westbound partial phase reports</option><option value="baseline">Fixed baseline</option><option value="offset">Offset only</option><option value="split">Green split only</option><option value="both">Offset and split</option></select></label>
 <label>Approaches<select id="map-direction"><option value="all">Both directions and side streets</option><option value="W">Eastbound SR-436</option><option value="E">Westbound SR-436</option><option value="side">Side streets</option></select></label>
 <label>Five-minute interval<select id="map-bin"></select></label></div><p class="note" id="map-message" role="status"></p>
 <div id="ctm-map-canvas" aria-label="SR-436 cell transmission model map"></div>
+<div id="map-gap-readout" hidden><strong id="map-gap-name"></strong><span id="map-gap-count"></span><span id="map-gap-delay"></span><a href="#plaza-study">All twelve intervals ↓</a></div>
 <div class="ctm-legend" id="map-legend"><strong>Modeled density · veh/km/lane</strong></div>
 <label>Inspect a cell<select id="map-cell"></select></label><p id="map-detail" aria-live="polite"></p><a id="map-to-check" hidden>Compare this approach with the recording</a>
 <p class="note">Geographic placement is approximate. Turn pockets are offset for legibility. Mapped side-street tangents and outer extensions are estimates. Densities show a recorded-hour simulation.</p></section>
+<section id="plaza-study" hidden>
+<div class="row"><div><h2>Plaza Entrance westbound</h2><p>December 8 · Five-minute entries and gate-to-gate delay</p></div>
+<button id="plaza-toggle" type="button" disabled>Map revised replay</button></div>
+<p id="plaza-status" role="status"></p>
+<div id="plaza-content" hidden>
+<p>The recording counts crossings 70 m upstream. Delay uses completed trips from 70 m to 10 m upstream, relative to free-flow travel time. Model counts may be fractional.</p>
+<div class="gap-series"><span>● Recorded trajectories</span><span>□ Original CTM</span><span>▲ Revised CTM</span></div>
+<div id="plaza-charts"></div>
+<div id="plaza-intervals" class="scroll"></div>
+<p id="plaza-scores"></p><details><summary>Signal evidence and limitations</summary><p id="plaza-method"></p></details>
+</div></section>
 <section><h2>Edit signal schedules</h2><p>A positive offset starts green later. A positive transfer gives seconds to SR-436 from the side street. A negative transfer gives seconds back to the side street.</p>
 <form id="editor"><div class="scroll"><table><thead><tr><th>Intersection</th><th>Cycle</th><th>Offset (s)</th><th>Green transfer (s)</th><th>Transfer range</th><th>Through phase source</th></tr></thead><tbody id="edits"></tbody></table></div>
 <div class="actions"><button class="primary" id="run" type="submit">Compare schedules</button><button type="button" id="reset">Clear edits</button><span id="pending" aria-live="polite"></span></div></form>
