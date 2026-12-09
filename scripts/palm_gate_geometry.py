@@ -6,6 +6,11 @@ from pathlib import Path
 from contextlib import closing, nullcontext
 
 ROOT=Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT))
+from deepctm.florida_rolling import read_frame_window
+
 PALM="OBC-AG-SA-C257225"
 
 
@@ -42,7 +47,7 @@ def same_capture(old, new):
             old["movement_summary"]["movements"]==new["movement_summary"]["movements"])
 
 
-def raw_pair(snapshot,db_path,entries,geom,rebuild_original=False,reader=None):
+def raw_pair(snapshot,db_path,entries,geom,rebuild_original=False,reader=None,frame_reader=read_frame_window):
     from deepctm.florida_rolling import build
     config={"version":"palm-wb-road-aperture","sites":{PALM:{"segments_xy":geom["segments"],"bearing_deg":geom["bearing"]}}}
     old=next(s for s in snapshot["sites"] if s["id"]==PALM)
@@ -55,7 +60,7 @@ def raw_pair(snapshot,db_path,entries,geom,rebuild_original=False,reader=None):
                         processing_interval_s=snapshot["processing_interval_s"],moderate_timing_sites=snapshot["moderate_timing_sites"],
                         retain_stationary_context=snapshot.get("stationary_context_enabled",False),
                         clock_reorder_s=snapshot.get("clock_reorder_limit_s",0.),
-                        merge_vehicle_classes=snapshot.get("merge_vehicle_classes",False),only_sites={PALM})
+                        merge_vehicle_classes=snapshot.get("merge_vehicle_classes",False),only_sites={PALM},observations_only=True,frame_reader=frame_reader)
             if value["transform_manifest"]!=snapshot["transform_manifest"]:raise ValueError("SDK transform changed")
             return value["sites"][0]
         if rebuild_original:old=extract(None)
@@ -63,7 +68,7 @@ def raw_pair(snapshot,db_path,entries,geom,rebuild_original=False,reader=None):
     return old,new if same_capture(old,new) else None
 
 
-def lateral_evidence(snapshot, db_path, entries, geom, reader=None):
+def lateral_evidence(snapshot, db_path, entries, geom, reader=None, frame_reader=read_frame_window):
     """Locate actual raw 70 m crossings before using either candidate lateral strip."""
     from deepctm.florida_rolling import build
     from deepctm.road_axes import road_contains
@@ -85,7 +90,7 @@ def lateral_evidence(snapshot, db_path, entries, geom, reader=None):
         result = build(db, entries, snapshot["end"], track_observer=collect, time_basis=snapshot["time_basis"],
                        processing_interval_s=snapshot["processing_interval_s"], moderate_timing_sites=snapshot["moderate_timing_sites"],
                        clock_reorder_s=snapshot.get("clock_reorder_limit_s",0.), merge_vehicle_classes=snapshot.get("merge_vehicle_classes",False),
-                       only_sites={PALM}, across_limit_m=60.)
+                       only_sites={PALM}, across_limit_m=60., observations_only=True, frame_reader=frame_reader)
     site = result["sites"][0]
     if result["transform_manifest"] != snapshot["transform_manifest"]:
         raise ValueError("Broad-strip crossing probe uses a different SDK transform")
@@ -178,7 +183,7 @@ def check_peak(capture, entries):
             result = []
             for hour in range(int((end-start)/3600)):
                 db.execute("BEGIN")
-                snapshot = build_hour_from_reader(db,entries,"Florida",start+(hour+1)*3600)
+                snapshot = build_hour_from_reader(db,entries,"Florida",start+(hour+1)*3600,observations_only=True)
                 original, mapped = raw_pair(snapshot,path,entries,local_geometry(snapshot),reader=db)
                 result.append(check_pair(snapshot,path,entries,original,mapped))
                 db.commit()
@@ -187,8 +192,6 @@ def check_peak(capture, entries):
 
 if __name__ == "__main__":
     import argparse
-    import sys
-    sys.path.insert(0, str(ROOT))
     from dashboard.server import sites
     parser = argparse.ArgumentParser(description="Audit Palm westbound gates on recorded raw frames")
     parser.add_argument("directory", type=Path)

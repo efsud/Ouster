@@ -8,16 +8,17 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from contextlib import closing
+from contextlib import closing, contextmanager
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from scripts.build_plaza_gap_study import partial_channel, PLAZA, BOSTON
 from scripts.build_florida_simulation import phase_clock, runs, template
-from scripts.palm_gate_geometry import local_geometry, raw_pair, lateral_evidence
+from scripts.palm_gate_geometry import PALM, local_geometry, raw_pair, lateral_evidence
+from deepctm.florida_rolling import read_frame_window
 
-PALM = "OBC-AG-SA-C257225"
 STUDY = ROOT / "data/mgctm/validation-20261124-20261208T200100"
 BUFFER = ROOT / "data/florida-rolling"
 PUBLIC = ROOT / "dashboard/static"
@@ -95,6 +96,23 @@ def make_context(snapshot, archive):
     return context
 
 
+@contextmanager
+def palm_projection_reader(reader):
+    """Reuse only Palm's prepared frames across projections of one SQLite snapshot."""
+    if not reader.in_transaction:
+        raise ValueError("All Palm projections must share a read transaction")
+    cached = lru_cache(maxsize=1)(read_frame_window)
+    def read(db, site, *settings):
+        if db is not reader:
+            raise ValueError("Unexpected database for the paired gate comparison")
+        project = cached if site == PALM else read_frame_window
+        return project(db, site, *settings)
+    try:
+        yield read
+    finally:
+        cached.cache_clear()
+
+
 def build(archive=False, end=None, snapshot_path=None):
     with tempfile.TemporaryDirectory(prefix="sr436-palm-") as folder:
         folder=Path(folder)
@@ -112,10 +130,11 @@ def build(archive=False, end=None, snapshot_path=None):
             db_path = BUFFER / "buffer.sqlite3"
             with closing(sqlite3.connect(db_path.resolve().as_uri()+"?mode=ro", uri=True, timeout=30)) as reader:
                 reader.execute("BEGIN")
-                snapshot = build_hour_from_reader(reader, entries, "Florida", end)
-                geom = local_geometry(snapshot)
-                _, changed = raw_pair(snapshot, db_path, entries, geom, reader=reader)
-                lateral = lateral_evidence(snapshot, db_path, entries, geom, reader=reader)
+                with palm_projection_reader(reader) as frame_reader:
+                    snapshot = build_hour_from_reader(reader, entries, "Florida", end, observations_only=True, frame_reader=frame_reader)
+                    geom = local_geometry(snapshot)
+                    _, changed = raw_pair(snapshot, db_path, entries, geom, reader=reader, frame_reader=frame_reader)
+                    lateral = lateral_evidence(snapshot, db_path, entries, geom, reader=reader, frame_reader=frame_reader)
             snapshot_path = folder / "tracks.json"
             snapshot_path.write_text(json.dumps(snapshot, allow_nan=False, separators=(",",":")))
         context = make_context(snapshot, archive)

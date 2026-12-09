@@ -5,6 +5,31 @@ from scripts.watch_palm_gates import record_positions, save_bins, summary, water
 
 
 class PalmAuditTests(unittest.TestCase):
+    def test_three_projections_reuse_one_read_in_the_same_transaction(self):
+        from scripts.publish_palm_gate_audit import PALM, palm_projection_reader
+
+        with sqlite3.connect(":memory:") as db:
+            db.execute("CREATE TABLE frames(site TEXT, session TEXT, received REAL, payload TEXT)")
+            selects = []
+            db.set_trace_callback(lambda q: selects.append(q) if q.startswith("SELECT session,received,payload") else None)
+            args = (db, PALM, 0, 300, "receipt", False, 0., 0.)
+            with self.assertRaises(ValueError), palm_projection_reader(db):
+                pass
+            db.execute("BEGIN")
+            with palm_projection_reader(db) as read:
+                for _ in range(3):
+                    self.assertEqual(read(*args)[0], [])
+                self.assertEqual(len(selects), 1)
+                read(db, PALM, 300, 600, "receipt", False, 0., 0.)
+                self.assertEqual(len(selects), 2)
+            db.commit()
+            db.execute("INSERT INTO frames VALUES(?,?,?,?)", (PALM, "session", 100, "{}"))
+            db.commit()
+            db.execute("BEGIN")
+            with palm_projection_reader(db) as read:
+                self.assertEqual(read(*args)[0], [100])
+                self.assertEqual(len(selects), 3)
+
     def test_fresh_completed_bins_only(self):
         self.assertEqual(watermark({"buffer_end":601,"ingestion_state":"receiving"},605),300)
         self.assertEqual(watermark({"buffer_end":605,"ingestion_state":"receiving"},610),600)

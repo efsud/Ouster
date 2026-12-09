@@ -21,7 +21,13 @@ class FloridaRollingTest(unittest.TestCase):
                     t=base+i;e={'timestamp':datetime.fromtimestamp(t,timezone.utc).isoformat(),'frame':{'objects':[{'id':'1','classType':1,'centerX':i*5,'centerY':0}]}}
                     db.execute('INSERT INTO frames VALUES(?,?,?,?,?)',('S',session,str(t),t,json.dumps(e)))
             db.commit()
-            result=build(db,[{'id':'S','name':'S','reference_location':{'lat':28,'lng':-81},'preview_rotation_deg':0}],10000)
+            inventory=[{'id':'S','name':'S','reference_location':{'lat':28,'lng':-81},'preview_rotation_deg':0}]
+            result=build(db,inventory,10000)
+            observed=build(db,inventory,10000,observations_only=True)
+            self.assertEqual(result['sites'][0]['coverage'],observed['sites'][0]['coverage'])
+            for original, light in zip(result['sites'][0]['tracks'],observed['sites'][0]['tracks'],strict=True):
+                self.assertEqual(light,{key:original[key] for key in light})
+            self.assertNotIn('spatial_estimates',observed)
             self.assertEqual((result['start'],result['end'],result['next_update']),(6400,10000,11800))
             self.assertEqual(len(result['sites'][0]['tracks']),2)
             self.assertEqual(result['sites'][0]['frames'],8)

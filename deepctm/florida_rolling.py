@@ -29,6 +29,34 @@ def purge(db,now):
     db.execute('DELETE FROM frames WHERE received < ?',(now-RETENTION,))
     db.execute('DELETE FROM phase_samples WHERE received < ?',(now-RETENTION,));db.commit()
 
+def read_frame_window(db, site, start, end, time_basis, moderate_clock, clock_reorder_s, processing_interval_s):
+    """Prepare the sampled frame stream. Road geometry is applied later."""
+    source_rows=db.execute('SELECT session,received,payload FROM frames WHERE site=? AND received>=? AND received<=? ORDER BY received',(site,start,end)).fetchall()
+    raw_receipts=[r[1] for r in source_rows]
+    seen_payloads=set();unique_rows=[]
+    for row in source_rows:
+        signature=(row[0],row[2])
+        if signature not in seen_payloads:unique_rows.append(row);seen_payloads.add(signature)
+    duplicate_frames=len(source_rows)-len(unique_rows)
+    clock_audit=[]
+    if time_basis=='receipt_debursted':
+        if moderate_clock:
+            from .moderate_delivery_timing import correct_for_build as correct
+        else:
+            from .delivery_timing import correct
+        processing_rows,clock_audit=correct(unique_rows)
+    elif time_basis=='sensor_elapsed':
+        from .event_clock import align_frames
+        processing_rows,clock_audit=align_frames(unique_rows,max_reorder_s=clock_reorder_s)
+        for audit in clock_audit:
+            audit['outside_display_window']=sum(session==audit['session'] and not start<=t<=end for session,t,_,_ in processing_rows)
+        processing_rows=[row for row in processing_rows if start<=row[1]<=end]
+    else:processing_rows=[(*row,row[1]) for row in unique_rows]
+    from .frame_sampling import sample
+    processing_rows=sample(processing_rows,processing_interval_s)
+    return raw_receipts, duplicate_frames, clock_audit, processing_rows
+
+
 def build_current_hour(folder,entries,region,end,*,window_seconds=WINDOW):
     reader=sqlite3.connect(f'file:{folder}/buffer.sqlite3?mode=ro',uri=True,timeout=20)
     try:
@@ -40,7 +68,7 @@ def build_current_hour(folder,entries,region,end,*,window_seconds=WINDOW):
     finally:reader.close()
 
 
-def build_hour_from_reader(reader,entries,region,end,*,window_seconds=WINDOW):
+def build_hour_from_reader(reader,entries,region,end,*,window_seconds=WINDOW,observations_only=False,frame_reader=read_frame_window):
     """Use the configured rolling projection inside the caller's existing read transaction."""
     axis_path=ROOT/'config/reconstruction/corridor-road-axes.json'
     axes=json.loads(axis_path.read_text()) if axis_path.exists() else None
@@ -49,7 +77,7 @@ def build_hour_from_reader(reader,entries,region,end,*,window_seconds=WINDOW):
     timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
     timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
     basis='receipt_debursted' if timing.get('enabled') else 'receipt'
-    return build(reader,entries,end,window_seconds=window_seconds,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
+    return build(reader,entries,end,window_seconds=window_seconds,observations_only=observations_only,frame_reader=frame_reader,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
 
 
 def geometry(sites,road_axes=None):
@@ -65,10 +93,12 @@ def geometry(sites,road_axes=None):
         out.append(dict(s,station_m=station,bearing=bearing,trajectory_road_segments=axis.get('segments_xy') if axis else None))
     return out
 
-def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=(),window_seconds=WINDOW,only_sites=None,across_limit_m=18.):
+def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=(),window_seconds=WINDOW,only_sites=None,across_limit_m=18.,observations_only=False,frame_reader=read_frame_window):
     if time_basis not in ("receipt","sensor_elapsed","receipt_debursted"):raise ValueError("Unknown time basis")
     if not isinstance(window_seconds,int) or window_seconds<=0 or window_seconds%60:
         raise ValueError("Window must be a positive whole number of minutes")
+    from .object_shape import dimensions, summarize as summarize_shape
+    from .road_axes import road_contains
     start=end-window_seconds;output=[]
     for s in geometry(sites,road_axes):
         if only_sites is not None and s["id"] not in only_sites:continue
@@ -88,7 +118,7 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
             if stationary:
                 if not retain_stationary_context or key[2] not in {'1','2','3','4','5','6','7','8','9','15'}:return
                 if max(p[1] for p in points)-min(p[1] for p in points)>2 or max(p[2] for p in points)-min(p[2] for p in points)>1:return
-            if not stationary:chunks.setdefault((key,epoch),[]).append(points)
+            if not observations_only and not stationary:chunks.setdefault((key,epoch),[]).append(points)
             if track_observer is not None:track_observer(s,key,points)
             from statistics import median
             from .endpoint_context import select
@@ -100,37 +130,16 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
                 'sensor_start':points[0][4].isoformat(),'sensor_end':points[-1][4].isoformat(),
                 'original_receipt_start':points[0][5],'original_receipt_end':points[-1][5],
                 'class_type':displayed_class,'direction':'eastbound' if net>0 else 'westbound','points':[[round(p[0]-start,2),round(p[1]+s['station_m'],2),round(p[3],2)] for p in points]})
-            from .object_shape import summarize as summarize_shape
-            sizes=[p[6] for p in points]
-            tracks[-1].update(dimensions=sizes,shape_start=summarize_shape(sizes[:5]),shape_end=summarize_shape(sizes[-5:]))
+            if not observations_only:
+                sizes=[p[6] for p in points]
+                tracks[-1].update(dimensions=sizes,shape_start=summarize_shape(sizes[:5]),shape_end=summarize_shape(sizes[-5:]))
             tracks[-1].update(lateral_start_context=[[round(p[0]-start,2),p[2]] for p in first_context],
                               lateral_end_context=[[round(p[0]-start,2),p[2]] for p in last_context])
-            if time_basis!='receipt':tracks[-1]['original_receipt_offsets_s']=[round(p[5]-start,6) for p in points]
+            if not observations_only and time_basis!='receipt':tracks[-1]['original_receipt_offsets_s']=[round(p[5]-start,6) for p in points]
         angle=math.radians(s.get('preview_rotation_deg',220))-s['bearing'];c=math.cos(angle);sn=math.sin(angle)
-        source_rows=db.execute('SELECT session,received,payload FROM frames WHERE site=? AND received>=? AND received<=? ORDER BY received',(s['id'],start,end)).fetchall()
-        raw_receipts=[r[1] for r in source_rows]
+        raw_receipts,duplicate_frames,clock_audit,processing_rows=frame_reader(
+            db,s['id'],start,end,time_basis,s['id'] in moderate_timing_sites,clock_reorder_s,processing_interval_s)
         original_gaps=[[a-start,b-start] for a,b in zip(raw_receipts,raw_receipts[1:]) if b-a>1.5]
-        seen_payloads=set();unique_rows=[]
-        for row in source_rows:
-            signature=(row[0],row[2])
-            if signature not in seen_payloads:unique_rows.append(row);seen_payloads.add(signature)
-        duplicate_frames=len(source_rows)-len(unique_rows)
-        clock_audit=[]
-        if time_basis=='receipt_debursted':
-            if s['id'] in moderate_timing_sites:
-                from .moderate_delivery_timing import correct_for_build as correct
-            else:
-                from .delivery_timing import correct
-            processing_rows,clock_audit=correct(unique_rows)
-        elif time_basis=='sensor_elapsed':
-            from .event_clock import align_frames
-            processing_rows,clock_audit=align_frames(unique_rows,max_reorder_s=clock_reorder_s)
-            for audit in clock_audit:
-                audit['outside_display_window']=sum(session==audit['session'] and not start<=t<=end for session,t,_,_ in processing_rows)
-            processing_rows=[row for row in processing_rows if start<=row[1]<=end]
-        else:processing_rows=[(*row,row[1]) for row in unique_rows]
-        from .frame_sampling import sample
-        processing_rows=sample(processing_rows,processing_interval_s)
         for session,receipt,payload,original_receipt in processing_rows:
             e=json.loads(payload);frames+=1;first=first or receipt
             if last is not None and receipt-last>1.5:receipt_gaps.append([last-start,receipt-start])
@@ -158,7 +167,6 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
                 except (ValueError,TypeError):continue
                 along=c*x-sn*y;across=sn*x+c*y
                 if movements is not None and key[2] in {'1','2','3','4','5','6','7','8','9','15'}:movements.feed(key,receipt,along,across)
-                from .road_axes import road_contains
                 in_road=road_contains(along,across,s['trajectory_road_segments']) if s.get('trajectory_road_segments') else abs(across)<=across_limit_m
                 if not math.isfinite(along+across) or abs(along)>120 or not in_road:
                     if key in active:breaks['outside_display_geometry']+=1
@@ -174,8 +182,7 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
                     else:
                         speed=math.hypot(along-old[-1][1],across-old[-1][2])/dt
                         if speed>60:breaks['speed_outlier']+=1;flush(key);speed=0
-                from .object_shape import dimensions
-                active.setdefault(key,[]).append((receipt,along,across,speed,stamp,original_receipt,dimensions(o),actual_class))
+                active.setdefault(key,[]).append((receipt,along,across,speed,stamp,original_receipt,None if observations_only else dimensions(o),actual_class))
             if movements is not None:movements.expire(receipt)
             for key in list(active):
                 if receipt-active[key][-1][0]>3:
@@ -218,7 +225,7 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
                 evidence=mapping.get(tr['movement'].get('movement'),{})
                 tr['movement']['phase_numbers']=evidence.get('phase_numbers',[])
                 tr['movement']['phase_mapping']=evidence.get('phase_mapping','insufficient_or_ambiguous')
-        output.append({'movement_summary':movement_summary,'id':s['id'],'name':s['name'],'station_m':s['station_m'],'projection_bearing_deg':math.degrees(s['bearing']),'frames':frames,'first_receipt':raw_receipts[0] if raw_receipts else None,'last_receipt':raw_receipts[-1] if raw_receipts else None,'first_observation_time':first,'last_observation_time':last,'raw_frames':len(source_rows),'duplicate_frame_payloads':duplicate_frames,'fragment_break_reasons':dict(breaks),'coverage_basis':time_basis,'receipt_gaps':original_gaps,'observation_gaps':receipt_gaps,'frame_gap_basis':time_basis,'clock_audit':clock_audit,'tracks':tracks,'local_estimates':local_estimates,'local_gap_candidates':local_candidates,'coverage':[len(v)/60 for v in coverage]})
+        output.append({'movement_summary':movement_summary,'id':s['id'],'name':s['name'],'station_m':s['station_m'],'projection_bearing_deg':math.degrees(s['bearing']),'frames':frames,'first_receipt':raw_receipts[0] if raw_receipts else None,'last_receipt':raw_receipts[-1] if raw_receipts else None,'first_observation_time':first,'last_observation_time':last,'raw_frames':len(raw_receipts),'duplicate_frame_payloads':duplicate_frames,'fragment_break_reasons':dict(breaks),'coverage_basis':time_basis,'receipt_gaps':original_gaps,'observation_gaps':receipt_gaps,'frame_gap_basis':time_basis,'clock_audit':clock_audit,'tracks':tracks,'local_estimates':local_estimates,'local_gap_candidates':local_candidates,'coverage':[len(v)/60 for v in coverage]})
     try:
         ingestion_epochs=[{'start':r[0],'mode':r[1]} for r in db.execute('SELECT start,mode FROM ingestion_epochs WHERE start<=? ORDER BY start',(end,))]
         ingestion_epochs=[r for i,r in enumerate(ingestion_epochs) if r['start']>=start or i==len(ingestion_epochs)-1 or ingestion_epochs[i+1]['start']>start]
@@ -230,6 +237,8 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
     result['transform_manifest']=manifest(sites)
     result['clock_reorder_limit_s']=clock_reorder_s if time_basis=='sensor_elapsed' else 0.
     result['moderate_timing_sites']=list(moderate_timing_sites) if time_basis=='receipt_debursted' else []
+    if observations_only:
+        return result
     result['estimates']={'method':'Local within-track interpolation only','links':[]};result['gap_validation']=gap_validation(result)
     if sites and sites[0].get('region')=='Florida':
         from .spatial_bridges import reconstruct
