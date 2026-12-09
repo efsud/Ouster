@@ -133,7 +133,7 @@
     const mask=$('mask').value,g=Number($('gate').value),b=Number($('interval').value),trial=data.gates[g];
     const obs=trial[mask],ev=mask==='mapped'?data.mappedEvidence:data.evidence,model=trial.model||[];
     const o=obs[b],m=model[b],selected=time=>{const btn=node('button',clock(time));btn.type='button';btn.disabled=Boolean(data.savedBins&&!data.savedBins[(time-data.start)/300]);btn.onclick=()=>{
-      $('follow').checked=false;$('interval').value=String((time-data.start)/300);if(data.mode==='audit')shareView();render();};return btn;};
+      $('follow').checked=false;$('interval').value=String((time-data.start)/300);if(!live())shareView();render();};return btn;};
     $('plane').textContent='Solid lines show the selected filter at each gate. Dashed lines show the other filter. The mapped westbound center at the '+g+' m gate is '+fmt(data.map.gates[g].offset)+' m north of the sensor axis.';
     mapView(g,mask,b);seriesChart('count',g,b);seriesChart('delay',g,b);
     const both=series=>[series&&series.covered?series.count:'—',fmt(series?.delay),series?.n??'—'];
@@ -192,7 +192,7 @@
 
     }else $('progress').textContent='Live publisher status unavailable.';
   }
-  let geometry,preferredHour=query.get('hour'),preferredBin=query.get('bin');
+  let geometry,preferredHour=query.get('hour'),preferredBin=query.get('bin'),preferredStrip=query.get('strip');
   async function readAudit(){
     const file=await fetch('/florida-simulation-palm-day.local.csv',{cache:'no-store'});
     if(!file.ok)throw Error('Audit export unavailable');
@@ -221,10 +221,10 @@
         const prev=data?data.start+300*Number($('interval').value):null;data=p;
         $('content').hidden=false;$('follow-label').hidden=!live();
         $('mask').options[1].disabled=!data.gates[70].mapped;
-        if(reset)$('mask').value=mode!=='archive'&&data.gates[70].mapped?'mapped':'observed';
+        if(reset)$('mask').value=data.gates[70].mapped&&preferredStrip!=='observed'?'mapped':'observed';
         if($('mask').value==='mapped'&&!data.gates[70].mapped)$('mask').value='observed';
         let bin=reset?(mode==='audit'?p.savedBins.lastIndexOf(true):live()?11:8):live()&&$('follow').checked?11:Math.max(0,Math.min(11,Math.round((prev-p.start)/300)));
-        if(reset&&mode==='audit'&&preferredBin!==null&&/^(?:[0-9]|1[01])$/.test(preferredBin)&&p.savedBins[Number(preferredBin)])bin=Number(preferredBin);
+        if(reset&&mode!=='live'&&/^(?:[0-9]|1[01])$/.test(preferredBin)&&(!p.savedBins||p.savedBins[Number(preferredBin)]))bin=Number(preferredBin);
         $('interval').replaceChildren(...p.gates[70].observed.map((_,i)=>{
           const option=new Option(clock(p.start+i*300)+'–'+clock(p.start+(i+1)*300),i);
           option.disabled=Boolean(p.savedBins&&!p.savedBins[i]);return option;
@@ -240,14 +240,21 @@
   function shareView(){
     const url=new URL(location.href);
     url.searchParams.set('source',$('recording').value);
-    if($('recording').value==='audit'&&$('audit-hour').value){
-      url.searchParams.set('hour',$('audit-hour').value);url.searchParams.set('bin',$('interval').value);
-    }else{url.searchParams.delete('hour');url.searchParams.delete('bin');}
+    if($('recording').value==='audit')url.searchParams.set('hour',$('audit-hour').value);
+    else url.searchParams.delete('hour');
+    if(live())url.searchParams.delete('bin');
+    else url.searchParams.set('bin',$('interval').value);
+    if(data?.gates[70].mapped)url.searchParams.set('strip',$('mask').value);
+    else url.searchParams.delete('strip');
     url.searchParams.set('gate',$('gate').value);
     history.replaceState(null,'',url);
   }
-  $('recording').onchange=()=>{preferredBin=null;$('gate').value=$('recording').value==='archive'?'30':'70';shareView();load(true);};
+  $('recording').onchange=async()=>{
+    preferredBin=null;preferredStrip=null;$('follow').checked=true;
+    $('gate').value=$('recording').value==='archive'?'30':'70';
+    await load(true);if(data)shareView();
+  };
   $('audit-hour').onchange=async()=>{preferredHour=$('audit-hour').value;preferredBin=null;await load(true);shareView();};
-  $('starts').onchange=render;$('mask').onchange=render;$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;if(data.mode==='audit')shareView();render();};
+  $('starts').onchange=render;$('mask').onchange=()=>{preferredStrip=$('mask').value;shareView();render();};$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;if(!live())shareView();render();};
   $('follow').onchange=()=>{if($('follow').checked){$('interval').value='11';render();}};load(true);
 })();
