@@ -1,0 +1,222 @@
+/* Deterministic, one-second, finite-storage CTM for the Florida timing study.
+ * Shared by the dashboard worker and offline scenario tests. All flows are vehicles/step.
+ */
+'use strict';
+const FloridaSimulation = (() => {
+  const seconds = 3600, warmup = 600, wave = 4.5, jam = 0.145, floorGreen = 15;
+  const turns = ['shared', 'left', 'right'];
+  const sum = values => values.reduce((a,b) => a+b, 0);
+  const quotient = (a,b) => b > 0 ? a/b : null;
+  const mod = (a,b) => ((a%b)+b)%b;
+  const expand = runs => runs.flatMap(([n,state]) => Array(n).fill(state));
+
+  function limits(site) {
+    const p = site.template;
+    return {min:-Math.max(0,p.runs[p.main][0]-floorGreen),max:Math.max(0,p.runs[p.side][0]-floorGreen)};
+  }
+  function clock(site, offset=0, split=0, replay=false) {
+    const p=site.template, range=limits(site);
+    if (!Number.isInteger(offset) || Math.abs(offset)>p.cycle || !Number.isInteger(split) ||
+        split<range.min || split>range.max) throw Error(site.name+' timing edit exceeds its cycle or transferable green.');
+    const schedule = expand(p.runs.map(([n,s],i) => [n+(i===p.main?split:0)-(i===p.side?split:0),s]));
+    if (schedule.length!==p.cycle) throw Error('Green transfer changed cycle length');
+    const recorded = replay ? expand(site.replay) : null;
+    if (recorded && recorded.length!==seconds) throw Error('Recorded clock does not span one hour');
+    return t => recorded && t>=0 ? recorded[t] : schedule[mod(t-p.anchor-offset,p.cycle)];
+  }
+
+  function network(input) {
+    const cells=[], approaches=[], byKey=new Map(), edges=[], sources=[];
+    function section(a, length, lanes, group, inside, start) {
+      const count=Math.max(1,Math.floor(length/Math.max(15,a.speed,wave))), dx=length/count;
+      if (dx<Math.max(a.speed,wave)) throw Error('Cell is shorter than the one-second CFL distance');
+      const ids=[];
+      for(let j=0;j<count;j++){
+        const id=cells.length;
+        cells.push({id,approach:a.key,group,inside,start:start+j*dx,end:start+(j+1)*dx,
+          dx,lanes,speed:a.speed,capacity:a.speed*wave*jam*lanes/(a.speed+wave),storage:dx*lanes*jam});
+        ids.push(id);
+      }
+      return ids;
+    }
+    function add(from,to,m,options={}) { edges.push({from,to,m,weight:1,...options}); }
+    input.sites.forEach((site,i)=>{
+      for(const [arm,spec] of Object.entries(site.approaches)){
+        const main='WE'.includes(arm), total=sum(spec.turnCounts);
+        if (!total || spec.rate.some(v=>v==null)) {
+          if (main) throw Error(site.name+' lacks a supported arterial turn or demand profile.');
+          continue;
+        }
+        const a={...spec,key:i+arm,i,arm,main,mix:spec.turnCounts.map(v=>v/total),groupsByMove:[],stop:[],inside:[]};
+        a.index=approaches.length;approaches.push(a);byKey.set(a.key,a);
+        const head=a.length-60;
+        const upstream=head>0?section(a,head,a.groups.shared,'link',false,-10-a.length):[];
+        const groups={};
+        for(const [group,lanes] of Object.entries(a.groups)){
+          groups[group]=section(a,60,lanes,group,true,-70);
+          a.inside.push(...groups[group]);
+        }
+        for(let m=0;m<3;m++){
+          const chain=groups[turns[m]] || groups.shared;
+          a.groupsByMove[m]=chain;
+          for(let j=1;j<upstream.length;j++)add(upstream[j-1],upstream[j],m);
+          if(upstream.length)add(upstream.at(-1),chain[0],m,{enter:a.index});
+          for(let j=1;j<chain.length;j++)add(chain[j-1],chain[j],m);
+          a.stop[m]=chain.at(-1);
+        }
+        a.head=a.mix.map((_,m)=>upstream[0]??a.groupsByMove[m][0]);
+        a.direct=!upstream.length;
+        a.external=!main||(i===0&&arm==='W')||(i===input.sites.length-1&&arm==='E');
+      }
+    });
+    for(const a of approaches){
+      for(let m=0;m<3;m++){
+        const dest=a.destinations[m];
+        const downstream=dest==='E'?byKey.get((a.i+1)+'W'):dest==='W'?byKey.get((a.i-1)+'E'):null;
+        const opt={leave:a.index,phase:a.phases[m],site:a.i};
+        if(downstream){
+          downstream.mix.forEach((weight,newMove)=>{
+            if(weight>0)add(a.stop[m],downstream.head[newMove],m,{...opt,weight,newMove,enter:downstream.direct?downstream.index:undefined});
+          });
+        }else add(a.stop[m],-1,m,opt);
+        if(a.external && a.mix[m]>0){
+          const id=sources.length;
+          sources.push({a,m});
+          add(-1,a.head[m],m,{source:id,enter:a.direct?a.index:undefined});
+        }
+      }
+    }
+    return {cells,approaches,edges,sources};
+  }
+
+  function metrics(){
+    return {volume:0, delay:0, trips:0, slow:0, greenArr:0, arrivals:0, fails:0, cycles:0,
+      queuedExits:0,laneGreen:0,queue:[],unclassified:0};
+  }
+  function summarize(rows){
+    const z=metrics();
+    for(const r of rows)for(const k of Object.keys(z)){
+      if(k==='queue')z.queue.push(...r.queue);else z[k]+=r[k];
+    }
+    z.queue.sort((a,b)=>a-b);
+    const i=.95*(z.queue.length-1),lo=Math.floor(i),hi=Math.ceil(i);
+    return {volume:rows.length?z.volume:null,control:quotient(z.delay,z.trips),
+      stopped:quotient(z.slow,z.trips),queue:z.queue.length?z.queue[lo]+(z.queue[hi]-z.queue[lo])*(i-lo):null,
+      upstreamAog:quotient(100*z.greenArr,z.arrivals),split:quotient(100*z.fails,z.cycles),
+      discharge:quotient(3600*z.queuedExits,z.laneGreen),eligibleTrips:z.trips,arrivals:z.arrivals,
+      cycles:z.cycles,queueSamples:z.queue.length,unknownProjected:z.unclassified,approaches:rows.length};
+  }
+
+  function simulate(input,edits={},mode='baseline'){
+    const {cells,edges,approaches,sources}=network(input);
+    const fixed=input.sites.map(site=>clock(site));
+    const active=input.sites.map(site=>{
+      const edit=edits[site.id]||{};
+      return clock(site,['offset','both'].includes(mode)?edit.offset??0:0,
+        ['split','both'].includes(mode)?edit.split??0:0,mode==='replay');
+    });
+    const n=new Float64Array(cells.length*3),dn=n.slice(),total=new Float64Array(cells.length);
+    const send=total.slice(),receive=total.slice(),requests=total.slice(),scale=total.slice();
+    const demand=new Float64Array(edges.length),reservoir=new Float64Array(sources.length);
+    // First moments travel with the same share of tagged vehicles as each cell flux.
+    // Only cohorts entering the 60 m footprint during this hour qualify.
+    const tagged=n.slice(),age=n.slice(),slow=n.slice();
+    const tagDelta=n.slice(),ageDelta=n.slice(),slowDelta=n.slice();
+    const entries=approaches.map(()=>new Float64Array(3)), exits=approaches.map(()=>new Float64Array(3));
+    const stats=approaches.map(metrics), lastGreenEnd=approaches.map(()=>null), previous=approaches.map(()=>'?');
+    let arrived=0,left=0,error=0,initial=0,measurementInput=0,measurementExit=0;
+    let colors=[];
+    for(let t=-warmup;t<seconds;t++){
+      if(t===0){initial=sum(n)+sum(reservoir);measurementInput=arrived;measurementExit=left;}
+      const clocks=t<0?fixed:active;
+      colors=clocks.map(f=>f(t));
+      dn.fill(0);requests.fill(0);tagDelta.fill(0);ageDelta.fill(0);slowDelta.fill(0);
+      for(let i=0;i<approaches.length;i++){entries[i].fill(0);exits[i].fill(0);}
+      for(const c of cells){
+        const i=c.id;total[i]=n[3*i]+n[3*i+1]+n[3*i+2];
+        if(c.inside && t>=0){
+          const low=total[i]>0 && wave*(c.storage-total[i])/total[i]<=2.5;
+          for(let k=3*i;k<3*i+3;k++){age[k]+=tagged[k];if(low)slow[k]+=tagged[k];}
+        }
+        send[i]=Math.min(c.speed*total[i]/c.dx,c.capacity);
+        receive[i]=Math.max(0,Math.min(c.capacity,wave*(c.storage-total[i])/c.dx));
+      }
+      for(const [j,{a,m}] of sources.entries()){
+        const v=a.rate[Math.max(0,Math.floor(t/300))]*a.mix[m];
+        reservoir[j]+=v; arrived+=v;
+      }
+      for(let j=0;j<edges.length;j++){
+        const e=edges[j],i=e.from;
+        let v=i<0?reservoir[e.source]:total[i]>0?send[i]*n[3*i+e.m]/total[i]*e.weight:0;
+        if(e.phase && colors[e.site][e.phase-1]!=='G')v=0;
+        demand[j]=v;if(e.to>=0)requests[e.to]+=v;
+      }
+      for(let i=0;i<cells.length;i++)scale[i]=requests[i]>0?Math.min(1,receive[i]/requests[i]):1;
+      for(let j=0;j<edges.length;j++){
+        const e=edges[j],v=demand[j]*(e.to<0?1:scale[e.to]),m=e.newMove??e.m;
+        if(e.from<0)reservoir[e.source]-=v;else dn[3*e.from+e.m]-=v;
+        if(e.to<0)left+=v;else dn[3*e.to+m]+=v;
+        const src=3*e.from+e.m,dst=3*e.to+m;
+        if(e.from>=0 && cells[e.from].inside && v>0){
+          const fraction=v/n[src], cohort=tagged[src]*fraction, travel=age[src]*fraction, crawl=slow[src]*fraction;
+          tagDelta[src]-=cohort;ageDelta[src]-=travel;slowDelta[src]-=crawl;
+          if(e.leave!==undefined){
+            const r=stats[e.leave];
+            r.trips+=cohort;r.delay+=travel-cohort*60/approaches[e.leave].speed;r.slow+=crawl;
+          }else{
+            tagDelta[dst]+=cohort;ageDelta[dst]+=travel;slowDelta[dst]+=crawl;
+          }
+        }
+        if(e.enter!==undefined){entries[e.enter][m]+=v;if(t>=0)tagDelta[dst]+=v;}
+        if(e.leave!==undefined)exits[e.leave][e.m]+=v;
+      }
+      for(const a of approaches){
+        const i=a.index,r=stats[i],color=colors[a.i][a.phases[0]-1], entry=entries[i];
+        if(t<0)continue;
+        r.volume+=sum(entry);
+        const expected=t+1+60/a.speed;
+        if(expected<seconds){
+          const projected=clocks[a.i](Math.floor(expected))[a.phases[0]-1];
+          if(projected!=='?'){r.arrivals+=entry[0];if(projected==='G')r.greenArr+=entry[0];}
+          else r.unclassified+=entry[0];
+        }
+        let queue=0;
+        const through=a.groupsByMove[0];
+        for(let j=through.length-1;j>=0;j--){
+          const c=cells[through[j]];
+          if(total[c.id]<=c.capacity*c.dx/c.speed+1e-10)break;
+          queue+=c.dx;
+        }
+        r.queue.push(queue);
+        if(color==='G'){
+          r.laneGreen+=cells[a.stop[0]].lanes;
+          if(queue>0)r.queuedExits+=exits[i][0];
+        }
+        if(color==='?')lastGreenEnd[i]=null;
+        else if(color!=='G'&&previous[i]==='G'){
+          if(lastGreenEnd[i]!==null){r.cycles++;if(queue>0)r.fails++;}
+          lastGreenEnd[i]=t;
+        }
+        previous[i]=color;
+      }
+      for(let j=0;j<n.length;j++){
+        n[j]+=dn[j];tagged[j]+=tagDelta[j];age[j]+=ageDelta[j];slow[j]+=slowDelta[j];
+      }
+      for(const c of cells){
+        const k=c.id*3;
+        if(Math.min(n[k],n[k+1],n[k+2]) < -1e-8 || n[k]+n[k+1]+n[k+2]>c.storage+1e-8)
+          throw Error('CTM exceeded physical storage');
+      }
+      error=Math.max(error,Math.abs(sum(n)+sum(reservoir)+left-arrived));
+    }
+    if(error>1e-5)throw Error('CTM vehicle balance failed');
+    const subset=fn=>summarize(approaches.filter(fn).map(a=>stats[a.index]));
+    return {corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
+      local:Object.fromEntries(approaches.map(a=>[a.key,{...summarize([stats[a.index]]),
+        backlog:sources.reduce((v,src,j)=>v+(src.a===a?reservoir[j]:0),0)}])),
+      audit:{initial,entered:arrived-measurementInput,exited:left-measurementExit,final:sum(n)+sum(reservoir),
+        originBacklog:sum(reservoir),massResidual:error,cells:cells.length}};
+  }
+  return {network,clock,limits,simulate,floorGreen,warmup};
+})();
+if(typeof module!=='undefined' && module.exports) module.exports=FloridaSimulation;

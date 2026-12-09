@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal timing study · Florida SR-436</title>
+<link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-simulation.css">
+<script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-simulation.js"></script>
+</head><body data-florida-page="simulation"><main>
+<header><div><p class="location">Florida / SR-436 · Altamonte Springs</p><h1>Signal timing study</h1>
+<p>Compare a change in green start with a transfer of green time across seven intersections.</p></div>
+<label>Recording<select id="window"><option value="hour">November 24 study hour</option><option value="check">Second recording</option></select><small id="stamp"></small></label></header>
+<div id="notice" role="status" aria-live="polite">Loading recording…</div>
+<section><h2>Edit signal schedules</h2><p>A positive offset starts green later. A positive transfer gives seconds to SR-436 from the side street. A negative transfer gives seconds back to the side street.</p>
+<form id="editor"><div class="scroll"><table><thead><tr><th>Intersection</th><th>Cycle</th><th>Offset (s)</th><th>Green transfer (s)</th><th>Transfer range</th><th>Through phase source</th></tr></thead><tbody id="edits"></tbody></table></div>
+<div class="actions"><button class="primary" id="run" type="submit">Compare schedules</button><button type="button" id="reset">Clear edits</button><span id="pending" aria-live="polite"></span></div></form>
+<details open><summary>Green times for the selected intersection</summary><label>Intersection<select id="preview"></select></label><div id="timeline"></div>
+<p class="note">Each strip covers one local cycle on the same clock. Green marks service, amber marks yellow, grey marks red and hatching marks missing indications. The split moves time between two recorded green intervals.</p></details></section>
+<section><div class="row"><div><h2>Arterial results</h2><p>Each edited value includes its change from the fixed baseline.</p></div><label>SR-436 traffic<select id="scope"><option value="corridor">Both directions</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label></div>
+<p id="fit-note" class="fit-note"></p><div class="scroll" id="arterial"></div></section>
+<section><h2>Side-street effects</h2><p>Delay covers completed trips in the final 60 m. The queue measure reaches its limit at 60 m. The waiting demand view shows vehicles held outside that boundary at the end of the hour.</p>
+<label>Measure<select id="side"><option value="pair">Delay and queue together</option><option value="control">Mean control delay (s/vehicle)</option><option value="queue">95th-percentile queue (m)</option><option value="backlog">Waiting demand at hour end (vehicles)</option></select></label>
+<div class="scroll" id="side-results"></div></section>
+<section><h2>How closely does the baseline reproduce the hour?</h2><p>The trajectory reference includes matched tracks. Phase replay drives the model with the recorded sequence. The fixed baseline repeats one cycle per site. The timing experiments compare against that fixed baseline.</p>
+<div class="scroll" id="fidelity"></div><p class="note">Gate volumes count entries at successive approaches. Queue, stopped delay, projected arrivals on green, split failure and discharge use model approximations. Signal-dependent reference values can cover fewer approaches.</p>
+<details><summary>Vehicle balance and demand held outside the network</summary><p>Starting and ending stock include waiting vehicles outside the modeled cells.</p><div class="scroll" id="balance"></div></details></section>
+<section><h2>Geometry, demand and assumptions</h2><p id="model-summary"></p>
+<details open><summary>Timing and traffic inputs by approach</summary><div class="scroll" id="sources"></div></details>
+<details><summary>Road cells, turn pockets and midblock access</summary><p>Stations are approximate. Each cell has finite receiving capacity and storage. The final 60 m forms the measurement area. Turn-only lanes follow mapped tags where available. Pocket length is assumed. Mapped midblock driveways have unknown demand and use zero exchange in these scenarios.</p><div class="scroll" id="access"></div><details><summary>Mapped access points and model cells</summary><div class="scroll" id="mouths"></div></details><label>Inspect road cells<select id="cell-site"></select></label><div class="scroll" id="cells"></div></details>
+<details><summary>How the model calculates the seven KPIs</summary><dl id="definitions"></dl></details>
+<p class="note">A 15-second floor protects the selected donor interval in this experiment. Field pedestrian intervals, minimum greens and turn permissions still need controller records. Edits apply only inside the simulator.</p>
+</section></main></body></html>

@@ -19,3 +19,4 @@ test-results/
 /dashboard/static/florida-kpi-replay-hour.json
 /dashboard/static/florida-kpi-saved.png
 /dashboard/static/florida-match-comparisons/
+/dashboard/static/florida-simulation-*.local.json
