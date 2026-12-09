@@ -36,6 +36,7 @@
   let input,mesh,results,worker,version=0,loaded=false,busy=false;
   const cellMap=FloridaCellMap.create();
   const plaza=FloridaPlazaGap.create(cellMap);
+  const boston=FloridaBostonGap.create(cellMap);
   let figures,reportPeriod,figureError;
   function updateFigures(){
     const saved=figures?.[$('window').value.slice(4)];
@@ -175,7 +176,7 @@
     worker.postMessage({input:loaded?undefined:input,edits});loaded=true;
   }
   async function load(){
-    const current=++version;worker?.terminate();results=null;input=null;reportPeriod=null;loaded=false;setBusy(false);cellMap.setData(null,null);plaza.reset();updateFigures();
+    const current=++version;worker?.terminate();results=null;input=null;reportPeriod=null;loaded=false;setBusy(false);cellMap.setData(null,null);plaza.reset();boston.reset();updateFigures();
     ['arterial','side-results','fidelity','balance','sources','cells','access','mouths','fit-note','timeline','edits','stamp','pending','model-summary','preview','cell-site'].forEach(id=>$(id).replaceChildren());
     notice('Loading recording…');
     try{
@@ -187,7 +188,10 @@
       const data=calibrated?product[selection.slice(4)].timing:product;
       reportPeriod=calibrated?product[selection.slice(4)]:null;
       input=data;mesh=E.network(input);cellMap.setData(input,mesh);updateFigures();controls();
-      if(selection==='fit-check')plaza.load(reportPeriod,mesh,()=>current===version);
+      if(selection==='fit-check'){
+        plaza.load(reportPeriod,mesh,()=>current===version);
+        boston.load(reportPeriod,mesh,()=>current===version);
+      }
       const format=(t)=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
       $('stamp').textContent=format(data.start)+' – '+format(data.end)+' · America/New_York';
       worker=new Worker('/florida-simulation-worker.js');

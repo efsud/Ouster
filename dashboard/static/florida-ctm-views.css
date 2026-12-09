@@ -50,15 +50,35 @@
 
 #ctm-map-canvas:not(.ctm-cell-boundaries) .ctm-cell-tick { visibility: hidden; }
 
-#plaza-charts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:.8rem 0;}
-#plaza-charts figure {margin:0;padding:12px;border-top:2px solid #7e9189;background:#fffdf7;}
-#plaza-charts figcaption {font:600 16px Georgia,serif;}
-#plaza-charts svg {display:block;width:100%;height:auto;fill:#435954;font-size:12px;}
+.gap-charts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin:.8rem 0;}
+.gap-charts figure {margin:0;padding:12px;border-top:2px solid #7e9189;background:#fffdf7;}
+.gap-charts figcaption {font:600 16px Georgia,serif;}
+.gap-charts svg {display:block;width:100%;height:auto;fill:#435954;font-size:12px;}
 .gap-series {display:flex;gap:1.2rem;flex-wrap:wrap;font-weight:600;}
 .gap-series span:nth-child(1){color:#864c1e}.gap-series span:nth-child(2){color:#546576}.gap-series span:nth-child(3){color:#066559}
-#plaza-intervals tr.gap-selected {background:#e3efe9;}
-#plaza-intervals button {padding:2px 7px;}
+.gap-intervals tr.gap-selected {background:#e3efe9;}
+.gap-intervals button {padding:2px 7px;}
 
 #map-gap-readout:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;background:#e4ede8;border-left:3px solid #306456;font-size:13px;align-items:baseline;}
 
 .ctm-filters label, .ctm-filters select {min-width:0;max-width:100%;}
+
+#boston-controls:not([hidden]) {display:flex;flex-wrap:wrap;gap:7px 16px;align-items:end;}
+#boston-controls span,#boston-readout {font-size:13px;}
+#boston-now table {width:100%;margin:0;}
+#boston-now th,#boston-now td {font-variant-numeric:tabular-nums;text-align:left;}
+#boston-readout {padding:6px 10px;background:#e8f0e9;}
+#ctm-map-canvas .boston-label {line-height:1.2;text-align:center;font-size:10px;}
+.boston-label span {display:block;color:#225f55;font-variant-numeric:tabular-nums;}
+.gap-intervals .evidence {white-space:normal;min-width:13em;font-size:12px;}
+
+#ctm-map-canvas .boston-map-key {background:#fffdf5f2;color:#21463d;padding:5px 8px;border:1px solid #bacbc0;border-radius:3px;font:600 12px/1.3 system-ui,sans-serif;}
+.boston-map-key small {font-size:10px;font-weight:500;}
+@media(max-width:600px){
+  #boston-now table,#boston-now tbody,#boston-now tr,#boston-now td {display:block;}
+  #boston-now thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  #boston-now tr {padding:4px 0;border-top:1px solid #c9d7ce;}
+  #boston-now td {border:0;padding:2px 0;}
+  #boston-now td:nth-child(2)::before {content:'Entries · ';}
+  #boston-now td:nth-child(3)::before {content:'Delay (s/veh) · ';}
+}

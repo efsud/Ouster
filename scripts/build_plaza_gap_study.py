@@ -1,4 +1,4 @@
-"""Recheck Plaza's cached phase reports and build a separate aggregate CTM sensitivity."""
+"""Audit westbound phase updates and build a separate aggregate CTM replay."""
 import argparse
 import json
 import math
@@ -11,6 +11,7 @@ from pathlib import Path
 from build_florida_simulation import phase_clock, runs
 
 PLAZA = "OBC-AG-SA-C257227"
+BOSTON = "OBC-AG-SA-C257206"
 COLORS = {"RED": "R", "GREEN": "G", "YELLOW": "Y"}
 SUCCESSOR = {"R": "G", "G": "Y", "Y": "R"}
 
@@ -46,19 +47,23 @@ def partial_channel(rows, start, seconds, phase):
     return "".join(result)
 
 
-def read_study(study):
+def read_inputs(study):
     check = json.loads((study / "validation-report.json").read_text())["check"]
-    site = next(s for s in check["timing"]["sites"] if s["id"] == PLAZA)
     snapshot = json.loads((study / "check-snapshot.json").read_text())
     if snapshot["start"] != check["start"] or snapshot["end"] != check["end"]:
         raise ValueError("Trajectory and validation hours differ")
-    tracks = next(s for s in snapshot["sites"] if s["id"] == PLAZA)["tracks"]
+    return check, snapshot
+
+
+def site_evidence(study, check, snapshot, site_id):
+    site = next(s for s in check["timing"]["sites"] if s["id"] == site_id)
+    tracks = next(s for s in snapshot["sites"] if s["id"] == site_id)["tracks"]
     sessions = {str(t["source_key"][0]) for t in tracks if t.get("source_key")}
     start, end = check["start"], check["end"]
     with sqlite3.connect((study / "check-phases.sqlite3").resolve().as_uri() + "?mode=ro", uri=True) as db:
         rows = [r for r in db.execute(
             "SELECT received,session,payload FROM phase_samples WHERE site=? AND received BETWEEN ? AND ? ORDER BY received",
-            (PLAZA, start - 10, end + 10)) if r[1] in sessions]
+            (site_id, start - 10, end + 10)) if r[1] in sessions]
     if set(r[1] for r in rows) != sessions or len(rows) != site["polls"]:
         raise ValueError("Phase polls do not match the archived trajectory sessions")
     strict = phase_clock(rows, start, end - start)
@@ -66,7 +71,7 @@ def read_study(study):
     if runs(source) != site["replay"]:
         raise ValueError("Could not reproduce the original signal clock")
     decoded = [(t, s, json.loads(p)) for t, s, p in rows]
-    # Change only phases actually assigned to the Plaza westbound movements.
+    # Change only phases actually assigned to the westbound movements.
     phases = sorted(set(site["approaches"]["E"]["phases"]))
     result = [list(state) for state in source]
     audit = {}
@@ -103,19 +108,30 @@ def read_study(study):
             gaps.append([start + cursor, length])
         cursor += length
     incomplete = [r for r in decoded if start <= r[0] < end and r[2].get("initialized") is False]
-    return dict(start=start, sourceHash=check["sourceHash"], site=PLAZA, phases=phases,
+    return dict(start=start, sourceHash=check["sourceHash"], site=site_id, phases=phases,
                 inHourPolls=sum(start <= t < end for t, _, _ in rows), incompletePolls=len(incomplete),
                 sessionCount=len(sessions), masked=masked, gaps=gaps, evidence=audit, replay=runs(["".join(v) for v in result]))
+
+
+def read_study(study):
+    return site_evidence(study, *read_inputs(study), PLAZA)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--boston", action="store_true",
+                        help="Compare Plaza-only against Plaza plus Boston at three westbound approaches")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         packet = Path(temp) / "phase-evidence.json"
-        packet.write_text(json.dumps(read_study(args.study)))
+        if args.boston:
+            check, snapshot = read_inputs(args.study)
+            evidence = [site_evidence(args.study, check, snapshot, site_id) for site_id in (PLAZA, BOSTON)]
+        else:
+            evidence = read_study(args.study)
+        packet.write_text(json.dumps(evidence))
         subprocess.run(["node", str(Path(__file__).with_name("compare_plaza_gap.cjs")),
                         str(args.study), str(packet), str(args.output)], check=True)
 

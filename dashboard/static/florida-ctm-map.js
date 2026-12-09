@@ -64,14 +64,25 @@ const FloridaCellMap=(()=>{
     map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
     L.control.scale({imperial:false}).addTo(map);
     const background=L.layerGroup().addTo(map),marks=L.layerGroup().addTo(map);
-    let roads,dataset,mesh,results,gap,features=[],axes={},selection=null,loadError='';
+    let roads,dataset,mesh,results,gap,boston,onBostonInspect,onBostonDraw,features=[],axes={},selection=null,loadError='';
     map.createPane('ctm-selection').style.zIndex=399;
     let outline;
+    const key=L.control({position:'topright'}),caption=document.createElement('div');
+    caption.className='boston-map-key';caption.hidden=true;
+    key.onAdd=()=>caption;key.addTo(map);
     function fit(){if(dataset)map.fitBounds(dataset.sites.map(s=>[s.origin.lat,s.origin.lng]),{padding:[22,25],maxZoom:18,animate:false});}
     const fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:1});
     const time=t=>new Date(t*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
     function visible(a){const dir=$('map-direction').value;return dir==='all'||(dir==='side'?['N','S'].includes(a):a===dir);}
+    const isBoston=scenario=>scenario==='boston'||scenario==='boston-before';
+    function fitBoston(){
+      if(!boston)return;
+      const sites=dataset.sites.filter(s=>boston.sites.some(x=>x.id===s.id));
+      const pad=Math.min(65,Math.floor(map.getSize().x*.19));
+      map.stop();map.fitBounds(sites.map(s=>[s.origin.lat,s.origin.lng]),{padding:[pad,35],maxZoom:18,animate:false});
+    }
     function densities(scenario){
+      if(isBoston(scenario))return boston?.density[scenario==='boston'?'after':'before'];
       return scenario==='plaza' ? gap?.density : results?.[scenario]?.cellDensity;
     }
     function inspect(id){
@@ -88,6 +99,7 @@ const FloridaCellMap=(()=>{
         $('map-gap-count').textContent='Entries · recorded '+v(r.recorded.count)+' / original '+v(r.before.count)+' / revised '+v(r.after.count);
         $('map-gap-delay').textContent='Delay (s/veh) · recorded '+v(r.recorded.delay)+' / original '+v(r.before.delay)+' / revised '+v(r.after.delay);
       }
+      if(isBoston($('map-scenario').value) && f.arm==='E' && boston?.sites.some(s=>s.id===f.site.id))onBostonInspect(f.site.id);
       $('map-cell').value=String(id);
       const link=$('map-to-check'),windowId=$('window').value;
       link.hidden=!['W','E'].includes(f.arm)||!windowId.startsWith('fit-');
@@ -99,7 +111,7 @@ const FloridaCellMap=(()=>{
       $('map-detail').textContent='Cell '+id+' · '+f.site.name+' · '+directions[f.arm]+' · '+c.group+' · '+fmt(c.dx)+' m · '+c.lanes+' lane(s) · storage '+fmt(c.storage)+' vehicles'+(Number.isFinite(density)?' · mean density '+fmt(density)+' veh/km/lane':'')+'. '+f.basis+'.';
     }
     function draw(){
-      marks.clearLayers();
+      marks.clearLayers();caption.hidden=true;
       if(!dataset||!mesh||!roads){$('map-message').textContent=loadError||'Loading local road geometry…';return;}
       const bin=Number($('map-bin').value),scenario=$('map-scenario').value;
       const values=densities(scenario)?.[bin];
@@ -120,10 +132,17 @@ const FloridaCellMap=(()=>{
         const point=L.circleMarker([site.origin.lat,site.origin.lng],{radius:4,color:'#173b40',fillColor:'#fff',fillOpacity:1,weight:2}).addTo(marks);
         const edge=i===0||i===dataset.sites.length-1;
         const plazaFocus=site.id===gap?.site && ['replay','plaza'].includes(scenario);
-        point.bindTooltip(site.name,{permanent:true,direction:i%2?'bottom':'top',offset:[0,i%2?7:-7],
-          className:'ctm-site-label '+(edge||i===3||plazaFocus?'key-station':'minor-station')});
+        const comparison=isBoston(scenario) && ['E','all'].includes($('map-direction').value) && boston?.sites.find(s=>s.id===site.id);
+        let label=site.name;
+        if(comparison){
+          const metric=$('boston-metric').value,row=comparison.rows[bin],numbers=document.createElement('span');
+          numbers.textContent=['recorded','before','after'].map(k=>Number.isFinite(row[k][metric])?fmt(row[k][metric]):'—').join(' / ');
+          label=document.createElement('div');label.append(site.name,numbers);
+        }
+        point.bindTooltip(label,{permanent:true,direction:i%2?'bottom':'top',offset:[0,i%2?7:-7],
+          className:'ctm-site-label '+(comparison?'key-station boston-label':edge||i===3||plazaFocus?'key-station':'minor-station')});
         point.on('click',()=>{
-          const c=shown.find(c=>features[c.id].site.id===site.id && c.group==='shared');
+          const c=shown.find(c=>features[c.id].site.id===site.id && (!comparison||features[c.id].arm==='E') && c.group==='shared');
           if(c)inspect(c.id);
         });
       }
@@ -132,8 +151,19 @@ const FloridaCellMap=(()=>{
         const p=gap.evidence[2][bin];
         $('map-message').textContent+=' · Plaza phase 2: '+p.strict+' s complete'+(scenario==='plaza'?', '+p.partial+' s from partial reports':'');
       }
+      if(isBoston(scenario) && boston){
+        if(['E','all'].includes($('map-direction').value)){
+          caption.hidden=false;
+          const metric=$('boston-metric').value==='delay'?'Delay (s/veh)':'Entries (vehicles)';
+          caption.textContent=metric+' · '+time(dataset.start+300*bin).slice(0,5)+' ET';
+          const order=document.createElement('small');order.textContent='Recorded / Before / After';caption.append(order);
+        }
+        const e=boston.signal.evidence[2][bin];
+        $('map-message').textContent+=' · Boston phase 2: '+e.strict+' s complete, '+(scenario==='boston'?e.partial:0)+' s used from partial reports';
+      }
       if(shown.length)inspect(shown.some(c=>c.id===selection)?selection:shown[0].id);
       else $('map-detail').textContent='No active cells for this selection.';
+      if(onBostonDraw)onBostonDraw();
     }
     function locate(){if(roads&&dataset&&mesh){const locateCell=geometry(dataset.sites,roads,axes);features=mesh.cells.map(locateCell);}draw();}
     fetch('/sr436-heatmap-roads.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(g=>{
@@ -143,6 +173,13 @@ const FloridaCellMap=(()=>{
     for(const id of ['map-bin','map-scenario','map-direction'])$(id).onchange=draw;
     $('map-cell').onchange=()=>{const id=Number($('map-cell').value);inspect(id);map.fitBounds(features[id].coords,{maxZoom:19,padding:[40,40]});};
     $('map-fit').onclick=fit;
+    $('boston-fit').onclick=fitBoston;
+    $('boston-metric').onchange=draw;
+    $('map-scenario').onchange=()=>{
+      if(boston && isBoston($('map-scenario').value)){
+        focusWestbound($('map-scenario').value,Number($('map-bin').value),$('boston-site').value,'three');
+      }else draw();
+    };
     for(const [i,color] of palette.entries()){
       const chip=document.createElement('span'),dot=document.createElement('i');dot.style.background=color;chip.append(dot,limits[i]);$('map-legend').append(chip);
     }
@@ -153,9 +190,25 @@ const FloridaCellMap=(()=>{
     };
     map.on('zoomend',labelScale);labelScale();
     new ResizeObserver(()=>{map.invalidateSize({pan:false});labelScale();}).observe($('ctm-map-canvas'));
+    function focusWestbound(scenario,bin,siteId,view){
+      if(!mesh)return;
+      const siteIndex=dataset.sites.findIndex(site=>site.id===siteId);
+      const cell=mesh.cells.find(c=>c.approach===siteIndex+'E' && c.group==='shared');
+      if(!cell)return;
+      $('map-direction').value='E';$('map-scenario').value=scenario;$('map-bin').value=String(bin);
+      selection=cell.id;
+      if(view==='three')fitBoston();
+      if(view==='station'){
+        const origin=dataset.sites[siteIndex].origin;
+        map.stop();map.setView([origin.lat,origin.lng],17.25,{animate:false});
+      }
+      draw();
+    }
     return {
       setData(input,network){
         if(outline){outline.remove();outline=null;}
+        boston=null;onBostonInspect=null;onBostonDraw=null;$('boston-options').hidden=true;$('boston-options').disabled=true;
+        if(isBoston($('map-scenario').value))$('map-scenario').value='replay';
         gap=null;$('map-gap-readout').hidden=true;$('map-gap-option').hidden=true;$('map-gap-option').disabled=true;
         if($('map-scenario').value==='plaza')$('map-scenario').value='replay';
         dataset=input;mesh=network;results=null;selection=null;features=[];marks.clearLayers();
@@ -166,16 +219,12 @@ const FloridaCellMap=(()=>{
       setGap(value){
         gap=value;$('map-gap-option').hidden=false;$('map-gap-option').disabled=false;draw();
       },
-      focusPlaza(scenario,bin){
-        if(!gap || !mesh)return;
-        const siteIndex=dataset.sites.findIndex(site=>site.id===gap.site);
-        const cell=mesh.cells.find(c=>c.approach===siteIndex+'E' && c.group==='shared');
-        if(!cell)return;
-        $('map-direction').value='E';$('map-scenario').value=scenario;$('map-bin').value=String(bin);
-        selection=cell.id;
-        const origin=dataset.sites[siteIndex].origin;
-        map.stop();map.setView([origin.lat,origin.lng],17.25,{animate:false});draw();
+      focusPlaza(scenario,bin){if(gap)focusWestbound(scenario,bin,gap.site,'station');},
+      setBoston(packet,inspectSite,updateView){
+        boston=packet;onBostonInspect=inspectSite;onBostonDraw=updateView;
+        $('boston-options').hidden=false;$('boston-options').disabled=false;
       },
+      focusWestbound,
       setAxes(value){axes=value??{};locate();},
       setResults(value){results=value;draw();}
     };

@@ -4,7 +4,7 @@ const FloridaPlazaGap=(()=>{
   const series=[['recorded','Recorded','#864c1e'],['before','Original','#617384'],['after','Revised','#066559']];
   const time=t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit'});
   const fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
-  function chart(rows,metric,title){
+  function chart(rows,metric,title,labels={}){
     const fig=document.createElement('figure'),cap=document.createElement('figcaption');cap.textContent=title;
     const ns='http://www.w3.org/2000/svg';
     function svgNode(tag,attrib,text){
@@ -16,7 +16,8 @@ const FloridaPlazaGap=(()=>{
     const svg=svgNode('svg',{viewBox:'0 0 550 198',role:'img','aria-label':title+' by five-minute interval. Exact values in the table.'});
     fig.append(cap,svg);
     const delay=metric==='delay',top=Math.max(...rows.flatMap(r=>series.map(([s])=>r[s][metric]??0)));
-    const ticks=delay?[0,1,5,20,100,Math.max(800,Math.ceil(top))]:Array.from({length:5},(_,j)=>j*Math.max(1,Math.ceil(top/4/5))*5);
+    const delayTicks=[0,1,5,20,100,800].filter(t=>t<top);
+    const ticks=delay?[...delayTicks,Math.max(1,Math.ceil(top))]:Array.from({length:5},(_,j)=>j*Math.max(1,Math.ceil(top/4/5))*5);
     const scale=v=>delay?Math.log1p(v):v;
     const x=j=>45+j*43, y=v=>158-140*scale(v)/scale(ticks.at(-1));
     for(const tick of ticks){
@@ -35,7 +36,7 @@ const FloridaPlazaGap=(()=>{
         const marker=key==='before'?svgNode('rect',{x:cx-4,y:cy-4,width:8,height:8,fill:'white',stroke:color,'stroke-width':2}):
           key==='after'?svgNode('polygon',{points:[[cx,cy-3],[cx+3.8,cy+3],[cx-3.8,cy+3]].map(p=>p.join(',')).join(' '),fill:color}):
           svgNode('circle',{cx,cy,r:3.6,fill:color});
-        marker.append(svgNode('title',{},time(row.start)+' · '+label+' '+fmt(value)));svg.append(marker);
+        marker.append(svgNode('title',{},time(row.start)+' · '+(labels[key]||label)+' '+fmt(value)));svg.append(marker);
         prev=[cx,cy];
       });
     }
@@ -99,5 +100,5 @@ const FloridaPlazaGap=(()=>{
       }
     };
   }
-  return {create};
+  return {create,chart};
 })();
