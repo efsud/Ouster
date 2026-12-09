@@ -184,11 +184,29 @@
       $('checks').textContent=health.reason||'Count error uses intervals with at least 240 seconds each of Palm frame coverage and known westbound through phase. At least half of downstream crossings must have a recorded entry. Count error requires a positive observed count. Delay error also requires 15 complete recorded trips and a modeled delay. Blank cells indicate insufficient evidence.';
       const positions=health.summary.positions;
       $('audit-positions').textContent=positions?.bins?('Raw crossing positions saved for '+positions.bins+' intervals. Of '+positions.total.toLocaleString()+' classified through crossings found in the broad search, '+positions.original.toLocaleString()+' were inside the original strip and '+positions.mapped.toLocaleString()+' inside the mapped strip.'):'';
-      const group=health.summary.gates['70'];
-      const row=(label,v)=>[label,v.bins,v.bins?v.entries:'—',v.bins?v.pairs:'—',v.countBins,fmt(v.countMAE),v.delayBins,fmt(v.delayMAE)];
-      table('audit-summary',['Period / 70 m strip','Intervals','Entries','Complete trips','Count bins','Count MAE (veh)','Delay bins','Delay MAE (s/veh)'],[
-        row('All · original',group.observed),row('All · mapped',group.mapped),
-        row('07–09 ET · mapped',health.summary.peaks.morning.mapped),row('16–18 ET · mapped',health.summary.peaks.afternoon.mapped)]);
+      const periods=[['All saved','all'],['07–09 ET','morning'],['16–18 ET','afternoon']];
+      const comparisons=health.summary.comparisons;
+      $('peak-totals').hidden=!comparisons;
+      if(comparisons){
+        const rows=[];
+        for(const [period,key] of periods){
+          const group=comparisons[key];
+          for(const [method,label] of [['observed','Original strip'],['mapped','Mapped strip'],['model','CTM']]){
+            const values=group[method],digits=method==='model'?1:0;
+            rows.push([period,label,group.bins,fmt(values.entries,digits),fmt(values.trips,digits),fmt(values.delay)]);
+          }
+        }
+        table('paired-periods',['Period','Source','Shared intervals','Entries','Completed trips','Mean delay (s/veh)'],rows);
+      }
+      const errors=[];
+      for(const [period,key] of periods){
+        const group=key==='all'?health.summary.gates['70']:health.summary.peaks[key];
+        for(const [method,label] of [['observed','original'],['mapped','mapped']]){
+          const v=group[method];
+          errors.push([period+' · '+label,v.countBins,fmt(v.countMAE),v.delayBins,fmt(v.delayMAE)]);
+        }
+      }
+      table('audit-summary',['Period / strip','Count bins','Count MAE (veh)','Delay bins','Delay MAE (s/veh)'],errors);
 
     }else $('progress').textContent='Live publisher status unavailable.';
   }

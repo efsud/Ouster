@@ -102,6 +102,35 @@ def scores(rows, key, strip, corridor=False):
                 delayMAE=sum(delays) / len(delays) if delays else None)
 
 
+def same_interval_totals(rows):
+    """Compare both strips with the CTM over the same available five-minute intervals."""
+    methods = ("observed", "mapped", "model")
+    counts = {name: 0 for name in methods}
+    completed = {name: 0 for name in methods}
+    delay_seconds = {name: 0.0 for name in methods}
+    bins = 0
+    for _, _, record in rows:
+        gate = record["70"]
+        if not all(gate.get(name) and gate[name].get("covered", 0) > 0 for name in methods[:2]):
+            continue
+        if not gate.get("model") or gate["model"].get("count") is None:
+            continue
+        bins += 1
+        for name in methods:
+            series = gate[name]
+            counts[name] += series["count"]
+            trips = series.get("trips" if name == "model" else "n", 0)
+            if trips and series.get("delay") is not None:
+                delay_seconds[name] += trips * series["delay"]
+                completed[name] += trips
+    result = {"bins": bins}
+    for name in methods:
+        n = completed[name]
+        result[name] = dict(entries=counts[name] if bins else None, trips=n if bins else None,
+                            delay=delay_seconds[name] / n if n else None)
+    return result
+
+
 def summary(db, start, until):
     rows = [(end, c, json.loads(r)) for end, c, r in db.execute(
         "SELECT end,covered,records FROM bins WHERE end-300>=? AND end<=? ORDER BY end", (start, until))]
@@ -111,9 +140,11 @@ def summary(db, start, until):
     def report(group):
         return {gate: {strip: scores(group, gate, strip) for strip in ("observed", "mapped")} for gate in GATES}
     periods = {}
+    comparisons = {"all": same_interval_totals(rows)}
     for label, lower, upper in [("morning", 7, 9), ("afternoon", 16, 18)]:
         group = [row for row in rows if lower <= datetime.fromtimestamp(row[0] - 300, ZONE).hour < upper]
         periods[label] = report(group)["70"]
+        comparisons[label] = same_interval_totals(group)
     corridor = {}
     for _, _, record in reversed(rows):
         if record.get("corridor"):
@@ -129,7 +160,7 @@ def summary(db, start, until):
     positions["peaks"] = {label:position_totals([r for r in positions_by_end if lower <= datetime.fromtimestamp(r[0]-300,ZONE).hour < upper])
                           for label,lower,upper in (("morning",7,9),("afternoon",16,18))}
     return dict(bins=len(rows), expected=slots, positions=positions, corridor=corridor, missingDue=sum(t not in seen for t in due),
-                lowCoverage=sum(c < 240 for _, c, _ in rows), gates=report(rows), peaks=periods)
+                lowCoverage=sum(c < 240 for _, c, _ in rows), gates=report(rows), peaks=periods, comparisons=comparisons)
 
 
 def publish_intervals(db,start,until):
@@ -178,6 +209,14 @@ def final_report(status):
     for period,m in totals["peaks"].items():
         for strip,v in m.items():
             palm_row(f'{period}, 70 to 10 m, {strip}',v)
+    lines += ["", "### Entries and delay over the same five-minute intervals", "",
+              "Both strips and the CTM must have data at the 70 m gate. Each mean uses that method’s completed trips between the 70 m and 10 m lines. The CTM reports fractional vehicle mass.", "",
+              "| Period | Source | Shared intervals | Entries | Completed trips | Mean delay (s/veh) |",
+              "|---|---|---:|---:|---:|---:|"]
+    for period, comparison in totals["comparisons"].items():
+        for method, label in (("observed", "Original strip"), ("mapped", "Mapped strip"), ("model", "CTM")):
+            v = comparison[method]
+            lines.append(f'| {period} | {label} | {comparison["bins"]} | {fmt(v["entries"])} | {fmt(v["trips"])} | {fmt(v["delay"])} |')
     pos=totals["positions"]
     lines += ["", f'Across {pos["bins"]} intervals with raw lateral checks, {pos["total"]} distinct classified through crossings were located in a broad 60 m search on either side of the axis. The original strip included {pos["original"]} crossing positions and the mapped strip included {pos["mapped"]}.', "", "## Original 70 m gates across the corridor", "",
               "| Intersection | Direction | Scored count bins | Count MAE (veh) | Scored delay bins | Delay MAE (s/veh) |",

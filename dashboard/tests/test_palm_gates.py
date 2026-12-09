@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 
-from scripts.watch_palm_gates import record_positions, save_bins, summary, watermark
+from scripts.watch_palm_gates import record_positions, same_interval_totals, save_bins, summary, watermark
 
 
 class PalmAuditTests(unittest.TestCase):
@@ -35,6 +35,24 @@ class PalmAuditTests(unittest.TestCase):
         self.assertEqual(watermark({"buffer_end":605,"ingestion_state":"receiving"},610),600)
         self.assertIsNone(watermark({"buffer_end":605,"ingestion_state":"receiving"},800))
         self.assertIsNone(watermark({"buffer_end":605,"ingestion_state":"stopped"},610))
+
+    def test_peak_means_use_completed_trips_and_shared_intervals(self):
+        def observed(count, trips, delay, covered=300):
+            return {"covered": covered, "count": count, "n": trips, "delay": delay}
+        def row(original, mapped, model):
+            return (0, 300, {"70": {"observed": original, "mapped": mapped, "model": model}})
+        one = {"count": 4.5, "trips": 2.5, "delay": 2.}
+        two = {"count": 1.5, "trips": 7.5, "delay": 10.}
+        values = [row(observed(0,0,None), observed(1,1,4.), one),
+                  row(observed(2,1,8.), observed(6,3,12.), two),
+                  row(observed(99,99,99.), observed(99,99,99.), None),
+                  row(observed(0,0,None,0), observed(99,99,99.), one)]
+        result = same_interval_totals(values)
+        self.assertEqual(result["bins"], 2)
+        self.assertEqual(result["observed"], {"entries": 2, "trips": 1, "delay": 8.})
+        self.assertEqual(result["mapped"], {"entries": 7, "trips": 4, "delay": 10.})
+        self.assertEqual(result["model"], {"entries": 6., "trips": 10., "delay": 8.})
+        self.assertEqual(same_interval_totals(values[2:])["model"], {"entries":None,"trips":None,"delay":None})
 
     def test_position_ledger_preserves_overlapping_raw_checks_and_rejects_mismatched_totals(self):
         with sqlite3.connect(":memory:") as db:
