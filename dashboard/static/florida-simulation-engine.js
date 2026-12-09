@@ -117,6 +117,23 @@ const FloridaSimulation = (() => {
 
   function simulate(input,edits={},mode='baseline',options={}){
     const {cells,edges,approaches,sources}=network(input,options.physics);
+    const firstBin=options.firstBin??0,lastBin=options.endBin??12;
+    if(!Number.isInteger(firstBin)||!Number.isInteger(lastBin)||firstBin<0||lastBin>12||lastBin<=firstBin)throw Error('Invalid replay interval');
+    const begin=firstBin*300,end=lastBin*300;
+    // Relocate a measurement to an existing cell interface. Vehicle fluxes, storage and signals are identical.
+    const gate=options.measurementGate;
+    if(gate){
+      const a=approaches.find(a=>a.key===gate.approach);
+      if(!a?.main || !(gate.upstreamMetres>10 && gate.upstreamMetres<70))throw Error('Invalid inner arterial gate');
+      const target=-gate.upstreamMetres;
+      const starts=a.groupsByMove.map(group=>group.find(id=>Math.abs(cells[id].start-target)<1e-7));
+      if(starts.some(id=>id===undefined))throw Error('Gate must coincide with a cell boundary on every movement');
+      for(const e of edges){
+        if(e.enter===a.index)delete e.enter;
+        if(e.from>=0 && cells[e.from].approach===a.key && e.to===starts[e.m])e.enter=a.index;
+      }
+      a.measurementLength=gate.upstreamMetres-10;
+    }
     const fixed=input.sites.map(site=>clock(site));
     const active=input.sites.map(site=>{
       const edit=edits[site.id]||{};
@@ -142,17 +159,17 @@ const FloridaSimulation = (() => {
     // Integrate beginning-of-step vehicle stock over each measured five minutes.
     const density=options.cellDensity ? Array.from({length:12},()=>Array(cells.length).fill(0)) : null;
     let colors=[];
-    for(let t=-warmup;t<seconds;t++){
-      if(t===0){initial=sum(n)+sum(reservoir);measurementInput=arrived;measurementExit=left;}
-      const clocks=t<0?fixed:active;
+    for(let t=begin-warmup;t<end;t++){
+      if(t===begin){initial=sum(n)+sum(reservoir);measurementInput=arrived;measurementExit=left;}
+      const clocks=t<begin?fixed:active;
       colors=clocks.map(f=>f(t));
       dn.fill(0);requests.fill(0);tagDelta.fill(0);ageDelta.fill(0);slowDelta.fill(0);
       for(let i=0;i<approaches.length;i++){entries[i].fill(0);exits[i].fill(0);}
-      const densityBin=density && t>=0 ? density[Math.floor(t/300)] : null;
+      const densityBin=density && t>=begin ? density[Math.floor(t/300)] : null;
       for(const c of cells){
         const i=c.id;total[i]=n[3*i]+n[3*i+1]+n[3*i+2];
         if(densityBin)densityBin[i]+=total[i];
-        if(c.inside && t>=0){
+        if(c.inside && t>=begin){
           const low=total[i]>0 && c.wave*(c.storage-total[i])/total[i]<=2.5;
           for(let k=3*i;k<3*i+3;k++){age[k]+=tagged[k];if(low)slow[k]+=tagged[k];}
         }
@@ -160,7 +177,7 @@ const FloridaSimulation = (() => {
         receive[i]=Math.max(0,Math.min(c.capacity,c.wave*(c.storage-total[i])/c.dx));
       }
       for(const [j,{a,m}] of sources.entries()){
-        const v=a.rate[Math.max(0,Math.floor(t/300))]*a.mix[m];
+        const v=a.rate[Math.max(firstBin,Math.floor(t/300))]*a.mix[m];
         reservoir[j]+=v; arrived+=v;
       }
       for(let j=0;j<edges.length;j++){
@@ -179,9 +196,9 @@ const FloridaSimulation = (() => {
           const fraction=v/n[src], cohort=tagged[src]*fraction, travel=age[src]*fraction, crawl=slow[src]*fraction;
           tagDelta[src]-=cohort;ageDelta[src]-=travel;slowDelta[src]-=crawl;
           if(e.leave!==undefined){
-            const a=approaches[e.leave],r=stats[e.leave],delaySeconds=travel-cohort*60/a.speed;
+            const a=approaches[e.leave],r=stats[e.leave],delaySeconds=travel-cohort*(a.measurementLength??60)/a.speed;
             r.trips+=cohort;r.delay+=delaySeconds;r.slow+=crawl;
-            if(options.fiveMinute && a.main && t>=0){
+            if(options.fiveMinute && a.main && t>=begin){
               const bin=fiveMinute[a.key][Math.floor(t/300)];
               bin.trips+=cohort;bin.delaySeconds+=delaySeconds;
             }
@@ -189,17 +206,17 @@ const FloridaSimulation = (() => {
             tagDelta[dst]+=cohort;ageDelta[dst]+=travel;slowDelta[dst]+=crawl;
           }
         }
-        if(e.enter!==undefined){entries[e.enter][m]+=v;if(t>=0)tagDelta[dst]+=v;}
+        if(e.enter!==undefined){entries[e.enter][m]+=v;if(t>=begin)tagDelta[dst]+=v;}
         if(e.leave!==undefined)exits[e.leave][e.m]+=v;
       }
       for(const a of approaches){
         const i=a.index,r=stats[i],color=colors[a.i][a.phases[0]-1], entry=entries[i];
-        if(t<0)continue;
+        if(t<begin)continue;
         const count=sum(entry);
         r.volume+=count;
         if(options.fiveMinute && a.main)fiveMinute[a.key][Math.floor(t/300)].count+=count;
-        const expected=t+1+60/a.speed;
-        if(expected<seconds){
+        const expected=t+1+(a.measurementLength??60)/a.speed;
+        if(expected<end){
           const projected=clocks[a.i](Math.floor(expected))[a.phases[0]-1];
           if(projected!=='?'){r.arrivals+=entry[0];if(projected==='G')r.greenArr+=entry[0];}
           else r.unclassified+=entry[0];

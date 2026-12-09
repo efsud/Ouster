@@ -36,15 +36,21 @@ def build_current_hour(folder,entries,region,end,*,window_seconds=WINDOW):
         # One committed WAL view for all sites/phases in this figure. The
         # read transaction ends on close; ingestion commits remain possible.
         reader.execute('BEGIN')
-        axis_path=ROOT/'config/reconstruction/corridor-road-axes.json'
-        axes=json.loads(axis_path.read_text()) if axis_path.exists() else None
-        journal_config=ROOT/'config/reconstruction/frame-journal.json'
-        processing_interval=json.loads(journal_config.read_text()).get('figure_processing_interval_s',0.) if journal_config.exists() else 0.
-        timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
-        timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
-        basis='receipt_debursted' if timing.get('enabled') else 'receipt'
-        return build(reader,entries,end,window_seconds=window_seconds,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
+        return build_hour_from_reader(reader,entries,region,end,window_seconds=window_seconds)
     finally:reader.close()
+
+
+def build_hour_from_reader(reader,entries,region,end,*,window_seconds=WINDOW):
+    """Use the configured rolling projection inside the caller's existing read transaction."""
+    axis_path=ROOT/'config/reconstruction/corridor-road-axes.json'
+    axes=json.loads(axis_path.read_text()) if axis_path.exists() else None
+    journal_config=ROOT/'config/reconstruction/frame-journal.json'
+    processing_interval=json.loads(journal_config.read_text()).get('figure_processing_interval_s',0.) if journal_config.exists() else 0.
+    timing_path=ROOT/'config/reconstruction/florida-delivery-timing.json'
+    timing=json.loads(timing_path.read_text()) if region=='Florida' and timing_path.exists() else {}
+    basis='receipt_debursted' if timing.get('enabled') else 'receipt'
+    return build(reader,entries,end,window_seconds=window_seconds,road_axes=axes,processing_interval_s=processing_interval,time_basis=basis,moderate_timing_sites=timing.get('moderate_timing_sites',[]))
+
 
 def geometry(sites,road_axes=None):
     sites=sorted(sites,key=lambda s:s['reference_location']['lng']);station=0;out=[]
@@ -59,12 +65,13 @@ def geometry(sites,road_axes=None):
         out.append(dict(s,station_m=station,bearing=bearing,trajectory_road_segments=axis.get('segments_xy') if axis else None))
     return out
 
-def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=(),window_seconds=WINDOW):
+def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",retain_stationary_context=False,processing_interval_s=0.,merge_vehicle_classes=False,clock_reorder_s=0.,moderate_timing_sites=(),window_seconds=WINDOW,only_sites=None,across_limit_m=18.):
     if time_basis not in ("receipt","sensor_elapsed","receipt_debursted"):raise ValueError("Unknown time basis")
     if not isinstance(window_seconds,int) or window_seconds<=0 or window_seconds%60:
         raise ValueError("Window must be a positive whole number of minutes")
     start=end-window_seconds;output=[]
     for s in geometry(sites,road_axes):
+        if only_sites is not None and s["id"] not in only_sites:continue
         from dashboard.movements import TrackCollector
         movements=TrackCollector() if s.get('region') in ('Florida','Toronto') else None
         from collections import Counter
@@ -152,7 +159,7 @@ def build(db,sites,end,track_observer=None,road_axes=None,time_basis="receipt",r
                 along=c*x-sn*y;across=sn*x+c*y
                 if movements is not None and key[2] in {'1','2','3','4','5','6','7','8','9','15'}:movements.feed(key,receipt,along,across)
                 from .road_axes import road_contains
-                in_road=road_contains(along,across,s['trajectory_road_segments']) if s.get('trajectory_road_segments') else abs(across)<=18
+                in_road=road_contains(along,across,s['trajectory_road_segments']) if s.get('trajectory_road_segments') else abs(across)<=across_limit_m
                 if not math.isfinite(along+across) or abs(along)>120 or not in_road:
                     if key in active:breaks['outside_display_geometry']+=1
                     flush(key);continue

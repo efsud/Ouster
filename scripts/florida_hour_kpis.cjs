@@ -71,7 +71,7 @@ function network(s,layers){
  for(const link of s.spatial_estimates?.links||[])for(const p of link.paths||[])add('Spatial hypotheses',{...p,direction:link.direction},link.sites);
  return {nodes,next,incoming,audit,screen:access.audit};
 }
-function evaluate(s,net,attrs,inclusive,blocks,seconds=3600){
+function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry){
  const approaches=new Map();
  for(const site of s.sites)for(const d of directions){
   const k=site.id+'|'+d,attr=attrs[k]||{};
@@ -113,7 +113,7 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600){
      }
      last=v[0];if(obs&&dt>3)continue;
      const at=g=>crossing([u[0],x],[v[0],y],g);
-     const et=at(entry),st=at(stop),ex=at(exit),app=at(stop-3);
+     const et=at(entryGate),st=at(stop),ex=at(exit),app=at(stop-3);
      if(near===null&&app!==null){near=app;nearTimed=!p.timing_uncertain;}
      if(et!==null && !a.entryIds.has(id)){
       a.events.push({entry:et,turn:entryTurn});a.entryIds.add(id);
@@ -135,13 +135,13 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600){
       }
      }
      if(!valid || speed<=crawl)release=null;
-     else if(previousSpeed!==null && previousSpeed<=crawl && x>=entry && x<=stop)release=u[0];
+     else if(previousSpeed!==null && previousSpeed<=crawl && x>=entryGate && x<=stop)release=u[0];
      if(st!==null&&release!==null&&valid&&speed>crawl&&!p.timing_uncertain)crossRelease=release;
      previousSpeed=valid?speed:null;
      if(valid&&speed<=crawl && !knownTurns.some(turn=>turn!=='straight')){
       for(let t=Math.max(0,Math.ceil(u[0]));t<Math.min(seconds,v[0]);t++){
        const pos=x+(y-x)*(t-u[0])/dt;
-       if(pos>=entry&&pos<=stop)a.stops[t].push(stop-pos);
+       if(pos>=entryGate&&pos<=stop)a.stops[t].push(stop-pos);
       }
      }
     }
