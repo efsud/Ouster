@@ -16,3 +16,5 @@ figure {margin:14px 0;background:#fffefa;padding:10px;}figure svg {width:100%;di
 .series-key b:first-child{color:#4e657b}.series-key b:nth-child(2){color:#147255}.series-key b:nth-child(3){color:#a14a20}
 .series-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;}
 .series-charts figure{min-width:0;}
+
+.start-option{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;}

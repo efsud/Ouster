@@ -65,7 +65,18 @@ function audit(site){
     }
     emit();
   }
-  return {fragments:tracks.length,startInside70:starts.filter(x=>x<70).length,through:tracks.filter(t=>t.movement?.movement==='EW').length,
+  const firstSeen=[];
+  for(const tr of tracks){
+    if(tr.movement?.movement!=='EW')continue;
+    const [t,x]=tr.points[0],pt=tr.lateral_start_context?.find(([at])=>Math.abs(at-t)<.01);
+    if(!pt || t<0 || t>=3600 || x-s>=70)continue;
+    firstSeen.push([t,x-s,pt[1]]);
+  }
+  const offsets=firstSeen.map(v=>v[2]).sort((a,b)=>a-b);
+  const mid=Math.floor(offsets.length/2);
+  const medianOffset=offsets.length?(offsets[mid]+offsets[Math.floor((offsets.length-1)/2)])/2:null;
+  return {firstSeen,edgeStarts:{measured:offsets.length,withinOneMetreNorth:offsets.filter(y=>y>=17 && y<=18).length,medianOffset},
+    fragments:tracks.length,startInside70:starts.filter(x=>x<70).length,through:tracks.filter(t=>t.movement?.movement==='EW').length,
     throughInside70:tracks.filter(t=>t.movement?.movement==='EW'&&t.points[0][1]-s<70).length,
     medianStart:starts.length?starts[Math.floor(starts.length/2)]:null,tallies,examples};
 }
@@ -96,7 +107,7 @@ function calculate(snapshot,context){
       known:phaseCoverage(context.clocks[i].replay,spec.phases[0]),model:Array(12).fill(null)};
   }
   let input,reason=context.modelReason;
-  const valid=Array(12).fill(true);
+  const valid=Array(12).fill(!reason);
   if(!reason){
     if(context.mode==='archive')input=context.input;
     else{

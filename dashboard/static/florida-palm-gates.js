@@ -33,11 +33,19 @@
     const bearing=geom.bearing*Math.PI/180,lat=geom.origin[0],lng=geom.origin[1];
     const evidence=mask==='mapped'?data.mappedEvidence:data.evidence;
     const segments=evidence.examples[b];
+    function projected(x,y){
+      const north=Math.sin(bearing)*x+Math.cos(bearing)*y,east=Math.cos(bearing)*x-Math.sin(bearing)*y;
+      return [lat+north/111320,lng+east/(111320*Math.cos(lat*Math.PI/180))];
+    }
     for(const fragment of segments)for(const [t,x,y] of fragment.points){
       if(!Number.isFinite(y))continue;
-      const north=Math.sin(bearing)*x+Math.cos(bearing)*y,east=Math.cos(bearing)*x-Math.sin(bearing)*y;
-      L.circleMarker([lat+north/111320,lng+east/(111320*Math.cos(lat*Math.PI/180))],
+      L.circleMarker(projected(x,y),
         {radius:2.3,weight:0,fillColor:'#315895',fillOpacity:.70}).bindTooltip(clock(data.start+t)+' ET · '+(fragment.move||'unknown')).addTo(gates);
+    }
+    if($('starts').checked)for(const [t,x,y] of evidence.firstSeen||[]){
+      if(Math.floor(t/300)!==b || x>=g)continue;
+      L.circleMarker(projected(x,y),{radius:3.5,weight:1.6,color:'#a24a23',fillOpacity:0})
+        .bindTooltip('Through fragment first seen at '+clock(data.start+t)+' ET · '+fmt(x)+' m along road').addTo(gates);
     }
     const chosen=mask==='mapped'?'mapped':'legacy';
     for(const [n,label] of [[g,'Entry'],[10,'Downstream']]){
@@ -125,6 +133,10 @@
     table('hour',['Start · ET','Recorded entries','CTM entries','Recorded delay (s/veh)','CTM delay (s/veh)','Complete trips','Frame seconds','Known WB through phase (s)'],obs.map((v,i)=>[
       selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),v.n,v.covered+'/300',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
     $('audit').textContent=ev.startInside70+' of '+ev.fragments+' eligible westbound fragments began inside the 70 m gate, including '+ev.throughInside70+' of '+ev.through+' classified through fragments. The median starting position was '+fmt(ev.medianStart)+' m east of the origin. Totals below deduplicate each local object within the hour.';
+    const edge=data.evidence.edgeStarts;
+    if(edge?.measured){
+      $('edge-note').textContent='With the original filter, '+edge.withinOneMetreNorth+' of '+edge.measured+' westbound through fragments that began inside the 70 m gate had their first measured position within 1 m of the northern strip edge. The median first position was '+fmt(edge.medianOffset)+' m north of the axis, beside the 18 m cutoff.';
+    }else $('edge-note').textContent='';
     const sampling=data.sampling;
     if(sampling){
       const gaps=sampling.observationGaps;
@@ -187,6 +199,6 @@
     history.replaceState(null,'',url);
   }
   $('recording').onchange=()=>{$('gate').value=live()?'70':'30';shareView();load(true);};
-  $('mask').onchange=render;$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;render();};
+  $('starts').onchange=render;$('mask').onchange=render;$('gate').onchange=()=>{shareView();render();};$('interval').onchange=()=>{$('follow').checked=false;render();};
   $('follow').onchange=()=>{if($('follow').checked){$('interval').value='11';render();}};load(true);
 })();

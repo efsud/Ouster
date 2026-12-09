@@ -2,7 +2,7 @@
 
 [Live gate map](http://127.0.0.1:8773/florida-palm-gates.html) · [December 8 replay](http://127.0.0.1:8773/florida-palm-gates.html?source=archive&gate=30) · [Seven-intersection CTM](http://127.0.0.1:8773/florida-simulation.html?model=fit-check#ctm-map)
 
-The 23 entries measure a specific line crossing on the eastern approach to Palm Springs Drive from 20:01 to 21:01 EST on December 8, 2026. Four of those vehicles were classified as through and 19 as turning south. Of 326 classified westbound through fragments, 322 first appeared downstream of the original entry line. Those fragments could not register an entry there.
+The 23 entries measure a specific line crossing on the eastern approach to Palm Springs Drive from 20:01 to 21:01 EST on December 8, 2026. Four of those vehicles were classified as through and 19 as turning south. Of 326 classified westbound through fragments, 322 first appeared downstream of the original entry line. Of those 322 late starts, **319** had their first measured lateral position within 1 m of the northern edge of the original strip. The median was **17.91 m** north against an 18 m cutoff. No late start lay within 2 m of the southern edge. This evidence comes directly from the retained December positions. Those fragments could not register an entry upstream. On the map, hollow rust circles mark the first measured positions for the selected interval.
 
 ## What the recording shows
 

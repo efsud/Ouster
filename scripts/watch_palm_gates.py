@@ -68,7 +68,7 @@ def scores(rows, key, strip, corridor=False):
         if not item:
             continue
         observed = item.get(strip)
-        if observed is None:
+        if observed is None or not observed["covered"]:
             continue
         available += 1
         entries += observed["count"]
@@ -125,8 +125,9 @@ def publish_intervals(db,start,until):
                 model=item["model"] or {}
                 for strip in ("observed","mapped"):
                     o=item.get(strip) or {}
+                    measured=o if o.get("covered") else {}
                     writer.writerow([*times,window_end,gate,strip,o.get("covered"),record.get("phaseSeconds"),
-                                     o.get("count"),o.get("n"),o.get("stop"),o.get("delay"),model.get("count"),model.get("delay")])
+                                     measured.get("count"),measured.get("n"),measured.get("stop"),measured.get("delay"),model.get("count"),model.get("delay")])
     Path(stream.name).replace(target)
 
 
