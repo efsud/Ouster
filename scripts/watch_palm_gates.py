@@ -197,7 +197,8 @@ def final_report(status):
     lines = ["# Florida SR-436 gate and CTM audit", "",
              f'{stamp(status["start"])} through {stamp(status["until"])}.',
              f'{totals["bins"]} of {totals["expected"]} complete five-minute intervals were saved. '
-             f'{totals["missingDue"]} were unavailable. {totals["lowCoverage"]} saved intervals had under 240 seconds of Palm frame coverage.',
+             f'{totals["missingDue"]} scheduled intervals lacked a row. {totals["gates"]["70"]["observed"]["bins"]} intervals contained Palm frames. '
+             f'{totals["lowCoverage"]} saved intervals had under 240 seconds of Palm frame coverage.',
              "", "## Palm Springs westbound", "",
              "| Period and gates | Available bins | Entries | Paired trips | Scored count bins | Count MAE (veh) | Scored delay bins | Delay MAE (s/veh) |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]

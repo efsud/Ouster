@@ -88,6 +88,36 @@ Select **24-hour audit · saved intervals** in the Recording selector to revisit
 
 Use **Download the audited Palm five-minute intervals** on the map to inspect original and mapped counts, traversals, downstream crossings, modeled results and signal and frame coverage for each accumulated interval.
 
+### Completed December 9 audit
+
+The publisher saved **287 of 287** whole five-minute intervals. It recorded 0 missing intervals and 4 intervals with fewer than 240 seconds of Palm reception. The CSV has 1,722 unique interval, gate and strip records. The two partial clock intervals at the 24-hour audit boundaries are excluded.
+
+Palm had measurable reception in 285 intervals. From **23:49:05.716 EST on December 9 to 00:01:05.029 on December 10**, its raw stream had a 719.3-second gap. All seven streams had a gap spanning midnight. Their last receipts before the gap were within the same second, and their first subsequent receipts occurred between 00:01:01 and 00:01:19. The records do not identify the cause. At Palm, the intervals beginning 23:45, 23:50, 23:55 and 00:00 had 229, 0, 0 and 235 frame-seconds respectively. Both peaks retained all 24 intervals. [Inspect the 23:50 gap](http://127.0.0.1:8773/florida-palm-gates.html?source=audit&hour=1796875200&bin=10&gate=70&strip=mapped#gate-map)
+
+Across all intervals with any Palm reception, the mapped gate counted 23,072 entries. The shared comparison below includes 23,060 of them. Twelve were in an interval without a supported CTM result.
+
+| Time (EST) | Shared bins | Entries, original | Entries, mapped | Entries, CTM | Original delay (s/veh) | Mapped delay (s/veh) | CTM delay (s/veh) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All saved intervals | 284 | 854 | 23,060 | 7,345.5 | 87.2 | 8.4 | 33.6 |
+| 07:00–09:00 | 24 | 51 | 2,927 | 1,030.6 | 102.3 | 5.5 | 25.8 |
+| 16:00–18:00 | 24 | 129 | 3,437 | 1,063.8 | 121.1 | 14.4 | 25.9 |
+
+The same 70 m entry and 10 m downstream lines apply throughout. Each mean weights the completed traversals from its own source. The original strip supplied 18 morning and 75 afternoon traversals. The mapped strip supplied 2,309 and 2,550. The original filter strongly favored turns. Its delay describes a small, different sample.
+
+| Time (EST), mapped strip | Scored count bins | Count MAE (veh per 5 min) | Scored delay bins | Delay MAE (s/veh) |
+|---|---:|---:|---:|---:|
+| All saved intervals | 231 | 61.7 | 208 | 13.9 |
+| 07:00–09:00 | 23 | 79.6 | 23 | 20.5 |
+| 16:00–18:00 | 24 | 98.9 | 24 | 12.9 |
+
+The broad search located 17,013 classified through crossings across 287 intervals. It placed 87 crossing positions inside the original strip and 17,013 inside the mapped strip. During the morning peak, the two strips contained 6 and 2,267 of 2,267 positions. During the afternoon peak they contained 19 and 2,400 of 2,400. Tracks outside the broad search are unobserved. Physical lane geometry and detection accuracy still require independent field measurements.
+
+To test how much an interval changes as tracks finish, we compared the first publication of all 24 afternoon intervals with each interval's next publication, five minutes later. Mapped counts stayed equal in 13 intervals. Changes ranged from -1 to +3 vehicles per interval and summed to +14 for the peak. The largest absolute revision of mean delay was 0.54 s/veh. The dashboard retains the first published totals for reproducibility. This tests sensitivity to the rolling window.
+
+The model used Boston westbound gate counts of 953 vehicles in the morning and 1,003 in the afternoon as boundary demand. Mapped Palm counts were much larger than the CTM predictions in both peaks. The available counts alone cannot separate upstream underdetection, turning and midblock access, and other model errors. The November calibration stayed frozen throughout.
+
+[Open the live map](http://127.0.0.1:8773/florida-palm-gates.html?source=live&gate=70#gate-map) · [Compare the period totals](http://127.0.0.1:8773/florida-palm-gates.html?source=live&gate=70#peak-totals) · [Download the five-minute data](http://127.0.0.1:8773/florida-simulation-palm-day.local.csv)
+
 ### Local reproduction
 
 With the same Florida configuration, installed Node runtime and project's Python environment:

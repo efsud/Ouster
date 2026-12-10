@@ -136,23 +136,24 @@
       $('follow').checked=false;$('interval').value=String((time-data.start)/300);if(!live())shareView();render();};return btn;};
     $('plane').textContent='Solid lines show the selected filter at each gate. Dashed lines show the other filter. The mapped westbound center at the '+g+' m gate is '+fmt(data.map.gates[g].offset)+' m north of the sensor axis.';
     mapView(g,mask,b);seriesChart('count',g,b);seriesChart('delay',g,b);
-    const both=series=>[series&&series.covered?series.count:'—',fmt(series?.delay),series?.n??'—'];
+    const trips=series=>series?.covered?series.n:'—';
+    const both=series=>[series?.covered?series.count:'—',fmt(series?.delay),trips(series)];
     table('compare',['Entry → downstream','Original entries','Original delay (s/veh)','Complete trips','Mapped entries','Mapped delay (s/veh)','Complete trips','CTM entries','CTM delay (s/veh)'],[70,50,30].map(n=>{
       const v=data.gates[n];
       return [n+' → 10 m',...both(v.observed[b]),...both(v.mapped?.[b]),fmt(v.model?.[b]?.count),fmt(v.model?.[b]?.delay)];
     }),[70,50,30].indexOf(g));
     const metric=(title,value)=>{const el=node('div',title);el.append(node('strong',value));return el;};
-    $('metrics').replaceChildren(metric('Recorded / modeled entries',(o.covered?o.count:'—')+' / '+fmt(m?.count)),metric('Recorded / modeled delay',fmt(o.delay)+' / '+fmt(m?.delay)+' s/veh'),metric('Recorded complete trips',o.n!=null?String(o.n):'—'));
+    $('metrics').replaceChildren(metric('Recorded / modeled entries',(o.covered?o.count:'—')+' / '+fmt(m?.count)),metric('Recorded / modeled delay',fmt(o.delay)+' / '+fmt(m?.delay)+' s/veh'),metric('Recorded complete trips',String(trips(o))));
     $('model-note').textContent=data.modelReason||('Both series use '+(g-10)+' m and the same free-flow speed. '+(data.mode!=='archive'?'The CTM uses the external gate counts recorded for each interval and signal reports with frozen November physics. Missing boundary intervals have no CTM value. Each supported block restarts with a ten-minute modeled warm-up.':'The December replay uses the November calibration and the prior Boston and Plaza phase updates. The retained December tracks support a gate-distance test. Raw frames for recomputing the carriageway filter were unavailable for that hour.'));
     table('hour',['Start · ET','Recorded entries','CTM entries','Recorded delay (s/veh)','CTM delay (s/veh)','Complete trips','Frame seconds','Known WB through phase (s)'],obs.map((v,i)=>[
-      selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),v.n??'—',v.covered!=null?v.covered+'/300':'—',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
+      selected(data.start+i*300),v.covered?v.count:'—',fmt(model[i]?.count),fmt(v.delay),fmt(model[i]?.delay),trips(v),v.covered!=null?v.covered+'/300':'—',data.sources[data.site].knownWestboundBins?.[i]??'—']),b);
     const point=data.lateral?.bins[b];
-    $('live-offset').textContent=point?(point.total?('At the 70 m line this interval, '+point.total+' classified through crossings had a median lateral position '+fmt(point.median)+' m north of the axis. '+point.original+' lay inside the original strip and '+point.mapped+' inside the mapped strip. The white marker shows the median when 70 m is selected.'):'No classified through crossing at 70 m had a measurable lateral position in this interval.'):'';
+    $('live-offset').textContent=o.covered===0?'No Palm frames were available in this interval. Entries and delay are unavailable.':point?(point.total?('At the 70 m line this interval, '+point.total+' classified through crossings had a median lateral position '+fmt(point.median)+' m north of the axis. '+point.original+' lay inside the original strip and '+point.mapped+' inside the mapped strip. The white marker shows the median when 70 m is selected.'):'No classified through crossing at 70 m had a measurable lateral position in this interval.'):'';
     $('track-section').hidden=!ev;$('start-option').hidden=!ev;$('point-key').hidden=!ev;
     $('corridor-detail').hidden=!data.corridor;
     if(data.corridor){
       table('corridor',['Intersection','Direction','Original entries','CTM entries','Original delay (s/veh)','CTM delay (s/veh)','Complete trips','Known phase (s)'],Object.values(data.corridor).map(a=>{
-        const r=a.observed[b],v=a.model[b];return [a.name,a.dir+(a.boundary?' · input boundary':''),r.covered?r.count:'—',fmt(v?.count),fmt(r.delay),fmt(v?.delay),r.n,a.known[b]];
+        const r=a.observed[b],v=a.model[b];return [a.name,a.dir+(a.boundary?' · input boundary':''),r.covered?r.count:'—',fmt(v?.count),fmt(r.delay),fmt(v?.delay),trips(r),a.known[b]];
       }));
     }
     if(!ev)return;
@@ -180,7 +181,7 @@
     $('feed').classList.toggle('stale',live()&&!isLive);
     $('feed').textContent=(live()?(isLive?(building?'Computing next interval · last published hour':'Live · last completed five-minute window'):'Last saved live hour · feed or publisher delayed'):(data.mode==='audit'?'Saved audit · '+data.savedBins.filter(Boolean).length+' of 12 five-minute intervals':data.mode==='evening'?'December 9 replay · same clock hour, both filters':'Recorded December 8 replay'))+' · '+date(data.start)+' '+clock(data.start)+'–'+(date(data.start)===date(data.end)?'':date(data.end)+' ')+clock(data.end)+' America/New_York.';
     if(health?.summary?.expected!==undefined){
-      $('progress').textContent='Audit '+(health.auditComplete?'complete':health.state)+' · '+date(health.start)+' '+clock(health.start)+' to '+date(health.until)+' '+clock(health.until)+' ET. '+health.summary.bins+' of '+health.summary.expected+' complete five-minute intervals saved. '+health.summary.missingDue+' elapsed intervals await a publication. '+health.summary.lowCoverage+' saved intervals had less than 240 seconds of Palm reception.';
+      $('progress').textContent='Audit '+(health.auditComplete?'complete':health.state)+' · '+date(health.start)+' '+clock(health.start)+' to '+date(health.until)+' '+clock(health.until)+' ET. '+health.summary.bins+' of '+health.summary.expected+' complete five-minute intervals saved. '+health.summary.missingDue+' elapsed intervals await a publication. '+health.summary.lowCoverage+' saved intervals had less than 240 seconds of Palm reception. '+(health.summary.bins-health.summary.gates['70'].observed.bins)+' had no Palm frames.';
       $('checks').textContent=health.reason||'Count error uses intervals with at least 240 seconds each of Palm frame coverage and known westbound through phase. At least half of downstream crossings must have a recorded entry. Count error requires a positive observed count. Delay error also requires 15 complete recorded trips and a modeled delay. Blank cells indicate insufficient evidence.';
       const positions=health.summary.positions;
       $('audit-positions').textContent=positions?.bins?('Raw crossing positions saved for '+positions.bins+' intervals. Of '+positions.total.toLocaleString()+' classified through crossings found in the broad search, '+positions.original.toLocaleString()+' were inside the original strip and '+positions.mapped.toLocaleString()+' inside the mapped strip.'):'';
