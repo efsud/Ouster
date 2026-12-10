@@ -45,6 +45,35 @@ def angle_error(a,b):
     return abs((a-b+180)%360-180)
 
 
+def append_vehicle_positions(tracks, keys, frame, session, frame_number, frame_time, stamp, station, c, s, mirror_y):
+    """Retain one finite projected position per requested local motor-vehicle ID and frame."""
+    seen = set()
+    for obj in frame.get('objects', []):
+        key = (session, str(obj.get('id')))
+        if key not in keys:
+            continue
+        if key in seen:
+            if tracks[key] and tracks[key][-1][2] == frame_number:
+                tracks[key].pop()
+            continue
+        seen.add(key)
+        if str(obj.get('classType')) not in VEHICLES:
+            continue
+        try:
+            x, y = float(obj['centerX']), float(obj['centerY'])
+        except (TypeError, KeyError, ValueError):
+            continue
+        if not math.isfinite(x + y):
+            continue
+        if mirror_y:
+            y = -y
+        sdk_speed = obj.get('speed')
+        if not isinstance(sdk_speed, (int, float)) or not math.isfinite(sdk_speed):
+            sdk_speed = None
+        tracks[key].append((frame_time, stamp, frame_number,
+                            station + c*x - s*y, s*x + c*y, sdk_speed))
+
+
 def read_tracks(root, site, transform, keys, start, end):
     """Index only session/object IDs used by the ledger. Retain gaps and duplicate IDs."""
     angle = RAD*(transform['rotation_deg']-site['projection_bearing_deg'])
@@ -72,24 +101,8 @@ def read_tracks(root, site, transform, keys, start, end):
                     clock=datetime.fromisoformat(frame.get('timestamp') or event['timestamp'])
                     stamp=clock.timestamp() if clock.tzinfo else (clock-datetime(1970,1,1)).total_seconds()
                 except (KeyError,ValueError,TypeError):continue
-                objects=frame.get('objects',[])
-                seen=set()
-                for obj in objects:
-                    key=(session,str(obj.get('id')))
-                    if key not in keys:continue
-                    duplicate=key in seen
-                    seen.add(key)
-                    if duplicate:
-                        if tracks[key] and tracks[key][-1][2]==frames[session]:tracks[key].pop()
-                        continue
-                    if str(obj.get('classType')) not in VEHICLES:continue
-                    try: x,y=float(obj['centerX']),float(obj['centerY'])
-                    except (TypeError,KeyError,ValueError):continue
-                    if not math.isfinite(x+y):continue
-                    if transform['mirror_y']:y=-y
-                    speed=obj.get('speed')
-                    tracks[key].append((receipt,stamp,frames[session],site['station_m']+c*x-s*y,s*x+c*y,
-                                        speed if isinstance(speed,(int,float)) and math.isfinite(speed) else None))
+                append_vehicle_positions(tracks, keys, frame, session, frames[session], receipt, stamp,
+                                         site['station_m'], c, s, transform['mirror_y'])
     for series in tracks.values():
         if any(b[0]<a[0] for a,b in zip(series,series[1:])):
             raise ValueError('Receipt order is ambiguous within one recorded identity')

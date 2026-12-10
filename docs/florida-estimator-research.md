@@ -1,5 +1,35 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 10, 2026 · Does the one-second speed estimate work on a different recording?
+
+On November 24, a vehicle's speed measured just before it left view (or just after it came into view downstream) estimated its position one second inside the plotted gap more closely on average than the displayed curve. The test recovered 1,243 measured positions outside the original plotting strip. The average error fell in each direction in each half of the hour. The second-half westbound improvement was only 0.03 m. [November 24 results by half-hour, block, direction and endpoint](validation/florida-flank-transfer.json)
+
+| Recording in Florida local time | Direction | Measured ends outside strip / eligible ends | Displayed path MAE (m) | Local speed MAE (m) |
+| --- | --- | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 288 / 10,878 | 1.61 | 1.09 |
+| Nov 13, 07:00–09:00 | Westbound | 2,426 / 7,200 | 1.66 | 1.36 |
+| Nov 13, 16:00–18:00 | Eastbound | 655 / 14,320 | 1.63 | 1.31 |
+| Nov 13, 16:00–18:00 | Westbound | 3,073 / 11,162 | 1.76 | 1.55 |
+| **Nov 24, 13:16–14:16** | **Eastbound** | **225 / 6,346** | **1.64** | **1.18** |
+| **Nov 24, 13:16–14:16** | **Westbound** | **1,018 / 4,196** | **1.55** | **1.34** |
+
+**Same test, different clock.** We carried forward the November 13 rule without fitting any parameters on November 24. At each observed end of a gap longer than three seconds, estimate signed speed from one to two seconds of visible motion and compare the predicted corridor station with the first qualifying raw measurement 1–1.5 seconds inside the gap. The comparator reads the displayed curve at the same instant. Each eligible end contributes at most one measurement. Both methods use the same proposed pairs and the same access-turn exclusions. The November 13 rows are the published peak results. The November 24 hour is separate from both peaks and has also been used in other estimator studies. [Original experiment and eligibility rules](validation/florida-raw-flanks.json)
+
+For November 24 we reopened the checksum-verified raw recording and reproduced the seven sensor clocks used to draw the archived map. For each sensor we stopped at its own last published receipt. This gave 242,815 frames, excluding 197 additional frames beyond the published sensor cutoffs. The replay reproduced all seven original clock audits and all 46,225 sampled frames by count. Bounded delivery corrections changed the displayed time of 5,164 frames. The largest shift at a proposed endpoint was 12.28 s at Hattaway. Joining by session and original receipt reproduced the exact archived display clock within one microsecond at all 15,730 ends of the 7,865 proposals. All 10,542 ends of eligible gaps also matched the raw projected station within 0.011 m. We broke a run at a missing local frame or a discontinuity in receipt, corrected or SDK time. This establishes reproducibility on each local clock. Absolute time offsets between sensors still need an independent reference.
+
+**How much could we check?** Of 2,227 eligible ends with a continuous one-second measurement, 1,243 passed the outside-strip test (18–60 m laterally and at most 120 m longitudinally). Of these, 735 had a smaller absolute error with local speed. One lacked a qualifying visible speed and used the displayed curve. A further 446 measurements lay inside the original strip. There the eastbound errors were 2.81 m for the displayed curve and 2.57 m for local speed, and westbound they were 2.42 and 2.04 m. The other measurements were outside the scoring bounds. Here distance error is conditional on local tracker continuity and the provisional corridor projection.
+
+**Where the gain did and did not carry over.** All twelve directed blocks were checked. Eastbound Essex to Plaza supplied 214 of 225 outside-strip eastbound measurements. Cranes Roost to Hattaway, Hattaway to Renaissance and Palm Springs to Boston supplied zero eastbound measurements of this kind. Westbound Essex to Renaissance supplied 714 of 1,018. From Boston to Palm Springs westbound, error fell from 1.63 to 1.51 m over 94 measurements. From Palm Springs to Plaza westbound, error increased from 0.79 to 1.05 m over three measurements. At clock-adjusted anchors it increased from 0.61 to 0.85 m on eight eastbound measurements and fell from 1.87 to 0.88 m on 21 westbound measurements. These small groups cannot establish a direction-wide effect of delivery corrections.
+
+**What this means for the map.** The new result supports local speed near measurable gap edges. It provides no reference at the block midpoint or for the identity seen by the next sensor. The comparison was offline and the map continues to distinguish observed trajectories from uncertain connections, with ambiguous ones in gray. A useful next measurement is how far those same sensors can follow continuous tracks beyond the first second before their fields of view end. Checking longer distances requires actual raw positions there. Checking identity between intersections requires synchronized, independently reviewed observations of the vehicle and intervening turns.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_florida_flank_transfer dashboard.tests.test_florida_raw_flanks
+.venv-deepctm/bin/python -B scripts/audit_florida_flank_transfer.py "$out/aggregate.json"
+cmp "$out/aggregate.json" docs/validation/florida-flank-transfer.json
+~~~
+
 ## December 10, 2026 · Can a sensor still see the car after its plotted track ends?
 
 At 6,442 ends of proposed connections, the November 13 raw frames contained a continuous measurement about one second inside the displayed gap, outside the lateral strip used for plotting. Following the speed measured just before the gap reduced mean absolute along-road position error in all four peak and direction groups. These measurements test roughly the first or last second. Whether the same vehicle reached the other intersection remains uncertain. [Aggregate results by hour, block, direction and endpoint](validation/florida-raw-flanks.json)
