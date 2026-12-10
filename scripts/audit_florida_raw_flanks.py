@@ -42,10 +42,12 @@ def new_row():
                 insideStrip=error_totals(), outsideStrip=error_totals())
 
 
-def assess(e, raw, start, station, row):
+def assess(e, raw, start, station, row, horizon_s=1.):
+    """Score the first continuous sample at the horizon and return its strip and paired errors."""
     row['anchors'] += 1
     curve = e['curve']
-    if curve[-1][0]-curve[0][0] <= 3:
+    reach_s = horizon_s + 0.5
+    if curve[-1][0]-curve[0][0] <= 2 * reach_s:
         return
     row['longEnough'] += 1
     dep = e['side']=='departure'
@@ -53,17 +55,18 @@ def assess(e, raw, start, station, row):
     tr = {'original_receipt_end' if dep else 'original_receipt_start': t, 'points': [[0,x]]}
     # Captured receipts must match the visible anchor exactly. The helper also requires
     # consecutive same-session frames, ordered clocks and physically continuous positions.
-    run = anchored(tr,raw,dep,t if dep else t-1.5,t+1.5 if dep else t)
+    run = anchored(tr,raw,dep,t if dep else t-reach_s,t+reach_s if dep else t)
     if not run:
         return
     row['rawAnchor'] += 1
-    target = next((r for r in (run if dep else reversed(run)) if abs(r[0]-t)>=1.),None)
+    target = next((r for r in (run if dep else reversed(run)) if abs(r[0]-t)>=horizon_s),None)
     if target is None:
         return
     row['measured'] += 1
     if abs(target[4]) > 60 or abs(target[3]-station) > 120:
         return
-    group = row['outsideStrip' if abs(target[4]) > 18 else 'insideStrip']
+    strip = 'outsideStrip' if abs(target[4]) > 18 else 'insideStrip'
+    group = row[strip]
     group['n'] += 1
     check = target[0]-start
     baseline = displayed_position(curve, check)
@@ -77,9 +80,10 @@ def assess(e, raw, start, station, row):
     group['originalSumM'] += baseline_error
     group['candidateSumM'] += alternative_error
     group['candidateWins'] += alternative_error < baseline_error
+    return strip, abs(target[3] - x), baseline_error, alternative_error
 
 
-def evaluate(root, peak, folder):
+def evaluate(root, peak, folder, *, endpoint_observer=None):
     local = folder / f'peak-{peak}.json'
     subprocess.run(['node','--max-old-space-size=4096',str(root/'scripts/export_florida_raw_flanks.cjs'),
                     str(root),str(peak),str(local)], check=True)
@@ -95,7 +99,10 @@ def evaluate(root, peak, folder):
         checks[site['id']] = sorted(hashes.values())
         for e in site['endpoints']:
             key=e['hour']+1,e['direction'],e['block'],e['side']
-            assess(e,tracks.get(tuple(e['key']),[]),data['start'],site['station_m'],rows[key])
+            series = tracks.get(tuple(e['key']), [])
+            assess(e, series, data['start'], site['station_m'], rows[key])
+            if endpoint_observer is not None:
+                endpoint_observer(e, series, data['start'], site['station_m'])
         del tracks
     return dict(capture=data['capture'],start=data['start'],end=data['end'],hashes=data['ref'],
                 raw_sha256=checks,raw_frames=counts,rows=[dict(hour=h,direction=d,block=b,side=s,**r)

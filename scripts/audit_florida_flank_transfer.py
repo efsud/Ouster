@@ -67,7 +67,7 @@ def on_plotted_clock(endpoint, clocks):
     return dict(endpoint, clock=aligned), abs(aligned - received)
 
 
-def score_site(db, site, start, interval, totals):
+def score_site(db, site, start, interval, totals, endpoint_observer=None):
     receipts, duplicates, audit, rows = read_frame_window(
         db, site['id'], start, site['cutoff'], 'receipt_debursted', site['moderateClock'], 0, 0)
     if len(receipts) != site['expectedReceipts'] or audit != site['clockAudit']:
@@ -80,13 +80,16 @@ def score_site(db, site, start, interval, totals):
         aligned, shift = on_plotted_clock(end, clocks)
         max_shift = max(max_shift, shift)
         group = end['half'] + 1, end['direction'], end['block'], end['side'], shift > 1e-6
-        assess(aligned, tracks.get(tuple(end['key']), []), start, site['station_m'], totals[group])
+        series = tracks.get(tuple(end['key']), [])
+        assess(aligned, series, start, site['station_m'], totals[group])
+        if endpoint_observer is not None:
+            endpoint_observer(aligned, series, start, site['station_m'])
     return dict(rawFrames=len(receipts), duplicates=duplicates, plottedFrames=site['plottedFrames'],
                 adjustedFrames=sum(a['corrected_frames'] for a in audit),
                 largestAbsoluteEndpointShiftS=max_shift)
 
 
-def run(root, temp):
+def run(root, temp, *, endpoint_observer=None):
     directory = root / 'data/frozen/florida/20261124T194525Z'
     manifest = json.loads((directory / 'manifest.json').read_bytes())
     checksums = manifest['checksums']
@@ -103,7 +106,7 @@ def run(root, temp):
     sites = {}
     with closing(sqlite3.connect(db_path.as_uri() + '?mode=ro&immutable=1', uri=True)) as db:
         for site in ledger['devices']:
-            sites[site['id']] = score_site(db, site, ledger['start'], ledger['processingInterval'], totals)
+            sites[site['id']] = score_site(db, site, ledger['start'], ledger['processingInterval'], totals, endpoint_observer)
     nframes = sum(s['rawFrames'] for s in sites.values())
     if nframes + manifest['raw_tail_frames_after_published_plot'] != manifest['raw_counts']['frames']:
         raise ValueError('Published-cutoff and tail frame totals do not explain the raw archive')

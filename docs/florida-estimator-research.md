@@ -1,5 +1,41 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 10, 2026 · How far into a gap does the vehicle's last observed speed help?
+
+**At two seconds, the speed observed at the edge of the gap reduced mean position error in both directions of both November 13 peaks and in the November 24 replay. At ten seconds it increased westbound error in all three recordings.** The eastbound raw data supplied just one ten-second check across the three recordings. This evidence supports using local speed for short-range analysis. Extending that speed across an entire block would be especially misleading for Boston to Palm Springs westbound. [Aggregate errors, coverage and measured displacement](validation/florida-flank-horizons.json)
+
+Each cell gives the mean absolute along-road position error in metres for the displayed curve → local speed. The number in parentheses is the count of measured gap ends outside the original plotting strip. An empty result means no qualifying measurements.
+
+| Recording (Florida local time) | Direction | 2 seconds | 5 seconds | 10 seconds |
+| --- | --- | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 5.50 → 2.44 (25) | 7.70 → 4.37 (2) | 6.06 → 0.43 (1) |
+| Nov 13, 07:00–09:00 | Westbound | 3.72 → 2.63 (2,064) | 10.75 → 12.97 (293) | 32.18 → 53.66 (62) |
+| Nov 13, 16:00–18:00 | Eastbound | 4.85 → 3.25 (95) | 10.30 → 13.61 (4) | — (0) |
+| Nov 13, 16:00–18:00 | Westbound | 3.54 → 3.06 (2,645) | 11.54 → 11.09 (951) | 22.49 → 37.50 (104) |
+| Nov 24, 13:16–14:16 | Eastbound | 5.09 → 2.99 (21) | — (0) | — (0) |
+| Nov 24, 13:16–14:16 | Westbound | 3.38 → 2.67 (869) | 11.80 → 13.34 (115) | 24.48 → 49.34 (22) |
+
+**How far the sensors saw.** Across the three windows, 5,719 of 38,594 duration-eligible ends had a qualifying two-second position, 1,365 of 9,528 had a five-second position, and 189 of 2,136 had a ten-second position. Westbound ten-second positions were on average 46.4 m from their anchors in the morning peak, 53.4 m in the afternoon peak and 54.7 m on November 24. Those distances describe the observed subset. The same six adjacent blocks were checked in each direction, but the usable measurements were concentrated. Boston to Palm Springs and Essex to Renaissance supplied all 62 morning westbound ten-second checks and 93 of 104 in the afternoon.
+
+**Why the two-second result cannot be carried forward.** From **Boston to Palm Springs westbound**, ten-second error rose from 35.85 to 62.51 m in the morning (43 ends), from 40.30 to 62.38 m in the afternoon (22), and from 42.92 to 61.84 m on November 24 (9). In the reverse direction there were zero ten-second measurements. At five seconds westbound, results varied even when the comparison used exactly the same ends at both two and five seconds. On 269 such morning ends local speed improved two-second error from 3.02 to 2.95 m, then worsened five-second error from 10.94 to 13.09 m. On 929 afternoon ends it improved both (3.13 to 2.86 m and 11.45 to 11.04 m). On 111 November 24 ends it again improved two-second error (3.29 to 3.07 m) and worsened five-second error (11.72 to 13.33 m).
+
+**What counted as a measurement.** We started with the published, access-screened links and followed the same local tracker ID on consecutive full-rate frames from either end of the plotted gap. We required increasing SDK and plotted clocks, each advancing by at most 0.5 s per frame, and the existing displacement check. The November 24 replay also checks original receipt continuity. For a target horizon of H seconds, we used the first sample between H and H + 0.5 seconds. A gap had to exceed 2 × (H + 0.5) seconds so the departure and arrival searches could not overlap. Each row counts gap ends. The same end may appear at several horizons.
+
+The primary reference is a raw position outside the original ±18 m plotting strip, at most 60 m from the axis laterally and 120 m longitudinally from the sensor. The aggregate includes a separate count of observations inside the strip and of continuous measurements before the spatial filters. Coverage also depends on gap duration, local ID continuity and these limits. It is not a measure of a sensor's maximum detection range.
+
+**How the paths were scored.** At the measured time we compared two positions along the corridor. The first is the position on the displayed model curve. The second starts at the recorded anchor and uses the signed speed calculated from its visible one-to-two-second flank. At an arrival we work backward. A flank must meet the existing speed and spacing checks, otherwise it keeps the displayed estimate. The local-speed calculation has no information about subsequent turns, queues or speed changes. Mean absolute error weights each measured end equally. The reported distance moved is the absolute change in longitudinal position since the anchor, which can be small when a vehicle is waiting or turning.
+
+The morning and afternoon peak analyses used original receipt time and the later recording used its reproduced display clock. The original one-second aggregate results and source hashes had to match their saved values before any longer-horizon results could be written. No model parameter was fitted on these recordings. The JSON separates consecutive hours for the peaks and half-hours for November 24, and records departure and arrival ends separately.
+
+**Map decision.** Keep the current displayed curves and gray ambiguous links. The longer-range check supplies no basis for a uniform speed extension or for promoting a cross-intersection identity. For the next position test, use a separately retained hour to compare where estimation starts when a contiguous, source-traceable raw track is available beyond its plotted endpoint. Keep those measured positions distinct from the proposed connection and apply the existing turn screens. To check the identity through a blind block, the needed reference is independently reviewed, synchronized vehicle observations that also cover intervening turns.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_florida_flank_horizons dashboard.tests.test_florida_raw_flanks dashboard.tests.test_florida_flank_transfer
+.venv-deepctm/bin/python -B scripts/audit_florida_flank_horizons.py "$out/horizons.json"
+cmp "$out/horizons.json" docs/validation/florida-flank-horizons.json
+~~~
+
 ## December 10, 2026 · Does the one-second speed estimate work on a different recording?
 
 On November 24, a vehicle's speed measured just before it left view (or just after it came into view downstream) estimated its position one second inside the plotted gap more closely on average than the displayed curve. The test recovered 1,243 measured positions outside the original plotting strip. The average error fell in each direction in each half of the hour. The second-half westbound improvement was only 0.03 m. [November 24 results by half-hour, block, direction and endpoint](validation/florida-flank-transfer.json)
