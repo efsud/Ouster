@@ -1,5 +1,33 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 10, 2026 · Can a sensor still see the car after its plotted track ends?
+
+At 6,442 ends of proposed connections, the November 13 raw frames contained a continuous measurement about one second inside the displayed gap, outside the lateral strip used for plotting. Following the speed measured just before the gap reduced mean absolute along-road position error in all four peak and direction groups. These measurements test roughly the first or last second. Whether the same vehicle reached the other intersection remains uncertain. [Aggregate results by hour, block, direction and endpoint](validation/florida-raw-flanks.json)
+
+| Peak in Florida local time | Direction | Ends of gaps over 3 s | Measured ends outside strip | Displayed path MAE (m) | Local speed MAE (m) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 07:00–09:00 | Eastbound | 10,878 | 288 | 1.61 | 1.09 |
+| 07:00–09:00 | Westbound | 7,200 | 2,426 | 1.66 | 1.36 |
+| 16:00–18:00 | Eastbound | 14,320 | 655 | 1.63 | 1.31 |
+| 16:00–18:00 | Westbound | 11,162 | 3,073 | 1.76 | 1.55 |
+
+**Where the reference came from.** The December 9 replay at Palm Springs found 781 classified through crossings in a wider search. Only six crossing positions lay within the original strip. This suggested searching the original November peak frames for observed positions beyond the visible ends of proposed links. We used the deployed pairs, including their mapped access exclusions, and checked all six adjacent blocks in both directions. The replay read 499,139 raw frames in the morning and 496,126 in the afternoon. Counts at every sensor matched the recording manifests. Both frozen plots use the receipt clock. [December 9 gate study](florida-palm-westbound-gates.md#the-same-clock-hour-on-the-following-evening)
+
+**What we measured.** We joined each visible end to its original local track by sensor, session, object identifier, exact receipt time and projected position (within 0.011 m). All 43,560 eligible ends matched the raw anchor. Moving from each anchor into the gap, we accepted the first sample 1.0–1.5 receipt seconds away on consecutive raw frames of the same object. Both sensor and receipt clocks had to advance by at most 0.5 s per frame. Displacement had to stay within 45 m/s times the sensor time step plus 0.1 m. We required a gap longer than three seconds so that the two searches could not overlap. Of the 8,300 ends with such a raw measurement, the primary group retained positions within 120 m longitudinally and between 18 and 60 m laterally from the sensor axis. These positions were excluded when the displayed tracks were built. The error is the absolute station difference in the same provisional projection, averaged equally over measurements. Each measurement is one end of a proposal. One vehicle can contribute more than once.
+
+**What changed in the comparison.** At the raw receipt time we read the position along the displayed model polyline. For the candidate we took the displacement over the longest available visible span within two seconds of the anchor and divided it by elapsed time. We required at least one second of visible motion, no step longer than 1.5 seconds and a speed of 0–35 m/s in the proposed travel direction. We advanced the recorded departure position at that speed, or worked backward from the recorded arrival. Six of the 6,442 measurements had no qualifying speed and kept the displayed estimate. The raw target position was used for scoring only. We used the same rules for the morning and afternoon and retained separate results for the first and second hours by downstream arrival time. This was a retrospective comparison, with no fitted coefficients.
+
+**Where the result travels poorly.** Westbound Essex to Renaissance supplied 4,066 of the 6,442 primary checks. Eastbound Cranes Roost to Hattaway and Hattaway to Renaissance supplied zero in both peaks. Eastbound Palm Springs to Boston supplied only one in the afternoon and zero in the morning. In the reverse direction, Boston to Palm Springs supplied 256 morning and 284 afternoon checks, with MAE falling from 1.24 to 1.01 m and from 1.54 to 1.19 m respectively. Westbound Palm Springs to Plaza worsened from 1.06 to 1.19 m on nine afternoon measurements. A separate group of 516 measured ends lay inside the original strip and within the longitudinal bounds. Its morning and afternoon eastbound errors were much larger (displayed 12.25 and 10.37 m, candidate 12.07 and 10.24 m). Pooling those cases with the outside-strip group would obscure this difference.
+
+**Map decision.** Keep existing estimated paths and evidence labels, including gray for ambiguous pairs. These measurements support a short local speed estimate on some observable approaches. A continuous end-to-end path or a matching accuracy percentage requires additional evidence. The next test is to align the raw November 24 de-bursted clock with that day's plotted clock and evaluate an endpoint adjustment on that separate date. Position accuracy in the middle of a blind block needs synchronized interior observations. Identity accuracy needs independently reviewed vehicle correspondences and coverage of intervening entries and exits.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_florida_raw_flanks dashboard.tests.test_palm_boston_access
+.venv-deepctm/bin/python -B scripts/audit_florida_raw_flanks.py "$out/aggregate.json"
+cmp "$out/aggregate.json" docs/validation/florida-raw-flanks.json
+~~~
+
 ## December 8, 2026 · Which five-second passage times can the position measurements support?
 
 Across both November 13 peaks, the plotted curve placed 40,969 of 41,016 measurable, correctly paired single-sensor passages in the observed five-second clock bin. We tested issuing that same bin only when the model's position bounds at the two clock boundaries also supported it. The rule withheld all 47 known timing errors, along with 2,702 known correct bins. It issued a time for 38,267 of the 41,016 measurable passages. On the actual cross-sensor map it could support a bin for **25,133 of 38,025 links (66.1%)**, conditional on the proposed identity and motion assumptions. For the other 12,892 links the bounds could not resolve a single bin. [Aggregate results by block, direction and hour](validation/florida-passage-bins.json)

@@ -1,0 +1,2395 @@
+{
+  "method": "outside_lateral_strip_one_second_raw_flank_v1",
+  "runs": [
+    {
+      "capture": "20261113T115900Z-89fb0f",
+      "start": 1794571200,
+      "end": 1794578400,
+      "hashes": {
+        "snapshot": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+        "reconstruction": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908"
+      },
+      "raw_sha256": {
+        "OBC-AG-SA-C257222": [
+          "63cf114b3c3688d5f8cdfe4424ea7f5253ab40fe52287c9e53b71715cafca616"
+        ],
+        "OBC-AG-SA-C257223": [
+          "e469b416e64c2d4ff928234cacddf25aa8938cf6aa332bdecc6cceb363dbb245"
+        ],
+        "OBC-AG-SA-C251068": [
+          "54fa0a6dc43434509fc93f49087b8db8f92f15902c6afa35f3d24dc6b8ab4630"
+        ],
+        "OBC-AG-SA-C257236": [
+          "d8ed3d15ef6c5ebd1bd7ff2d2fb5eaba937b794973e3a4ddf5ba8d1f22fcb1a9"
+        ],
+        "OBC-AG-SA-C257227": [
+          "ca51870662b00b4b56fe67e9ba08e58b57c8465a15388322c66b9198ec80266f"
+        ],
+        "OBC-AG-SA-C257225": [
+          "4bea2c2885e4bd8fde6002d7de40f2f2038356975f478f35a0e989c46d518fe2"
+        ],
+        "OBC-AG-SA-C257206": [
+          "7768a23e581da3b31a94d7a7ee3ea88a063cbb0ff000516b1201bcd9ea5710a2"
+        ]
+      },
+      "raw_frames": {
+        "OBC-AG-SA-C257222": 71859,
+        "OBC-AG-SA-C257223": 70895,
+        "OBC-AG-SA-C251068": 71797,
+        "OBC-AG-SA-C257236": 70813,
+        "OBC-AG-SA-C257227": 71821,
+        "OBC-AG-SA-C257225": 71691,
+        "OBC-AG-SA-C257206": 70263
+      },
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 419,
+          "longEnough": 142,
+          "rawAnchor": 142,
+          "measured": 5,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 50.22638555551339,
+            "candidateSumM": 46.13510282886989,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 4.475898681250442,
+            "candidateSumM": 2.421181406632627,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 419,
+          "longEnough": 142,
+          "rawAnchor": 142,
+          "measured": 20,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 404,
+          "longEnough": 33,
+          "rawAnchor": 33,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 3,
+            "originalSumM": 66.23877628847208,
+            "candidateSumM": 69.5516905240173,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 404,
+          "longEnough": 33,
+          "rawAnchor": 33,
+          "measured": 23,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 553,
+          "longEnough": 115,
+          "rawAnchor": 115,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 553,
+          "longEnough": 115,
+          "rawAnchor": 115,
+          "measured": 59,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 53.223721083451835,
+            "candidateSumM": 53.80806490862676,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "anchors": 1960,
+          "longEnough": 1960,
+          "rawAnchor": 1960,
+          "measured": 9,
+          "insideStrip": {
+            "n": 9,
+            "candidateAvailable": 8,
+            "originalSumM": 97.96772021240258,
+            "candidateSumM": 111.3562658619096,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "anchors": 1960,
+          "longEnough": 1960,
+          "rawAnchor": 1960,
+          "measured": 2,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 23.66738981504386,
+            "candidateSumM": 18.51791928293119,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 598,
+          "longEnough": 125,
+          "rawAnchor": 125,
+          "measured": 2,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 0,
+            "originalSumM": 0.10753095757149822,
+            "candidateSumM": 0.10753095757149822,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 0.06252583343507467,
+            "candidateSumM": 0.0029994592520097285,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 598,
+          "longEnough": 125,
+          "rawAnchor": 125,
+          "measured": 16,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 51.23322617582539,
+            "candidateSumM": 46.37501427450104,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 11,
+            "candidateAvailable": 11,
+            "originalSumM": 31.33275377245127,
+            "candidateSumM": 27.6463809755827,
+            "candidateWins": 6
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 949,
+          "longEnough": 179,
+          "rawAnchor": 179,
+          "measured": 5,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 103.12679381670148,
+            "candidateSumM": 106.23875346056059,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 949,
+          "longEnough": 179,
+          "rawAnchor": 179,
+          "measured": 102,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 45.71319447564315,
+            "candidateSumM": 37.44477040029483,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 99,
+            "candidateAvailable": 99,
+            "originalSumM": 158.73417022685055,
+            "candidateSumM": 91.26350952959353,
+            "candidateWins": 70
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 394,
+          "longEnough": 256,
+          "rawAnchor": 256,
+          "measured": 36,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 1,
+            "originalSumM": 12.338645904815507,
+            "candidateSumM": 6.277477158360682,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 33,
+            "candidateAvailable": 33,
+            "originalSumM": 54.96953510018858,
+            "candidateSumM": 44.425860018370486,
+            "candidateWins": 17
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 394,
+          "longEnough": 256,
+          "rawAnchor": 256,
+          "measured": 70,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 4,
+            "originalSumM": 11.946677370668624,
+            "candidateSumM": 10.031955457740253,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 203,
+          "longEnough": 203,
+          "rawAnchor": 203,
+          "measured": 108,
+          "insideStrip": {
+            "n": 15,
+            "candidateAvailable": 15,
+            "originalSumM": 14.042512685073916,
+            "candidateSumM": 14.372531820634777,
+            "candidateWins": 7
+          },
+          "outsideStrip": {
+            "n": 93,
+            "candidateAvailable": 93,
+            "originalSumM": 114.37151199221057,
+            "candidateSumM": 89.95342003261044,
+            "candidateWins": 58
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 203,
+          "longEnough": 203,
+          "rawAnchor": 203,
+          "measured": 14,
+          "insideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 8.222081328827016,
+            "candidateSumM": 11.415597871236287,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 12.29686456853824,
+            "candidateSumM": 8.500628370232334,
+            "candidateWins": 5
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "anchors": 292,
+          "longEnough": 85,
+          "rawAnchor": 85,
+          "measured": 1,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "anchors": 292,
+          "longEnough": 85,
+          "rawAnchor": 85,
+          "measured": 66,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 1.6795685404302674,
+            "candidateSumM": 0.8713494066412153,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 53,
+            "candidateAvailable": 53,
+            "originalSumM": 108.9364780968793,
+            "candidateSumM": 65.50368616562557,
+            "candidateWins": 35
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 183,
+          "longEnough": 15,
+          "rawAnchor": 15,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 183,
+          "longEnough": 15,
+          "rawAnchor": 15,
+          "measured": 2,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 1.4845535979086435,
+            "candidateSumM": 1.4222173514135648,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 1.6518685619867028,
+            "candidateSumM": 1.7126959213684358,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 581,
+          "longEnough": 84,
+          "rawAnchor": 84,
+          "measured": 3,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 2,
+            "originalSumM": 36.75218688404459,
+            "candidateSumM": 34.238608802518684,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 581,
+          "longEnough": 84,
+          "rawAnchor": 84,
+          "measured": 8,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 19.316801700626684,
+            "candidateSumM": 19.963983378335342,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 8.310865964184472,
+            "candidateSumM": 6.711289220084609,
+            "candidateWins": 3
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 986,
+          "longEnough": 986,
+          "rawAnchor": 986,
+          "measured": 966,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 78.92713496756869,
+            "candidateSumM": 94.72329863799172,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 962,
+            "candidateAvailable": 962,
+            "originalSumM": 1541.6393590668467,
+            "candidateSumM": 1147.048059342465,
+            "candidateWins": 653
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 986,
+          "longEnough": 986,
+          "rawAnchor": 986,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 55.251760893520554,
+            "candidateSumM": 50.41850329031229,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 455,
+          "longEnough": 130,
+          "rawAnchor": 130,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 455,
+          "longEnough": 130,
+          "rawAnchor": 130,
+          "measured": 19,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 550,
+          "longEnough": 52,
+          "rawAnchor": 52,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 550,
+          "longEnough": 52,
+          "rawAnchor": 52,
+          "measured": 26,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 11.632189873972962,
+            "candidateSumM": 12.908660956380587,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 696,
+          "longEnough": 170,
+          "rawAnchor": 170,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 696,
+          "longEnough": 170,
+          "rawAnchor": 170,
+          "measured": 84,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 80.9389426216801,
+            "candidateSumM": 82.2254054111882,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "anchors": 2017,
+          "longEnough": 2017,
+          "rawAnchor": 2017,
+          "measured": 3,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 17.983736705554293,
+            "candidateSumM": 19.883022094839816,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "anchors": 2017,
+          "longEnough": 2017,
+          "rawAnchor": 2017,
+          "measured": 2,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 34.304748602070276,
+            "candidateSumM": 31.425473554434575,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 806,
+          "longEnough": 205,
+          "rawAnchor": 205,
+          "measured": 2,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 2.5314738177555682,
+            "candidateSumM": 5.763469984300627,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 806,
+          "longEnough": 205,
+          "rawAnchor": 205,
+          "measured": 21,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 12.480587562698815,
+            "candidateSumM": 5.384242757777997,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 18,
+            "candidateAvailable": 18,
+            "originalSumM": 44.48440428226388,
+            "candidateSumM": 37.256698661158794,
+            "candidateWins": 11
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 1114,
+          "longEnough": 311,
+          "rawAnchor": 311,
+          "measured": 3,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 71.62747983983547,
+            "candidateSumM": 64.83817499547138,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 1114,
+          "longEnough": 311,
+          "rawAnchor": 311,
+          "measured": 158,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 158,
+            "candidateAvailable": 158,
+            "originalSumM": 225.91630691669036,
+            "candidateSumM": 155.4431992227328,
+            "candidateWins": 106
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 491,
+          "longEnough": 388,
+          "rawAnchor": 388,
+          "measured": 55,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 12.689132741275557,
+            "candidateSumM": 13.512932378943901,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 52,
+            "candidateAvailable": 52,
+            "originalSumM": 94.41167247215668,
+            "candidateSumM": 81.65860601926124,
+            "candidateWins": 31
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 491,
+          "longEnough": 388,
+          "rawAnchor": 388,
+          "measured": 59,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 0.7872856404716231,
+            "candidateSumM": 1.9444546955386386,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 6.693145898846069,
+            "candidateSumM": 3.7206740853714564,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 235,
+          "longEnough": 235,
+          "rawAnchor": 235,
+          "measured": 189,
+          "insideStrip": {
+            "n": 46,
+            "candidateAvailable": 45,
+            "originalSumM": 50.17692649461833,
+            "candidateSumM": 43.104600843490516,
+            "candidateWins": 21
+          },
+          "outsideStrip": {
+            "n": 143,
+            "candidateAvailable": 143,
+            "originalSumM": 167.80549307845604,
+            "candidateSumM": 144.7129600237074,
+            "candidateWins": 77
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 235,
+          "longEnough": 235,
+          "rawAnchor": 235,
+          "measured": 26,
+          "insideStrip": {
+            "n": 12,
+            "candidateAvailable": 12,
+            "originalSumM": 21.38347408447771,
+            "candidateSumM": 20.724462801958452,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 14,
+            "candidateAvailable": 14,
+            "originalSumM": 22.498864499292495,
+            "candidateSumM": 15.087160368229206,
+            "candidateWins": 9
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "anchors": 419,
+          "longEnough": 124,
+          "rawAnchor": 124,
+          "measured": 3,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 2.720097081299869,
+            "candidateSumM": 3.722452365492103,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "anchors": 419,
+          "longEnough": 124,
+          "rawAnchor": 124,
+          "measured": 91,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 2,
+            "originalSumM": 22.190515665929254,
+            "candidateSumM": 23.010084536840736,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 75,
+            "candidateAvailable": 75,
+            "originalSumM": 136.51316769934303,
+            "candidateSumM": 109.15834902824938,
+            "candidateWins": 42
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 258,
+          "longEnough": 48,
+          "rawAnchor": 48,
+          "measured": 0,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 258,
+          "longEnough": 48,
+          "rawAnchor": 48,
+          "measured": 3,
+          "insideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 4.632128921548201,
+            "candidateSumM": 3.3600784073291834,
+            "candidateWins": 2
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 791,
+          "longEnough": 160,
+          "rawAnchor": 160,
+          "measured": 2,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 54.30868559463329,
+            "candidateSumM": 44.250358136464,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 791,
+          "longEnough": 160,
+          "rawAnchor": 160,
+          "measured": 9,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 5.928529637535462,
+            "candidateSumM": 4.508753555446333,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 7,
+            "candidateAvailable": 7,
+            "originalSumM": 6.191906822609212,
+            "candidateSumM": 5.532184612214451,
+            "candidateWins": 4
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 1016,
+          "longEnough": 1016,
+          "rawAnchor": 1016,
+          "measured": 980,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 27.401284693618663,
+            "candidateSumM": 28.814440830310105,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 977,
+            "candidateAvailable": 977,
+            "originalSumM": 1737.9455114558755,
+            "candidateSumM": 1557.3327106321408,
+            "candidateWins": 564
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 1016,
+          "longEnough": 1016,
+          "rawAnchor": 1016,
+          "measured": 1,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 9.953926475374033,
+            "candidateSumM": 12.951520930560264,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        }
+      ]
+    },
+    {
+      "capture": "20261113T205900Z-7f94bd",
+      "start": 1794603600,
+      "end": 1794610800,
+      "hashes": {
+        "snapshot": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+        "reconstruction": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868"
+      },
+      "raw_sha256": {
+        "OBC-AG-SA-C257222": [
+          "5d8834ee833f04a86b312cffa232a795988dce9160a7229d5dad9008d2c9ac28"
+        ],
+        "OBC-AG-SA-C257223": [
+          "84ba25adc5b45456b6edc01898809fb459711fd99a25b6a4328fdf59598d9d7a"
+        ],
+        "OBC-AG-SA-C251068": [
+          "9a4c4d7daac63613e719237308c26c8147e8efbdc9833c348f34b51cb13bb3f4"
+        ],
+        "OBC-AG-SA-C257236": [
+          "22724640bd8be84f49a68ecef6e3d1bf04c79f85bd811325986ccd7c69bd35b8"
+        ],
+        "OBC-AG-SA-C257227": [
+          "fc78b69d43fc4a4cdb1ea7d738d0c7670d45b4644f64bdefa11e6561e9f8f133"
+        ],
+        "OBC-AG-SA-C257225": [
+          "07fe1d6ebb531f72a9f311888464469712c555717eac99038ba0f97e7807c0a7"
+        ],
+        "OBC-AG-SA-C257206": [
+          "aa8477ddf33ae644f35816ac8eae651f7d167f3395aff8f80c8885f80f036bdb"
+        ]
+      },
+      "raw_frames": {
+        "OBC-AG-SA-C257222": 71690,
+        "OBC-AG-SA-C257223": 71965,
+        "OBC-AG-SA-C251068": 71999,
+        "OBC-AG-SA-C257236": 64849,
+        "OBC-AG-SA-C257227": 71940,
+        "OBC-AG-SA-C257225": 71689,
+        "OBC-AG-SA-C257206": 71994
+      },
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 928,
+          "longEnough": 601,
+          "rawAnchor": 601,
+          "measured": 7,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 7.3027428703042006,
+            "candidateSumM": 14.872669182754635,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 15.497060197317296,
+            "candidateSumM": 14.404642503223954,
+            "candidateWins": 2
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 928,
+          "longEnough": 601,
+          "rawAnchor": 601,
+          "measured": 76,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 29.87124212556597,
+            "candidateSumM": 29.411193306454663,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 1.609993026608322,
+            "candidateSumM": 0.8268581437255307,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 1101,
+          "longEnough": 114,
+          "rawAnchor": 114,
+          "measured": 4,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 2,
+            "originalSumM": 12.902580920575218,
+            "candidateSumM": 13.913090005525675,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 1101,
+          "longEnough": 114,
+          "rawAnchor": 114,
+          "measured": 55,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 16.07310420543095,
+            "candidateSumM": 18.342493256143825,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 932,
+          "longEnough": 350,
+          "rawAnchor": 350,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 62.644053156728376,
+            "candidateSumM": 64.03321987509423,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 932,
+          "longEnough": 350,
+          "rawAnchor": 350,
+          "measured": 255,
+          "insideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 104.98183578791725,
+            "candidateSumM": 103.40233939435427,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "anchors": 1917,
+          "longEnough": 1917,
+          "rawAnchor": 1917,
+          "measured": 3,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 44.81661086205372,
+            "candidateSumM": 52.60571359385176,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "anchors": 1917,
+          "longEnough": 1917,
+          "rawAnchor": 1917,
+          "measured": 6,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 33.131549520005365,
+            "candidateSumM": 25.14162612609175,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 953,
+          "longEnough": 240,
+          "rawAnchor": 240,
+          "measured": 2,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 6.141993191630377,
+            "candidateSumM": 7.688592826295121,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 953,
+          "longEnough": 240,
+          "rawAnchor": 240,
+          "measured": 31,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 26.401452424828335,
+            "candidateSumM": 27.050100539439086,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 27,
+            "candidateAvailable": 27,
+            "originalSumM": 78.0893262706594,
+            "candidateSumM": 62.950493267370234,
+            "candidateWins": 19
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 1479,
+          "longEnough": 522,
+          "rawAnchor": 522,
+          "measured": 11,
+          "insideStrip": {
+            "n": 10,
+            "candidateAvailable": 10,
+            "originalSumM": 196.02666321291167,
+            "candidateSumM": 182.73127599823067,
+            "candidateWins": 6
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 0,
+            "originalSumM": 0.035234436504765654,
+            "candidateSumM": 0.035234436504765654,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 1479,
+          "longEnough": 522,
+          "rawAnchor": 522,
+          "measured": 285,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 40.605312660375716,
+            "candidateSumM": 38.63779176097614,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 280,
+            "candidateAvailable": 280,
+            "originalSumM": 422.11891731884793,
+            "candidateSumM": 290.09062694839224,
+            "candidateWins": 189
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 840,
+          "longEnough": 753,
+          "rawAnchor": 753,
+          "measured": 167,
+          "insideStrip": {
+            "n": 15,
+            "candidateAvailable": 13,
+            "originalSumM": 54.68108710120342,
+            "candidateSumM": 64.61923499623114,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 152,
+            "candidateAvailable": 152,
+            "originalSumM": 252.07409983248783,
+            "candidateSumM": 194.29913811532828,
+            "candidateWins": 95
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 840,
+          "longEnough": 753,
+          "rawAnchor": 753,
+          "measured": 142,
+          "insideStrip": {
+            "n": 7,
+            "candidateAvailable": 6,
+            "originalSumM": 17.475070079763498,
+            "candidateSumM": 25.86183460431124,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 216,
+          "longEnough": 216,
+          "rawAnchor": 216,
+          "measured": 159,
+          "insideStrip": {
+            "n": 25,
+            "candidateAvailable": 25,
+            "originalSumM": 34.709875252030315,
+            "candidateSumM": 33.31137849320771,
+            "candidateWins": 11
+          },
+          "outsideStrip": {
+            "n": 134,
+            "candidateAvailable": 134,
+            "originalSumM": 204.46621634691246,
+            "candidateSumM": 161.36377811941816,
+            "candidateWins": 88
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 216,
+          "longEnough": 216,
+          "rawAnchor": 216,
+          "measured": 15,
+          "insideStrip": {
+            "n": 7,
+            "candidateAvailable": 7,
+            "originalSumM": 14.303523982560591,
+            "candidateSumM": 7.437240997837762,
+            "candidateWins": 6
+          },
+          "outsideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 23.905710153842847,
+            "candidateSumM": 18.353679487810496,
+            "candidateWins": 6
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "anchors": 765,
+          "longEnough": 360,
+          "rawAnchor": 360,
+          "measured": 23,
+          "insideStrip": {
+            "n": 12,
+            "candidateAvailable": 11,
+            "originalSumM": 12.862986276387744,
+            "candidateSumM": 14.58369533592483,
+            "candidateWins": 9
+          },
+          "outsideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 8.75174339198864,
+            "candidateSumM": 11.32732418571534,
+            "candidateWins": 2
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "anchors": 765,
+          "longEnough": 360,
+          "rawAnchor": 360,
+          "measured": 244,
+          "insideStrip": {
+            "n": 11,
+            "candidateAvailable": 11,
+            "originalSumM": 54.82001158807087,
+            "candidateSumM": 49.78975936172374,
+            "candidateWins": 7
+          },
+          "outsideStrip": {
+            "n": 193,
+            "candidateAvailable": 192,
+            "originalSumM": 426.0604250773591,
+            "candidateSumM": 255.74453943959355,
+            "candidateWins": 127
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 344,
+          "longEnough": 98,
+          "rawAnchor": 98,
+          "measured": 7,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 93.1201572826285,
+            "candidateSumM": 77.53366264445629,
+            "candidateWins": 6
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 2.2275594326133614,
+            "candidateSumM": 1.583995553042655,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 344,
+          "longEnough": 98,
+          "rawAnchor": 98,
+          "measured": 8,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 17.03776109276771,
+            "candidateSumM": 17.10826249362185,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 4.277260614787451,
+            "candidateSumM": 6.922192053467256,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 1041,
+          "longEnough": 443,
+          "rawAnchor": 443,
+          "measured": 6,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 5,
+            "originalSumM": 54.51020701714765,
+            "candidateSumM": 46.91406967733042,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 1041,
+          "longEnough": 443,
+          "rawAnchor": 443,
+          "measured": 21,
+          "insideStrip": {
+            "n": 10,
+            "candidateAvailable": 10,
+            "originalSumM": 130.17883034705585,
+            "candidateSumM": 123.1963485715936,
+            "candidateWins": 6
+          },
+          "outsideStrip": {
+            "n": 11,
+            "candidateAvailable": 11,
+            "originalSumM": 13.10108845134721,
+            "candidateSumM": 9.34238325768763,
+            "candidateWins": 8
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 1119,
+          "longEnough": 1119,
+          "rawAnchor": 1119,
+          "measured": 1097,
+          "insideStrip": {
+            "n": 13,
+            "candidateAvailable": 13,
+            "originalSumM": 66.52356812615005,
+            "candidateSumM": 63.44801425276978,
+            "candidateWins": 9
+          },
+          "outsideStrip": {
+            "n": 1084,
+            "candidateAvailable": 1083,
+            "originalSumM": 2116.8073636729832,
+            "candidateSumM": 2050.623134153714,
+            "candidateWins": 569
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 1119,
+          "longEnough": 1119,
+          "rawAnchor": 1119,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 39.381454277220655,
+            "candidateSumM": 34.493396668242895,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 900,
+          "longEnough": 568,
+          "rawAnchor": 568,
+          "measured": 16,
+          "insideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 50.14869974864655,
+            "candidateSumM": 47.16760241799602,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 17.086799540246147,
+            "candidateSumM": 12.092084760585294,
+            "candidateWins": 6
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 900,
+          "longEnough": 568,
+          "rawAnchor": 568,
+          "measured": 147,
+          "insideStrip": {
+            "n": 14,
+            "candidateAvailable": 14,
+            "originalSumM": 160.71130592165258,
+            "candidateSumM": 171.73648384918954,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 13.616299162697658,
+            "candidateSumM": 7.835955500969362,
+            "candidateWins": 5
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 701,
+          "longEnough": 71,
+          "rawAnchor": 71,
+          "measured": 1,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 0,
+            "originalSumM": 0.6137392117117884,
+            "candidateSumM": 0.6137392117117884,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 701,
+          "longEnough": 71,
+          "rawAnchor": 71,
+          "measured": 31,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 38.529679315311924,
+            "candidateSumM": 38.16221461027247,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 738,
+          "longEnough": 184,
+          "rawAnchor": 184,
+          "measured": 6,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 22.201678617493542,
+            "candidateSumM": 28.170402404785648,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 738,
+          "longEnough": 184,
+          "rawAnchor": 184,
+          "measured": 148,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 27.260967120357066,
+            "candidateSumM": 31.187117033591562,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "anchors": 1938,
+          "longEnough": 1938,
+          "rawAnchor": 1938,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 3,
+            "originalSumM": 18.57727167899793,
+            "candidateSumM": 19.639989936184747,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "anchors": 1938,
+          "longEnough": 1938,
+          "rawAnchor": 1938,
+          "measured": 9,
+          "insideStrip": {
+            "n": 8,
+            "candidateAvailable": 8,
+            "originalSumM": 108.68808813917781,
+            "candidateSumM": 88.90725118442992,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 0.16995792182683545,
+            "candidateSumM": 0.12113776636283546,
+            "candidateWins": 1
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 648,
+          "longEnough": 183,
+          "rawAnchor": 183,
+          "measured": 9,
+          "insideStrip": {
+            "n": 8,
+            "candidateAvailable": 7,
+            "originalSumM": 120.57524177622065,
+            "candidateSumM": 108.26133847873746,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 0,
+            "originalSumM": 0.042526826961193365,
+            "candidateSumM": 0.042526826961193365,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 648,
+          "longEnough": 183,
+          "rawAnchor": 183,
+          "measured": 37,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 3,
+            "originalSumM": 33.437025474937855,
+            "candidateSumM": 38.645363603639,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 33,
+            "candidateAvailable": 33,
+            "originalSumM": 97.19466210115672,
+            "candidateSumM": 85.54236973891545,
+            "candidateWins": 22
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 1353,
+          "longEnough": 472,
+          "rawAnchor": 472,
+          "measured": 4,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 12.748597489060558,
+            "candidateSumM": 14.382817292270488,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 1353,
+          "longEnough": 472,
+          "rawAnchor": 472,
+          "measured": 294,
+          "insideStrip": {
+            "n": 5,
+            "candidateAvailable": 5,
+            "originalSumM": 49.4987141695691,
+            "candidateSumM": 43.313526116331786,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 289,
+            "candidateAvailable": 289,
+            "originalSumM": 422.6669759031481,
+            "candidateSumM": 385.7209671934178,
+            "candidateWins": 153
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "anchors": 775,
+          "longEnough": 653,
+          "rawAnchor": 653,
+          "measured": 158,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 3,
+            "originalSumM": 33.60035062274301,
+            "candidateSumM": 30.897155243718117,
+            "candidateWins": 2
+          },
+          "outsideStrip": {
+            "n": 154,
+            "candidateAvailable": 153,
+            "originalSumM": 264.82564266548957,
+            "candidateSumM": 213.62618552217396,
+            "candidateWins": 92
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "anchors": 775,
+          "longEnough": 653,
+          "rawAnchor": 653,
+          "measured": 111,
+          "insideStrip": {
+            "n": 9,
+            "candidateAvailable": 9,
+            "originalSumM": 45.64946435213585,
+            "candidateSumM": 58.409202263003806,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 10.576631179887556,
+            "candidateSumM": 9.991604846972166,
+            "candidateWins": 2
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "anchors": 223,
+          "longEnough": 223,
+          "rawAnchor": 223,
+          "measured": 167,
+          "insideStrip": {
+            "n": 32,
+            "candidateAvailable": 30,
+            "originalSumM": 52.5332972947449,
+            "candidateSumM": 52.94144327689082,
+            "candidateWins": 16
+          },
+          "outsideStrip": {
+            "n": 135,
+            "candidateAvailable": 135,
+            "originalSumM": 199.60262118241826,
+            "candidateSumM": 151.47989180750733,
+            "candidateWins": 88
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "anchors": 223,
+          "longEnough": 223,
+          "rawAnchor": 223,
+          "measured": 16,
+          "insideStrip": {
+            "n": 9,
+            "candidateAvailable": 9,
+            "originalSumM": 18.137287391803284,
+            "candidateSumM": 12.411529341503638,
+            "candidateWins": 8
+          },
+          "outsideStrip": {
+            "n": 7,
+            "candidateAvailable": 7,
+            "originalSumM": 9.638958423414351,
+            "candidateSumM": 7.192066607349261,
+            "candidateWins": 4
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "anchors": 449,
+          "longEnough": 183,
+          "rawAnchor": 183,
+          "measured": 20,
+          "insideStrip": {
+            "n": 3,
+            "candidateAvailable": 2,
+            "originalSumM": 23.94527813011092,
+            "candidateSumM": 22.699531192992623,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 9,
+            "candidateAvailable": 9,
+            "originalSumM": 14.233063189220914,
+            "candidateSumM": 15.226029904953108,
+            "candidateWins": 4
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "anchors": 449,
+          "longEnough": 183,
+          "rawAnchor": 183,
+          "measured": 124,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 3.7924047750819057,
+            "candidateSumM": 5.0477390058112235,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 109,
+            "candidateAvailable": 108,
+            "originalSumM": 179.6051394118992,
+            "candidateSumM": 102.97728645905855,
+            "candidateWins": 67
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "anchors": 263,
+          "longEnough": 88,
+          "rawAnchor": 88,
+          "measured": 1,
+          "insideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 0.3938932403137869,
+            "candidateSumM": 0.6843666304357612,
+            "candidateWins": 0
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "anchors": 263,
+          "longEnough": 88,
+          "rawAnchor": 88,
+          "measured": 7,
+          "insideStrip": {
+            "n": 4,
+            "candidateAvailable": 4,
+            "originalSumM": 38.11547895555577,
+            "candidateSumM": 30.330279215567884,
+            "candidateWins": 3
+          },
+          "outsideStrip": {
+            "n": 3,
+            "candidateAvailable": 3,
+            "originalSumM": 2.9924406421728236,
+            "candidateSumM": 2.2481820282735043,
+            "candidateWins": 2
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "anchors": 951,
+          "longEnough": 364,
+          "rawAnchor": 364,
+          "measured": 13,
+          "insideStrip": {
+            "n": 13,
+            "candidateAvailable": 10,
+            "originalSumM": 50.52810387710133,
+            "candidateSumM": 51.64343497591062,
+            "candidateWins": 4
+          },
+          "outsideStrip": {
+            "n": 0,
+            "candidateAvailable": 0,
+            "originalSumM": 0.0,
+            "candidateSumM": 0.0,
+            "candidateWins": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "anchors": 951,
+          "longEnough": 364,
+          "rawAnchor": 364,
+          "measured": 20,
+          "insideStrip": {
+            "n": 2,
+            "candidateAvailable": 2,
+            "originalSumM": 14.81881361080002,
+            "candidateSumM": 14.27555465362218,
+            "candidateWins": 1
+          },
+          "outsideStrip": {
+            "n": 18,
+            "candidateAvailable": 18,
+            "originalSumM": 24.192591396776606,
+            "candidateSumM": 16.636791982435966,
+            "candidateWins": 13
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "anchors": 1081,
+          "longEnough": 1081,
+          "rawAnchor": 1081,
+          "measured": 1057,
+          "insideStrip": {
+            "n": 15,
+            "candidateAvailable": 15,
+            "originalSumM": 59.15146645537425,
+            "candidateSumM": 65.12163767068893,
+            "candidateWins": 5
+          },
+          "outsideStrip": {
+            "n": 1042,
+            "candidateAvailable": 1042,
+            "originalSumM": 1657.7044047012264,
+            "candidateSumM": 1542.5360360467757,
+            "candidateWins": 584
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "anchors": 1081,
+          "longEnough": 1081,
+          "rawAnchor": 1081,
+          "measured": 7,
+          "insideStrip": {
+            "n": 6,
+            "candidateAvailable": 6,
+            "originalSumM": 39.75127224954747,
+            "candidateSumM": 28.19057626291817,
+            "candidateWins": 6
+          },
+          "outsideStrip": {
+            "n": 1,
+            "candidateAvailable": 1,
+            "originalSumM": 2.037412514797097,
+            "candidateSumM": 0.16452800251499866,
+            "candidateWins": 1
+          }
+        }
+      ]
+    }
+  ]
+}

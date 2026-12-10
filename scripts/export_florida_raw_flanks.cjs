@@ -1,0 +1,50 @@
+'use strict';
+// Local inputs for the raw-position audit. Contains sensor-local identifiers.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {readHandoffs} = require('./verified_florida_handoffs.cjs');
+const refs = require('../docs/validation/florida-shape-controls.json').runs;
+
+function exportPeak(root, peak, output) {
+  const ids = ['20261113T140000Z', '20261113T230000Z'];
+  assert(peak === 0 || peak === 1);
+  const dir = path.join(root, 'data/frozen/florida', ids[peak]);
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json')));
+  const ref = refs[peak];
+  const {snapshot, assigned, sites} = readHandoffs(dir, ref);
+  assert.equal(snapshot.geometry_version, 'inter-sensor-chord-v1');
+  assert.equal(snapshot.time_basis, 'receipt');
+  const devices = [...sites.values()].map(s => ({
+    id:s.id, name:s.name, station_m:s.station_m, projection_bearing_deg:s.projection_bearing_deg,
+    transform:snapshot.transform_manifest.sites[s.id], endpoints:[],
+  }));
+  for(const s of devices){
+    const source=manifest.derived_from.counts[s.id];
+    assert.equal(sites.get(s.id).raw_frames,source.sampled);
+    s.expectedReceipts=source.received;
+  }
+  const byId = new Map(devices.map(s => [s.id,s]));
+  for (const p of assigned.paths) {
+    const times = [p.points[0][0],p.points.at(-1)[0]];
+    const hour = Math.min(1,Math.floor(times[1]/3600));
+    for (const [index,side] of ['departure','arrival'].entries()) {
+      const tr = sites.get(p.sites[index]).tracks[p.endpoint_provenance[side].source_fragment_indices[0]];
+      assert.deepEqual(tr.source_key,p.endpoint_provenance[side].source_key);
+      const departure = index === 0;
+      const clock = tr[departure ? 'original_receipt_end':'original_receipt_start'];
+      assert(Math.abs(clock-snapshot.start-times[index]) < 0.00501);
+      const points = departure ? tr.points.slice(-9).reverse() : tr.points.slice(0,9);
+      byId.get(p.sites[index]).endpoints.push({
+        key:tr.source_key.slice(0,2), side, hour, direction:p.direction, block:p.sites.join('|'),
+        clock, flank:points.map(v => v.slice(0,2)), curve:p.points.map(v => v.slice(0,2)),
+      });
+    }
+  }
+  fs.writeFileSync(output,JSON.stringify({
+    start:snapshot.start,end:snapshot.end, capture:manifest.derived_from.capture,ref:{
+      snapshot:ref.snapshot_sha256,reconstruction:ref.reconstruction_sha256,
+    }, devices,
+  }),{mode:0o600,flag:'wx'});
+}
+if(require.main===module)exportPeak(process.argv[2],Number(process.argv[3]),process.argv[4]);
