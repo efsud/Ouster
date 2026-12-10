@@ -10,6 +10,8 @@ import time
 from pathlib import Path
 from contextlib import closing, contextmanager
 from functools import lru_cache
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -151,11 +153,31 @@ def build(archive=False, end=None, snapshot_path=None):
         return read(result)
 
 
+def following_evening():
+    """Replay the archived study's local clock hour one day later from retained raw frames."""
+    archived = read(PUBLIC / "florida-simulation-palm-archive.local.json")
+    previous_end = datetime.fromtimestamp(archived["end"], ZoneInfo("America/New_York"))
+    end = int((previous_end + timedelta(days=1)).timestamp())
+    if read(BUFFER / "status.json")["buffer_end"] < end:
+        raise ValueError("The corresponding evening hour has not finished recording")
+    product = build(end=end)
+    g = product["gates"]["70"]
+    if not g.get("mapped") or not all(row["covered"] for row in g["mapped"]):
+        raise ValueError("The rolling source does not cover all twelve evening intervals")
+    product["mode"] = "evening"
+    return product
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--archive",action="store_true")
+    source=p.add_mutually_exclusive_group()
+    source.add_argument("--archive",action="store_true")
+    source.add_argument("--following-evening",action="store_true",help="Replay the same local clock hour the following day while its raw frames are retained")
     p.add_argument("--output",required=True,type=Path)
     args=p.parse_args()
-    end=None if args.archive else int(read(BUFFER/"status.json")["buffer_end"]//300)*300
-    product=build(args.archive,end)
+    if args.following_evening:
+        product=following_evening()
+    else:
+        end=None if args.archive else int(read(BUFFER/"status.json")["buffer_end"]//300)*300
+        product=build(args.archive,end)
     with args.output.open("x") as out:json.dump(product,out,allow_nan=False,separators=(",",":"))

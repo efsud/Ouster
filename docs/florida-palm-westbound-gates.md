@@ -41,6 +41,20 @@ The retained December trajectory snapshot has already been spatially filtered. T
 
 For the five minutes beginning at **20:41 EST**, the original gate yielded 3 entries against 30.3 modeled, with 66.4 s of observed delay from one completed trip against 12.0 s modeled. The shorter 30 → 10 m segment gave 9 entries against 30.2 and 1.2 s of observed delay from six completed trips against 12.0 s modeled. The shorter segment samples more vehicles and omits the upstream 40 m of possible queueing. Its pooled agreement across the hour conceals substantial five-minute errors. No December Palm interval met the 15-trip delay scoring threshold at any gate. With the project's frame, phase and two-gate visibility criteria, the count MAE was 26.4 vehicles in one eligible bin at 70 m and 17.9 in eight eligible bins at 30 m. These scores cover different intervals.
 
+### The same clock hour on the following evening
+
+December 9 supplied an independent raw-frame check from **20:01 to 21:01 EST**, exactly one day after the December 8 study. The two filters used the same 35,881 raw Palm frames, 6,593 processed frames and November CTM calibration. Frames were present in 3,559 of 3,600 seconds. The westbound through phase was known for 3,596 seconds. Both five-minute series use minute 01 as their start.
+
+| December 9 at the 70 → 10 m gates | Entries | Completed trips | Mean delay (s/veh) |
+|---|---:|---:|---:|
+| Original strip | 31 | 16 | 57.6 |
+| Mapped westbound strip | 962 | 724 | 9.5 |
+| Frozen CTM | 316.1 | 315.0 | 23.8 |
+
+The broad search located 781 classified through crossings. Their median was 21.8 m north of the sensor axis. Six crossing positions fell inside the original strip and all 781 inside the mapped strip. These 962 entries belong to December 9. The raw evidence needed for a December 8 count at the corrected 70 m gate remains unavailable.
+
+At **20:41–20:46** on December 9, the original strip registered one entry and zero complete trips. The mapped strip registered 57 entries and 53 complete trips, with 13.3 seconds of mean delay. The CTM gave 24.5 entries and 15.7 seconds. Select either filter for the same saved interval. [Original strip](http://127.0.0.1:8773/florida-palm-gates.html?source=evening&bin=8&gate=70&strip=observed#gate-map) · [Mapped strip](http://127.0.0.1:8773/florida-palm-gates.html?source=evening&bin=8&gate=70&strip=mapped#gate-map)
+
 ## How to read the map
 
 - Select **Live** for the trailing hour through the most recent completed five-minute interval. The default is the 70 m gate. Select **December 8** for the fixed replay. All times use America/New_York.
@@ -85,5 +99,7 @@ With the same Florida configuration, installed Node runtime and project's Python
 .venv-deepctm/bin/python scripts/publish_palm_gate_audit.py --archive --output /tmp/palm-dec8-check.json
 .venv-deepctm/bin/python scripts/watch_palm_gates.py --start 1796792937 --until 1796879337 --keep-live --background
 ```
+
+The following-evening replay can be regenerated with `scripts/publish_palm_gate_audit.py --following-evening --output /tmp/palm-following-evening.json` while those raw frames are retained. The saved map product contains aggregate results and local trajectory samples.
 
 Use a new output filename for a one-time comparison. The watcher holds an exclusive local lock. It reads the running collector and stores the audit ledger and final JSON/Markdown report under `data/mgctm/palm-gate-watch/`. The local dashboard serves the aggregates. Git contains the implementation, tests and research notes.

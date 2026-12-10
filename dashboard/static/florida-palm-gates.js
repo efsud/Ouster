@@ -178,7 +178,7 @@
     const fresh=(health?.state==='receiving'&&now-health.updated<125)||building;
     const isLive=live()&&fresh&&now-data.end<660&&now>=data.end;
     $('feed').classList.toggle('stale',live()&&!isLive);
-    $('feed').textContent=(live()?(isLive?(building?'Computing next interval · last published hour':'Live · last completed five-minute window'):'Last saved live hour · feed or publisher delayed'):(data.mode==='audit'?'Saved audit · '+data.savedBins.filter(Boolean).length+' of 12 five-minute intervals':'Recorded December 8 replay'))+' · '+date(data.start)+' '+clock(data.start)+'–'+(date(data.start)===date(data.end)?'':date(data.end)+' ')+clock(data.end)+' America/New_York.';
+    $('feed').textContent=(live()?(isLive?(building?'Computing next interval · last published hour':'Live · last completed five-minute window'):'Last saved live hour · feed or publisher delayed'):(data.mode==='audit'?'Saved audit · '+data.savedBins.filter(Boolean).length+' of 12 five-minute intervals':data.mode==='evening'?'December 9 replay · same clock hour, both filters':'Recorded December 8 replay'))+' · '+date(data.start)+' '+clock(data.start)+'–'+(date(data.start)===date(data.end)?'':date(data.end)+' ')+clock(data.end)+' America/New_York.';
     if(health?.summary?.expected!==undefined){
       $('progress').textContent='Audit '+(health.auditComplete?'complete':health.state)+' · '+date(health.start)+' '+clock(health.start)+' to '+date(health.until)+' '+clock(health.until)+' ET. '+health.summary.bins+' of '+health.summary.expected+' complete five-minute intervals saved. '+health.summary.missingDue+' elapsed intervals await a publication. '+health.summary.lowCoverage+' saved intervals had less than 240 seconds of Palm reception.';
       $('checks').textContent=health.reason||'Count error uses intervals with at least 240 seconds each of Palm frame coverage and known westbound through phase. At least half of downstream crossings must have a recorded entry. Count error requires a positive observed count. Delay error also requires 15 complete recorded trips and a modeled delay. Blank cells indicate insufficient evidence.';
@@ -254,7 +254,7 @@
     else $('feed').textContent='Gate comparison unavailable for this window. Waiting for a complete publication.';
     timer=setTimeout(()=>load(),20000);
   }
-  $('recording').value=['archive','audit'].includes(query.get('source'))?query.get('source'):'live';$('gate').value=/^(30|50|70)$/.test(query.get('gate'))?query.get('gate'):($('recording').value==='archive'?'30':'70');
+  $('recording').value=['archive','evening','audit'].includes(query.get('source'))?query.get('source'):'live';$('gate').value=/^(30|50|70)$/.test(query.get('gate'))?query.get('gate'):($('recording').value==='archive'?'30':'70');
   function shareView(){
     const url=new URL(location.href);
     url.searchParams.set('source',$('recording').value);
