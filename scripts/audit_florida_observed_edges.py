@@ -66,7 +66,8 @@ def counts():
 
 
 class Comparison:
-    def __init__(self):
+    def __init__(self, accepted_observer=None):
+        self.accepted_observer = accepted_observer
         self.rows = defaultdict(counts)
 
     def observe(self, end, raw, start, station):
@@ -92,6 +93,8 @@ class Comparison:
         reason, fit = correction(end, prefix, start, station)
         row['decisions'][reason] += 1
         if fit:
+            if self.accepted_observer is not None:
+                self.accepted_observer(end, prefix, start, fit)
             row['observedSecondsAdded'] += abs(prefix[-1][0]-clock)
             row['observedNetMetresAdded'] += abs(prefix[-1][3]-prefix[0][3])
         target = next((p for p in run if abs(p[0]-clock) >= 3), None)
@@ -131,7 +134,7 @@ class Comparison:
         return dict(start=source['start'], end=source['end'], clock=clock, rows=rows)
 
 
-def run(root, folder):
+def run(root, folder, *, accepted_observer=None):
     docs = root / 'docs/validation'
     peak_reference = docs/'florida-raw-flanks.json'
     transfer_reference = docs/'florida-flank-transfer.json'
@@ -140,13 +143,13 @@ def run(root, folder):
         raise ValueError('Unexpected December recording')
     runs = []
     for i, expected in enumerate(json.loads(peak_reference.read_bytes())['runs']):
-        comparison = Comparison()
+        comparison = Comparison(accepted_observer)
         source = evaluate(root, i, folder, endpoint_observer=comparison.observe)
         if source != expected:
             raise ValueError('Peak recording did not reproduce the one-second reference')
         runs.append(comparison.report(source, 'receipt'))
     for later in (None, archive):
-        comparison = Comparison()
+        comparison = Comparison(accepted_observer)
         source = transfer_run(root, folder, archive=later, endpoint_observer=comparison.observe)
         if later is None and source != json.loads(transfer_reference.read_bytes()):
             raise ValueError('November 24 raw reference changed')

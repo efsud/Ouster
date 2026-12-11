@@ -24,6 +24,7 @@ function exportPeak(root, peak, output, extraArchive) {
   const {snapshot, assigned, sites} = readHandoffs(dir, ref, {corridorRecovery:!later});
   assert.equal(snapshot.geometry_version, 'inter-sensor-chord-v1');
   assert.equal(snapshot.time_basis, transfer ? 'receipt_debursted' : 'receipt');
+  if(transfer) assert(snapshot.processing_interval_s >= 0.49);
   const devices = [...sites.values()].map(s => ({
     id:s.id, name:s.name, station_m:s.station_m, projection_bearing_deg:s.projection_bearing_deg,
     transform:snapshot.transform_manifest.sites[s.id], endpoints:[],
@@ -42,6 +43,9 @@ function exportPeak(root, peak, output, extraArchive) {
       const source = manifest.derived_from.counts[s.id];
       assert.equal(recorded.raw_frames, source.sampled);
       s.expectedReceipts = source.received;
+      s.expectedSampled = source.sampled;
+      s.sampleMinimumSpacing = manifest.derived_from.sample_minimum_receipt_spacing_s;
+      assert(s.sampleMinimumSpacing > 0.02);
     }
   }
   const byId = new Map(devices.map(s => [s.id,s]));
@@ -63,6 +67,7 @@ function exportPeak(root, peak, output, extraArchive) {
       assert(Math.abs(displayClock-snapshot.start-times[index]) < 0.00501);
       const points = departure ? tr.points.slice(-9).reverse() : tr.points.slice(0,9);
       byId.get(p.sites[index]).endpoints.push({
+        indices:['departure','arrival'].map(k => p.endpoint_provenance[k].source_fragment_indices[0]),
         key:tr.source_key.slice(0,2), side, hour, direction:p.direction, block:p.sites.join('|'),
         accessRanges:ranges.get(p.sites.join('|')),
         ...(transfer ? {displayClock, half:Math.floor(times[1] / 1800)} : {}),

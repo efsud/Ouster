@@ -1,5 +1,43 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 11, 2026 · Would showing the recovered observations count any entries twice?
+
+Across the two November 13 peaks, the November 24 hour and the December 10 hour, 4,515 accepted ends contributed 43,443 additional measured positions. None of these measurements was already drawn in another observed fragment. No two proposed extensions claimed the same sensor/session/object/receipt key or overlapped in time for that same local ID. Using the guarded geometry in a separate KPI replay changed **zero of 1,008 five-minute approach counts**. All 23 extensions that spanned a local upstream entry gate belonged to IDs the baseline had already credited. [Aggregate ownership checks, timing and five-minute counts by approach](validation/florida-edge-ownership.json)
+
+Entries below are summed across the seven intersections. A vehicle can enter several approaches. The table includes the higher-evidence and ambiguous paths admitted by the existing KPI graph. Times are local to Florida.
+
+| Recording | Direction | Accepted ends | Additional measured positions | Approach entries in both runs | Entry times shifted by more than 0.01 s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 0 | 0 | 26,276 | 0 |
+| Nov 13, 07:00–09:00 | Westbound | 1,069 | 10,273 | 13,634 | 83 |
+| Nov 13, 16:00–18:00 | Eastbound | 5 | 49 | 27,559 | 0 |
+| Nov 13, 16:00–18:00 | Westbound | 2,094 | 20,252 | 16,574 | 110 |
+| Nov 24, 13:16–14:16 | Eastbound | 1 | 8 | 12,172 | 0 |
+| Nov 24, 13:16–14:16 | Westbound | 564 | 5,354 | 7,289 | 18 |
+| Dec 10, 14:39–15:39 | Eastbound | 1 | 9 | 12,922 | 0 |
+| Dec 10, 14:39–15:39 | Westbound | 781 | 7,498 | 8,111 | 49 |
+
+**What changed at Hattaway.** All 23 observed gate passages were westbound at Hattaway Dr, on proposed links arriving from Renaissance Dr. Each extension had exactly one pair of consecutive raw positions straddling the 70 m gate. The original entry time lay between the two measured frame times for 15 of the 23. After the raw positions were incorporated it lay inside the measured interval for all 23. On December 10 this changed from zero of two to two of two. The candidate uses those same raw positions to draw the crossing, so the check demonstrates consistency with the source observations. It supplies no independent test of the link to Renaissance.
+
+**Where the KPI was sensitive.** The replay changed geometry on 4,507 unique links. Both ends qualified on eight links. Across all approaches, 260 westbound entry times shifted by more than 0.01 s. The largest shift was 0.668 s at Renaissance Dr in the November 13 afternoon peak. No credited ID was gained or lost, and none moved across a five-minute boundary. The eastbound evidence consisted of only seven accepted ends. A zero change in the entry counts gives no estimate of the error in eastbound vehicle matching or in stop delay.
+
+**How we attributed a measurement.** For every accepted extension, reconstruct the original sensor, SDK session, object ID and unrounded frame receipt. On November 13, replay the per-session 0.49-second sampling rule and verify its frame count against each sensor manifest. On November 24 and December 10, reproduce the original de-bursted plotting clock and sampling. Within one session, the minimum sampled-frame spacing is at least 0.49 seconds. The plotted time rounded to a centisecond therefore identifies at most one sampled frame. When that frame also occurs in another original fragment of the same local ID, check its station and, where present, its saved original receipt offset. Original fragment start and end receipts are exact. The replay also reproduces the previously published acceptance decisions and position-error report.
+
+The visible anchor joins the original track to the added positions. Exclude it when counting new measurements. For the rest of the extension, check all original fragments at that sensor, including other classes and travel directions for the same session and local object. Withhold an entire extension if it shares a plotted receipt, overlaps another original fragment's time interval, or competes with another extension for a receipt or interval. Both competing extensions would be withheld. Also check that each new plotted time lies strictly on the gap side of the rounded original anchor. The source geometry, access-turn exclusions and one-second speed and heading checks are the same as in the previous experiment.
+
+**How we checked the entry KPI.** Use the production corridor KPI graph, including its original conflict resolution and attribution of one upstream entry per local identity at each approach. Replace the geometry of a link in memory only if the guarded extension has the same two source fragments and the same displayed curve as an admitted adjacent link. Retain the original graph, both outer anchors and the midpoint. Use the raw portion up to the new anchor and the previously tested taper beyond it. Run the production entry-gate evaluator twice and compare the actual credited identities, crossing times and five-minute bins at all 14 approaches. Counts here precede the dashboard's coverage filter. Bins are relative to each recording's start. Timing shifts above 0.01 s and movements across bin boundaries are reported separately. This is a sensitivity check on the project's approximate 70 m gate. It cannot establish field volume accuracy, prove a physical vehicle's identity across a blind block, or estimate all seven KPI changes.
+
+**Map decision.** The sample-ownership check passed for these four recordings. The live map and KPI feed continue using their published paths. A measured extension can be displayed as observations of its local track while the remaining cross-intersection connection retains its estimated status. The next independent timing check needs a stop-line passage or traversal measured beyond the samples used to position the curve. Verified matches across sensors still require independent vehicle correspondence and coverage of intervening turns.
+
+~~~sh
+out=$(mktemp -d)
+node --test dashboard/tests/test_florida_edge_ownership.js dashboard/tests/test_florida_hour_kpis.js
+.venv-deepctm/bin/python -B scripts/audit_florida_edge_ownership.py "$out/ownership.json"
+cmp "$out/ownership.json" docs/validation/florida-edge-ownership.json
+~~~
+
+The raw recordings and intermediate per-track keys stay local. Only the aggregate results, source hashes and replay code are published.
+
 ## December 10, 2026 · Does one more second of measured trajectory improve the next estimate?
 
 Using an additional measured position at the edge of a gap reduced **three-second westbound position error** in both November 13 peaks, on November 24 and on a newly retained December 10 hour. In the December replay, error fell from **5.74 to 5.26 m** across 815 westbound checks. Only five eastbound checks qualified that day, and the rule changed none of their predictions. [Results by block, direction, time period and end of gap](validation/florida-observed-edges.json)

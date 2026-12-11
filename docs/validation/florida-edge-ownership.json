@@ -1,0 +1,5818 @@
+{
+  "method": "exclusive_source_receipt_and_entry_replay_v1",
+  "previousReportSha256": "9d273a8bae70cf09ee19f47128b609c7001d6af6aaa96aa0d1c2c040c31c5465",
+  "runs": [
+    {
+      "snapshotSha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "layersSha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "start": 1794571200,
+      "end": 1794578400,
+      "changedPaths": 1068,
+      "coverage": [
+        {
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "prefixes": 19,
+          "addedSamples": 185,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 19,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 19,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "prefixes": 25,
+          "addedSamples": 232,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 25,
+          "rawGatePrefixes": 3,
+          "rawGateIdAlreadyCounted": 3,
+          "rawGateArrivalEnds": 3,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 1,
+          "candidateInRawBracket": 3,
+          "kpiApplied": 25,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "prefixes": 926,
+          "addedSamples": 8921,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 926,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 926,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "prefixes": 99,
+          "addedSamples": 935,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 99,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 99,
+          "kpiDifferentPath": 0
+        }
+      ],
+      "entries": [
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "eastbound",
+          "before": 4029,
+          "after": 4029,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              121,
+              121
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              177,
+              177
+            ],
+            [
+              194,
+              194
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              187,
+              187
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              216,
+              216
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              228,
+              228
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              206,
+              206
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              200,
+              200
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              205,
+              205
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "before": 3583,
+          "after": 3583,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 1,
+          "maxShiftS": 0.05294893031805259,
+          "bins": [
+            [
+              112,
+              112
+            ],
+            [
+              125,
+              125
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              171,
+              171
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              102,
+              102
+            ],
+            [
+              216,
+              216
+            ],
+            [
+              190,
+              190
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              214,
+              214
+            ],
+            [
+              164,
+              164
+            ],
+            [
+              208,
+              208
+            ],
+            [
+              167,
+              167
+            ],
+            [
+              118,
+              118
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "before": 3989,
+          "after": 3989,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              119,
+              119
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              178,
+              178
+            ],
+            [
+              187,
+              187
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              199,
+              199
+            ],
+            [
+              144,
+              144
+            ],
+            [
+              205,
+              205
+            ],
+            [
+              172,
+              172
+            ],
+            [
+              222,
+              222
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              212,
+              212
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              203,
+              203
+            ],
+            [
+              118,
+              118
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              216,
+              216
+            ],
+            [
+              115,
+              115
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              118,
+              118
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "before": 1514,
+          "after": 1514,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 3,
+          "maxShiftS": 0.1047435203349778,
+          "bins": [
+            [
+              40,
+              40
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              53,
+              53
+            ],
+            [
+              99,
+              99
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              46,
+              46
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              63,
+              63
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              49,
+              49
+            ],
+            [
+              86,
+              86
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              84,
+              84
+            ],
+            [
+              63,
+              63
+            ],
+            [
+              49,
+              49
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "before": 2984,
+          "after": 2984,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              73,
+              73
+            ],
+            [
+              116,
+              116
+            ],
+            [
+              102,
+              102
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              131,
+              131
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              108,
+              108
+            ],
+            [
+              144,
+              144
+            ],
+            [
+              161,
+              161
+            ],
+            [
+              172,
+              172
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              105,
+              105
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              88,
+              88
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              89,
+              89
+            ],
+            [
+              134,
+              134
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              99,
+              99
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "before": 2002,
+          "after": 2002,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 7,
+          "maxShiftS": 0.0815660092739563,
+          "bins": [
+            [
+              65,
+              65
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              55,
+              55
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              89,
+              89
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              83,
+              83
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              88,
+              88
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              114,
+              114
+            ],
+            [
+              102,
+              102
+            ],
+            [
+              56,
+              56
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "before": 3625,
+          "after": 3625,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              106,
+              106
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              188,
+              188
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              200,
+              200
+            ],
+            [
+              178,
+              178
+            ],
+            [
+              190,
+              190
+            ],
+            [
+              117,
+              117
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              105,
+              105
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              96,
+              96
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              164,
+              164
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              178,
+              178
+            ],
+            [
+              115,
+              115
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "before": 3243,
+          "after": 3243,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              97,
+              97
+            ],
+            [
+              109,
+              109
+            ],
+            [
+              112,
+              112
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              228,
+              228
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              165,
+              165
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              104,
+              104
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              133,
+              133
+            ],
+            [
+              172,
+              172
+            ],
+            [
+              123,
+              123
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              167,
+              167
+            ],
+            [
+              91,
+              91
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "before": 3898,
+          "after": 3898,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              187,
+              187
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              198,
+              198
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              226,
+              226
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              198,
+              198
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              128,
+              128
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "before": 1997,
+          "after": 1997,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              54,
+              54
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              53,
+              53
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              49,
+              49
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              94,
+              94
+            ],
+            [
+              81,
+              81
+            ],
+            [
+              62,
+              62
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              74,
+              74
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              73,
+              73
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              107,
+              107
+            ],
+            [
+              104,
+              104
+            ],
+            [
+              112,
+              112
+            ],
+            [
+              43,
+              43
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "before": 3737,
+          "after": 3737,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              132,
+              132
+            ],
+            [
+              118,
+              118
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              161,
+              161
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              220,
+              220
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              186,
+              186
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              185,
+              185
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              186,
+              186
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              119,
+              119
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "before": 465,
+          "after": 465,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 72,
+          "maxShiftS": 0.263158792800823,
+          "bins": [
+            [
+              4,
+              4
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              35,
+              35
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              39,
+              39
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "before": 4014,
+          "after": 4014,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              136,
+              136
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              164,
+              164
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              205,
+              205
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              232,
+              232
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              265,
+              265
+            ],
+            [
+              135,
+              135
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              190,
+              190
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              211,
+              211
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              154,
+              154
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "westbound",
+          "before": 830,
+          "after": 830,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              29,
+              29
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              41,
+              41
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              35,
+              35
+            ],
+            [
+              41,
+              41
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              20,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "snapshotSha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "layersSha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "start": 1794603600,
+      "end": 1794610800,
+      "changedPaths": 2095,
+      "coverage": [
+        {
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "prefixes": 35,
+          "addedSamples": 339,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 35,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 35,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "prefixes": 133,
+          "addedSamples": 1279,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 133,
+          "rawGatePrefixes": 14,
+          "rawGateIdAlreadyCounted": 14,
+          "rawGateArrivalEnds": 14,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 10,
+          "candidateInRawBracket": 14,
+          "kpiApplied": 133,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "prefixes": 5,
+          "addedSamples": 49,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 5,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 5,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "prefixes": 1868,
+          "addedSamples": 18088,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1868,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1868,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "prefixes": 1,
+          "addedSamples": 9,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "prefixes": 1,
+          "addedSamples": 10,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "prefixes": 56,
+          "addedSamples": 527,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 56,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 56,
+          "kpiDifferentPath": 0
+        }
+      ],
+      "entries": [
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "eastbound",
+          "before": 4302,
+          "after": 4302,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              219,
+              219
+            ],
+            [
+              177,
+              177
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              130,
+              130
+            ],
+            [
+              215,
+              215
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              130,
+              130
+            ],
+            [
+              226,
+              226
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              165,
+              165
+            ],
+            [
+              138,
+              138
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              224,
+              224
+            ],
+            [
+              239,
+              239
+            ],
+            [
+              207,
+              207
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              226,
+              226
+            ],
+            [
+              233,
+              233
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              241,
+              241
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "before": 4697,
+          "after": 4697,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              203,
+              203
+            ],
+            [
+              249,
+              249
+            ],
+            [
+              188,
+              188
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              262,
+              262
+            ],
+            [
+              182,
+              182
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              223,
+              223
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              221,
+              221
+            ],
+            [
+              218,
+              218
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              138,
+              138
+            ],
+            [
+              234,
+              234
+            ],
+            [
+              182,
+              182
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              259,
+              259
+            ],
+            [
+              220,
+              220
+            ],
+            [
+              182,
+              182
+            ],
+            [
+              193,
+              193
+            ],
+            [
+              251,
+              251
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              196,
+              196
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "before": 4660,
+          "after": 4660,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              233,
+              233
+            ],
+            [
+              194,
+              194
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              217,
+              217
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              161,
+              161
+            ],
+            [
+              227,
+              227
+            ],
+            [
+              182,
+              182
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              190,
+              190
+            ],
+            [
+              221,
+              221
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              198,
+              198
+            ],
+            [
+              208,
+              208
+            ],
+            [
+              167,
+              167
+            ],
+            [
+              240,
+              240
+            ],
+            [
+              225,
+              225
+            ],
+            [
+              199,
+              199
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              230,
+              230
+            ],
+            [
+              234,
+              234
+            ],
+            [
+              188,
+              188
+            ],
+            [
+              224,
+              224
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "before": 2135,
+          "after": 2135,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 9,
+          "maxShiftS": 0.36749568844925307,
+          "bins": [
+            [
+              89,
+              89
+            ],
+            [
+              124,
+              124
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              94,
+              94
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              86,
+              86
+            ],
+            [
+              63,
+              63
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              87,
+              87
+            ],
+            [
+              57,
+              57
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              73,
+              73
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              108,
+              108
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              89,
+              89
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              114,
+              114
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              90,
+              90
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "before": 3378,
+          "after": 3378,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              163,
+              163
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              109,
+              109
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              99,
+              99
+            ],
+            [
+              131,
+              131
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              119,
+              119
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              178,
+              178
+            ],
+            [
+              124,
+              124
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              158,
+              158
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              194,
+              194
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              135,
+              135
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              162,
+              162
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "before": 2200,
+          "after": 2200,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 68,
+          "maxShiftS": 0.66783262716217,
+          "bins": [
+            [
+              97,
+              97
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              75,
+              75
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              84,
+              84
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              57,
+              57
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              83,
+              83
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              108,
+              108
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              100,
+              100
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              89,
+              89
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              80,
+              80
+            ],
+            [
+              69,
+              69
+            ],
+            [
+              97,
+              97
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "before": 3760,
+          "after": 3760,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              176,
+              176
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              116,
+              116
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              117,
+              117
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              133,
+              133
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              109,
+              109
+            ],
+            [
+              199,
+              199
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              152,
+              152
+            ],
+            [
+              193,
+              193
+            ],
+            [
+              171,
+              171
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              177,
+              177
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "before": 3798,
+          "after": 3798,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              182,
+              182
+            ],
+            [
+              208,
+              208
+            ],
+            [
+              117,
+              117
+            ],
+            [
+              198,
+              198
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              112,
+              112
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              100,
+              100
+            ],
+            [
+              170,
+              170
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              152,
+              152
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              203,
+              203
+            ],
+            [
+              133,
+              133
+            ],
+            [
+              172,
+              172
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              162,
+              162
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "before": 3908,
+          "after": 3908,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              203,
+              203
+            ],
+            [
+              187,
+              187
+            ],
+            [
+              107,
+              107
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              185,
+              185
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              161,
+              161
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              123,
+              123
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              167,
+              167
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              171,
+              171
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              165,
+              165
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              176,
+              176
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "before": 2252,
+          "after": 2252,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              112,
+              112
+            ],
+            [
+              123,
+              123
+            ],
+            [
+              67,
+              67
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              57,
+              57
+            ],
+            [
+              109,
+              109
+            ],
+            [
+              120,
+              120
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              84,
+              84
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              57,
+              57
+            ],
+            [
+              118,
+              118
+            ],
+            [
+              87,
+              87
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              111,
+              111
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              78,
+              78
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              108,
+              108
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "before": 3640,
+          "after": 3640,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              186,
+              186
+            ],
+            [
+              185,
+              185
+            ],
+            [
+              105,
+              105
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              191,
+              191
+            ],
+            [
+              131,
+              131
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              126,
+              126
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "before": 486,
+          "after": 486,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 33,
+          "maxShiftS": 0.2568807222774012,
+          "bins": [
+            [
+              24,
+              24
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "before": 3911,
+          "after": 3911,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              190,
+              190
+            ],
+            [
+              205,
+              205
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              186,
+              186
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              144,
+              144
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              191,
+              191
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              193,
+              193
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              133,
+              133
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "westbound",
+          "before": 1006,
+          "after": 1006,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              58,
+              58
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              55,
+              55
+            ],
+            [
+              42,
+              42
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              39,
+              39
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              44,
+              44
+            ],
+            [
+              45,
+              45
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              49,
+              49
+            ],
+            [
+              41,
+              41
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              53,
+              53
+            ],
+            [
+              31,
+              31
+            ],
+            [
+              46,
+              46
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "snapshotSha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "layersSha256": "0541d6779380bccfe64f1beed49351ee5e14d71bf252d3c84383d503d98f21bc",
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "changedPaths": 565,
+      "coverage": [
+        {
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "prefixes": 24,
+          "addedSamples": 223,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 24,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 24,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "prefixes": 19,
+          "addedSamples": 169,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 19,
+          "rawGatePrefixes": 4,
+          "rawGateIdAlreadyCounted": 4,
+          "rawGateArrivalEnds": 4,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 4,
+          "candidateInRawBracket": 4,
+          "kpiApplied": 19,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "prefixes": 501,
+          "addedSamples": 4785,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 501,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 501,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "prefixes": 1,
+          "addedSamples": 8,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "prefixes": 1,
+          "addedSamples": 10,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "prefixes": 19,
+          "addedSamples": 167,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 19,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 19,
+          "kpiDifferentPath": 0
+        }
+      ],
+      "entries": [
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "eastbound",
+          "before": 1874,
+          "after": 1874,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              152,
+              152
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              198,
+              198
+            ],
+            [
+              167,
+              167
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              158,
+              158
+            ],
+            [
+              117,
+              117
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "before": 2109,
+          "after": 2109,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              193,
+              193
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              164,
+              164
+            ],
+            [
+              200,
+              200
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              180,
+              180
+            ],
+            [
+              212,
+              212
+            ],
+            [
+              200,
+              200
+            ],
+            [
+              119,
+              119
+            ],
+            [
+              204,
+              204
+            ],
+            [
+              178,
+              178
+            ],
+            [
+              143,
+              143
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "before": 1934,
+          "after": 1934,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              168,
+              168
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              199,
+              199
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              194,
+              194
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              175,
+              175
+            ],
+            [
+              186,
+              186
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              111,
+              111
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "before": 884,
+          "after": 884,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 3,
+          "maxShiftS": 0.04097492288383364,
+          "bins": [
+            [
+              55,
+              55
+            ],
+            [
+              69,
+              69
+            ],
+            [
+              72,
+              72
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              83,
+              83
+            ],
+            [
+              99,
+              99
+            ],
+            [
+              71,
+              71
+            ],
+            [
+              55,
+              55
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              72,
+              72
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "before": 1489,
+          "after": 1489,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              130,
+              130
+            ],
+            [
+              98,
+              98
+            ],
+            [
+              158,
+              158
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              105,
+              105
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              124,
+              124
+            ],
+            [
+              136,
+              136
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              78,
+              78
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "before": 1002,
+          "after": 1002,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 2,
+          "maxShiftS": 0.03693312293580675,
+          "bins": [
+            [
+              79,
+              79
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              108,
+              108
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              81,
+              81
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              104,
+              104
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              92,
+              92
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "before": 1604,
+          "after": 1604,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              148,
+              148
+            ],
+            [
+              118,
+              118
+            ],
+            [
+              172,
+              172
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              107,
+              107
+            ],
+            [
+              171,
+              171
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              130,
+              130
+            ],
+            [
+              105,
+              105
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "before": 1701,
+          "after": 1701,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              150,
+              150
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              131,
+              131
+            ],
+            [
+              118,
+              118
+            ],
+            [
+              195,
+              195
+            ],
+            [
+              102,
+              102
+            ],
+            [
+              142,
+              142
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "before": 1757,
+          "after": 1757,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              170,
+              170
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              157,
+              157
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              114,
+              114
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "before": 949,
+          "after": 949,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              66,
+              66
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              109,
+              109
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              88,
+              88
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "before": 1694,
+          "after": 1694,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              152,
+              152
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              131,
+              131
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              126,
+              126
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              106,
+              106
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "before": 235,
+          "after": 235,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 13,
+          "maxShiftS": 0.50748561584237,
+          "bins": [
+            [
+              16,
+              16
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              17,
+              17
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              25,
+              25
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "before": 1820,
+          "after": 1820,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              171,
+              171
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              141,
+              141
+            ],
+            [
+              206,
+              206
+            ],
+            [
+              125,
+              125
+            ],
+            [
+              120,
+              120
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              169,
+              169
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              176,
+              176
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              114,
+              114
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "westbound",
+          "before": 409,
+          "after": 409,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              31,
+              31
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              45,
+              45
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              26,
+              26
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              37,
+              37
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "snapshotSha256": "17300bf24bd9c2572440145aedc52a4a1122befbd437057822644fed6a52853e",
+      "layersSha256": "42ccb5e5cb95dc7a21b2ff41503f0b02f86fe169ede3f2becaf98566522e44e8",
+      "start": 1796931560.4163442,
+      "end": 1796935160.4163442,
+      "changedPaths": 779,
+      "coverage": [
+        {
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "prefixes": 13,
+          "addedSamples": 126,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 13,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 13,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "prefixes": 34,
+          "addedSamples": 322,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 34,
+          "rawGatePrefixes": 2,
+          "rawGateIdAlreadyCounted": 2,
+          "rawGateArrivalEnds": 2,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 2,
+          "kpiApplied": 34,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "prefixes": 1,
+          "addedSamples": 9,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "prefixes": 680,
+          "addedSamples": 6539,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 680,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 680,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "prefixes": 1,
+          "addedSamples": 10,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "prefixes": 1,
+          "addedSamples": 10,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 1,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 1,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "prefixes": 0,
+          "addedSamples": 0,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 0,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 0,
+          "kpiDifferentPath": 0
+        },
+        {
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "prefixes": 52,
+          "addedSamples": 491,
+          "visibleSamples": 0,
+          "sharedSampleClaims": 0,
+          "touchVisible": 0,
+          "overlapVisible": 0,
+          "overlapCandidates": 0,
+          "timeOrder": 0,
+          "clear": 52,
+          "rawGatePrefixes": 0,
+          "rawGateIdAlreadyCounted": 0,
+          "rawGateArrivalEnds": 0,
+          "multipleGatePassages": 0,
+          "baselineInRawBracket": 0,
+          "candidateInRawBracket": 0,
+          "kpiApplied": 52,
+          "kpiDifferentPath": 0
+        }
+      ],
+      "entries": [
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "eastbound",
+          "before": 2039,
+          "after": 2039,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              184,
+              184
+            ],
+            [
+              199,
+              199
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              201,
+              201
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              125,
+              125
+            ],
+            [
+              192,
+              192
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              197,
+              197
+            ],
+            [
+              188,
+              188
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "before": 2270,
+          "after": 2270,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              177,
+              177
+            ],
+            [
+              271,
+              271
+            ],
+            [
+              196,
+              196
+            ],
+            [
+              150,
+              150
+            ],
+            [
+              212,
+              212
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              230,
+              230
+            ],
+            [
+              209,
+              209
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              187,
+              187
+            ],
+            [
+              187,
+              187
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "before": 2072,
+          "after": 2072,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              183,
+              183
+            ],
+            [
+              202,
+              202
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              203,
+              203
+            ],
+            [
+              177,
+              177
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              194,
+              194
+            ],
+            [
+              170,
+              170
+            ],
+            [
+              162,
+              162
+            ],
+            [
+              196,
+              196
+            ],
+            [
+              190,
+              190
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "before": 1003,
+          "after": 1003,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 2,
+          "maxShiftS": 0.0969858030055093,
+          "bins": [
+            [
+              79,
+              79
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              81,
+              81
+            ],
+            [
+              85,
+              85
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              101,
+              101
+            ],
+            [
+              87,
+              87
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              65,
+              65
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "before": 1610,
+          "after": 1610,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              128,
+              128
+            ],
+            [
+              159,
+              159
+            ],
+            [
+              96,
+              96
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              121,
+              121
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              170,
+              170
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              134,
+              134
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              143,
+              143
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "before": 1141,
+          "after": 1141,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 10,
+          "maxShiftS": 0.0520451642146611,
+          "bins": [
+            [
+              101,
+              101
+            ],
+            [
+              130,
+              130
+            ],
+            [
+              73,
+              73
+            ],
+            [
+              93,
+              93
+            ],
+            [
+              97,
+              97
+            ],
+            [
+              79,
+              79
+            ],
+            [
+              82,
+              82
+            ],
+            [
+              112,
+              112
+            ],
+            [
+              106,
+              106
+            ],
+            [
+              89,
+              89
+            ],
+            [
+              103,
+              103
+            ],
+            [
+              76,
+              76
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "before": 1684,
+          "after": 1684,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              130,
+              130
+            ],
+            [
+              138,
+              138
+            ],
+            [
+              119,
+              119
+            ],
+            [
+              127,
+              127
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              129,
+              129
+            ],
+            [
+              114,
+              114
+            ],
+            [
+              148,
+              148
+            ],
+            [
+              152,
+              152
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              169,
+              169
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "before": 1884,
+          "after": 1884,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              194,
+              194
+            ],
+            [
+              179,
+              179
+            ],
+            [
+              113,
+              113
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              153,
+              153
+            ],
+            [
+              135,
+              135
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              166,
+              166
+            ],
+            [
+              148,
+              148
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "before": 1832,
+          "after": 1832,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              144,
+              144
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              155,
+              155
+            ],
+            [
+              164,
+              164
+            ],
+            [
+              138,
+              138
+            ],
+            [
+              140,
+              140
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              165,
+              165
+            ],
+            [
+              165,
+              165
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "before": 1119,
+          "after": 1119,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              132,
+              132
+            ],
+            [
+              122,
+              122
+            ],
+            [
+              69,
+              69
+            ],
+            [
+              95,
+              95
+            ],
+            [
+              91,
+              91
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              76,
+              76
+            ],
+            [
+              104,
+              104
+            ],
+            [
+              104,
+              104
+            ],
+            [
+              92,
+              92
+            ],
+            [
+              80,
+              80
+            ],
+            [
+              84,
+              84
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "before": 1793,
+          "after": 1793,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              152,
+              152
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              132,
+              132
+            ],
+            [
+              147,
+              147
+            ],
+            [
+              151,
+              151
+            ],
+            [
+              145,
+              145
+            ],
+            [
+              110,
+              110
+            ],
+            [
+              163,
+              163
+            ],
+            [
+              143,
+              143
+            ],
+            [
+              137,
+              137
+            ],
+            [
+              160,
+              160
+            ],
+            [
+              179,
+              179
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "before": 254,
+          "after": 254,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 37,
+          "maxShiftS": 0.40331572161449003,
+          "bins": [
+            [
+              25,
+              25
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              15,
+              15
+            ],
+            [
+              23,
+              23
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "before": 1892,
+          "after": 1892,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              141,
+              141
+            ],
+            [
+              216,
+              216
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              156,
+              156
+            ],
+            [
+              174,
+              174
+            ],
+            [
+              142,
+              142
+            ],
+            [
+              120,
+              120
+            ],
+            [
+              146,
+              146
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              139,
+              139
+            ],
+            [
+              189,
+              189
+            ],
+            [
+              137,
+              137
+            ]
+          ]
+        },
+        {
+          "site": "OBC-AG-SA-C257206",
+          "direction": "westbound",
+          "before": 440,
+          "after": 440,
+          "gained": 0,
+          "lost": 0,
+          "movedBin": 0,
+          "shifted": 0,
+          "maxShiftS": 0,
+          "bins": [
+            [
+              40,
+              40
+            ],
+            [
+              41,
+              41
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              39,
+              39
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              37,
+              37
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              36,
+              36
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              33,
+              33
+            ],
+            [
+              43,
+              43
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

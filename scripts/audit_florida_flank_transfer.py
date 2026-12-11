@@ -26,7 +26,7 @@ def sha256(path):
         return hashlib.file_digest(fp, 'sha256').hexdigest()
 
 
-def indexed_positions(site, rows):
+def indexed_positions(site, rows, sampled_keys=None):
     """Index measured positions on plotted time, retaining breaks on either clock."""
     keys = {tuple(end['key']) for end in site['endpoints']}
     tracks = defaultdict(list)
@@ -55,7 +55,8 @@ def indexed_positions(site, rows):
             continue
         sdk = stamp.timestamp() if stamp.tzinfo else (stamp - datetime(1970, 1, 1)).total_seconds()
         append_vehicle_positions(tracks, keys, frame, session, frame_number[session], displayed,
-                                 sdk, site['station_m'], c, s, transform['mirror_y'])
+                                 sdk, site['station_m'], c, s, transform['mirror_y'],
+                                 () if sampled_keys is None else (received, (session, received) in sampled_keys))
     return tracks, clocks
 
 
@@ -72,9 +73,10 @@ def score_site(db, site, start, interval, totals, endpoint_observer=None):
         db, site['id'], start, site['cutoff'], 'receipt_debursted', site['moderateClock'], 0, 0)
     if len(receipts) != site['expectedReceipts'] or audit != site['clockAudit']:
         raise ValueError('Raw receipts or full clock audit differ from the sealed site')
-    if len(sample(rows, interval)) != site['plottedFrames']:
+    sampled = sample(rows, interval)
+    if len(sampled) != site['plottedFrames']:
         raise ValueError('Sampling the aligned full-rate rows did not reproduce the plotted frame count')
-    tracks, clocks = indexed_positions(site, rows)
+    tracks, clocks = indexed_positions(site, rows, {(s, r) for s, _, _, r in sampled})
     max_shift = 0.
     for end in site['endpoints']:
         aligned, shift = on_plotted_clock(end, clocks)

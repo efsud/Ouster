@@ -71,7 +71,7 @@ function network(s,layers){
  for(const link of s.spatial_estimates?.links||[])for(const p of link.paths||[])add('Spatial hypotheses',{...p,direction:link.direction},link.sites);
  return {nodes,next,incoming,audit,screen:access.audit};
 }
-function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry){
+function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEntry=null){
  const approaches=new Map();
  for(const site of s.sites)for(const d of directions){
   const k=site.id+'|'+d,attr=attrs[k]||{};
@@ -117,6 +117,7 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry){
      if(near===null&&app!==null){near=app;nearTimed=!p.timing_uncertain;}
      if(et!==null && !a.entryIds.has(id)){
       a.events.push({entry:et,turn:entryTurn});a.entryIds.add(id);
+      if(onEntry)onEntry(k,id,et);
      }
      if(ent===null && et!==null){ent=et;entryTimed=!p.timing_uncertain;}
      if(arrival===null && st!==null)arrival=st;

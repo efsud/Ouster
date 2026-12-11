@@ -45,7 +45,7 @@ def angle_error(a,b):
     return abs((a-b+180)%360-180)
 
 
-def append_vehicle_positions(tracks, keys, frame, session, frame_number, frame_time, stamp, station, c, s, mirror_y):
+def append_vehicle_positions(tracks, keys, frame, session, frame_number, frame_time, stamp, station, c, s, mirror_y, frame_source=()):
     """Retain one finite projected position per requested local motor-vehicle ID and frame."""
     seen = set()
     for obj in frame.get('objects', []):
@@ -71,7 +71,7 @@ def append_vehicle_positions(tracks, keys, frame, session, frame_number, frame_t
         if not isinstance(sdk_speed, (int, float)) or not math.isfinite(sdk_speed):
             sdk_speed = None
         tracks[key].append((frame_time, stamp, frame_number,
-                            station + c*x - s*y, s*x + c*y, sdk_speed))
+                            station + c*x - s*y, s*x + c*y, sdk_speed) + frame_source)
 
 
 def read_tracks(root, site, transform, keys, start, end):
@@ -80,6 +80,9 @@ def read_tracks(root, site, transform, keys, start, end):
     c,s = math.cos(angle), math.sin(angle)
     tracks = defaultdict(list)
     frames = Counter()
+    last_sample = {}
+    sampled_count = 0
+    spacing = site.get('sampleMinimumSpacing')
     hashes = {}
     files = sorted(root.glob(site['id']+'-*.jsonl.gz'))
     if not files:
@@ -95,6 +98,13 @@ def read_tracks(root, site, transform, keys, start, end):
                 assert row['site']==site['id']
                 session=row['session']
                 frames[session]+=1
+                frame_source = ()
+                if spacing is not None:
+                    sampled = receipt - last_sample.get(session, float('-inf')) >= spacing
+                    if sampled:
+                        last_sample[session] = receipt
+                        sampled_count += 1
+                    frame_source = (receipt, sampled)
                 event=row['payload']
                 frame=event['frame']
                 try:
@@ -102,7 +112,9 @@ def read_tracks(root, site, transform, keys, start, end):
                     stamp=clock.timestamp() if clock.tzinfo else (clock-datetime(1970,1,1)).total_seconds()
                 except (KeyError,ValueError,TypeError):continue
                 append_vehicle_positions(tracks, keys, frame, session, frames[session], receipt, stamp,
-                                         site['station_m'], c, s, transform['mirror_y'])
+                                         site['station_m'], c, s, transform['mirror_y'], frame_source)
+    if spacing is not None and sampled_count != site['expectedSampled']:
+        raise ValueError('Sampled source receipts differ from the peak manifest')
     for series in tracks.values():
         if any(b[0]<a[0] for a,b in zip(series,series[1:])):
             raise ValueError('Receipt order is ambiguous within one recorded identity')
