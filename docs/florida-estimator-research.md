@@ -1,5 +1,45 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 10, 2026 · Does one more second of measured trajectory improve the next estimate?
+
+Using an additional measured position at the edge of a gap reduced **three-second westbound position error** in both November 13 peaks, on November 24 and on a newly retained December 10 hour. In the December replay, error fell from **5.74 to 5.26 m** across 815 westbound checks. Only five eastbound checks qualified that day, and the rule changed none of their predictions. [Results by block, direction, time period and end of gap](validation/florida-observed-edges.json)
+
+The table includes every qualifying three-second position outside the original plotting strip. A fallback contributes the same error to both columns. Historical values refer to the archived peak-study replay. December uses the rolling dashboard's access-screened matching settings.
+
+| Recording, Florida local time | Direction | Three-second measurements | Used new anchor | Current curve MAE (m) | New anchor MAE (m) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 3 | 0 | 4.28 | 4.28 |
+| Nov 13, 07:00–09:00 | Westbound | 1,129 | 993 | 6.15 | 5.68 |
+| Nov 13, 16:00–18:00 | Eastbound | 19 | 3 | 5.11 | 4.97 |
+| Nov 13, 16:00–18:00 | Westbound | 2,228 | 1,980 | 5.99 | 5.48 |
+| Nov 24, 13:16–14:16 | Eastbound | 5 | 1 | 4.73 | 4.73 |
+| Nov 24, 13:16–14:16 | Westbound | 589 | 527 | 5.46 | 5.08 |
+| Dec 10, 14:39–15:39 | Eastbound | 5 | 0 | 2.04 | 2.04 |
+| Dec 10, 14:39–15:39 | Westbound | 815 | 724 | 5.74 | 5.26 |
+
+**Where the December result came from.** We retained an afternoon hour that had not been used in the November experiments. The original recording still contained all 251,009 published frames from seven sensors. We copied only the frame rows through each site's original cutoff in a single SQLite transaction. The frozen snapshot, matching layer and raw database have SHA-256 digests. Replaying the raw frames reproduced the published clock audits, sampled frame counts and original unrounded endpoint times. The rolling settings yielded 6,744 proposed links across all twelve directed blocks. A second replay reproduced the December results exactly. This compares recorded local positions. It does not establish absolute cross-sensor clock alignment or vehicle identity.
+
+**Where the method helped and where it failed.** In December the rule extended 781 of 2,422 duration-eligible westbound ends. The additional raw positions covered an average of 11.95 m of longitudinal displacement at these ends. Of the 815 westbound ends with a primary test measurement, 724 used the new anchor, and 604 of those had smaller errors. From Essex to Renaissance westbound, the rule changed 665 of 673 predictions and mean error fell from 5.78 to 5.26 m. From Boston to Palm Springs westbound, it changed 39 of 114 and mean error fell from 5.56 to 5.28 m. The only December westbound Palm Springs to Plaza check worsened from 2.85 to 3.16 m. In the reverse direction from Palm Springs to Boston there were no primary December checks. Across all four recordings, only four eastbound primary predictions used a new anchor. That is too little evidence for corridor-wide eastbound use.
+
+**Which measured positions qualify.** Start with the same proposed pair and recorded anchors as the baseline. From the departure, walk forward on consecutive raw frames of the same sensor, session and object ID. From the arrival, walk backward. SDK and plotted clocks must advance, each step must be no more than 0.5 s, and displacement must pass the existing continuity check. The de-bursted recordings also require continuity on the original receipt clock. Take the last observed position up to one second into the gap, requiring at least 0.75 s of continuous measurements. Its lateral position must fall outside the original ±18 m plotting strip. All positions in that part of the track must stay within the 60 m lateral and 120 m longitudinal search limits.
+
+Keep the production turn exclusions. Also reject the proposed change when any of those measured stations overlaps a mapped access interval, including its existing 18 m allowance. Require at least 1 m of net travel in the expected direction, average longitudinal speed no more than 35 m/s, and net heading within 25° of the corridor axis. These checks reduce exposure to side access. They cannot establish a vehicle's intended movement.
+
+**What changes in the curve.** At the new anchor, take the difference between the raw station and the displayed curve. Add that difference to the displayed station, tapering it linearly to zero at the original time midpoint. For a raw anchor at time A, a midpoint M and a test time T on the same half, the adjustment is (raw station at A − displayed station at A) × (M − T) / (M − A). This works in either temporal direction. Reject the adjustment if any resulting plotted segment between A and M requires backward travel or more than 35 m/s forward. The other half is independent, and a rejected change keeps its original prediction. This check constrains speed. The code does not constrain acceleration at the join.
+
+**What is held out.** The first continuous raw measurement 3–3.5 seconds inside the original plotted gap supplies the test position. The prefix decision uses only the first second of raw observations from that end. Both estimators can use the original paired anchors because this is a retrospective reconstruction. A gap must exceed 7.01 s to keep both searches on opposite sides of the midpoint, including the 0.01 s plot rounding. The primary score uses the same spatial bounds and an outside-strip test position. Inside-strip measurements are reported separately. Each eligible end is counted once per recording. Mean absolute error uses the position difference along the same provisional local road axis and weights every scored end equally.
+
+**Map decision.** Keep this as an offline position result. The next map-readiness check is to compare exact sensor/session/object/receipt keys against neighboring displayed fragments. This determines whether drawing an added observation would duplicate a measurement already shown elsewhere or counted in a KPI. Independent synchronized observations across a blind section, including intervening turns, are still needed to grade cross-intersection identity. Ambiguous links retain their gray styling.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_florida_observed_edges dashboard.tests.test_retain_florida_flank_hour
+.venv-deepctm/bin/python -B scripts/audit_florida_observed_edges.py "$out/observed-edges.json"
+cmp "$out/observed-edges.json" docs/validation/florida-observed-edges.json
+~~~
+
+The replay requires the local December reference under `data/reconstruction/flank-reference/20261210T203920Z`. Git contains the code, aggregate statistics and input digests.
+
 ## December 10, 2026 · How far into a gap does the vehicle's last observed speed help?
 
 **At two seconds, the speed observed at the edge of the gap reduced mean position error in both directions of both November 13 peaks and in the November 24 replay. At ten seconds it increased westbound error in all three recordings.** The eastbound raw data supplied just one ten-second check across the three recordings. This evidence supports using local speed for short-range analysis. Extending that speed across an entire block would be especially misleading for Boston to Palm Springs westbound. [Aggregate errors, coverage and measured displacement](validation/florida-flank-horizons.json)

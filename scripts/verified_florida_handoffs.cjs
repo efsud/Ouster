@@ -8,7 +8,7 @@ const inventory = require('../dashboard/static/sr436-access.json');
 const {readVerified} = require('./audit_florida_shape_controls.cjs');
 
 // Replay the pinned production pairs before evaluating a diagnostic on them.
-function readHandoffs(dir, ref) {
+function readHandoffs(dir, ref, {corridorRecovery = true} = {}) {
   const snapshot = readVerified(path.join(dir, 'snapshot.json'), ref.snapshot_sha256).data;
   const layers = readVerified(path.join(dir, 'reconstruction.json'), ref.reconstruction_sha256).data;
   assert(snapshot.transform_manifest && layers.state === 'ready');
@@ -23,7 +23,7 @@ function readHandoffs(dir, ref) {
   assert.deepEqual(new Set(sites.keys()), new Set(inventory.sites));
 
   const access = review(snapshot, layers, inventory);
-  const assigned = build(snapshot, layers, {access, corridorRecovery:true});
+  const assigned = build(snapshot, layers, {access, corridorRecovery});
   if (ref.paths !== undefined) assert.equal(assigned.paths.length, ref.paths);
   const links = new Map();
   for (const link of assigned.links) {

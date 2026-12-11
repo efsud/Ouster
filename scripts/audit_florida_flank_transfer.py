@@ -89,19 +89,22 @@ def score_site(db, site, start, interval, totals, endpoint_observer=None):
                 largestAbsoluteEndpointShiftS=max_shift)
 
 
-def run(root, temp, *, endpoint_observer=None):
-    directory = root / 'data/frozen/florida/20261124T194525Z'
+def run(root, temp, *, endpoint_observer=None, archive=None):
+    directory = archive or root / 'data/frozen/florida/20261124T194525Z'
     manifest = json.loads((directory / 'manifest.json').read_bytes())
     checksums = manifest['checksums']
     db_path = directory / 'raw.sqlite3'
     if sha256(db_path) != checksums['raw.sqlite3']:
         raise ValueError('Sealed raw database checksum mismatch')
-    local = temp / 'endpoints.json'
-    subprocess.run(['node', '--max-old-space-size=4096', str(root / 'scripts/export_florida_raw_flanks.cjs'),
-                    str(root), '2', str(local)], check=True)
+    local = temp / (directory.name + '-endpoints.json')
+    command = ['node', '--max-old-space-size=4096', str(root/'scripts/export_florida_raw_flanks.cjs'),
+               str(root), '3' if archive else '2', str(local)]
+    if archive:
+        command.append(str(directory))
+    subprocess.run(command, check=True)
     ledger = json.loads(local.read_bytes())
     if ledger['ref'] != {'snapshot': checksums['snapshot.json'], 'reconstruction': checksums['reconstruction.json']}:
-        raise ValueError('Production-pair source pins differ from the sealed recording')
+        raise ValueError('Pairing sources differ from the sealed recording')
     totals = defaultdict(new_row)
     sites = {}
     with closing(sqlite3.connect(db_path.as_uri() + '?mode=ro&immutable=1', uri=True)) as db:
@@ -119,7 +122,7 @@ def run(root, temp, *, endpoint_observer=None):
     peak_report = root / 'docs/validation/florida-raw-flanks.json'
     peak_runs = json.loads(peak_report.read_bytes())['runs']
     if not peak_runs[0]['end'] <= peak_runs[1]['start'] < peak_runs[1]['end'] <= ledger['start']:
-        raise ValueError('Expected chronological peak reference and separate November 24 recording')
+        raise ValueError('Expected chronological peak reference and separate later recording')
     return dict(method='one_second_local_speed_transfer_v1', clock='receipt_debursted',
                 start=ledger['start'], end=ledger['end'], sourceHashes=ledger['ref'],
                 rawDatabaseSha256=checksums['raw.sqlite3'], previousPeakReportSha256=sha256(peak_report),
