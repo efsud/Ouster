@@ -66,7 +66,8 @@ def counts():
 
 
 class Comparison:
-    def __init__(self, accepted_observer=None):
+    def __init__(self, accepted_observer=None, timing_observer=None):
+        self.timing_observer = timing_observer
         self.accepted_observer = accepted_observer
         self.rows = defaultdict(counts)
 
@@ -92,6 +93,8 @@ class Comparison:
         prefix = [p for p in run if abs(p[0]-clock) <= 1]
         reason, fit = correction(end, prefix, start, station)
         row['decisions'][reason] += 1
+        if self.timing_observer is not None:
+            self.timing_observer(end, raw, start, station, fit)
         if fit:
             if self.accepted_observer is not None:
                 self.accepted_observer(end, prefix, start, fit)
@@ -134,7 +137,7 @@ class Comparison:
         return dict(start=source['start'], end=source['end'], clock=clock, rows=rows)
 
 
-def run(root, folder, *, accepted_observer=None):
+def run(root, folder, *, accepted_observer=None, timing_observer=None):
     docs = root / 'docs/validation'
     peak_reference = docs/'florida-raw-flanks.json'
     transfer_reference = docs/'florida-flank-transfer.json'
@@ -143,13 +146,13 @@ def run(root, folder, *, accepted_observer=None):
         raise ValueError('Unexpected December recording')
     runs = []
     for i, expected in enumerate(json.loads(peak_reference.read_bytes())['runs']):
-        comparison = Comparison(accepted_observer)
+        comparison = Comparison(accepted_observer, timing_observer)
         source = evaluate(root, i, folder, endpoint_observer=comparison.observe)
         if source != expected:
             raise ValueError('Peak recording did not reproduce the one-second reference')
         runs.append(comparison.report(source, 'receipt'))
     for later in (None, archive):
-        comparison = Comparison(accepted_observer)
+        comparison = Comparison(accepted_observer, timing_observer)
         source = transfer_run(root, folder, archive=later, endpoint_observer=comparison.observe)
         if later is None and source != json.loads(transfer_reference.read_bytes()):
             raise ValueError('November 24 raw reference changed')

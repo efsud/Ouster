@@ -1,5 +1,41 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 11, 2026 · Do held-out frames support the estimated stop-line time and approach delay?
+
+The one-second adjustment improved the estimated time at the **westbound virtual stop line at Renaissance Dr**. For the December 10 hour, 52 of 423 observed passages had an estimated time between the two recorded frames bracketing the crossing, up from 38. The same method did little for the 60 m approach travel time. Most observed traversals could not be scored on the corresponding half of the gap. We found no qualifying eastbound gate passages in the four recordings.
+
+The previous ownership check found 23 upstream crossings among the measurements used to draw the extensions. This test excludes that entire fitting period. Both curves used the same proposed vehicle pairs. The test searched all six adjacent blocks in both directions. Of 30,968 eligible ends, 4,515 qualified for the one-second adjustment and 4,461 of those had two or more continuous frames beyond the fitting period. At the adjusted ends, 2,406 held-out stop-line passages qualified. All were westbound arrivals, with 2,405 at Renaissance on the link from Essex and one at Palm Springs on the link from Boston. Results describe these specific approaches on the provisional geometry.
+
+| Westbound recording (Florida time) | Observed stop-line passages at adjusted ends | Predicted in test window, original → adjusted | Within recorded time bracket, original → adjusted | Mean bracket error on the same passages, original → adjusted |
+| --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | 626 | 617 → 621 | 36 → 66 | 0.326 → 0.283 s (615 paired) |
+| Nov 13, 16:00–18:00 | 998 | 964 → 982 | 79 → 127 | 0.531 → 0.477 s (960 paired) |
+| Nov 24, 13:16–14:16 | 359 | 354 → 359 | 41 → 51 | 0.327 → 0.288 s (354 paired) |
+| Dec 10, 14:39–15:39 | 423 | 413 → 421 | 38 → 52 | 0.430 → 0.383 s (413 paired) |
+
+Across the four recordings, both curves predicted a stop-line passage within the scoring window in 2,342 cases. The adjusted time was closer to the recorded bracket in 1,866, farther in 315 and equally close in 161. In December, 64 of 413 paired cases worsened. All 423 December stop-line references at adjusted ends came from Renaissance westbound. For ends where the adjustment was rejected, the same screening found 44 more stop-line brackets and one entry bracket. Both curves used the original prediction there.
+
+**Why this falls short for delay.** At the 70 m entry gate, the held-out frames bracketed 199 passages on adjusted ends, all at Renaissance westbound. Each method predicted 60 within the test window. The raw positions spanned both entry and stop gates on 74 approaches. Only 13 had predictions for the completed traversal from both methods, all in the November 13 afternoon peak. Their mean error relative to the measured travel-time interval went from **6.09 to 6.10 seconds**. Six improved and seven worsened. The December recording had seven measured traversals and neither method predicted both crossings within the scored part of the curve.
+
+All 139 original entry predictions outside the test window fell earlier on the same link. This points to a timing discrepancy even when the estimated path crosses the correct gate. The dashboard can also credit entries on other portions of a connected track. This local timing test does not count five-minute KPI entries.
+
+**Map decision and next test.** Keep the current map classifications, including gray for ambiguous connections. No corridor-wide delay or vehicle identity claim follows from these measurements. The next distinct test is to compare the 74 directly timed traversals with the full production KPI chain for the same downstream sensor, session and object, checking how many missing predictions are recovered on neighboring observed or estimated segments and reporting their provenance. Independent cross-sensor correspondence and observations at intervening turns are still needed to measure identity accuracy. Eastbound timing needs a recording with measurable gate passages beyond the fitted samples.
+
+**How the test works.** Use the original access-screened links for all six adjacent blocks. At each end of a gap longer than 7.01 seconds, follow the sensor-local object from its exact recorded endpoint toward the time midpoint. A missing frame, a clock discontinuity or an implausible displacement ends the search. The candidate uses at most the first second of those positions to move its anchor, then reduces the adjustment linearly to zero at the midpoint. Where the previously frozen acceptance rule rejects the change, both methods use the displayed curve. Replay verifies the published source checksums, candidate decisions and ownership counts for each recording.
+
+To test a passage, both reference frames must lie **more than one second from the anchor** and strictly before the midpoint when walking into the gap. Both must be outside the original ±18 m plot strip on the same side and within the original 120 m longitudinal and 60 m lateral search area. Exclude brackets touching a mapped access interval, and reject repeated or reverse crossings of the same gate within the withheld run. The 70 m entry and 10 m virtual stop line use the same provisional projected sensor axis as the dashboard. We look for forward movement in chronological order, including when walking backward from an arrival. A scored passage is an endpoint test and need not represent a distinct traveler.
+
+**Reading the timing error.** Suppose two consecutive frames show a car before and after a gate at 12.0 and 12.1 seconds. A prediction at 12.4 seconds misses that interval by at least 0.3 seconds. Any prediction inside the interval has zero bracket error. The exact crossing time between the frames is unknown. Both methods search the same portion of the gap, from the one-second cutoff to the midpoint. A missing or nonunique model crossing is reported separately from the error on predicted crossings. To check a traversal, the same continuous raw run must bracket the entry and then the stop line. Its travel-time interval is [earliest stop − latest entry, latest stop − earliest entry]. Subtracting the same free-flow time from observation and prediction leaves the timing discrepancy unchanged for signed approach delay.
+
+[Aggregate results by recording, period, direction, block, endpoint and gate](validation/florida-withheld-gates.json). The two November 13 periods within each peak are hours. The periods for November 24 and December 10 are half-hours. Source digests trace back to the local original frames. Per-object traces stay local.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_florida_withheld_gates dashboard.tests.test_florida_observed_edges
+.venv-deepctm/bin/python -B scripts/audit_florida_withheld_gates.py "$out/gates.json"
+cmp "$out/gates.json" docs/validation/florida-withheld-gates.json
+~~~
+
 ## December 11, 2026 · Would showing the recovered observations count any entries twice?
 
 Across the two November 13 peaks, the November 24 hour and the December 10 hour, 4,515 accepted ends contributed 43,443 additional measured positions. None of these measurements was already drawn in another observed fragment. No two proposed extensions claimed the same sensor/session/object/receipt key or overlapped in time for that same local ID. Using the guarded geometry in a separate KPI replay changed **zero of 1,008 five-minute approach counts**. All 23 extensions that spanned a local upstream entry gate belonged to IDs the baseline had already credited. [Aggregate ownership checks, timing and five-minute counts by approach](validation/florida-edge-ownership.json)
