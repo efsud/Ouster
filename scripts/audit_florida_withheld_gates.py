@@ -98,7 +98,8 @@ def travel_bracket(entry, stop):
 
 
 class GateAudit:
-    def __init__(self):
+    def __init__(self, on_traversal=None):
+        self.on_traversal = on_traversal
         self.rows = defaultdict(dict)
 
     def observe(self, end, raw, start, station, fit):
@@ -155,6 +156,8 @@ class GateAudit:
             predicted = [s-e if s is not None and e is not None and s >= e else None
                          for e,s in zip(predictions['entry'], predictions['stop'])]
             score(row, 'traversal', trip, *predicted)
+            if self.on_traversal:
+                self.on_traversal(end, start, bool(fit), references, predicted)
 
 
 def audit(root, temp):

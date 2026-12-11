@@ -71,7 +71,7 @@ function network(s,layers){
  for(const link of s.spatial_estimates?.links||[])for(const p of link.paths||[])add('Spatial hypotheses',{...p,direction:link.direction},link.sites);
  return {nodes,next,incoming,audit,screen:access.audit};
 }
-function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEntry=null){
+function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEntry=null,traversalTrace=null){
  const approaches=new Map();
  for(const site of s.sites)for(const d of directions){
   const k=site.id+'|'+d,attr=attrs[k]||{};
@@ -99,9 +99,12 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEn
     ['straight','left','right'].includes(knownTurns[0]) ? knownTurns[0] : 'unknown';
    const through=knownTurns.includes('straight')&&!knownTurns.some(turn=>turn!=='straight');
    const id=local.find(o=>o.p.source_key)?.p.source_key?.slice(0,2).join('|')??('chain:'+node.id);
+   const trace = traversalTrace?.wants(k,id);
+   let entryPart=null,stopPart=null;
    let slowIntervals=[];
    let ent=null,entryTimed=false,arrival=null,near=null,nearTimed=false,leave=null,stopped=0,speedKnown=true,release=null,crossRelease=null,previousSpeed=null,last=null;
-   for(const {p,sites,obs} of chain){
+   for(const part of chain){
+    const {p,sites,obs}=part;
     if(!sites.includes(site.id)||p.direction!==d)continue;
     const points=p.points;
     for(let i=1;i<points.length;i++){
@@ -109,7 +112,7 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEn
      if(!(dt>0))continue;
      const x=sign*(u[1]-site.station_m),y=sign*(v[1]-site.station_m);
      if((obs&&dt>3)||(last!==null&&Math.abs(u[0]-last)>.07)){
-      if(leave===null){ent=null;entryTimed=false;arrival=null;near=null;nearTimed=false;stopped=0;previousSpeed=null;release=null;crossRelease=null;speedKnown=true;slowIntervals=[];}
+      if(leave===null){entryPart=null;stopPart=null;ent=null;entryTimed=false;arrival=null;near=null;nearTimed=false;stopped=0;previousSpeed=null;release=null;crossRelease=null;speedKnown=true;slowIntervals=[];}
      }
      last=v[0];if(obs&&dt>3)continue;
      const at=g=>crossing([u[0],x],[v[0],y],g);
@@ -119,8 +122,8 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEn
       a.events.push({entry:et,turn:entryTurn});a.entryIds.add(id);
       if(onEntry)onEntry(k,id,et);
      }
-     if(ent===null && et!==null){ent=et;entryTimed=!p.timing_uncertain;}
-     if(arrival===null && st!==null)arrival=st;
+     if(ent===null && et!==null){ent=et;entryTimed=!p.timing_uncertain;if(trace)entryPart={part,index:i};}
+     if(arrival===null && st!==null){arrival=st;if(trace)stopPart={part,index:i};}
      if(leave===null && arrival!==null && ex!==null)leave=ex;
      const implied=p.layer==='uncertain_between';
      const speed=implied?Math.abs(y-x)/dt:p.speed_available===false?null:v[2];
@@ -153,7 +156,10 @@ function evaluate(s,net,attrs,inclusive,blocks,seconds=3600,entryGate=entry,onEn
     // Prefer a single uninterrupted traversal with more of its own observed or modeled gates.
     // Never join two partial event summaries solely because the local ID recurs.
     const completeness=v=>[v.ent,v.arrival,v.leave,v.near].filter(t=>t!==null).length;
-    if(!prior||completeness(e)>completeness(prior))a.arrivalsById.set(id,e);
+    if(!prior||completeness(e)>completeness(prior)){
+     a.arrivalsById.set(id,e);
+     if(trace)traversalTrace.selected(k,id,e,local,entryPart,stopPart);
+    }
    }
   }
  }

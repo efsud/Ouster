@@ -13,7 +13,7 @@ if __name__ == '__main__':
 from scripts.audit_florida_observed_edges import DECEMBER_HOUR, run as observed_edges
 
 
-def collect(root, temp):
+def collect(root, temp, *, timing_observer=None):
     candidates = defaultdict(list)
 
     def record(end, prefix, start, fit):
@@ -21,7 +21,7 @@ def collect(root, temp):
             key=end['key'], direction=end['direction'], fit=fit, curve=end['curve'],
             points=[[p[0], p[6], p[3], p[7]] for p in prefix]))
 
-    original = observed_edges(root, temp, accepted_observer=record)
+    original = observed_edges(root, temp, accepted_observer=record, timing_observer=timing_observer)
     expected = json.loads((root/'docs/validation/florida-observed-edges.json').read_bytes())
     if original != expected:
         raise ValueError('Source recordings or original candidate decisions changed')

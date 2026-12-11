@@ -128,14 +128,15 @@ function corrected(curve, changes, start) {
 }
 
 // These are the KPI engine's deduplicated upstream entry events before publication coverage filters.
-function entries(snapshot,net) {
+function entries(snapshot,net,trace) {
+  if(trace) trace.indexNetwork(net);
   const seconds=snapshot.end-snapshot.start;
   const events=new Map();
   for(const site of snapshot.sites) for(const d of ['eastbound','westbound']) events.set(site.id+'|'+d,new Map());
   evaluate(snapshot,net,{},true,null,seconds,undefined,(k,id,t)=>{
     assert(!events.get(k).has(id) && t>=0 && t<=seconds);
     if(t<seconds) events.get(k).set(id,t);
-  });
+  },trace);
   return events;
 }
 
@@ -168,9 +169,9 @@ function row() {
     baselineInRawBracket:0,candidateInRawBracket:0,kpiApplied:0,kpiDifferentPath:0};
 }
 
-function processRun(snapshot,layers,records) {
+function processRun(snapshot,layers,records,traces) {
   checkOwnership(records,snapshot);
-  const net=network(snapshot,layers), baseline=entries(snapshot,net), admitted=new Map();
+  const net=network(snapshot,layers), baseline=entries(snapshot,net,traces?.baseline), admitted=new Map();
   for(const [a,edge] of net.next) {
     if(edge.kind!=='Adjacent hypotheses') continue;
     const indices=[net.nodes[a].sourceIndex,net.nodes[edge.b].sourceIndex];
@@ -218,8 +219,9 @@ function processRun(snapshot,layers,records) {
   }
   for(const [edge,changes] of edits){
     edge.path={...edge.path,points:corrected(edge.path.points,changes,snapshot.start)};
+    if(traces) traces.candidate.changed.set(edge.path,changes);
   }
-  const after=entries(snapshot,net);
+  const after=entries(snapshot,net,traces?.candidate);
   for(const {s,approach,localId,intervals} of gateChecks) {
     const compatible=t=>Number.isFinite(t) && intervals.some(([a,b])=>a<=t && t<=b);
     if(compatible(baseline.get(approach).get(localId))) s.baselineInRawBracket++;
@@ -248,4 +250,4 @@ function main(root,folder,output) {
     previousReportSha256:reference.sha256,runs},null,2)+'\n',{flag:'wx'});
 }
 if(require.main===module)main(...process.argv.slice(2));
-module.exports={checkOwnership,isClear,corrected,compareEvents};
+module.exports={checkOwnership,isClear,corrected,compareEvents,processRun};

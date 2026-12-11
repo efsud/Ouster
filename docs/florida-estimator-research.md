@@ -1,5 +1,37 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 11, 2026 · Can a complete KPI trajectory reproduce the measured 60 m approach time?
+
+The full KPI replay provided an entry and stop-line prediction for all **74 directly measured approaches** at Renaissance Dr westbound. The earlier test of the half of each gap nearest Renaissance could score only 13. For the additional 61 trips, the full path crossed the entry gate earlier, on the same proposed connection from Essex. **All 148 gate times** credited to the 74 trips came from estimated portions of that connection in both replays. The source frames used for comparison were withheld from the fit.
+
+**The five-minute bins agreed even where the delay was wrong.** For every trip, both estimated gate crossings fell in the same five-minute bins as their respective measured crossings. The entry estimate was early for 71 of 74 trips in each replay. Moving the estimated curve to one more second of measured positions improved mean stop-line timing error from 1.79 to 1.64 seconds. Entry timing error barely changed, from 6.35 to 6.34 seconds. Moving the stop time closer while leaving an early entry in place lengthened the estimated time between the gates.
+
+The measured mean travel time over the 60 m lies between 4.37 and 4.56 seconds. The existing KPI paths averaged 8.96 seconds and the adjusted paths averaged 9.10 seconds. Mean absolute error relative to the observed travel-time intervals increased from **4.50 to 4.64 seconds**. Of the 74 trips, 62 worsened, 11 improved and one was unchanged within numerical tolerance. Subtracting the same free-flow time from each measured and estimated traversal gives the same error for signed approach delay.
+
+| Recording (Florida local time) | Directly measured trips | Previously scorable near Renaissance | Scorable on the complete KPI chain | Mean absolute delay error, existing → adjusted |
+| --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | 19 | 0 | 19 | 4.92 → 5.12 s |
+| Nov 13, 16:00–18:00 | 41 | 13 | 41 | 4.68 → 4.76 s |
+| Nov 24, 13:16–14:16 | 7 | 0 | 7 | 2.06 → 2.31 s |
+| Dec 10, 14:39–15:39 | 7 | 0 | 7 | 4.81 → 4.96 s |
+
+Among the 61 newly scorable approaches, the mean absolute error went from 4.16 to 4.33 seconds. All seven December 10 traversals worsened. This cohort is limited to local tracks that remained continuous outside the original plotting strip long enough to cross both gates. Screening covered all six adjacent blocks in both directions and both November 13 peaks. The other eleven directed blocks contributed zero comparable traversals. These results give no estimate of eastbound accuracy or of average corridor-wide delay.
+
+**How we verified attribution.** The reference requires consecutive full-rate frames of one sensor, SDK session and object crossing both the 70 m entry and the 10 m virtual stop line in order. Both bracketing frame times at each gate must be beyond the one-second fitting period. We verified the earlier reference counts and timing errors before looking up each trip in the production KPI graph. The lookup uses the downstream sensor, direction, session and object ID, and requires the exact measured source fragment to be in the selected chain. Duplicate reference identities, disconnected traversals or a reused ID on a different selected chain would be reported separately. All 74 lookups passed. Optional tracing records which segment supplied each crossing after the KPI evaluator chooses a continuous traversal. The two replays keep their original access screens, conflict resolution, gate positions and clocks. The comparison precedes dashboard coverage filters.
+
+For each gate, zero error means the predicted time falls between the last frame before the line and the first at or beyond it. For a traversal, the lower bound is the earliest possible stop time minus the latest possible entry time. The upper bound uses the opposite endpoints. Error is the distance in seconds to that interval. Early and late predictions are counted separately in the aggregate. Five-minute bins are relative to the original recording start.
+
+**Map decision.** The adjustment worsened approach-delay error in each recording. Keep the current live paths and evidence labels, including gray for ambiguous connections. A continuous local passage can test gate timing at Renaissance. It cannot identify the car that left Essex. The next useful evidence for delay is a disjoint recording with independent entry and stop passages at additional surveyed approaches, especially eastbound. Grading identity also requires synchronized vehicle correspondence across a real boundary with intervening turns covered. Keep these 74 trips as a documented check and reserve new observations for evaluating another estimator.
+
+[Aggregate coverage, crossing sources, five-minute agreement and timing errors by recording and directed block](validation/florida-chain-delay.json).
+
+~~~sh
+out=$(mktemp -d)
+node --test dashboard/tests/test_florida_chain_delay.js dashboard/tests/test_florida_hour_kpis.js dashboard/tests/test_florida_edge_ownership.js
+.venv-deepctm/bin/python -B scripts/audit_florida_chain_delay.py "$out/chain.json"
+cmp "$out/chain.json" docs/validation/florida-chain-delay.json
+~~~
+
 ## December 11, 2026 · Do held-out frames support the estimated stop-line time and approach delay?
 
 The one-second adjustment improved the estimated time at the **westbound virtual stop line at Renaissance Dr**. For the December 10 hour, 52 of 423 observed passages had an estimated time between the two recorded frames bracketing the crossing, up from 38. The same method did little for the 60 m approach travel time. Most observed traversals could not be scored on the corresponding half of the gap. We found no qualifying eastbound gate passages in the four recordings.
