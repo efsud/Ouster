@@ -1,5 +1,40 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 12, 2026 · Which overlap matches can an independent observer check?
+
+The previous experiment identified 187 long overlaps, but the same sensor tracks helped select them. To measure identity accuracy we need an independent observer who can establish which car crossed both views. We prepared **87 blinded cases** from four recordings, including 23 in the November 13 morning peak and 26 in the afternoon peak. They include **37 long overlaps and 50 pairs accepted only by the current rule**. No independent identity labels or synchronized field reference were available in the project for these cases. Precision is therefore unestimated for both rules.
+
+| Recording (America/New_York) | Direction | Longer rule, eligible / sampled | Current rule only, eligible / sampled |
+| --- | --- | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 10 / 5 | 142 / 8 |
+| Nov 13, 07:00–09:00 | Westbound | 40 / 5 | 140 / 5 |
+| Nov 13, 16:00–18:00 | Eastbound | 19 / 5 | 225 / 9 |
+| Nov 13, 16:00–18:00 | Westbound | 60 / 5 | 184 / 7 |
+| Nov 24, 13:16–14:16 | Eastbound | 6 / 5 | 60 / 6 |
+| Nov 24, 13:16–14:16 | Westbound | 22 / 5 | 45 / 5 |
+| Dec 10, 14:39–15:39 | Eastbound | 2 / 2 | 86 / 5 |
+| Dec 10, 14:39–15:39 | Westbound | 28 / 5 | 81 / 5 |
+
+**How cases were chosen.** The frame is the 1,150 concurrent overlap pairs reproduced both in the uncut production replay and in the complete five-minute comparison windows. This excludes the three pairs accepted only after cutting a window. Every one of the 187 longer overlaps is eligible. Keep separate groups for recording, directed block and whether the pair meets the existing two-second, 20 m requirement. Use a fixed hash of the source snapshot and reconstruction digests, sites and fragment indices to draw up to five pairs per group without replacement. We took every pair in small groups. Seven of the twelve directed blocks had eligible cases. All twelve are represented in the aggregate coverage plan. This draw covers accepted overlap proposals and cannot measure missed vehicles or the accuracy of bridges across blind roadway.
+
+**What the reviewer sees.** The private local index lists a time window in Eastern time and UTC, the upstream sensor-local fragment, and downstream fragments recorded around that time. The window covers the focal fragment on both the plotted and original receipt clocks, with two seconds on either side. Downstream options include all measured road-vehicle fragments in the snapshot intersecting that window on either clock, including other classes, turns and directions. There are 13–196 options per case. Many represent other traffic and some may represent the same vehicle. The reviewer sees neutral option codes and source references. The predicted option, rule membership and sampling weights are kept with the analyst.
+
+**What counts as an independent label.** Use synchronized external footage or instrumented vehicle passages that can resolve both sensor views. Record the source timecode and the clock and spatial registration used. Mark only fragments established to be the same or different vehicle. The scorer leaves the predicted fragment unresolved when the review labels only another fragment. A blank form never counts as a failure or success. Approximate map alignment, agreement of two plotted traces and time-shift controls cannot supply the missing identity label.
+
+**How precision will be reported.** Within each group, a reviewed case represents the eligible group size divided by its sample size. Pool the weighted counts of confirmed and contradicted predictions, keeping unresolved weight visible. Report precision among resolved cases and the resolved fraction. Also show the two design-weighted estimates obtained if every unresolved sampled prediction were wrong or every one were correct. These endpoints describe sensitivity to missing labels. Sampling uncertainty and correlated traffic remain. Report the current rule over all eligible cases and the longer rule over its subset, by recording and direction. Keep the live evidence tiers until independent labels support a change.
+
+Run the following commands from the repository root. The prepared packet is in the ignored local directory shown below. Open its reviewer/index.html to locate cases. Independent annotations go in reviewer/labels.json. An existing packet is protected from replacement. Only the aggregate sampling plan and code belong in Git. [Aggregate coverage and sample sizes for all blocks](validation/florida-overlap-review-plan.json)
+
+~~~sh
+packet=data/reconstruction/overlap-independent-review-v1
+# To reproduce the draw, prepare a new directory.
+out=$(mktemp -d)
+node --max-old-space-size=4096 scripts/florida_overlap_review.cjs prepare "$out/packet"
+cmp "$out/packet/aggregate-plan.json" docs/validation/florida-overlap-review-plan.json
+node scripts/florida_overlap_review.cjs score "$packet" "$out/aggregate-scores.json"
+node --test dashboard/tests/test_florida_overlap_review.js
+~~~
+
 ## December 12, 2026 · Can two cars from different times look like one car in overlapping sensor views?
 
 Yes. The current overlap matcher accepted **53 pairs** when the downstream observations were deliberately taken from five minutes earlier. These pairs could not have been simultaneous observations of the same passage. With the original timestamps, the matcher accepted **1,153 pairs** on the same 29,656 upstream fragment opportunities. The comparison measures how readily ordinary traffic produces a coincidental alignment. It cannot determine how many of the 1,153 concurrent pairs actually depict the same vehicle.
