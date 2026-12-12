@@ -1,5 +1,39 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 12, 2026 · Can two cars from different times look like one car in overlapping sensor views?
+
+Yes. The current overlap matcher accepted **53 pairs** when the downstream observations were deliberately taken from five minutes earlier. These pairs could not have been simultaneous observations of the same passage. With the original timestamps, the matcher accepted **1,153 pairs** on the same 29,656 upstream fragment opportunities. The comparison measures how readily ordinary traffic produces a coincidental alignment. It cannot determine how many of the 1,153 concurrent pairs actually depict the same vehicle.
+
+We tested one additional requirement after the usual position, speed and competing-car checks. Require the common samples to span at least **two seconds and 20 metres** of projected travel, doubling the existing minimums. No shifted-time pair survived. Only **187 of 1,153** concurrent pairs survived (16.2%), all between Cranes Roost and Hattaway. This makes a small set suitable for independent review. The time-shift experiment alone cannot verify those 187 identities or establish that the discarded pairs are wrong.
+
+| Recording (Florida local time) | Direction | Eligible upstream fragments | Current rule, concurrent / shifted | Longer rule, concurrent / shifted |
+| --- | --- | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 7,296 | 153 / 4 | 10 / 0 |
+| Nov 13, 07:00–09:00 | Westbound | 3,425 | 180 / 3 | 40 / 0 |
+| Nov 13, 16:00–18:00 | Eastbound | 6,852 | 245 / 13 | 19 / 0 |
+| Nov 13, 16:00–18:00 | Westbound | 3,126 | 244 / 13 | 60 / 0 |
+| Nov 24, 13:16–14:16 | Eastbound | 2,600 | 66 / 4 | 6 / 0 |
+| Nov 24, 13:16–14:16 | Westbound | 1,489 | 67 / 1 | 22 / 0 |
+| Dec 10, 14:39–15:39 | Eastbound | 3,237 | 88 / 6 | 2 / 0 |
+| Dec 10, 14:39–15:39 | Westbound | 1,631 | 110 / 9 | 28 / 0 |
+
+**Where the evidence is strongest.** Cranes Roost → Hattaway supplied 544 concurrent eastbound pairs and 27 shifted pairs under the current rule. The longer rule retained 37 concurrent pairs. Hattaway → Cranes Roost supplied 599 concurrent westbound pairs and 22 shifted pairs, with 150 concurrent pairs retained. On Renaissance → Hattaway westbound, the current rule found one concurrent pair and four shifted pairs. The longer rule retained none there. The Palm Springs–Boston blocks had no accepted overlap pairs in these windows. Cars can still traverse those blocks during a gap between the sensors’ views.
+
+**How the control works.** Replay the checksummed snapshot and matching layers for each of the four recordings in chronological order. At each of the twelve directed blocks, take the actual candidate endpoints immediately before the overlap matcher runs. Keep the matched layer reservations, ordinary forward assignments, mapped-access and movement exclusions already in place. Replaying the uncut pools reproduced every original overlap pair by both source fragment indices. The December 10 ten-minute observation-only sample used in the preceding study has no matching-layer archive for those minutes, so it contributes no paired comparison here.
+
+Split each recording into consecutive ten-minute intervals. Keep upstream fragments wholly inside the second five minutes. Compare them first to downstream tracks from those same five minutes, then to tracks from the first five minutes, translated forward exactly 300 seconds for the matcher. Keep both the recorded and plotted clocks inside each original source window. Exclude fragments spanning a recorded site gap over 1.5 seconds. Retain each car’s measured positions, speeds, class, inter-frame times and its competitors within the selected pool. Both replays use the same upstream fragments. There were 33,078 concurrent downstream opportunities and 31,665 earlier ones, so downstream traffic supply differed. The shift is a single negative control conditional on the original reservations. Counts are fragment pairs, traffic is correlated by signal phase, and the shifted-to-concurrent count ratio is not a field false-match rate.
+
+**Check on the window boundaries.** Cutting a recording can remove a competing candidate. Of the 1,153 concurrent acceptances, 1,150 were also selected in the uncut replay. All 1,150 original pairs whose two fragments met the window criteria were recovered. Of the 187 longer concurrent pairs, 187 also belonged to the uncut replay. Individual source keys remained local. [Five-minute comparison counts for all directed blocks](validation/florida-overlap-controls.json)
+
+**Map decision.** Keep the current evidence labels and gray ambiguous links. A longer simultaneous view is a useful way to select examples for review. To estimate field precision, independently label synchronized examples from both the retained and rejected groups, include plausible competing cars, and verify the two sensors’ relative timing and geometry. A further shifted-time replay cannot supply those labels.
+
+~~~sh
+out=$(mktemp -d)
+node --test dashboard/tests/test_florida_overlap_controls.js
+node --max-old-space-size=4096 scripts/audit_florida_overlap_controls.cjs "$out/overlap-control.json"
+cmp "$out/overlap-control.json" docs/validation/florida-overlap-controls.json
+~~~
+
 ## December 12, 2026 · Can the gap curve time a known vehicle at Hattaway in both directions?
 
 A ten-minute recording immediately after the previous December reference supplied **57 eastbound and 22 westbound trips at Hattaway Dr** with observations on both sides of the two approach gates. We hid the approach from each recorded track and compared the ordinary cubic curve used by the dashboard with a constant-speed line between the same visible endpoints. This tests the shape of a gap for a known local vehicle. The choice of vehicle at the neighboring intersection is a separate question.
