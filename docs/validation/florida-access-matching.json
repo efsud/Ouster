@@ -1,0 +1,1315 @@
+{
+  "description": "Aggregate diagnostics for Florida only. Counts refer to fragment endpoints or proxy trials.",
+  "windows": {
+    "nov13-am": {
+      "start": 1794571200,
+      "end": 1794578400,
+      "hashes": {
+        "snapshot": "e7e734ea7573a7604faae66f02ca2c44d0bf5a1c4163fcc79c484445297f39e8",
+        "layers": "a8a7e107193fb753a3b7f3e1d87f47c26ed743ab1f0f63698273346fe1343344",
+        "inventory": "e789075cb4f41d59bbe5aa67f1841c4dd7f363e3c7f44f506729df5a422d3d21"
+      },
+      "sampled": {
+        "OBC-AG-SA-C251068": {
+          "received": 71797,
+          "sampled": 13392
+        },
+        "OBC-AG-SA-C257206": {
+          "received": 70263,
+          "sampled": 13251
+        },
+        "OBC-AG-SA-C257222": {
+          "received": 71859,
+          "sampled": 13293
+        },
+        "OBC-AG-SA-C257223": {
+          "received": 70895,
+          "sampled": 13289
+        },
+        "OBC-AG-SA-C257225": {
+          "received": 71691,
+          "sampled": 13277
+        },
+        "OBC-AG-SA-C257227": {
+          "received": 71821,
+          "sampled": 13372
+        },
+        "OBC-AG-SA-C257236": {
+          "received": 70813,
+          "sampled": 13296
+        }
+      },
+      "local_continuity": 3412,
+      "overlap": 746,
+      "audit": {
+        "local": {
+          "reviewed": 3412,
+          "withheld": 0,
+          "unresolved_endpoints": 87
+        },
+        "adjacent": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupLocal": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupAdjacent": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "endpoints": {
+          "possible_inflow": 52,
+          "possible_outflow": 4
+        }
+      },
+      "prev": 13670,
+      "current": 14111,
+      "retained": 11438,
+      "stronger": 5492,
+      "links": [
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 382,
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "eastbound",
+          "departures": 4173,
+          "arrivals": 4081,
+          "added": 730,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 891,
+          "feasibleArrivals": 789,
+          "unmatchedDepartures": 3061,
+          "unmatchedArrivals": 2969,
+          "previous": 723
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 359,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "direction": "westbound",
+          "departures": 2428,
+          "arrivals": 3664,
+          "added": 597,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 663,
+          "feasibleArrivals": 753,
+          "unmatchedDepartures": 1472,
+          "unmatchedArrivals": 2708,
+          "previous": 582
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "eastbound",
+          "departures": 4041,
+          "arrivals": 4042,
+          "added": 804,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 951,
+          "feasibleArrivals": 997,
+          "unmatchedDepartures": 3236,
+          "unmatchedArrivals": 3237,
+          "previous": 787
+        },
+        {
+          "continuousCurb": true,
+          "aboveOpenCutoff": 31,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "westbound",
+          "departures": 2229,
+          "arrivals": 2043,
+          "added": 731,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 921,
+          "feasibleArrivals": 937,
+          "unmatchedDepartures": 1498,
+          "unmatchedArrivals": 1312,
+          "previous": 672
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "eastbound",
+          "departures": 4075,
+          "arrivals": 3976,
+          "added": 636,
+          "possibleOutflow": 0,
+          "possibleInflow": 2,
+          "feasibleDepartures": 788,
+          "feasibleArrivals": 756,
+          "unmatchedDepartures": 3438,
+          "unmatchedArrivals": 3339,
+          "previous": 618
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "westbound",
+          "departures": 3356,
+          "arrivals": 2073,
+          "added": 2000,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 3212,
+          "feasibleArrivals": 2030,
+          "unmatchedDepartures": 1356,
+          "unmatchedArrivals": 73,
+          "previous": 1970
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "eastbound",
+          "departures": 3909,
+          "arrivals": 3954,
+          "added": 1607,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1861,
+          "feasibleArrivals": 1938,
+          "unmatchedDepartures": 2302,
+          "unmatchedArrivals": 2347,
+          "previous": 1564
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "westbound",
+          "departures": 2338,
+          "arrivals": 3495,
+          "added": 1093,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1181,
+          "feasibleArrivals": 1242,
+          "unmatchedDepartures": 1245,
+          "unmatchedArrivals": 2402,
+          "previous": 1082
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 3,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "eastbound",
+          "departures": 3905,
+          "arrivals": 3848,
+          "added": 1173,
+          "possibleOutflow": 0,
+          "possibleInflow": 10,
+          "feasibleDepartures": 1485,
+          "feasibleArrivals": 1385,
+          "unmatchedDepartures": 2729,
+          "unmatchedArrivals": 2672,
+          "previous": 1146
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "westbound",
+          "departures": 1054,
+          "arrivals": 2268,
+          "added": 331,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 343,
+          "feasibleArrivals": 396,
+          "unmatchedDepartures": 723,
+          "unmatchedArrivals": 1937,
+          "previous": 330
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "direction": "eastbound",
+          "departures": 4219,
+          "arrivals": 4183,
+          "added": 3972,
+          "possibleOutflow": 0,
+          "possibleInflow": 2,
+          "feasibleDepartures": 4196,
+          "feasibleArrivals": 4137,
+          "unmatchedDepartures": 247,
+          "unmatchedArrivals": 211,
+          "previous": 3785
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "westbound",
+          "departures": 503,
+          "arrivals": 760,
+          "added": 437,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 474,
+          "feasibleArrivals": 620,
+          "unmatchedDepartures": 66,
+          "unmatchedArrivals": 323,
+          "previous": 411
+        }
+      ],
+      "net_gap_change": 441
+    },
+    "nov13-pm": {
+      "start": 1794603600,
+      "end": 1794610800,
+      "hashes": {
+        "snapshot": "cb0aa171988f1c9ad7446a019fda11b4ca0ca133633f089a3c6199804b5c4de1",
+        "layers": "58e5256962dbb4da9f3b8f38691fad16f1cfba482e5bb019bd187c542cc851a7",
+        "inventory": "e789075cb4f41d59bbe5aa67f1841c4dd7f363e3c7f44f506729df5a422d3d21"
+      },
+      "sampled": {
+        "OBC-AG-SA-C251068": {
+          "received": 71999,
+          "sampled": 13294
+        },
+        "OBC-AG-SA-C257206": {
+          "received": 71994,
+          "sampled": 13314
+        },
+        "OBC-AG-SA-C257222": {
+          "received": 71690,
+          "sampled": 13233
+        },
+        "OBC-AG-SA-C257223": {
+          "received": 71965,
+          "sampled": 13216
+        },
+        "OBC-AG-SA-C257225": {
+          "received": 71689,
+          "sampled": 13218
+        },
+        "OBC-AG-SA-C257227": {
+          "received": 71940,
+          "sampled": 13333
+        },
+        "OBC-AG-SA-C257236": {
+          "received": 64849,
+          "sampled": 13120
+        }
+      },
+      "local_continuity": 6422,
+      "overlap": 1198,
+      "audit": {
+        "local": {
+          "reviewed": 6422,
+          "withheld": 0,
+          "unresolved_endpoints": 282
+        },
+        "adjacent": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupLocal": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupAdjacent": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "endpoints": {
+          "possible_inflow": 136,
+          "possible_outflow": 21
+        }
+      },
+      "prev": 18608,
+      "current": 19262,
+      "retained": 15371,
+      "stronger": 7090,
+      "links": [
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 600,
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "eastbound",
+          "departures": 4997,
+          "arrivals": 4779,
+          "added": 1507,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1817,
+          "feasibleArrivals": 1591,
+          "unmatchedDepartures": 2890,
+          "unmatchedArrivals": 2672,
+          "previous": 1495
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 588,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "direction": "westbound",
+          "departures": 2894,
+          "arrivals": 4904,
+          "added": 1049,
+          "possibleOutflow": 0,
+          "possibleInflow": 1,
+          "feasibleDepartures": 1213,
+          "feasibleArrivals": 1551,
+          "unmatchedDepartures": 1257,
+          "unmatchedArrivals": 3267,
+          "previous": 1027
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 3,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "eastbound",
+          "departures": 4606,
+          "arrivals": 4439,
+          "added": 1097,
+          "possibleOutflow": 0,
+          "possibleInflow": 10,
+          "feasibleDepartures": 1419,
+          "feasibleArrivals": 1275,
+          "unmatchedDepartures": 3506,
+          "unmatchedArrivals": 3339,
+          "previous": 1090
+        },
+        {
+          "continuousCurb": true,
+          "aboveOpenCutoff": 111,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "westbound",
+          "departures": 2524,
+          "arrivals": 2323,
+          "added": 1531,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1851,
+          "feasibleArrivals": 1815,
+          "unmatchedDepartures": 992,
+          "unmatchedArrivals": 791,
+          "previous": 1339
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 2,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "eastbound",
+          "departures": 4443,
+          "arrivals": 4571,
+          "added": 1530,
+          "possibleOutflow": 0,
+          "possibleInflow": 30,
+          "feasibleDepartures": 2028,
+          "feasibleArrivals": 1991,
+          "unmatchedDepartures": 2911,
+          "unmatchedArrivals": 3039,
+          "previous": 1473
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "westbound",
+          "departures": 4193,
+          "arrivals": 2297,
+          "added": 2200,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 3963,
+          "feasibleArrivals": 2266,
+          "unmatchedDepartures": 1993,
+          "unmatchedArrivals": 97,
+          "previous": 2160
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "eastbound",
+          "departures": 3949,
+          "arrivals": 4000,
+          "added": 2485,
+          "possibleOutflow": 0,
+          "possibleInflow": 9,
+          "feasibleDepartures": 2701,
+          "feasibleArrivals": 2904,
+          "unmatchedDepartures": 1464,
+          "unmatchedArrivals": 1515,
+          "previous": 2406
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "westbound",
+          "departures": 2632,
+          "arrivals": 4125,
+          "added": 1742,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1941,
+          "feasibleArrivals": 2292,
+          "unmatchedDepartures": 890,
+          "unmatchedArrivals": 2383,
+          "previous": 1705
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 3,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "eastbound",
+          "departures": 3934,
+          "arrivals": 3766,
+          "added": 1343,
+          "possibleOutflow": 1,
+          "possibleInflow": 28,
+          "feasibleDepartures": 1670,
+          "feasibleArrivals": 1506,
+          "unmatchedDepartures": 2588,
+          "unmatchedArrivals": 2420,
+          "previous": 1304
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "westbound",
+          "departures": 1204,
+          "arrivals": 2495,
+          "added": 490,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 536,
+          "feasibleArrivals": 642,
+          "unmatchedDepartures": 713,
+          "unmatchedArrivals": 2004,
+          "previous": 485
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "direction": "eastbound",
+          "departures": 4042,
+          "arrivals": 4036,
+          "added": 3851,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 4011,
+          "feasibleArrivals": 3987,
+          "unmatchedDepartures": 191,
+          "unmatchedArrivals": 185,
+          "previous": 3709
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "westbound",
+          "departures": 627,
+          "arrivals": 700,
+          "added": 437,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 537,
+          "feasibleArrivals": 556,
+          "unmatchedDepartures": 190,
+          "unmatchedArrivals": 263,
+          "previous": 415
+        }
+      ],
+      "net_gap_change": 654
+    },
+    "nov24": {
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "hashes": {
+        "snapshot": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+        "layers": "db7224e4f9765c2a938de7054646162d046668d371f8bca50cf2678c3ca9b874",
+        "inventory": "e789075cb4f41d59bbe5aa67f1841c4dd7f363e3c7f44f506729df5a422d3d21"
+      },
+      "local_continuity": 1533,
+      "overlap": 380,
+      "audit": {
+        "local": {
+          "reviewed": 2482,
+          "withheld": 0,
+          "unresolved_endpoints": 87
+        },
+        "adjacent": {
+          "reviewed": 2527,
+          "withheld": 1,
+          "unresolved_endpoints": 0
+        },
+        "groupLocal": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupAdjacent": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "endpoints": {
+          "possible_inflow": 48,
+          "possible_outflow": 10
+        }
+      },
+      "prev": 6398,
+      "current": 6693,
+      "retained": 5238,
+      "stronger": 2359,
+      "links": [
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 207,
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "eastbound",
+          "departures": 2101,
+          "arrivals": 1954,
+          "added": 676,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 861,
+          "feasibleArrivals": 748,
+          "unmatchedDepartures": 1218,
+          "unmatchedArrivals": 1071,
+          "previous": 670
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 170,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "direction": "westbound",
+          "departures": 1253,
+          "arrivals": 2119,
+          "added": 449,
+          "possibleOutflow": 0,
+          "possibleInflow": 2,
+          "feasibleDepartures": 526,
+          "feasibleArrivals": 610,
+          "unmatchedDepartures": 634,
+          "unmatchedArrivals": 1500,
+          "previous": 437
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "eastbound",
+          "departures": 1777,
+          "arrivals": 1723,
+          "added": 411,
+          "possibleOutflow": 0,
+          "possibleInflow": 2,
+          "feasibleDepartures": 565,
+          "feasibleArrivals": 495,
+          "unmatchedDepartures": 1366,
+          "unmatchedArrivals": 1312,
+          "previous": 399
+        },
+        {
+          "continuousCurb": true,
+          "aboveOpenCutoff": 27,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "westbound",
+          "departures": 1125,
+          "arrivals": 960,
+          "added": 529,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 707,
+          "feasibleArrivals": 606,
+          "unmatchedDepartures": 596,
+          "unmatchedArrivals": 431,
+          "previous": 478
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "eastbound",
+          "departures": 1825,
+          "arrivals": 1847,
+          "added": 631,
+          "possibleOutflow": 0,
+          "possibleInflow": 8,
+          "feasibleDepartures": 803,
+          "feasibleArrivals": 822,
+          "unmatchedDepartures": 1194,
+          "unmatchedArrivals": 1216,
+          "previous": 603
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "westbound",
+          "departures": 1673,
+          "arrivals": 787,
+          "added": 727,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1523,
+          "feasibleArrivals": 753,
+          "unmatchedDepartures": 946,
+          "unmatchedArrivals": 60,
+          "previous": 721
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "eastbound",
+          "departures": 1315,
+          "arrivals": 1326,
+          "added": 616,
+          "possibleOutflow": 0,
+          "possibleInflow": 2,
+          "feasibleDepartures": 713,
+          "feasibleArrivals": 790,
+          "unmatchedDepartures": 699,
+          "unmatchedArrivals": 710,
+          "previous": 597
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "westbound",
+          "departures": 853,
+          "arrivals": 1554,
+          "added": 483,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 543,
+          "feasibleArrivals": 645,
+          "unmatchedDepartures": 370,
+          "unmatchedArrivals": 1071,
+          "previous": 474
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 3,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "eastbound",
+          "departures": 1510,
+          "arrivals": 1467,
+          "added": 420,
+          "possibleOutflow": 4,
+          "possibleInflow": 15,
+          "feasibleDepartures": 594,
+          "feasibleArrivals": 538,
+          "unmatchedDepartures": 1087,
+          "unmatchedArrivals": 1044,
+          "previous": 409
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "westbound",
+          "departures": 463,
+          "arrivals": 1029,
+          "added": 178,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 191,
+          "feasibleArrivals": 216,
+          "unmatchedDepartures": 285,
+          "unmatchedArrivals": 851,
+          "previous": 175
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "direction": "eastbound",
+          "departures": 1577,
+          "arrivals": 1559,
+          "added": 1423,
+          "possibleOutflow": 0,
+          "possibleInflow": 5,
+          "feasibleDepartures": 1551,
+          "feasibleArrivals": 1525,
+          "unmatchedDepartures": 154,
+          "unmatchedArrivals": 136,
+          "previous": 1295
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "westbound",
+          "departures": 246,
+          "arrivals": 266,
+          "added": 150,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 212,
+          "feasibleArrivals": 188,
+          "unmatchedDepartures": 96,
+          "unmatchedArrivals": 116,
+          "previous": 140
+        }
+      ],
+      "net_gap_change": 295
+    },
+    "dec03": {
+      "start": 1796322144.248897,
+      "end": 1796325744.248897,
+      "hashes": {
+        "snapshot": "39f0125597192580e28111d55587ae7645ca6459ba6cb3efc292cf5fa4ad5024",
+        "layers": "62e1de3decbe74930749ab5ab0991110fc1c600896efc08318e35e7a78f75846",
+        "inventory": "e789075cb4f41d59bbe5aa67f1841c4dd7f363e3c7f44f506729df5a422d3d21"
+      },
+      "local_continuity": 1529,
+      "overlap": 389,
+      "audit": {
+        "local": {
+          "reviewed": 2451,
+          "withheld": 2,
+          "unresolved_endpoints": 80
+        },
+        "adjacent": {
+          "reviewed": 2651,
+          "withheld": 2,
+          "unresolved_endpoints": 0
+        },
+        "groupLocal": {
+          "reviewed": 0,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "groupAdjacent": {
+          "reviewed": 3,
+          "withheld": 0,
+          "unresolved_endpoints": 0
+        },
+        "endpoints": {
+          "possible_inflow": 70,
+          "possible_outflow": 11
+        }
+      },
+      "prev": 6310,
+      "current": 6599,
+      "retained": 5167,
+      "stronger": 2187,
+      "links": [
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 192,
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "eastbound",
+          "departures": 2115,
+          "arrivals": 1987,
+          "added": 761,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 936,
+          "feasibleArrivals": 846,
+          "unmatchedDepartures": 1162,
+          "unmatchedArrivals": 1034,
+          "previous": 751
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 194,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "direction": "westbound",
+          "departures": 1245,
+          "arrivals": 2099,
+          "added": 378,
+          "possibleOutflow": 0,
+          "possibleInflow": 3,
+          "feasibleDepartures": 436,
+          "feasibleArrivals": 485,
+          "unmatchedDepartures": 673,
+          "unmatchedArrivals": 1527,
+          "previous": 371
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "eastbound",
+          "departures": 1836,
+          "arrivals": 1777,
+          "added": 328,
+          "possibleOutflow": 0,
+          "possibleInflow": 5,
+          "feasibleDepartures": 444,
+          "feasibleArrivals": 422,
+          "unmatchedDepartures": 1508,
+          "unmatchedArrivals": 1449,
+          "previous": 318
+        },
+        {
+          "continuousCurb": true,
+          "aboveOpenCutoff": 30,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "direction": "westbound",
+          "departures": 1212,
+          "arrivals": 933,
+          "added": 537,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 743,
+          "feasibleArrivals": 608,
+          "unmatchedDepartures": 674,
+          "unmatchedArrivals": 395,
+          "previous": 472
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "eastbound",
+          "departures": 1857,
+          "arrivals": 1953,
+          "added": 559,
+          "possibleOutflow": 0,
+          "possibleInflow": 14,
+          "feasibleDepartures": 774,
+          "feasibleArrivals": 741,
+          "unmatchedDepartures": 1297,
+          "unmatchedArrivals": 1393,
+          "previous": 535
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "direction": "westbound",
+          "departures": 1704,
+          "arrivals": 841,
+          "added": 793,
+          "possibleOutflow": 1,
+          "possibleInflow": 0,
+          "feasibleDepartures": 1581,
+          "feasibleArrivals": 824,
+          "unmatchedDepartures": 911,
+          "unmatchedArrivals": 48,
+          "previous": 775
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "eastbound",
+          "departures": 1212,
+          "arrivals": 1214,
+          "added": 643,
+          "possibleOutflow": 0,
+          "possibleInflow": 4,
+          "feasibleDepartures": 721,
+          "feasibleArrivals": 784,
+          "unmatchedDepartures": 569,
+          "unmatchedArrivals": 571,
+          "previous": 610
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "direction": "westbound",
+          "departures": 868,
+          "arrivals": 1602,
+          "added": 474,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 531,
+          "feasibleArrivals": 654,
+          "unmatchedDepartures": 394,
+          "unmatchedArrivals": 1128,
+          "previous": 456
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 1,
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "eastbound",
+          "departures": 1527,
+          "arrivals": 1530,
+          "added": 424,
+          "possibleOutflow": 0,
+          "possibleInflow": 8,
+          "feasibleDepartures": 578,
+          "feasibleArrivals": 538,
+          "unmatchedDepartures": 1102,
+          "unmatchedArrivals": 1105,
+          "previous": 402
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "direction": "westbound",
+          "departures": 456,
+          "arrivals": 1013,
+          "added": 181,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 193,
+          "feasibleArrivals": 216,
+          "unmatchedDepartures": 275,
+          "unmatchedArrivals": 832,
+          "previous": 177
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "direction": "eastbound",
+          "departures": 1528,
+          "arrivals": 1515,
+          "added": 1388,
+          "possibleOutflow": 0,
+          "possibleInflow": 4,
+          "feasibleDepartures": 1514,
+          "feasibleArrivals": 1488,
+          "unmatchedDepartures": 140,
+          "unmatchedArrivals": 127,
+          "previous": 1318
+        },
+        {
+          "continuousCurb": false,
+          "aboveOpenCutoff": 0,
+          "overlaps": 0,
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "direction": "westbound",
+          "departures": 226,
+          "arrivals": 233,
+          "added": 133,
+          "possibleOutflow": 0,
+          "possibleInflow": 0,
+          "feasibleDepartures": 202,
+          "feasibleArrivals": 151,
+          "unmatchedDepartures": 93,
+          "unmatchedArrivals": 100,
+          "previous": 125
+        }
+      ],
+      "net_gap_change": 289
+    }
+  },
+  "single_sensor_mask_tests": {
+    "am-proxy": {
+      "before": {
+        "eligible": 21558,
+        "predicted": 18393,
+        "correct": 14672,
+        "wrong": 3721,
+        "unrecovered": 6886,
+        "precision": 0.7976947751862121,
+        "recall": 0.6805826143427034,
+        "position_evaluated_gaps": 14110,
+        "correct_match_position_mae_m": 0.6199138613077917,
+        "correct_match_gap_mae_p95_m": 1.538412546148241
+      },
+      "after": {
+        "eligible": 21558,
+        "predicted": 18674,
+        "correct": 14864,
+        "wrong": 3810,
+        "unrecovered": 6694,
+        "precision": 0.7959730106029774,
+        "recall": 0.6894888208553669,
+        "position_evaluated_gaps": 14298,
+        "correct_match_position_mae_m": 0.6200850566901672,
+        "correct_match_gap_mae_p95_m": 1.543607329239478
+      }
+    },
+    "am-curb": {
+      "before": {
+        "eligible": 1361,
+        "predicted": 1060,
+        "correct": 786,
+        "wrong": 274,
+        "unrecovered": 575,
+        "precision": 0.7415094339622641,
+        "recall": 0.5775165319617928,
+        "position_evaluated_gaps": 766,
+        "correct_match_position_mae_m": 0.8497687729500127,
+        "correct_match_gap_mae_p95_m": 2.1317481202939064
+      },
+      "after": {
+        "eligible": 1361,
+        "predicted": 1096,
+        "correct": 802,
+        "wrong": 294,
+        "unrecovered": 559,
+        "precision": 0.7317518248175182,
+        "recall": 0.5892725936811168,
+        "position_evaluated_gaps": 782,
+        "correct_match_position_mae_m": 0.8608464500716708,
+        "correct_match_gap_mae_p95_m": 2.1317481202939064
+      }
+    },
+    "pm-proxy": {
+      "before": {
+        "eligible": 19485,
+        "predicted": 17446,
+        "correct": 12371,
+        "wrong": 5075,
+        "unrecovered": 7114,
+        "precision": 0.7091023730367992,
+        "recall": 0.6348986399794714,
+        "position_evaluated_gaps": 12020,
+        "correct_match_position_mae_m": 0.6384220074707169,
+        "correct_match_gap_mae_p95_m": 1.6035049790327935
+      },
+      "after": {
+        "eligible": 19485,
+        "predicted": 17841,
+        "correct": 12387,
+        "wrong": 5454,
+        "unrecovered": 7098,
+        "precision": 0.6942996468807803,
+        "recall": 0.6357197844495766,
+        "position_evaluated_gaps": 12036,
+        "correct_match_position_mae_m": 0.6384522719262616,
+        "correct_match_gap_mae_p95_m": 1.623494156192338
+      }
+    },
+    "pm-curb": {
+      "before": {
+        "eligible": 1417,
+        "predicted": 1374,
+        "correct": 961,
+        "wrong": 413,
+        "unrecovered": 456,
+        "precision": 0.6994177583697234,
+        "recall": 0.6781933662667607,
+        "position_evaluated_gaps": 942,
+        "correct_match_position_mae_m": 0.5576007537710438,
+        "correct_match_gap_mae_p95_m": 1.3814295038733349
+      },
+      "after": {
+        "eligible": 1417,
+        "predicted": 1407,
+        "correct": 956,
+        "wrong": 451,
+        "unrecovered": 461,
+        "precision": 0.6794598436389481,
+        "recall": 0.6746647847565279,
+        "position_evaluated_gaps": 937,
+        "correct_match_position_mae_m": 0.5286157056061908,
+        "correct_match_gap_mae_p95_m": 1.380887489167779
+      }
+    }
+  },
+  "local_mask_tests": {
+    "masks": 2393,
+    "distinct_ids": 1235,
+    "position_mae_m": 3.392180763475875,
+    "p95_case_mae_m": 12.40740955573597,
+    "linear_mae_m": 6.669199224304365,
+    "reported_speed_mae_mps": 0.6546397558089119
+  }
+}

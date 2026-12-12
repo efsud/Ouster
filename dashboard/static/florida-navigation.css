@@ -1,0 +1,20 @@
+.fl-with-rail{--fl-rail:170px;padding-left:var(--fl-rail);box-sizing:border-box}
+.fl-rail[hidden]{display:none}
+.fl-rail{box-sizing:border-box;position:fixed;inset:0 auto 0 0;width:var(--fl-rail);z-index:2100;background:#173f41;color:#eaf0ea;padding:27px 12px;font:14px/1.4 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.fl-brand,.fl-place{display:block;margin-left:9px}.fl-brand{font-size:25px;letter-spacing:-1px}.fl-place{font-size:12px;color:#bdd0c9;margin-top:3px}
+.fl-rail nav{display:grid;gap:5px;margin-top:36px;align-items:stretch}
+.fl-rail nav a{display:flex;align-items:center;gap:9px;padding:10px 7px;color:#d9e5de;text-decoration:none;font-size:13px;border-radius:5px}
+.fl-rail nav a span{flex:0 0 22px;text-align:center;border:1px solid #688b86;border-radius:50%;line-height:20px;font-size:11px}
+.fl-rail nav a b{font-weight:520}.fl-rail nav a[aria-current=page]{background:#dcebe3;color:#163f3c}
+.fl-rail nav a:hover{box-shadow:inset 0 0 0 1px #83a69d}.fl-rail a:focus-visible{outline:2px solid #eabf70}
+.fl-with-rail.workspace-layout .sidebar{left:calc(var(--fl-rail) + 8px)}
+@media(min-width:851px){.fl-with-rail.workspace-layout[data-view=live] .workspace-topbar{left:var(--fl-rail);width:calc((100% - var(--fl-rail)) * .5925)}}
+@media(min-width:851px) and (max-width:1370px){.fl-with-rail.workspace-layout .workspace-rotation{margin-left:5px;width:138px}.fl-with-rail.workspace-layout .workspace-network{margin-right:2px;width:125px}.fl-with-rail.workspace-layout .network-grid{grid-template-columns:minmax(0,1fr) 155px;gap:5px}}
+@media(max-width:1060px){.fl-with-rail{--fl-rail:52px}.fl-rail{padding:16px 4px}.fl-brand,.fl-place,.fl-rail nav a b{display:none}.fl-rail nav{margin-top:0}.fl-rail nav a{justify-content:center;padding:10px 0}}
+@media(max-width:620px){.fl-with-rail{--fl-rail:40px}.fl-with-rail.workspace-layout .workspace-rotation{width:42%}.fl-with-rail.workspace-layout .workspace-brand-box,.fl-with-rail.workspace-layout .brand{width:135px}}
+
+@media(max-width:1060px){.fl-rail nav a{flex-direction:column;gap:2px}.fl-rail nav a span{flex-basis:auto;width:22px}.fl-rail nav a::after{content:attr(data-short);font-size:10px}}
+.map-kpi-link{color:inherit;text-decoration-line:underline;text-decoration-color:#9ab6a9;text-decoration-thickness:1px;text-underline-offset:4px}
+.map-kpi-link:hover{color:#17624e;text-decoration-color:currentColor}
+
+.fl-with-rail .workspace-history>.florida-kpi-link{display:none}

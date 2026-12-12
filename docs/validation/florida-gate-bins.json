@@ -1,0 +1,1841 @@
+{
+  "method": "downstream_entry_bin_envelope_v1",
+  "runs": [
+    {
+      "label": "Nov 13 AM",
+      "start": 1794571200,
+      "end": 1794578400,
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "reconstruction_sha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 404,
+          "interior": 105,
+          "missingRange": 0,
+          "padded": 100,
+          "fiveMinute": {
+            "anchors": 103,
+            "envelope": 2,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 75,
+            "unresolved": 30
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03258832668257128,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 292,
+          "interior": 57,
+          "missingRange": 0,
+          "padded": 55,
+          "fiveMinute": {
+            "anchors": 56,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 36,
+            "unresolved": 21
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.022653388037269906,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 553,
+          "interior": 440,
+          "missingRange": 0,
+          "padded": 439,
+          "fiveMinute": {
+            "anchors": 438,
+            "envelope": 1,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 289,
+            "unresolved": 151
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.036325424706774356,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 394,
+          "interior": 283,
+          "missingRange": 0,
+          "padded": 260,
+          "fiveMinute": {
+            "anchors": 278,
+            "envelope": 4,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 98,
+            "unresolved": 185
+          },
+          "centerOutsideRange": 3,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.11378230377624732,
+          "maxCurveShiftS": 0.06316797224508264,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 419,
+          "interior": 195,
+          "missingRange": 0,
+          "padded": 192,
+          "fiveMinute": {
+            "anchors": 194,
+            "envelope": 0,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 118,
+            "unresolved": 77
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.023176621832135424,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 986,
+          "interior": 986,
+          "missingRange": 0,
+          "padded": 82,
+          "fiveMinute": {
+            "anchors": 957,
+            "envelope": 23,
+            "unresolved": 6
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 83,
+            "unresolved": 903
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.041781296516347766,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 949,
+          "interior": 140,
+          "missingRange": 0,
+          "padded": 139,
+          "fiveMinute": {
+            "anchors": 137,
+            "envelope": 2,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 82,
+            "unresolved": 58
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.02101656647027994,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 581,
+          "interior": 191,
+          "missingRange": 0,
+          "padded": 189,
+          "fiveMinute": {
+            "anchors": 191,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 98,
+            "unresolved": 93
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.04245628229728027,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 598,
+          "interior": 222,
+          "missingRange": 0,
+          "padded": 202,
+          "fiveMinute": {
+            "anchors": 219,
+            "envelope": 2,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 1,
+            "envelope": 127,
+            "unresolved": 94
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.0005328868015794797,
+          "maxCurveShiftS": 0.10983686666884296,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 183,
+          "interior": 106,
+          "missingRange": 0,
+          "padded": 100,
+          "fiveMinute": {
+            "anchors": 106,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 66,
+            "unresolved": 40
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.024082797913251852,
+          "maxCurveShiftS": 0.007434791004016006,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 1960,
+          "interior": 1197,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 1162,
+            "envelope": 32,
+            "unresolved": 3
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 574,
+            "unresolved": 623
+          },
+          "centerOutsideRange": 60,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.20647244476867854,
+          "maxCurveShiftS": 0.2063630537682002,
+          "changedSecond": 7,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 203,
+          "interior": 192,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 181,
+            "envelope": 6,
+            "unresolved": 5
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 22,
+            "unresolved": 170
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.003162929289828753,
+          "maxCurveShiftS": 0.02411349899762172,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 550,
+          "interior": 161,
+          "missingRange": 0,
+          "padded": 161,
+          "fiveMinute": {
+            "anchors": 160,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 122,
+            "unresolved": 39
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.04018558580537501,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 419,
+          "interior": 55,
+          "missingRange": 0,
+          "padded": 54,
+          "fiveMinute": {
+            "anchors": 54,
+            "envelope": 0,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 28,
+            "unresolved": 27
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03029688277092646,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 696,
+          "interior": 613,
+          "missingRange": 0,
+          "padded": 612,
+          "fiveMinute": {
+            "anchors": 609,
+            "envelope": 4,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 376,
+            "unresolved": 237
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.02426108838608343,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 491,
+          "interior": 370,
+          "missingRange": 0,
+          "padded": 351,
+          "fiveMinute": {
+            "anchors": 368,
+            "envelope": 1,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 87,
+            "unresolved": 283
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.08910826400870064,
+          "maxCurveShiftS": 0.08829097989837464,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 455,
+          "interior": 245,
+          "missingRange": 0,
+          "padded": 244,
+          "fiveMinute": {
+            "anchors": 243,
+            "envelope": 2,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 158,
+            "unresolved": 87
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.040082239874209336,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 1016,
+          "interior": 1016,
+          "missingRange": 0,
+          "padded": 106,
+          "fiveMinute": {
+            "anchors": 981,
+            "envelope": 26,
+            "unresolved": 9
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 58,
+            "unresolved": 958
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.028453657211684913,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 1114,
+          "interior": 196,
+          "missingRange": 0,
+          "padded": 188,
+          "fiveMinute": {
+            "anchors": 192,
+            "envelope": 3,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 107,
+            "unresolved": 89
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.029371936242569063,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 791,
+          "interior": 280,
+          "missingRange": 0,
+          "padded": 277,
+          "fiveMinute": {
+            "anchors": 278,
+            "envelope": 2,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 124,
+            "unresolved": 156
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03748820654800511,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 806,
+          "interior": 320,
+          "missingRange": 0,
+          "padded": 301,
+          "fiveMinute": {
+            "anchors": 319,
+            "envelope": 0,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 3,
+            "envelope": 162,
+            "unresolved": 155
+          },
+          "centerOutsideRange": 3,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.07506636599794092,
+          "maxCurveShiftS": 0.06765433424061484,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 258,
+          "interior": 135,
+          "missingRange": 0,
+          "padded": 124,
+          "fiveMinute": {
+            "anchors": 134,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 1,
+            "envelope": 78,
+            "unresolved": 56
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.0005369677129465344,
+          "maxCurveShiftS": 0.01372001716754312,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 2017,
+          "interior": 1279,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 1226,
+            "envelope": 32,
+            "unresolved": 21
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 454,
+            "unresolved": 825
+          },
+          "centerOutsideRange": 38,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.4519830738499877,
+          "maxCurveShiftS": 0.10384929845713486,
+          "changedSecond": 5,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 235,
+          "interior": 214,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 199,
+            "envelope": 12,
+            "unresolved": 3
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 18,
+            "unresolved": 196
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.004002186535672081,
+          "maxCurveShiftS": 0.02240107352827181,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        }
+      ]
+    },
+    {
+      "label": "Nov 13 PM",
+      "start": 1794603600,
+      "end": 1794610800,
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "reconstruction_sha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 1101,
+          "interior": 503,
+          "missingRange": 0,
+          "padded": 499,
+          "fiveMinute": {
+            "anchors": 502,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 368,
+            "unresolved": 135
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.030543038923553922,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 765,
+          "interior": 110,
+          "missingRange": 0,
+          "padded": 104,
+          "fiveMinute": {
+            "anchors": 109,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 58,
+            "unresolved": 52
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.030407655494911978,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 932,
+          "interior": 862,
+          "missingRange": 0,
+          "padded": 862,
+          "fiveMinute": {
+            "anchors": 853,
+            "envelope": 9,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 441,
+            "unresolved": 421
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03679831676090828,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 840,
+          "interior": 480,
+          "missingRange": 0,
+          "padded": 397,
+          "fiveMinute": {
+            "anchors": 459,
+            "envelope": 8,
+            "unresolved": 13
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 88,
+            "unresolved": 392
+          },
+          "centerOutsideRange": 5,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.2815660002435152,
+          "maxCurveShiftS": 0.08622799147656224,
+          "changedSecond": 4,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 928,
+          "interior": 712,
+          "missingRange": 0,
+          "padded": 677,
+          "fiveMinute": {
+            "anchors": 702,
+            "envelope": 6,
+            "unresolved": 4
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 259,
+            "unresolved": 453
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.04051684335809114,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 1119,
+          "interior": 1119,
+          "missingRange": 0,
+          "padded": 95,
+          "fiveMinute": {
+            "anchors": 1068,
+            "envelope": 30,
+            "unresolved": 21
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 8,
+            "unresolved": 1111
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.022076946438119194,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 1479,
+          "interior": 574,
+          "missingRange": 0,
+          "padded": 572,
+          "fiveMinute": {
+            "anchors": 568,
+            "envelope": 5,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 396,
+            "unresolved": 178
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03548817932136217,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 1041,
+          "interior": 317,
+          "missingRange": 0,
+          "padded": 302,
+          "fiveMinute": {
+            "anchors": 312,
+            "envelope": 1,
+            "unresolved": 4
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 95,
+            "unresolved": 222
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03196033311678548,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 953,
+          "interior": 457,
+          "missingRange": 0,
+          "padded": 416,
+          "fiveMinute": {
+            "anchors": 452,
+            "envelope": 3,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 4,
+            "envelope": 274,
+            "unresolved": 179
+          },
+          "centerOutsideRange": 13,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.10168706784747883,
+          "maxCurveShiftS": 0.02792621273340501,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 344,
+          "interior": 177,
+          "missingRange": 0,
+          "padded": 173,
+          "fiveMinute": {
+            "anchors": 174,
+            "envelope": 2,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 66,
+            "unresolved": 111
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.001622499991526638,
+          "maxCurveShiftS": 0.020366726725569606,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 1917,
+          "interior": 1152,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 1113,
+            "envelope": 31,
+            "unresolved": 8
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 588,
+            "unresolved": 564
+          },
+          "centerOutsideRange": 52,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.2620912322474851,
+          "maxCurveShiftS": 0.12228916825233682,
+          "changedSecond": 6,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 216,
+          "interior": 184,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 169,
+            "envelope": 6,
+            "unresolved": 9
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 23,
+            "unresolved": 161
+          },
+          "centerOutsideRange": 3,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.058191745139311024,
+          "maxCurveShiftS": 0.04050669005027885,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 701,
+          "interior": 160,
+          "missingRange": 0,
+          "padded": 156,
+          "fiveMinute": {
+            "anchors": 158,
+            "envelope": 1,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 106,
+            "unresolved": 54
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03378840112054604,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 449,
+          "interior": 55,
+          "missingRange": 0,
+          "padded": 53,
+          "fiveMinute": {
+            "anchors": 54,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 30,
+            "unresolved": 25
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.017337082786070823,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 738,
+          "interior": 595,
+          "missingRange": 0,
+          "padded": 594,
+          "fiveMinute": {
+            "anchors": 584,
+            "envelope": 9,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 347,
+            "unresolved": 248
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.017434565142139036,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 775,
+          "interior": 436,
+          "missingRange": 0,
+          "padded": 385,
+          "fiveMinute": {
+            "anchors": 426,
+            "envelope": 7,
+            "unresolved": 3
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 115,
+            "unresolved": 321
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.053800170281931514,
+          "maxCurveShiftS": 0.04391369587301597,
+          "changedSecond": 3,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 900,
+          "interior": 620,
+          "missingRange": 0,
+          "padded": 581,
+          "fiveMinute": {
+            "anchors": 601,
+            "envelope": 13,
+            "unresolved": 6
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 208,
+            "unresolved": 412
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.010147578151986636,
+          "maxCurveShiftS": 0.04404328878990782,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 1081,
+          "interior": 1081,
+          "missingRange": 0,
+          "padded": 151,
+          "fiveMinute": {
+            "anchors": 1028,
+            "envelope": 30,
+            "unresolved": 23
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 9,
+            "unresolved": 1072
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.02469477226077288,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 1353,
+          "interior": 295,
+          "missingRange": 0,
+          "padded": 286,
+          "fiveMinute": {
+            "anchors": 291,
+            "envelope": 2,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 165,
+            "unresolved": 130
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03492142602226522,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 951,
+          "interior": 246,
+          "missingRange": 0,
+          "padded": 223,
+          "fiveMinute": {
+            "anchors": 239,
+            "envelope": 3,
+            "unresolved": 4
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 73,
+            "unresolved": 173
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.04259842871579167,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 648,
+          "interior": 215,
+          "missingRange": 0,
+          "padded": 197,
+          "fiveMinute": {
+            "anchors": 210,
+            "envelope": 3,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 1,
+            "envelope": 113,
+            "unresolved": 101
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.09085856977242202,
+          "maxCurveShiftS": 0.025392675246621366,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 263,
+          "interior": 131,
+          "missingRange": 0,
+          "padded": 130,
+          "fiveMinute": {
+            "anchors": 130,
+            "envelope": 1,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 40,
+            "unresolved": 91
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.02149864922830602,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 1938,
+          "interior": 1014,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 984,
+            "envelope": 25,
+            "unresolved": 5
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 520,
+            "unresolved": 494
+          },
+          "centerOutsideRange": 50,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.17705647292655158,
+          "maxCurveShiftS": 0.08327789731174562,
+          "changedSecond": 5,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 223,
+          "interior": 177,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 172,
+            "envelope": 3,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 8,
+            "unresolved": 169
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.1260153575944969,
+          "maxCurveShiftS": 0.033268782638515404,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        }
+      ]
+    },
+    {
+      "label": "Nov 24 transfer",
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "snapshot_sha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "reconstruction_sha256": "0541d6779380bccfe64f1beed49351ee5e14d71bf252d3c84383d503d98f21bc",
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 867,
+          "interior": 433,
+          "missingRange": 0,
+          "padded": 427,
+          "fiveMinute": {
+            "anchors": 431,
+            "envelope": 1,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 282,
+            "unresolved": 151
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.02308458402285396,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 534,
+          "interior": 95,
+          "missingRange": 0,
+          "padded": 89,
+          "fiveMinute": {
+            "anchors": 93,
+            "envelope": 2,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 33,
+            "unresolved": 62
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.0402413128695116,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 666,
+          "interior": 626,
+          "missingRange": 0,
+          "padded": 624,
+          "fiveMinute": {
+            "anchors": 619,
+            "envelope": 7,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 263,
+            "unresolved": 363
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.03724179182313492,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 609,
+          "interior": 485,
+          "missingRange": 0,
+          "padded": 436,
+          "fiveMinute": {
+            "anchors": 475,
+            "envelope": 3,
+            "unresolved": 7
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 74,
+            "unresolved": 411
+          },
+          "centerOutsideRange": 4,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.45317190663740803,
+          "maxCurveShiftS": 0.048619528646668186,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 762,
+          "interior": 626,
+          "missingRange": 0,
+          "padded": 601,
+          "fiveMinute": {
+            "anchors": 611,
+            "envelope": 5,
+            "unresolved": 10
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 196,
+            "unresolved": 430
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.01571172629951434,
+          "maxCurveShiftS": 0.03206745192528615,
+          "changedSecond": 2,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 739,
+          "interior": 739,
+          "missingRange": 0,
+          "padded": 81,
+          "fiveMinute": {
+            "anchors": 719,
+            "envelope": 14,
+            "unresolved": 6
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 17,
+            "unresolved": 722
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.024793239027985692,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 729,
+          "interior": 234,
+          "missingRange": 0,
+          "padded": 231,
+          "fiveMinute": {
+            "anchors": 228,
+            "envelope": 5,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 126,
+            "unresolved": 108
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.029779165230024773,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 572,
+          "interior": 359,
+          "missingRange": 0,
+          "padded": 340,
+          "fiveMinute": {
+            "anchors": 354,
+            "envelope": 4,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 101,
+            "unresolved": 258
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.14312801171013234,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 520,
+          "interior": 240,
+          "missingRange": 0,
+          "padded": 217,
+          "fiveMinute": {
+            "anchors": 235,
+            "envelope": 1,
+            "unresolved": 4
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 68,
+            "unresolved": 172
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.014618489041708926,
+          "maxCurveShiftS": 0.03493316706408223,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 232,
+          "interior": 175,
+          "missingRange": 0,
+          "padded": 169,
+          "fiveMinute": {
+            "anchors": 173,
+            "envelope": 2,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 66,
+            "unresolved": 109
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.020129353791617177,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 1474,
+          "interior": 1085,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 1050,
+            "envelope": 22,
+            "unresolved": 13
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 248,
+            "unresolved": 837
+          },
+          "centerOutsideRange": 30,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.3116689460550788,
+          "maxCurveShiftS": 0.16029667706698092,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 161,
+          "interior": 123,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 115,
+            "envelope": 1,
+            "unresolved": 7
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 9,
+            "unresolved": 114
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.052360849387241615,
+          "maxCurveShiftS": 0.020513064237093204,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        }
+      ]
+    },
+    {
+      "label": "Later transfer",
+      "start": 1796355351.4130719,
+      "end": 1796358951.4130719,
+      "snapshot_sha256": "b6b64675e3a39199d5579daba84f051f0579ce4e6d5db8250b70e42d8eae2b01",
+      "reconstruction_sha256": "bbae610f3f00324c5b3cfc7bfa5d94065373bd4733c94da05afa2dc76b07e8a9",
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "gaps": 86,
+          "interior": 15,
+          "missingRange": 0,
+          "padded": 15,
+          "fiveMinute": {
+            "anchors": 15,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 11,
+            "unresolved": 4
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.0009354066351079382,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "gaps": 55,
+          "interior": 7,
+          "missingRange": 0,
+          "padded": 7,
+          "fiveMinute": {
+            "anchors": 7,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 4,
+            "unresolved": 3
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.04279197796654444,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "gaps": 26,
+          "interior": 18,
+          "missingRange": 0,
+          "padded": 18,
+          "fiveMinute": {
+            "anchors": 18,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 14,
+            "unresolved": 4
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.005620051015853278,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "gaps": 94,
+          "interior": 81,
+          "missingRange": 0,
+          "padded": 76,
+          "fiveMinute": {
+            "anchors": 80,
+            "envelope": 0,
+            "unresolved": 1
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 12,
+            "unresolved": 69
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.048451879140657184,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "gaps": 23,
+          "interior": 15,
+          "missingRange": 0,
+          "padded": 15,
+          "fiveMinute": {
+            "anchors": 15,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 5,
+            "unresolved": 10
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.007934801883720866,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "gaps": 214,
+          "interior": 214,
+          "missingRange": 0,
+          "padded": 4,
+          "fiveMinute": {
+            "anchors": 214,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 19,
+            "unresolved": 195
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.026250670518948027,
+          "changedSecond": 1,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "gaps": 105,
+          "interior": 22,
+          "missingRange": 0,
+          "padded": 21,
+          "fiveMinute": {
+            "anchors": 22,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 12,
+            "unresolved": 10
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.011838726367386698,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "gaps": 97,
+          "interior": 41,
+          "missingRange": 0,
+          "padded": 41,
+          "fiveMinute": {
+            "anchors": 41,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 20,
+            "unresolved": 21
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.009143112374658813,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "gaps": 24,
+          "interior": 7,
+          "missingRange": 0,
+          "padded": 5,
+          "fiveMinute": {
+            "anchors": 7,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 2,
+            "unresolved": 5
+          },
+          "centerOutsideRange": 1,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.002492199895300473,
+          "maxCurveShiftS": 0.023810845010785897,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "gaps": 24,
+          "interior": 13,
+          "missingRange": 0,
+          "padded": 12,
+          "fiveMinute": {
+            "anchors": 13,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 7,
+            "unresolved": 6
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.004426441947998683,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "gaps": 272,
+          "interior": 229,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 219,
+            "envelope": 8,
+            "unresolved": 2
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 91,
+            "unresolved": 138
+          },
+          "centerOutsideRange": 2,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0.0014292948426373187,
+          "maxCurveShiftS": 0.052567161556908104,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "gaps": 16,
+          "interior": 16,
+          "missingRange": 0,
+          "padded": 0,
+          "fiveMinute": {
+            "anchors": 16,
+            "envelope": 0,
+            "unresolved": 0
+          },
+          "oneSecond": {
+            "anchors": 0,
+            "envelope": 0,
+            "unresolved": 16
+          },
+          "centerOutsideRange": 0,
+          "curveOutsideRange": 0,
+          "maxPositionExcessM": 0,
+          "maxCurveShiftS": 0.013158439695871493,
+          "changedSecond": 0,
+          "changedFiveMinute": 0
+        }
+      ]
+    }
+  ]
+}

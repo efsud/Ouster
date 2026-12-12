@@ -1,0 +1,2257 @@
+{
+  "recorded": {
+    "am": {
+      "capture": "20261113T140000Z",
+      "start": 1794571200,
+      "end": 1794578400,
+      "source_sha256": {
+        "snapshot.json": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+        "reconstruction.json": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908"
+      },
+      "rows": [
+        {
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "names": [
+            "Cranes Roost",
+            "Hattaway Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 4173,
+          "arrivals": 4081,
+          "prior": 730,
+          "addedHigher": 158,
+          "addedAmbiguous": 66,
+          "higher": 603,
+          "ambiguous": 351,
+          "nearMouth": 22,
+          "unknownAccess": 0,
+          "overlaps": 382,
+          "noCandidate": 2587,
+          "unmatchedDepartures": 2837,
+          "unmatchedArrivals": 2745
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "names": [
+            "Hattaway Dr",
+            "Cranes Roost"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 2428,
+          "arrivals": 3664,
+          "prior": 597,
+          "addedHigher": 22,
+          "addedAmbiguous": 92,
+          "higher": 98,
+          "ambiguous": 613,
+          "nearMouth": 572,
+          "unknownAccess": 0,
+          "overlaps": 359,
+          "noCandidate": 1271,
+          "unmatchedDepartures": 1358,
+          "unmatchedArrivals": 2594
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "names": [
+            "Hattaway Dr",
+            "Renaissance Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 4041,
+          "arrivals": 4042,
+          "prior": 804,
+          "addedHigher": 0,
+          "addedAmbiguous": 445,
+          "higher": 0,
+          "ambiguous": 1249,
+          "nearMouth": 1249,
+          "unknownAccess": 0,
+          "overlaps": 1,
+          "noCandidate": 2371,
+          "unmatchedDepartures": 2791,
+          "unmatchedArrivals": 2792
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "names": [
+            "Renaissance Dr",
+            "Hattaway Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 0,
+          "mappedOut": 0,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 2229,
+          "arrivals": 2043,
+          "prior": 885,
+          "addedHigher": 0,
+          "addedAmbiguous": 0,
+          "higher": 339,
+          "ambiguous": 546,
+          "nearMouth": 0,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 1094,
+          "unmatchedDepartures": 1344,
+          "unmatchedArrivals": 1158
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "names": [
+            "Renaissance Dr",
+            "Essex Ave"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 2,
+          "screenedExits": 0,
+          "departures": 4075,
+          "arrivals": 3976,
+          "prior": 636,
+          "addedHigher": 0,
+          "addedAmbiguous": 238,
+          "higher": 0,
+          "ambiguous": 874,
+          "nearMouth": 870,
+          "unknownAccess": 0,
+          "overlaps": 1,
+          "noCandidate": 2951,
+          "unmatchedDepartures": 3200,
+          "unmatchedArrivals": 3101
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "names": [
+            "Essex Ave",
+            "Renaissance Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 3356,
+          "arrivals": 2073,
+          "prior": 2000,
+          "addedHigher": 0,
+          "addedAmbiguous": 2,
+          "higher": 0,
+          "ambiguous": 2002,
+          "nearMouth": 2002,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 124,
+          "unmatchedDepartures": 1354,
+          "unmatchedArrivals": 71
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "names": [
+            "Essex Ave",
+            "Plaza Entrance"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 3909,
+          "arrivals": 3954,
+          "prior": 1607,
+          "addedHigher": 0,
+          "addedAmbiguous": 456,
+          "higher": 0,
+          "ambiguous": 2063,
+          "nearMouth": 2063,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 1468,
+          "unmatchedDepartures": 1846,
+          "unmatchedArrivals": 1891
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "names": [
+            "Plaza Entrance",
+            "Essex Ave"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 2338,
+          "arrivals": 3495,
+          "prior": 1093,
+          "addedHigher": 123,
+          "addedAmbiguous": 156,
+          "higher": 414,
+          "ambiguous": 958,
+          "nearMouth": 813,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 838,
+          "unmatchedDepartures": 966,
+          "unmatchedArrivals": 2123
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "names": [
+            "Plaza Entrance",
+            "Palm Springs Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 1,
+          "mappedOut": 2,
+          "screenedEntries": 10,
+          "screenedExits": 0,
+          "departures": 3905,
+          "arrivals": 3848,
+          "prior": 1173,
+          "addedHigher": 0,
+          "addedAmbiguous": 231,
+          "higher": 0,
+          "ambiguous": 1404,
+          "nearMouth": 1404,
+          "unknownAccess": 0,
+          "overlaps": 3,
+          "noCandidate": 2091,
+          "unmatchedDepartures": 2498,
+          "unmatchedArrivals": 2441
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "names": [
+            "Palm Springs Dr",
+            "Plaza Entrance"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 1054,
+          "arrivals": 2268,
+          "prior": 331,
+          "addedHigher": 84,
+          "addedAmbiguous": 26,
+          "higher": 315,
+          "ambiguous": 126,
+          "nearMouth": 80,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 597,
+          "unmatchedDepartures": 613,
+          "unmatchedArrivals": 1827
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "names": [
+            "Palm Springs Dr",
+            "Boston Ave"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 4,
+          "mappedOut": 3,
+          "screenedEntries": 2,
+          "screenedExits": 0,
+          "departures": 4219,
+          "arrivals": 4183,
+          "prior": 3972,
+          "addedHigher": 0,
+          "addedAmbiguous": 5,
+          "higher": 0,
+          "ambiguous": 3977,
+          "nearMouth": 3977,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 17,
+          "unmatchedDepartures": 242,
+          "unmatchedArrivals": 206
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "names": [
+            "Boston Ave",
+            "Palm Springs Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 3,
+          "mappedOut": 3,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 503,
+          "arrivals": 760,
+          "prior": 437,
+          "addedHigher": 0,
+          "addedAmbiguous": 1,
+          "higher": 0,
+          "ambiguous": 438,
+          "nearMouth": 438,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 27,
+          "unmatchedDepartures": 65,
+          "unmatchedArrivals": 322
+        }
+      ]
+    },
+    "pm": {
+      "capture": "20261113T230000Z",
+      "start": 1794603600,
+      "end": 1794610800,
+      "source_sha256": {
+        "snapshot.json": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+        "reconstruction.json": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868"
+      },
+      "rows": [
+        {
+          "sites": [
+            "OBC-AG-SA-C257222",
+            "OBC-AG-SA-C257223"
+          ],
+          "names": [
+            "Cranes Roost",
+            "Hattaway Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 4997,
+          "arrivals": 4779,
+          "prior": 1507,
+          "addedHigher": 183,
+          "addedAmbiguous": 112,
+          "higher": 1091,
+          "ambiguous": 711,
+          "nearMouth": 18,
+          "unknownAccess": 0,
+          "overlaps": 600,
+          "noCandidate": 2104,
+          "unmatchedDepartures": 2595,
+          "unmatchedArrivals": 2377
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C257222"
+          ],
+          "names": [
+            "Hattaway Dr",
+            "Cranes Roost"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 1,
+          "screenedExits": 0,
+          "departures": 2894,
+          "arrivals": 4904,
+          "prior": 1049,
+          "addedHigher": 25,
+          "addedAmbiguous": 140,
+          "higher": 115,
+          "ambiguous": 1099,
+          "nearMouth": 1000,
+          "unknownAccess": 0,
+          "overlaps": 588,
+          "noCandidate": 906,
+          "unmatchedDepartures": 1092,
+          "unmatchedArrivals": 3102
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257223",
+            "OBC-AG-SA-C251068"
+          ],
+          "names": [
+            "Hattaway Dr",
+            "Renaissance Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 10,
+          "screenedExits": 0,
+          "departures": 4606,
+          "arrivals": 4439,
+          "prior": 1097,
+          "addedHigher": 0,
+          "addedAmbiguous": 573,
+          "higher": 0,
+          "ambiguous": 1670,
+          "nearMouth": 1670,
+          "unknownAccess": 0,
+          "overlaps": 3,
+          "noCandidate": 2249,
+          "unmatchedDepartures": 2933,
+          "unmatchedArrivals": 2766
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257223"
+          ],
+          "names": [
+            "Renaissance Dr",
+            "Hattaway Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 0,
+          "mappedOut": 0,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 2524,
+          "arrivals": 2323,
+          "prior": 1615,
+          "addedHigher": 0,
+          "addedAmbiguous": 0,
+          "higher": 308,
+          "ambiguous": 1307,
+          "nearMouth": 0,
+          "unknownAccess": 0,
+          "overlaps": 1,
+          "noCandidate": 504,
+          "unmatchedDepartures": 908,
+          "unmatchedArrivals": 707
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C251068",
+            "OBC-AG-SA-C257236"
+          ],
+          "names": [
+            "Renaissance Dr",
+            "Essex Ave"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 30,
+          "screenedExits": 0,
+          "departures": 4443,
+          "arrivals": 4571,
+          "prior": 1530,
+          "addedHigher": 0,
+          "addedAmbiguous": 298,
+          "higher": 2,
+          "ambiguous": 1826,
+          "nearMouth": 1823,
+          "unknownAccess": 0,
+          "overlaps": 2,
+          "noCandidate": 1889,
+          "unmatchedDepartures": 2613,
+          "unmatchedArrivals": 2741
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C251068"
+          ],
+          "names": [
+            "Essex Ave",
+            "Renaissance Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 4193,
+          "arrivals": 2297,
+          "prior": 2200,
+          "addedHigher": 0,
+          "addedAmbiguous": 0,
+          "higher": 0,
+          "ambiguous": 2200,
+          "nearMouth": 2200,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 214,
+          "unmatchedDepartures": 1993,
+          "unmatchedArrivals": 97
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257236",
+            "OBC-AG-SA-C257227"
+          ],
+          "names": [
+            "Essex Ave",
+            "Plaza Entrance"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 2,
+          "mappedOut": 2,
+          "screenedEntries": 9,
+          "screenedExits": 0,
+          "departures": 3949,
+          "arrivals": 4000,
+          "prior": 2485,
+          "addedHigher": 0,
+          "addedAmbiguous": 347,
+          "higher": 0,
+          "ambiguous": 2832,
+          "nearMouth": 2832,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 805,
+          "unmatchedDepartures": 1117,
+          "unmatchedArrivals": 1168
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257236"
+          ],
+          "names": [
+            "Plaza Entrance",
+            "Essex Ave"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 2632,
+          "arrivals": 4125,
+          "prior": 1742,
+          "addedHigher": 109,
+          "addedAmbiguous": 141,
+          "higher": 584,
+          "ambiguous": 1408,
+          "nearMouth": 934,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 461,
+          "unmatchedDepartures": 640,
+          "unmatchedArrivals": 2133
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257227",
+            "OBC-AG-SA-C257225"
+          ],
+          "names": [
+            "Plaza Entrance",
+            "Palm Springs Dr"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 1,
+          "mappedOut": 2,
+          "screenedEntries": 28,
+          "screenedExits": 1,
+          "departures": 3934,
+          "arrivals": 3766,
+          "prior": 1343,
+          "addedHigher": 0,
+          "addedAmbiguous": 258,
+          "higher": 0,
+          "ambiguous": 1601,
+          "nearMouth": 1601,
+          "unknownAccess": 0,
+          "overlaps": 3,
+          "noCandidate": 1917,
+          "unmatchedDepartures": 2330,
+          "unmatchedArrivals": 2162
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257227"
+          ],
+          "names": [
+            "Palm Springs Dr",
+            "Plaza Entrance"
+          ],
+          "direction": "westbound",
+          "mappedIn": 1,
+          "mappedOut": 1,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 1204,
+          "arrivals": 2495,
+          "prior": 490,
+          "addedHigher": 76,
+          "addedAmbiguous": 41,
+          "higher": 380,
+          "ambiguous": 227,
+          "nearMouth": 110,
+          "unknownAccess": 0,
+          "overlaps": 1,
+          "noCandidate": 551,
+          "unmatchedDepartures": 596,
+          "unmatchedArrivals": 1887
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257225",
+            "OBC-AG-SA-C257206"
+          ],
+          "names": [
+            "Palm Springs Dr",
+            "Boston Ave"
+          ],
+          "direction": "eastbound",
+          "mappedIn": 4,
+          "mappedOut": 3,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 4042,
+          "arrivals": 4036,
+          "prior": 3851,
+          "addedHigher": 0,
+          "addedAmbiguous": 4,
+          "higher": 0,
+          "ambiguous": 3855,
+          "nearMouth": 3855,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 29,
+          "unmatchedDepartures": 187,
+          "unmatchedArrivals": 181
+        },
+        {
+          "sites": [
+            "OBC-AG-SA-C257206",
+            "OBC-AG-SA-C257225"
+          ],
+          "names": [
+            "Boston Ave",
+            "Palm Springs Dr"
+          ],
+          "direction": "westbound",
+          "mappedIn": 3,
+          "mappedOut": 3,
+          "screenedEntries": 0,
+          "screenedExits": 0,
+          "departures": 627,
+          "arrivals": 700,
+          "prior": 437,
+          "addedHigher": 0,
+          "addedAmbiguous": 2,
+          "higher": 0,
+          "ambiguous": 439,
+          "nearMouth": 439,
+          "unknownAccess": 0,
+          "overlaps": 0,
+          "noCandidate": 85,
+          "unmatchedDepartures": 188,
+          "unmatchedArrivals": 261
+        }
+      ]
+    }
+  },
+  "masked_tests": {
+    "am": {
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "relative_window_s": [
+        6000,
+        7200
+      ],
+      "widths_m": [
+        5,
+        15,
+        40,
+        80
+      ],
+      "totals": {
+        "before": {
+          "eligible": 35361,
+          "predicted": 29756,
+          "correct": 23599,
+          "wrong": 6157,
+          "unrecovered": 11762,
+          "precision": 0.7930837478155666,
+          "recall": 0.6673736602471649,
+          "position_evaluated_gaps": 22775,
+          "correct_match_position_mae_m": 0.6905922256492937,
+          "correct_match_gap_mae_p95_m": 1.7033447732623657
+        },
+        "after": {
+          "eligible": 35361,
+          "predicted": 32927,
+          "correct": 26499,
+          "wrong": 6428,
+          "unrecovered": 8862,
+          "precision": 0.8047802715097033,
+          "recall": 0.7493849155849664,
+          "position_evaluated_gaps": 25105,
+          "correct_match_position_mae_m": 0.6913537805957145,
+          "correct_match_gap_mae_p95_m": 1.7168172145108365
+        }
+      },
+      "tiers": {
+        "ambiguous": {
+          "correct": 13814,
+          "wrong": 6040
+        },
+        "previous": {
+          "correct": 23599,
+          "wrong": 6157
+        },
+        "previous_ambiguous": {
+          "correct": 12899,
+          "wrong": 5828
+        },
+        "stronger": {
+          "correct": 12685,
+          "wrong": 388
+        },
+        "previous_stronger": {
+          "correct": 10700,
+          "wrong": 329
+        },
+        "added": {
+          "correct": 2900,
+          "wrong": 271
+        },
+        "added_stronger": {
+          "correct": 1985,
+          "wrong": 59
+        },
+        "added_ambiguous": {
+          "correct": 915,
+          "wrong": 212
+        }
+      },
+      "by_directed_block": {
+        "OBC-AG-SA-C257222>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 4471,
+          "tiers": {
+            "ambiguous": {
+              "correct": 1699,
+              "wrong": 1012
+            },
+            "previous": {
+              "correct": 2742,
+              "wrong": 1028
+            },
+            "previous_ambiguous": {
+              "correct": 1594,
+              "wrong": 986
+            },
+            "stronger": {
+              "correct": 1439,
+              "wrong": 52
+            },
+            "previous_stronger": {
+              "correct": 1148,
+              "wrong": 42
+            },
+            "added": {
+              "correct": 396,
+              "wrong": 36
+            },
+            "added_stronger": {
+              "correct": 291,
+              "wrong": 10
+            },
+            "added_ambiguous": {
+              "correct": 105,
+              "wrong": 26
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 4537,
+          "tiers": {
+            "ambiguous": {
+              "correct": 2232,
+              "wrong": 665
+            },
+            "previous": {
+              "correct": 2728,
+              "wrong": 636
+            },
+            "previous_ambiguous": {
+              "correct": 1936,
+              "wrong": 626
+            },
+            "added": {
+              "correct": 475,
+              "wrong": 43
+            },
+            "added_ambiguous": {
+              "correct": 296,
+              "wrong": 39
+            },
+            "stronger": {
+              "correct": 971,
+              "wrong": 14
+            },
+            "previous_stronger": {
+              "correct": 792,
+              "wrong": 10
+            },
+            "added_stronger": {
+              "correct": 179,
+              "wrong": 4
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 4498,
+          "tiers": {
+            "stronger": {
+              "correct": 1937,
+              "wrong": 24
+            },
+            "previous": {
+              "correct": 2997,
+              "wrong": 471
+            },
+            "previous_stronger": {
+              "correct": 1623,
+              "wrong": 18
+            },
+            "ambiguous": {
+              "correct": 1473,
+              "wrong": 485
+            },
+            "previous_ambiguous": {
+              "correct": 1374,
+              "wrong": 453
+            },
+            "added": {
+              "correct": 413,
+              "wrong": 38
+            },
+            "added_stronger": {
+              "correct": 314,
+              "wrong": 6
+            },
+            "added_ambiguous": {
+              "correct": 99,
+              "wrong": 32
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 4483,
+          "tiers": {
+            "stronger": {
+              "correct": 1848,
+              "wrong": 28
+            },
+            "previous": {
+              "correct": 3132,
+              "wrong": 720
+            },
+            "previous_stronger": {
+              "correct": 1609,
+              "wrong": 22
+            },
+            "ambiguous": {
+              "correct": 1610,
+              "wrong": 719
+            },
+            "previous_ambiguous": {
+              "correct": 1523,
+              "wrong": 698
+            },
+            "added": {
+              "correct": 326,
+              "wrong": 27
+            },
+            "added_ambiguous": {
+              "correct": 87,
+              "wrong": 21
+            },
+            "added_stronger": {
+              "correct": 239,
+              "wrong": 6
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 4214,
+          "tiers": {
+            "stronger": {
+              "correct": 1496,
+              "wrong": 22
+            },
+            "previous": {
+              "correct": 2962,
+              "wrong": 740
+            },
+            "previous_stronger": {
+              "correct": 1285,
+              "wrong": 17
+            },
+            "ambiguous": {
+              "correct": 1741,
+              "wrong": 745
+            },
+            "previous_ambiguous": {
+              "correct": 1677,
+              "wrong": 723
+            },
+            "added": {
+              "correct": 275,
+              "wrong": 27
+            },
+            "added_ambiguous": {
+              "correct": 64,
+              "wrong": 22
+            },
+            "added_stronger": {
+              "correct": 211,
+              "wrong": 5
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257206": {
+          "trials": 8,
+          "eligible": 3846,
+          "tiers": {
+            "stronger": {
+              "correct": 1470,
+              "wrong": 37
+            },
+            "previous": {
+              "correct": 2490,
+              "wrong": 700
+            },
+            "previous_stronger": {
+              "correct": 1224,
+              "wrong": 31
+            },
+            "ambiguous": {
+              "correct": 1340,
+              "wrong": 696
+            },
+            "previous_ambiguous": {
+              "correct": 1266,
+              "wrong": 669
+            },
+            "added": {
+              "correct": 320,
+              "wrong": 33
+            },
+            "added_stronger": {
+              "correct": 246,
+              "wrong": 6
+            },
+            "added_ambiguous": {
+              "correct": 74,
+              "wrong": 27
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C257222": {
+          "trials": 8,
+          "eligible": 1382,
+          "tiers": {
+            "stronger": {
+              "correct": 659,
+              "wrong": 20
+            },
+            "previous": {
+              "correct": 775,
+              "wrong": 207
+            },
+            "previous_stronger": {
+              "correct": 543,
+              "wrong": 15
+            },
+            "ambiguous": {
+              "correct": 264,
+              "wrong": 202
+            },
+            "previous_ambiguous": {
+              "correct": 232,
+              "wrong": 192
+            },
+            "added": {
+              "correct": 148,
+              "wrong": 15
+            },
+            "added_stronger": {
+              "correct": 116,
+              "wrong": 5
+            },
+            "added_ambiguous": {
+              "correct": 32,
+              "wrong": 10
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 1264,
+          "tiers": {
+            "stronger": {
+              "correct": 597,
+              "wrong": 11
+            },
+            "previous": {
+              "correct": 851,
+              "wrong": 172
+            },
+            "previous_stronger": {
+              "correct": 597,
+              "wrong": 11
+            },
+            "ambiguous": {
+              "correct": 254,
+              "wrong": 161
+            },
+            "previous_ambiguous": {
+              "correct": 254,
+              "wrong": 161
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 1695,
+          "tiers": {
+            "stronger": {
+              "correct": 237,
+              "wrong": 5
+            },
+            "previous": {
+              "correct": 1236,
+              "wrong": 531
+            },
+            "previous_stronger": {
+              "correct": 185,
+              "wrong": 3
+            },
+            "ambiguous": {
+              "correct": 1146,
+              "wrong": 542
+            },
+            "previous_ambiguous": {
+              "correct": 1051,
+              "wrong": 528
+            },
+            "added": {
+              "correct": 147,
+              "wrong": 16
+            },
+            "added_ambiguous": {
+              "correct": 95,
+              "wrong": 14
+            },
+            "added_stronger": {
+              "correct": 52,
+              "wrong": 2
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 3159,
+          "tiers": {
+            "stronger": {
+              "correct": 1371,
+              "wrong": 131
+            },
+            "previous": {
+              "correct": 2328,
+              "wrong": 617
+            },
+            "previous_stronger": {
+              "correct": 1158,
+              "wrong": 119
+            },
+            "ambiguous": {
+              "correct": 1210,
+              "wrong": 511
+            },
+            "previous_ambiguous": {
+              "correct": 1170,
+              "wrong": 498
+            },
+            "added": {
+              "correct": 253,
+              "wrong": 25
+            },
+            "added_stronger": {
+              "correct": 213,
+              "wrong": 12
+            },
+            "added_ambiguous": {
+              "correct": 40,
+              "wrong": 13
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 1597,
+          "tiers": {
+            "stronger": {
+              "correct": 502,
+              "wrong": 9
+            },
+            "previous": {
+              "correct": 1197,
+              "wrong": 141
+            },
+            "previous_stronger": {
+              "correct": 401,
+              "wrong": 6
+            },
+            "ambiguous": {
+              "correct": 817,
+              "wrong": 142
+            },
+            "previous_ambiguous": {
+              "correct": 796,
+              "wrong": 135
+            },
+            "added": {
+              "correct": 122,
+              "wrong": 10
+            },
+            "added_stronger": {
+              "correct": 101,
+              "wrong": 3
+            },
+            "added_ambiguous": {
+              "correct": 21,
+              "wrong": 7
+            }
+          }
+        },
+        "OBC-AG-SA-C257206>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 215,
+          "tiers": {
+            "stronger": {
+              "correct": 158,
+              "wrong": 35
+            },
+            "previous": {
+              "correct": 161,
+              "wrong": 194
+            },
+            "previous_stronger": {
+              "correct": 135,
+              "wrong": 35
+            },
+            "ambiguous": {
+              "correct": 28,
+              "wrong": 160
+            },
+            "previous_ambiguous": {
+              "correct": 26,
+              "wrong": 159
+            },
+            "added": {
+              "correct": 25,
+              "wrong": 1
+            },
+            "added_stronger": {
+              "correct": 23,
+              "wrong": 0
+            },
+            "added_ambiguous": {
+              "correct": 2,
+              "wrong": 1
+            }
+          }
+        }
+      }
+    },
+    "pm": {
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "relative_window_s": [
+        6000,
+        7200
+      ],
+      "widths_m": [
+        5,
+        15,
+        40,
+        80
+      ],
+      "totals": {
+        "before": {
+          "eligible": 38762,
+          "predicted": 34774,
+          "correct": 25631,
+          "wrong": 9143,
+          "unrecovered": 13131,
+          "precision": 0.7370736757347444,
+          "recall": 0.6612403900727517,
+          "position_evaluated_gaps": 24911,
+          "correct_match_position_mae_m": 0.6859847228099181,
+          "correct_match_gap_mae_p95_m": 1.6197472703134508
+        },
+        "after": {
+          "eligible": 38762,
+          "predicted": 37797,
+          "correct": 28404,
+          "wrong": 9393,
+          "unrecovered": 10358,
+          "precision": 0.7514882133502659,
+          "recall": 0.7327795263402301,
+          "position_evaluated_gaps": 27221,
+          "correct_match_position_mae_m": 0.690379299381457,
+          "correct_match_gap_mae_p95_m": 1.6518533516758112
+        }
+      },
+      "tiers": {
+        "stronger": {
+          "correct": 12995,
+          "wrong": 401
+        },
+        "previous": {
+          "correct": 25631,
+          "wrong": 9143
+        },
+        "previous_stronger": {
+          "correct": 11150,
+          "wrong": 372
+        },
+        "ambiguous": {
+          "correct": 15409,
+          "wrong": 8992
+        },
+        "previous_ambiguous": {
+          "correct": 14481,
+          "wrong": 8771
+        },
+        "added": {
+          "correct": 2773,
+          "wrong": 250
+        },
+        "added_ambiguous": {
+          "correct": 928,
+          "wrong": 221
+        },
+        "added_stronger": {
+          "correct": 1845,
+          "wrong": 29
+        }
+      },
+      "by_directed_block": {
+        "OBC-AG-SA-C257222>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 5827,
+          "tiers": {
+            "stronger": {
+              "correct": 1753,
+              "wrong": 31
+            },
+            "previous": {
+              "correct": 3743,
+              "wrong": 1248
+            },
+            "previous_stronger": {
+              "correct": 1460,
+              "wrong": 26
+            },
+            "ambiguous": {
+              "correct": 2404,
+              "wrong": 1268
+            },
+            "previous_ambiguous": {
+              "correct": 2283,
+              "wrong": 1222
+            },
+            "added": {
+              "correct": 414,
+              "wrong": 51
+            },
+            "added_ambiguous": {
+              "correct": 121,
+              "wrong": 46
+            },
+            "added_stronger": {
+              "correct": 293,
+              "wrong": 5
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 5630,
+          "tiers": {
+            "ambiguous": {
+              "correct": 3008,
+              "wrong": 876
+            },
+            "previous": {
+              "correct": 3687,
+              "wrong": 843
+            },
+            "previous_ambiguous": {
+              "correct": 2711,
+              "wrong": 839
+            },
+            "added": {
+              "correct": 479,
+              "wrong": 40
+            },
+            "added_ambiguous": {
+              "correct": 297,
+              "wrong": 37
+            },
+            "stronger": {
+              "correct": 1158,
+              "wrong": 7
+            },
+            "previous_stronger": {
+              "correct": 976,
+              "wrong": 4
+            },
+            "added_stronger": {
+              "correct": 182,
+              "wrong": 3
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 4925,
+          "tiers": {
+            "stronger": {
+              "correct": 1896,
+              "wrong": 21
+            },
+            "previous": {
+              "correct": 3203,
+              "wrong": 889
+            },
+            "previous_stronger": {
+              "correct": 1578,
+              "wrong": 16
+            },
+            "ambiguous": {
+              "correct": 1726,
+              "wrong": 897
+            },
+            "previous_ambiguous": {
+              "correct": 1625,
+              "wrong": 873
+            },
+            "added": {
+              "correct": 419,
+              "wrong": 29
+            },
+            "added_stronger": {
+              "correct": 318,
+              "wrong": 5
+            },
+            "added_ambiguous": {
+              "correct": 101,
+              "wrong": 24
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 4447,
+          "tiers": {
+            "stronger": {
+              "correct": 1642,
+              "wrong": 19
+            },
+            "previous": {
+              "correct": 2840,
+              "wrong": 994
+            },
+            "previous_stronger": {
+              "correct": 1397,
+              "wrong": 16
+            },
+            "ambiguous": {
+              "correct": 1538,
+              "wrong": 1004
+            },
+            "previous_ambiguous": {
+              "correct": 1443,
+              "wrong": 978
+            },
+            "added": {
+              "correct": 340,
+              "wrong": 29
+            },
+            "added_stronger": {
+              "correct": 245,
+              "wrong": 3
+            },
+            "added_ambiguous": {
+              "correct": 95,
+              "wrong": 26
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 4061,
+          "tiers": {
+            "stronger": {
+              "correct": 1393,
+              "wrong": 12
+            },
+            "previous": {
+              "correct": 2756,
+              "wrong": 889
+            },
+            "previous_stronger": {
+              "correct": 1208,
+              "wrong": 9
+            },
+            "ambiguous": {
+              "correct": 1618,
+              "wrong": 893
+            },
+            "previous_ambiguous": {
+              "correct": 1548,
+              "wrong": 880
+            },
+            "added": {
+              "correct": 255,
+              "wrong": 16
+            },
+            "added_stronger": {
+              "correct": 185,
+              "wrong": 3
+            },
+            "added_ambiguous": {
+              "correct": 70,
+              "wrong": 13
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257206": {
+          "trials": 8,
+          "eligible": 3941,
+          "tiers": {
+            "ambiguous": {
+              "correct": 1389,
+              "wrong": 818
+            },
+            "previous": {
+              "correct": 2672,
+              "wrong": 838
+            },
+            "previous_ambiguous": {
+              "correct": 1335,
+              "wrong": 808
+            },
+            "stronger": {
+              "correct": 1552,
+              "wrong": 34
+            },
+            "previous_stronger": {
+              "correct": 1337,
+              "wrong": 30
+            },
+            "added": {
+              "correct": 269,
+              "wrong": 14
+            },
+            "added_stronger": {
+              "correct": 215,
+              "wrong": 4
+            },
+            "added_ambiguous": {
+              "correct": 54,
+              "wrong": 10
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C257222": {
+          "trials": 8,
+          "eligible": 1874,
+          "tiers": {
+            "stronger": {
+              "correct": 872,
+              "wrong": 21
+            },
+            "previous": {
+              "correct": 1258,
+              "wrong": 375
+            },
+            "previous_stronger": {
+              "correct": 771,
+              "wrong": 20
+            },
+            "ambiguous": {
+              "correct": 517,
+              "wrong": 367
+            },
+            "previous_ambiguous": {
+              "correct": 487,
+              "wrong": 355
+            },
+            "added": {
+              "correct": 131,
+              "wrong": 13
+            },
+            "added_stronger": {
+              "correct": 101,
+              "wrong": 1
+            },
+            "added_ambiguous": {
+              "correct": 30,
+              "wrong": 12
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 1637,
+          "tiers": {
+            "stronger": {
+              "correct": 739,
+              "wrong": 10
+            },
+            "previous": {
+              "correct": 1216,
+              "wrong": 326
+            },
+            "previous_stronger": {
+              "correct": 739,
+              "wrong": 10
+            },
+            "ambiguous": {
+              "correct": 477,
+              "wrong": 316
+            },
+            "previous_ambiguous": {
+              "correct": 477,
+              "wrong": 316
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 1552,
+          "tiers": {
+            "stronger": {
+              "correct": 183,
+              "wrong": 6
+            },
+            "previous": {
+              "correct": 941,
+              "wrong": 872
+            },
+            "previous_stronger": {
+              "correct": 139,
+              "wrong": 4
+            },
+            "ambiguous": {
+              "correct": 873,
+              "wrong": 888
+            },
+            "previous_ambiguous": {
+              "correct": 802,
+              "wrong": 868
+            },
+            "added": {
+              "correct": 115,
+              "wrong": 22
+            },
+            "added_ambiguous": {
+              "correct": 71,
+              "wrong": 20
+            },
+            "added_stronger": {
+              "correct": 44,
+              "wrong": 2
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 3002,
+          "tiers": {
+            "stronger": {
+              "correct": 1101,
+              "wrong": 132
+            },
+            "previous": {
+              "correct": 2001,
+              "wrong": 1135
+            },
+            "previous_stronger": {
+              "correct": 952,
+              "wrong": 129
+            },
+            "ambiguous": {
+              "correct": 1111,
+              "wrong": 1029
+            },
+            "previous_ambiguous": {
+              "correct": 1049,
+              "wrong": 1006
+            },
+            "added": {
+              "correct": 211,
+              "wrong": 26
+            },
+            "added_stronger": {
+              "correct": 149,
+              "wrong": 3
+            },
+            "added_ambiguous": {
+              "correct": 62,
+              "wrong": 23
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 1611,
+          "tiers": {
+            "stronger": {
+              "correct": 543,
+              "wrong": 22
+            },
+            "previous": {
+              "correct": 1151,
+              "wrong": 417
+            },
+            "previous_stronger": {
+              "correct": 451,
+              "wrong": 22
+            },
+            "ambiguous": {
+              "correct": 723,
+              "wrong": 402
+            },
+            "previous_ambiguous": {
+              "correct": 700,
+              "wrong": 395
+            },
+            "added": {
+              "correct": 115,
+              "wrong": 7
+            },
+            "added_stronger": {
+              "correct": 92,
+              "wrong": 0
+            },
+            "added_ambiguous": {
+              "correct": 23,
+              "wrong": 7
+            }
+          }
+        },
+        "OBC-AG-SA-C257206>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 255,
+          "tiers": {
+            "stronger": {
+              "correct": 163,
+              "wrong": 86
+            },
+            "previous": {
+              "correct": 163,
+              "wrong": 317
+            },
+            "previous_stronger": {
+              "correct": 142,
+              "wrong": 86
+            },
+            "ambiguous": {
+              "correct": 25,
+              "wrong": 234
+            },
+            "previous_ambiguous": {
+              "correct": 21,
+              "wrong": 231
+            },
+            "added": {
+              "correct": 25,
+              "wrong": 3
+            },
+            "added_stronger": {
+              "correct": 21,
+              "wrong": 0
+            },
+            "added_ambiguous": {
+              "correct": 4,
+              "wrong": 3
+            }
+          }
+        }
+      }
+    },
+    "dev": {
+      "snapshot_sha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "relative_window_s": [
+        2400,
+        3600
+      ],
+      "widths_m": [
+        5,
+        15,
+        40,
+        80
+      ],
+      "totals": {
+        "before": {
+          "eligible": 31841,
+          "predicted": 27484,
+          "correct": 19515,
+          "wrong": 7969,
+          "unrecovered": 12326,
+          "precision": 0.710049483335759,
+          "recall": 0.612889042429572,
+          "position_evaluated_gaps": 18898,
+          "correct_match_position_mae_m": 0.8156593284199453,
+          "correct_match_gap_mae_p95_m": 1.9768091624983886
+        },
+        "after": {
+          "eligible": 31841,
+          "predicted": 30419,
+          "correct": 22143,
+          "wrong": 8276,
+          "unrecovered": 9698,
+          "precision": 0.7279331996449587,
+          "recall": 0.6954241386891116,
+          "position_evaluated_gaps": 21152,
+          "correct_match_position_mae_m": 0.8177880797768635,
+          "correct_match_gap_mae_p95_m": 2.0052890308208284
+        }
+      },
+      "tiers": {
+        "stronger": {
+          "correct": 10966,
+          "wrong": 489
+        },
+        "previous": {
+          "correct": 19515,
+          "wrong": 7969
+        },
+        "previous_stronger": {
+          "correct": 9200,
+          "wrong": 430
+        },
+        "ambiguous": {
+          "correct": 11177,
+          "wrong": 7787
+        },
+        "previous_ambiguous": {
+          "correct": 10315,
+          "wrong": 7539
+        },
+        "added": {
+          "correct": 2628,
+          "wrong": 307
+        },
+        "added_stronger": {
+          "correct": 1766,
+          "wrong": 59
+        },
+        "added_ambiguous": {
+          "correct": 862,
+          "wrong": 248
+        }
+      },
+      "by_directed_block": {
+        "OBC-AG-SA-C257222>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 4451,
+          "tiers": {
+            "stronger": {
+              "correct": 1534,
+              "wrong": 49
+            },
+            "previous": {
+              "correct": 2710,
+              "wrong": 1150
+            },
+            "previous_stronger": {
+              "correct": 1280,
+              "wrong": 42
+            },
+            "ambiguous": {
+              "correct": 1523,
+              "wrong": 1144
+            },
+            "previous_ambiguous": {
+              "correct": 1430,
+              "wrong": 1108
+            },
+            "added": {
+              "correct": 347,
+              "wrong": 43
+            },
+            "added_stronger": {
+              "correct": 254,
+              "wrong": 7
+            },
+            "added_ambiguous": {
+              "correct": 93,
+              "wrong": 36
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 4299,
+          "tiers": {
+            "ambiguous": {
+              "correct": 2045,
+              "wrong": 643
+            },
+            "previous": {
+              "correct": 2718,
+              "wrong": 613
+            },
+            "previous_ambiguous": {
+              "correct": 1824,
+              "wrong": 607
+            },
+            "added": {
+              "correct": 400,
+              "wrong": 42
+            },
+            "added_ambiguous": {
+              "correct": 221,
+              "wrong": 36
+            },
+            "stronger": {
+              "correct": 1073,
+              "wrong": 12
+            },
+            "previous_stronger": {
+              "correct": 894,
+              "wrong": 6
+            },
+            "added_stronger": {
+              "correct": 179,
+              "wrong": 6
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 3884,
+          "tiers": {
+            "stronger": {
+              "correct": 1776,
+              "wrong": 32
+            },
+            "previous": {
+              "correct": 2489,
+              "wrong": 502
+            },
+            "previous_stronger": {
+              "correct": 1487,
+              "wrong": 20
+            },
+            "ambiguous": {
+              "correct": 1076,
+              "wrong": 504
+            },
+            "previous_ambiguous": {
+              "correct": 1002,
+              "wrong": 482
+            },
+            "added": {
+              "correct": 363,
+              "wrong": 34
+            },
+            "added_stronger": {
+              "correct": 289,
+              "wrong": 12
+            },
+            "added_ambiguous": {
+              "correct": 74,
+              "wrong": 22
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 3843,
+          "tiers": {
+            "stronger": {
+              "correct": 1481,
+              "wrong": 32
+            },
+            "previous": {
+              "correct": 2322,
+              "wrong": 837
+            },
+            "previous_stronger": {
+              "correct": 1239,
+              "wrong": 26
+            },
+            "ambiguous": {
+              "correct": 1174,
+              "wrong": 834
+            },
+            "previous_ambiguous": {
+              "correct": 1083,
+              "wrong": 811
+            },
+            "added": {
+              "correct": 333,
+              "wrong": 29
+            },
+            "added_stronger": {
+              "correct": 242,
+              "wrong": 6
+            },
+            "added_ambiguous": {
+              "correct": 91,
+              "wrong": 23
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 3626,
+          "tiers": {
+            "stronger": {
+              "correct": 1217,
+              "wrong": 16
+            },
+            "previous": {
+              "correct": 2259,
+              "wrong": 938
+            },
+            "previous_stronger": {
+              "correct": 1000,
+              "wrong": 16
+            },
+            "ambiguous": {
+              "correct": 1335,
+              "wrong": 942
+            },
+            "previous_ambiguous": {
+              "correct": 1259,
+              "wrong": 922
+            },
+            "added": {
+              "correct": 293,
+              "wrong": 20
+            },
+            "added_stronger": {
+              "correct": 217,
+              "wrong": 0
+            },
+            "added_ambiguous": {
+              "correct": 76,
+              "wrong": 20
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257206": {
+          "trials": 8,
+          "eligible": 3319,
+          "tiers": {
+            "stronger": {
+              "correct": 1156,
+              "wrong": 43
+            },
+            "previous": {
+              "correct": 2072,
+              "wrong": 1097
+            },
+            "previous_stronger": {
+              "correct": 982,
+              "wrong": 43
+            },
+            "ambiguous": {
+              "correct": 1157,
+              "wrong": 1076
+            },
+            "previous_ambiguous": {
+              "correct": 1090,
+              "wrong": 1054
+            },
+            "added": {
+              "correct": 241,
+              "wrong": 22
+            },
+            "added_ambiguous": {
+              "correct": 67,
+              "wrong": 22
+            },
+            "added_stronger": {
+              "correct": 174,
+              "wrong": 0
+            }
+          }
+        },
+        "OBC-AG-SA-C257223>OBC-AG-SA-C257222": {
+          "trials": 8,
+          "eligible": 1426,
+          "tiers": {
+            "stronger": {
+              "correct": 625,
+              "wrong": 39
+            },
+            "previous": {
+              "correct": 776,
+              "wrong": 325
+            },
+            "previous_stronger": {
+              "correct": 511,
+              "wrong": 32
+            },
+            "ambiguous": {
+              "correct": 301,
+              "wrong": 303
+            },
+            "previous_ambiguous": {
+              "correct": 265,
+              "wrong": 293
+            },
+            "added": {
+              "correct": 150,
+              "wrong": 17
+            },
+            "added_ambiguous": {
+              "correct": 36,
+              "wrong": 10
+            },
+            "added_stronger": {
+              "correct": 114,
+              "wrong": 7
+            }
+          }
+        },
+        "OBC-AG-SA-C251068>OBC-AG-SA-C257223": {
+          "trials": 8,
+          "eligible": 1250,
+          "tiers": {
+            "stronger": {
+              "correct": 524,
+              "wrong": 29
+            },
+            "previous": {
+              "correct": 801,
+              "wrong": 267
+            },
+            "previous_stronger": {
+              "correct": 524,
+              "wrong": 29
+            },
+            "ambiguous": {
+              "correct": 277,
+              "wrong": 238
+            },
+            "previous_ambiguous": {
+              "correct": 277,
+              "wrong": 238
+            }
+          }
+        },
+        "OBC-AG-SA-C257236>OBC-AG-SA-C251068": {
+          "trials": 8,
+          "eligible": 1402,
+          "tiers": {
+            "stronger": {
+              "correct": 138,
+              "wrong": 6
+            },
+            "previous": {
+              "correct": 781,
+              "wrong": 758
+            },
+            "previous_stronger": {
+              "correct": 103,
+              "wrong": 3
+            },
+            "ambiguous": {
+              "correct": 746,
+              "wrong": 785
+            },
+            "previous_ambiguous": {
+              "correct": 678,
+              "wrong": 755
+            },
+            "added": {
+              "correct": 103,
+              "wrong": 33
+            },
+            "added_ambiguous": {
+              "correct": 68,
+              "wrong": 30
+            },
+            "added_stronger": {
+              "correct": 35,
+              "wrong": 3
+            }
+          }
+        },
+        "OBC-AG-SA-C257227>OBC-AG-SA-C257236": {
+          "trials": 8,
+          "eligible": 2612,
+          "tiers": {
+            "stronger": {
+              "correct": 863,
+              "wrong": 128
+            },
+            "previous": {
+              "correct": 1532,
+              "wrong": 932
+            },
+            "previous_stronger": {
+              "correct": 707,
+              "wrong": 116
+            },
+            "ambiguous": {
+              "correct": 892,
+              "wrong": 847
+            },
+            "previous_ambiguous": {
+              "correct": 825,
+              "wrong": 816
+            },
+            "added": {
+              "correct": 223,
+              "wrong": 43
+            },
+            "added_stronger": {
+              "correct": 156,
+              "wrong": 12
+            },
+            "added_ambiguous": {
+              "correct": 67,
+              "wrong": 31
+            }
+          }
+        },
+        "OBC-AG-SA-C257225>OBC-AG-SA-C257227": {
+          "trials": 8,
+          "eligible": 1397,
+          "tiers": {
+            "stronger": {
+              "correct": 381,
+              "wrong": 18
+            },
+            "previous": {
+              "correct": 859,
+              "wrong": 256
+            },
+            "previous_stronger": {
+              "correct": 297,
+              "wrong": 14
+            },
+            "ambiguous": {
+              "correct": 619,
+              "wrong": 254
+            },
+            "previous_ambiguous": {
+              "correct": 562,
+              "wrong": 242
+            },
+            "added": {
+              "correct": 141,
+              "wrong": 16
+            },
+            "added_stronger": {
+              "correct": 84,
+              "wrong": 4
+            },
+            "added_ambiguous": {
+              "correct": 57,
+              "wrong": 12
+            }
+          }
+        },
+        "OBC-AG-SA-C257206>OBC-AG-SA-C257225": {
+          "trials": 8,
+          "eligible": 332,
+          "tiers": {
+            "stronger": {
+              "correct": 198,
+              "wrong": 85
+            },
+            "previous": {
+              "correct": 196,
+              "wrong": 294
+            },
+            "previous_stronger": {
+              "correct": 176,
+              "wrong": 83
+            },
+            "ambiguous": {
+              "correct": 32,
+              "wrong": 217
+            },
+            "previous_ambiguous": {
+              "correct": 20,
+              "wrong": 211
+            },
+            "added": {
+              "correct": 34,
+              "wrong": 8
+            },
+            "added_stronger": {
+              "correct": 22,
+              "wrong": 2
+            },
+            "added_ambiguous": {
+              "correct": 12,
+              "wrong": 6
+            }
+          }
+        }
+      }
+    }
+  }
+}
