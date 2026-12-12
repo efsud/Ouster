@@ -264,5 +264,5 @@
   return !!blocks && path.review.tier==='ambiguous' && !path.mouthReview &&
    path.review.accessExposure==='clear' && path.review.endpointSpeed?.reason==='passes' && blocks.includes(path.sites.join('|'));
  }
- const api={build,speedSupport,qualifiesForPromotion};if(typeof module!=='undefined'&&module.exports)module.exports={...api,endpoint,motion};else root.UncertainConnections=api;
+ const api={build,speedSupport,qualifiesForPromotion};if(typeof module!=='undefined'&&module.exports)module.exports={...api,endpoint,motion,curve};else root.UncertainConnections=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

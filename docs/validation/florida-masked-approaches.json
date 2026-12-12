@@ -1,0 +1,691 @@
+{
+  "method": "masked_local_60m_approach_timing_v1",
+  "runs": [
+    {
+      "start": 1794571200,
+      "end": 1794578400,
+      "clock": "receipt",
+      "manifestSha256": "a350aaac33d48ac6eaac0cb588ceaf8929b4e156cfe0592096011d618fece1b8",
+      "snapshotSha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "rows": [
+        {
+          "from": "OBC-AG-SA-C257222",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "straightFragments": 4025,
+          "decisions": {
+            "noUniqueGatePair": 821,
+            "insufficientMaskCoverage": 920,
+            "insufficientVisibleFlanks": 1284,
+            "scored": 813,
+            "infeasibleCubic": 187
+          },
+          "entry": {
+            "n": 813,
+            "referenceWidthSumS": 444.44000000015683,
+            "cubicErrorSumS": 34.10811110186229,
+            "constantErrorSumS": 72.37908492171002,
+            "cubicInside": 676,
+            "constantInside": 691,
+            "cubicCloser": 95,
+            "constantCloser": 91,
+            "tie": 627
+          },
+          "stop": {
+            "n": 813,
+            "referenceWidthSumS": 445.8800000001444,
+            "cubicErrorSumS": 3.250251439942417,
+            "constantErrorSumS": 36.489770532362854,
+            "cubicInside": 743,
+            "constantInside": 671,
+            "cubicCloser": 123,
+            "constantCloser": 46,
+            "tie": 644
+          },
+          "duration": {
+            "n": 813,
+            "referenceWidthSumS": 890.3200000003012,
+            "cubicErrorSumS": 21.682361088230152,
+            "constantErrorSumS": 36.05341257962317,
+            "cubicInside": 788,
+            "constantInside": 781,
+            "cubicCloser": 27,
+            "constantCloser": 17,
+            "tie": 769
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "straightFragments": 3487,
+          "decisions": {
+            "noUniqueGatePair": 1702,
+            "insufficientMaskCoverage": 750,
+            "mappedAccessOrUnknown": 1035
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "straightFragments": 3954,
+          "decisions": {
+            "noUniqueGatePair": 2067,
+            "insufficientMaskCoverage": 1145,
+            "mappedAccessOrUnknown": 742
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "straightFragments": 2465,
+          "decisions": {
+            "noUniqueGatePair": 1716,
+            "insufficientVisibleFlanks": 209,
+            "insufficientMaskCoverage": 357,
+            "scored": 163,
+            "infeasibleCubic": 20
+          },
+          "entry": {
+            "n": 163,
+            "referenceWidthSumS": 89.00000000002791,
+            "cubicErrorSumS": 42.227593667627616,
+            "constantErrorSumS": 106.5661705222202,
+            "cubicInside": 106,
+            "constantInside": 65,
+            "cubicCloser": 86,
+            "constantCloser": 29,
+            "tie": 48
+          },
+          "stop": {
+            "n": 163,
+            "referenceWidthSumS": 89.45000000003313,
+            "cubicErrorSumS": 23.461616836199596,
+            "constantErrorSumS": 55.697474251960955,
+            "cubicInside": 122,
+            "constantInside": 87,
+            "cubicCloser": 72,
+            "constantCloser": 23,
+            "tie": 68
+          },
+          "duration": {
+            "n": 163,
+            "referenceWidthSumS": 178.45000000006104,
+            "cubicErrorSumS": 50.712573237337836,
+            "constantErrorSumS": 75.92567317766634,
+            "cubicInside": 134,
+            "constantInside": 109,
+            "cubicCloser": 45,
+            "constantCloser": 19,
+            "tie": 99
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "straightFragments": 3801,
+          "decisions": {
+            "noUniqueGatePair": 831,
+            "insufficientMaskCoverage": 1362,
+            "mappedAccessOrUnknown": 1608
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "straightFragments": 2095,
+          "decisions": {
+            "noUniqueGatePair": 2095
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "straightFragments": 3908,
+          "decisions": {
+            "noUniqueGatePair": 512,
+            "insufficientMaskCoverage": 1500,
+            "mappedAccessOrUnknown": 1896
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "straightFragments": 4051,
+          "decisions": {
+            "noUniqueGatePair": 1648,
+            "insufficientMaskCoverage": 1250,
+            "mappedAccessOrUnknown": 1153
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "straightFragments": 3335,
+          "decisions": {
+            "noUniqueGatePair": 613,
+            "mappedAccessOrUnknown": 1350,
+            "insufficientMaskCoverage": 1372
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "straightFragments": 2309,
+          "decisions": {
+            "noUniqueGatePair": 637,
+            "insufficientMaskCoverage": 938,
+            "mappedAccessOrUnknown": 734
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "straightFragments": 3462,
+          "decisions": {
+            "noUniqueGatePair": 2308,
+            "mappedAccessOrUnknown": 484,
+            "insufficientMaskCoverage": 670
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257206",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "straightFragments": 992,
+          "decisions": {
+            "noUniqueGatePair": 986,
+            "insufficientMaskCoverage": 6
+          }
+        }
+      ]
+    },
+    {
+      "start": 1794603600,
+      "end": 1794610800,
+      "clock": "receipt",
+      "manifestSha256": "bd5e62c25b96977b8d830a3a506856230fa805077b9d9439fa2dc8aa5088791f",
+      "snapshotSha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "rows": [
+        {
+          "from": "OBC-AG-SA-C257222",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "straightFragments": 4494,
+          "decisions": {
+            "noUniqueGatePair": 1189,
+            "insufficientVisibleFlanks": 1073,
+            "scored": 997,
+            "insufficientMaskCoverage": 1083,
+            "infeasibleCubic": 152
+          },
+          "entry": {
+            "n": 997,
+            "referenceWidthSumS": 548.0000000001975,
+            "cubicErrorSumS": 33.650994048769,
+            "constantErrorSumS": 45.71178535178183,
+            "cubicInside": 873,
+            "constantInside": 850,
+            "cubicCloser": 117,
+            "constantCloser": 80,
+            "tie": 800
+          },
+          "stop": {
+            "n": 997,
+            "referenceWidthSumS": 547.9000000001843,
+            "cubicErrorSumS": 4.839970870634824,
+            "constantErrorSumS": 25.00655190947471,
+            "cubicInside": 906,
+            "constantInside": 838,
+            "cubicCloser": 138,
+            "constantCloser": 60,
+            "tie": 799
+          },
+          "duration": {
+            "n": 997,
+            "referenceWidthSumS": 1095.9000000003819,
+            "cubicErrorSumS": 23.911858937650777,
+            "constantErrorSumS": 18.631272472515548,
+            "cubicInside": 977,
+            "constantInside": 971,
+            "cubicCloser": 21,
+            "constantCloser": 19,
+            "tie": 957
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "straightFragments": 4630,
+          "decisions": {
+            "noUniqueGatePair": 2533,
+            "insufficientMaskCoverage": 1111,
+            "mappedAccessOrUnknown": 986
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "straightFragments": 4139,
+          "decisions": {
+            "noUniqueGatePair": 2356,
+            "insufficientMaskCoverage": 1160,
+            "mappedAccessOrUnknown": 623
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "straightFragments": 3381,
+          "decisions": {
+            "noUniqueGatePair": 2319,
+            "insufficientMaskCoverage": 514,
+            "insufficientVisibleFlanks": 126,
+            "scored": 343,
+            "infeasibleCubic": 78,
+            "durationLimit": 1
+          },
+          "entry": {
+            "n": 343,
+            "referenceWidthSumS": 190.10000000005812,
+            "cubicErrorSumS": 265.6922153375028,
+            "constantErrorSumS": 429.54871786016565,
+            "cubicInside": 185,
+            "constantInside": 136,
+            "cubicCloser": 172,
+            "constantCloser": 72,
+            "tie": 99
+          },
+          "stop": {
+            "n": 343,
+            "referenceWidthSumS": 189.1000000000627,
+            "cubicErrorSumS": 106.23570559334593,
+            "constantErrorSumS": 220.75523764205144,
+            "cubicInside": 250,
+            "constantInside": 157,
+            "cubicCloser": 169,
+            "constantCloser": 45,
+            "tie": 129
+          },
+          "duration": {
+            "n": 343,
+            "referenceWidthSumS": 379.2000000001208,
+            "cubicErrorSumS": 297.90837177330445,
+            "constantErrorSumS": 403.50990524694345,
+            "cubicInside": 260,
+            "constantInside": 229,
+            "cubicCloser": 90,
+            "constantCloser": 46,
+            "tie": 207
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "straightFragments": 3674,
+          "decisions": {
+            "noUniqueGatePair": 1875,
+            "insufficientMaskCoverage": 981,
+            "mappedAccessOrUnknown": 818
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "straightFragments": 2448,
+          "decisions": {
+            "noUniqueGatePair": 2448
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "straightFragments": 3821,
+          "decisions": {
+            "noUniqueGatePair": 1090,
+            "mappedAccessOrUnknown": 1314,
+            "insufficientMaskCoverage": 1417
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "straightFragments": 5146,
+          "decisions": {
+            "noUniqueGatePair": 2654,
+            "insufficientMaskCoverage": 1162,
+            "mappedAccessOrUnknown": 1330
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "straightFragments": 3234,
+          "decisions": {
+            "noUniqueGatePair": 983,
+            "insufficientMaskCoverage": 1102,
+            "mappedAccessOrUnknown": 1149
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "straightFragments": 2566,
+          "decisions": {
+            "noUniqueGatePair": 836,
+            "insufficientMaskCoverage": 839,
+            "mappedAccessOrUnknown": 891
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "straightFragments": 3697,
+          "decisions": {
+            "noUniqueGatePair": 2198,
+            "insufficientMaskCoverage": 1030,
+            "mappedAccessOrUnknown": 469
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257206",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "straightFragments": 1167,
+          "decisions": {
+            "noUniqueGatePair": 1158,
+            "insufficientMaskCoverage": 7,
+            "mappedAccessOrUnknown": 2
+          }
+        }
+      ]
+    },
+    {
+      "start": 1796935200,
+      "end": 1796935800,
+      "clock": "receipt_debursted",
+      "manifestSha256": "8740a652b10f605b4efdb69e0fb40d21e5013f513bf9432e9c3a1d92ec6fb5a6",
+      "snapshotSha256": "3aaa233b1a2f53a87e7ae9d407edb30ae7a5a600ac5d1970c3a06590512390ea",
+      "rawSha256": "19f26e834b59a493a8a445d104d4ceb1ee9580b07f4482a0d3a5c77ae8febf5d",
+      "reception": {
+        "OBC-AG-SA-C251068": {
+          "raw": 6000,
+          "first": 1796935200.053362,
+          "last": 1796935799.954401,
+          "gapsOver1s": 2,
+          "maxGapS": 1.2546799182891846,
+          "processed": 1112
+        },
+        "OBC-AG-SA-C257206": {
+          "raw": 5849,
+          "first": 1796935200.0519218,
+          "last": 1796935799.990346,
+          "gapsOver1s": 0,
+          "maxGapS": 0.9373648166656494,
+          "processed": 1109
+        },
+        "OBC-AG-SA-C257222": {
+          "raw": 5998,
+          "first": 1796935200.006954,
+          "last": 1796935799.99129,
+          "gapsOver1s": 1,
+          "maxGapS": 15.725421667098999,
+          "processed": 1077
+        },
+        "OBC-AG-SA-C257223": {
+          "raw": 6001,
+          "first": 1796935200.072784,
+          "last": 1796935799.965943,
+          "gapsOver1s": 2,
+          "maxGapS": 15.45606517791748,
+          "processed": 1075
+        },
+        "OBC-AG-SA-C257225": {
+          "raw": 6000,
+          "first": 1796935200.0219772,
+          "last": 1796935799.9661288,
+          "gapsOver1s": 0,
+          "maxGapS": 0.9864130020141602,
+          "processed": 1107
+        },
+        "OBC-AG-SA-C257227": {
+          "raw": 5993,
+          "first": 1796935200.027091,
+          "last": 1796935799.9466612,
+          "gapsOver1s": 0,
+          "maxGapS": 0.847398042678833,
+          "processed": 1117
+        },
+        "OBC-AG-SA-C257236": {
+          "raw": 6001,
+          "first": 1796935200.012075,
+          "last": 1796935799.970907,
+          "gapsOver1s": 0,
+          "maxGapS": 0.8324968814849854,
+          "processed": 1112
+        }
+      },
+      "rows": [
+        {
+          "from": "OBC-AG-SA-C257222",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "straightFragments": 391,
+          "decisions": {
+            "noUniqueGatePair": 157,
+            "insufficientMaskCoverage": 104,
+            "infeasibleCubic": 6,
+            "scored": 57,
+            "insufficientVisibleFlanks": 67
+          },
+          "entry": {
+            "n": 57,
+            "referenceWidthSumS": 31.95999999999944,
+            "cubicErrorSumS": 0.2918832315956621,
+            "constantErrorSumS": 3.4062199105050297,
+            "cubicInside": 48,
+            "constantInside": 48,
+            "cubicCloser": 8,
+            "constantCloser": 5,
+            "tie": 44
+          },
+          "stop": {
+            "n": 57,
+            "referenceWidthSumS": 31.80999999999915,
+            "cubicErrorSumS": 0.11198817893085788,
+            "constantErrorSumS": 1.0998050136349633,
+            "cubicInside": 55,
+            "constantInside": 52,
+            "cubicCloser": 5,
+            "constantCloser": 0,
+            "tie": 52
+          },
+          "duration": {
+            "n": 57,
+            "referenceWidthSumS": 63.76999999999859,
+            "cubicErrorSumS": 0,
+            "constantErrorSumS": 1.576050556335872,
+            "cubicInside": 57,
+            "constantInside": 56,
+            "cubicCloser": 1,
+            "constantCloser": 0,
+            "tie": 56
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "straightFragments": 357,
+          "decisions": {
+            "noUniqueGatePair": 214,
+            "insufficientMaskCoverage": 89,
+            "mappedAccessOrUnknown": 54
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257223",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "straightFragments": 357,
+          "decisions": {
+            "noUniqueGatePair": 201,
+            "mappedAccessOrUnknown": 35,
+            "insufficientMaskCoverage": 121
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "straightFragments": 304,
+          "decisions": {
+            "noUniqueGatePair": 215,
+            "insufficientMaskCoverage": 50,
+            "insufficientVisibleFlanks": 13,
+            "infeasibleCubic": 4,
+            "scored": 22
+          },
+          "entry": {
+            "n": 22,
+            "referenceWidthSumS": 12.539999999999822,
+            "cubicErrorSumS": 10.494813882961807,
+            "constantErrorSumS": 14.343835731832996,
+            "cubicInside": 13,
+            "constantInside": 13,
+            "cubicCloser": 8,
+            "constantCloser": 5,
+            "tie": 9
+          },
+          "stop": {
+            "n": 22,
+            "referenceWidthSumS": 12.579999999999785,
+            "cubicErrorSumS": 8.735315813748343,
+            "constantErrorSumS": 9.918452263414679,
+            "cubicInside": 14,
+            "constantInside": 15,
+            "cubicCloser": 6,
+            "constantCloser": 6,
+            "tie": 10
+          },
+          "duration": {
+            "n": 22,
+            "referenceWidthSumS": 25.119999999999607,
+            "cubicErrorSumS": 11.208548699872154,
+            "constantErrorSumS": 18.51274201450832,
+            "cubicInside": 20,
+            "constantInside": 16,
+            "cubicCloser": 6,
+            "constantCloser": 0,
+            "tie": 16
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C251068",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "straightFragments": 280,
+          "decisions": {
+            "noUniqueGatePair": 145,
+            "insufficientMaskCoverage": 84,
+            "mappedAccessOrUnknown": 51
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "straightFragments": 253,
+          "decisions": {
+            "noUniqueGatePair": 253
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257236",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "straightFragments": 294,
+          "decisions": {
+            "noUniqueGatePair": 71,
+            "insufficientMaskCoverage": 104,
+            "mappedAccessOrUnknown": 119
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "straightFragments": 478,
+          "decisions": {
+            "noUniqueGatePair": 235,
+            "insufficientMaskCoverage": 146,
+            "mappedAccessOrUnknown": 97
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257227",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "straightFragments": 209,
+          "decisions": {
+            "noUniqueGatePair": 53,
+            "mappedAccessOrUnknown": 68,
+            "insufficientMaskCoverage": 88
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "straightFragments": 245,
+          "decisions": {
+            "noUniqueGatePair": 61,
+            "mappedAccessOrUnknown": 80,
+            "insufficientMaskCoverage": 104
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257225",
+          "to": "OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "straightFragments": 240,
+          "decisions": {
+            "noUniqueGatePair": 181,
+            "insufficientMaskCoverage": 42,
+            "mappedAccessOrUnknown": 17
+          }
+        },
+        {
+          "from": "OBC-AG-SA-C257206",
+          "to": "OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "straightFragments": 115,
+          "decisions": {
+            "noUniqueGatePair": 113,
+            "mappedAccessOrUnknown": 1,
+            "insufficientMaskCoverage": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,40 @@
 # Florida adjacent-trajectory estimator research log
 
+## December 12, 2026 · Can the gap curve time a known vehicle at Hattaway in both directions?
+
+A ten-minute recording immediately after the previous December reference supplied **57 eastbound and 22 westbound trips at Hattaway Dr** with observations on both sides of the two approach gates. We hid the approach from each recorded track and compared the ordinary cubic curve used by the dashboard with a constant-speed line between the same visible endpoints. This tests the shape of a gap for a known local vehicle. The choice of vehicle at the neighboring intersection is a separate question.
+
+On December 10, the cubic put the 60 m travel time inside the measured interval for **57 of 57 eastbound trips** and **20 of 22 westbound trips**. Constant speed did so for 56 and 16 respectively. Eastbound, only one trip distinguished the methods. Westbound, the cubic was closer for six trips, with 16 ties. The measured travel-time intervals averaged 1.12 seconds wide eastbound and 1.14 seconds westbound. A prediction anywhere within that interval earns zero error. These results cannot justify finer timing precision.
+
+| Recording (America/New_York) | Direction | Scored trips | Mean travel-time error, cubic | Mean travel-time error, constant speed | Cubic / constant speed inside measured interval |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Nov 13, 07:00–09:00 | Eastbound | 813 | 0.027 s | 0.044 s | 788 / 781 |
+| Nov 13, 07:00–09:00 | Westbound | 163 | 0.311 s | 0.466 s | 134 / 109 |
+| Nov 13, 16:00–18:00 | Eastbound | 997 | 0.024 s | 0.019 s | 977 / 971 |
+| Nov 13, 16:00–18:00 | Westbound | 343 | 0.869 s | 1.176 s | 260 / 229 |
+| Dec 10, 15:40–15:50 | Eastbound | 57 | 0.000 s | 0.028 s | 57 / 56 |
+| Dec 10, 15:40–15:50 | Westbound | 22 | 0.509 s | 0.841 s | 20 / 16 |
+
+The westbound cubic had lower mean error in both November peaks and in the later December window. Eastbound, constant speed had the lower mean error in the November afternoon peak. Most eastbound trips in every window were ties at this measurement resolution. The comparison uses a common set of trips where the cubic is physically feasible. It gives no estimate of performance on trips lost to occlusion, turns or infeasible motion.
+
+**Which approaches contributed.** We screened the downstream approach of every adjacent pair in each direction. The qualifying tracks were all at Hattaway, on the approaches from Cranes Roost eastbound and Renaissance westbound. The entire hidden segment had to clear the mapped access intervals. For example, at Boston eastbound in December, 181 otherwise eligible straight fragments lacked a unique gate pair, 42 lacked the surrounding measurements and the remaining 17 overlapped a mapped access interval. At Renaissance westbound none of the 253 eligible straight fragments supplied both crossings under these plotting rules. This experiment uses the visible strip, whereas the earlier 74 Renaissance references came from retained positions outside it.
+
+**How the measurements stayed out of the prediction.** Work in the direction of travel. Entry is 70 m upstream of the sensor and the virtual stop line is 10 m upstream. Select a recorded, nonstationary road-vehicle fragment classified as straight by the existing geometry, with both incoming and outgoing movement in the expected direction. Retain the last point below −85 m and the first point at or beyond +5 m. Hide every position between those outer anchors, including both frames bracketing each gate. Require unique forward passages of all four lines, no reverse crossings, and no sampled interval longer than 1.5 seconds inside the mask. Exclude a fragment that spans a site receipt gap longer than 1.5 seconds. Check the full masked station interval against the directed access inventory and its 18 m allowance. Withhold repeated gate-pair fragments sharing a sensor-local session and object ID. The route classification selects reference tracks and never supplies a slope or a gate time.
+
+Use only visible positions on the two flanks to estimate the endpoint speeds. The ordinary production cubic enforces forward speed up to 35 m/s and acceleration magnitude up to 6 m/s². Both methods use exactly the same endpoints, gap duration of at most 180 seconds and feasible set. The constant-speed control takes total projected distance divided by elapsed time. For each method, find gate crossings by interpolation on its path. For the reference, retain the time interval between the two recorded samples bracketing each crossing, widened by 0.005 s on each side for plot rounding. The possible travel time runs from earliest stop minus latest entry to latest stop minus earliest entry. The reported error is the distance from the prediction to this interval, a lower bound on its absolute timing error. Subtracting the same free-flow time from each gives the same discrepancy for signed approach delay.
+
+**Recording and map decision.** The historical comparison uses the two checksummed November 13 snapshots. The new interval consists of the first two complete five-minute bins after the December 10 reference ended at 15:39:20 EST. One read transaction retained 41,842 original frames across all seven sites. A separate rebuild reproduced the stored observation snapshot byte for byte. The longest raw receipt gaps were 15.73 seconds at Cranes Roost and 15.46 seconds at Hattaway. The aggregate gives coverage and exclusions for every directed block. No thresholds were fitted to the December window. The results support keeping the current cubic for feasible local gaps and preserving gray for ambiguous links. Independently reviewed cross-sensor vehicle pairs and surveyed gates on additional approaches are still needed to extend this finding to real handoffs and corridor-wide delay.
+
+[Aggregate errors, frame counts, gaps and exclusions](validation/florida-masked-approaches.json). Raw frames and local object trajectories stay in the ignored recording directory.
+
+~~~sh
+out=$(mktemp -d)
+.venv-deepctm/bin/python -B scripts/retain_florida_approach_window.py
+node --test dashboard/tests/test_florida_masked_approaches.js
+node scripts/audit_florida_masked_approaches.cjs "$out/masked-approaches.json"
+cmp "$out/masked-approaches.json" docs/validation/florida-masked-approaches.json
+~~~
+
 ## December 11, 2026 · Can a complete KPI trajectory reproduce the measured 60 m approach time?
 
 The full KPI replay provided an entry and stop-line prediction for all **74 directly measured approaches** at Renaissance Dr westbound. The earlier test of the half of each gap nearest Renaissance could score only 13. For the additional 61 trips, the full path crossed the entry gate earlier, on the same proposed connection from Essex. **All 148 gate times** credited to the 74 trips came from estimated portions of that connection in both replays. The source frames used for comparison were withheld from the fit.
