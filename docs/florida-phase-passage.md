@@ -4,6 +4,8 @@
 
 **The eastbound traffic is consistent with part of the recovered signal record. Westbound remains unresolved.** In the first 620 seconds at Renaissance on November 24, 107 observed eastbound through vehicles crossed the assumed stop gate during stable Phase 6 green and none during stable red. The original westbound strip provided no qualifying passage for the same check. The Phase 2 and Phase 6 assignments at this intersection remain assumptions.
 
+[Compare the two through channels](florida-phase-contrast.md). Of those 107 passages, 100 had green on both channels. Five distinguished Phase 6 from Phase 2. The remaining two had no stable Phase 2 color.
+
 ## Account for every early eastbound crossing
 
 The recording starts at 13:16:39.120 America/New_York. The original phase record at Renaissance was unknown until 13:26:59.120. Individual channel reports recovered 360 seconds for Phase 6, including 269 green. The traffic check kept a smaller sample to avoid timing boundaries and incomplete coverage.

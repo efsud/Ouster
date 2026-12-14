@@ -39,11 +39,74 @@ const FloridaPassage=(()=>{
     return seen.size===14;
   }
 
-  let cache,generation=0,link=true;
+  const categories=['GR','RG','GG','RR','GX','RX'];
+  async function compatible(z,src){
+    if(z?.version!==1||z.rows?.length!==14)return false;
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(src)));
+    if(z.source!==Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join(''))return false;
+    const nat=x=>Number.isSafeInteger(x)&&x>=0;
+    for(const prior of src.rows){
+      const r=z.rows.find(v=>v.phase===prior.phase&&v.i===prior.i);
+      if(!r||r.bins.length!==12)return false;
+      const original=[prior.early,prior.later,...prior.detail];
+      for(const [j,w] of [r.early,r.later,...r.bins].entries()){
+        const s=original[j];
+        for(const [index,c] of ['G','R'].entries()){
+          const groups=categories.filter(k=>k[0]===c).map(k=>w[k]);
+          if(groups.some(v=>!nat(v.seconds)||!nat(v.runs)||v.runs>v.seconds||!!v.runs!==!!v.seconds))return false;
+          if(total(groups.map(v=>v.seconds))!==s.seconds[index])return false;
+          for(const kind of kinds)for(const a of [0,1]){
+            const ok=v=>{
+              const [n,b,m]=v[kind][a];
+              return [n,b,m].every(nat)&&b<=v.runs&&b<=n&&!!n===!!b&&
+                (!n?m===0:m<n)&&(b<=1?m===0:m>=b-1);
+            };
+            if(!groups.every(ok)||total(groups.map(v=>v[kind][a][0]))!==s[kind][a][index])return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  function distinction(row,prior,bin,axis,kind,stamp,start,grid,tr){
+    const $=id=>document.getElementById(id);
+    $('contrastBin').disabled=!bin;
+    if(bin)$('contrastBin').textContent=stamp(start+(bin-1)*300)+' · 5 min';
+    else{
+      $('contrastBin').textContent='Select five minutes on map';
+      if($('contrastWindow').value==='bin')$('contrastWindow').value='early';
+    }
+    const window=$('contrastWindow').value;
+    const part=window==='bin'?row.bins[bin-1]:row[window];
+    const ref=window==='bin'?prior.detail[bin-1]:prior[window];
+    const a=prior.phase,b=8-a,has=total(ref.pass[axis])>0;
+    const all=ref.pass[axis][0],unique=part.GR.pass[axis][0],both=part.GG.pass[axis][0],unsure=part.GX.pass[axis][0];
+    $('contrastSite').textContent=$('passagePlace').textContent;
+    $('contrastFinding').textContent=!has?'There are no through crossings in this sample to check the phase.':
+      !all?'No qualifying passages fell inside stable green on Phase '+a+'.':
+      unique+' of '+all+' passages on Phase '+a+' green occurred while Phase '+b+' was red. '+
+      (part.RG.seconds?'The reverse pattern lasted '+part.RG.seconds+' seconds.':'The reverse pattern had no usable seconds.');
+    $('contrastScale').hidden=!all;
+    [...$('contrastScale').children].forEach((bar,j)=>{bar.style.width=(all?100*[unique,both,unsure][j]/all:0)+'%';});
+    $('contrastKey').textContent=all?'Green passages · '+unique+' only on Phase '+a+' · '+both+' on both · '+unsure+' without a stable Phase '+b+' color':'';
+    const labels=['P'+a+' / P'+b,'Seconds','Events','Per minute','Runs with events','After removing busiest run'];
+    const name={G:'Green',R:'Red',X:'Unavailable'};
+    $('contrastTable').innerHTML=grid(labels,categories.map(key=>{
+      const r=part[key],[n,active,remaining]=r[kind][axis],ok=has&&r.seconds>0;
+      return tr([name[key[0]]+' / '+name[key[1]],r.seconds,ok?n:'—',ok?rate(n,r.seconds):'—',
+        ok?active+' / '+r.runs:'—',ok?remaining:'—'],key==='GR'||key==='RG');
+    }));
+    for(const elem of $('contrastTable').querySelectorAll('tbody tr')){
+      [...elem.cells].forEach((cell,j)=>{cell.dataset.label=labels[j];});
+    }
+  }
+
+  let cache,contrast,generation=0,link=true;
   async function show(period,i,direction,bin,phase,stamp,grid,tr){
     const $=id=>document.getElementById(id);
     const ticket=++generation;
-    $('passage').hidden=true;
+    $('passage').hidden=true;$('phaseContrast').hidden=true;
     if(!period||phase!==(direction==='eastbound'?6:2))return;
     try{
       cache??=fetch('/florida-simulation-phase-passage.local.json',{cache:'no-store'}).then(async res=>{
@@ -59,8 +122,10 @@ const FloridaPassage=(()=>{
       const arm=direction==='eastbound'?'eastbound':'westbound';
       $('passagePlace').textContent=name+' · '+arm+' · Phase '+phase+(r.assumed?' (assumed)':'');
       const first=r.early;
+      let extra;
       function draw(){
         const axis=+$('passageAxis').value,kind=$('passageKind').value;
+        if(extra)distinction(extra,r,bin,axis,kind,stamp,period.start,grid,tr);
         const a=first.pass[axis],label=axis?'original receipt times':'adjusted times';
         $('passageFinding').textContent=total(a)===0?
           'The original track filter captured no qualifying through passages in the opening 620 seconds. This direction cannot check the early phase reports. Traffic may still have passed.':
@@ -87,12 +152,27 @@ const FloridaPassage=(()=>{
       $('passageKind').onchange=draw;$('passageAxis').onchange=draw;
       draw();
       $('passage').hidden=false;
-      if(link&&location.hash==='#passage'){
+      const focus=link&&location.hash==='#phaseContrast';
+      if((link&&location.hash==='#passage')||focus){
         $('passage').open=true;$('passage').scrollIntoView();
       }
       link=false;
+      try{
+        contrast??=fetch('/florida-simulation-phase-contrast.local.json',{cache:'no-store'}).then(async response=>{
+          if(!response.ok)throw Error('Missing contrast data');
+          const z=await response.json();
+          if(!await compatible(z,src))throw Error('Different passage comparison');
+          return z.rows;
+        });
+        const rows=await contrast;
+        if(ticket!==generation)return;
+        extra=rows.find(v=>v.i===i&&v.phase===phase);
+        $('contrastWindow').onchange=draw;draw();
+        $('phaseContrast').hidden=false;
+        if(focus){$('phaseContrast').open=true;$('phaseContrast').scrollIntoView();}
+      }catch{if(ticket===generation)$('phaseContrast').hidden=true;}
     }catch{if(ticket===generation)$('passage').hidden=true;}
   }
-  return {verify,rate,show};
+  return {verify,rate,show,compatible};
 })();
 if(typeof module!=='undefined')module.exports=FloridaPassage;

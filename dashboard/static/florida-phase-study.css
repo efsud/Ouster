@@ -96,3 +96,10 @@
 #passageFinding{padding:11px 14px;background:#f4f6f3;border-left:3px solid #507ba1}
 #passage .row{align-items:end;flex-wrap:wrap;margin-bottom:10px}
 #passage select{max-width:100%}
+#phaseContrast{scroll-margin-top:14px;padding:8px 0}
+#phaseContrast .row{flex-wrap:wrap;align-items:end}
+#contrastScale{display:flex;overflow:hidden;height:12px;background:#e1e5e3;border-radius:3px}
+#contrastScale i:first-child{background:#117765}
+#contrastScale i:nth-child(2){background:#6689a2}
+#contrastScale i:last-child{background:#acb4b5}
+#contrastTable td:first-child{text-align:left}

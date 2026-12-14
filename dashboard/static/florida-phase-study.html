@@ -86,6 +86,17 @@
 </div>
 <div class="scroll" id="passageTable" aria-live="polite"></div>
 <p id="passageMask" class="muted"></p>
+<details id="phaseContrast" hidden>
+<summary>Can the crossings distinguish Phase 2 from Phase 6?</summary>
+<div class="row"><h3 id="contrastSite"></h3>
+<label>Comparison period<select id="contrastWindow"><option value="early">Opening 620 s</option><option value="later">Later 2,980 s</option><option value="bin" id="contrastBin">Selected five minutes</option></select></label></div>
+<p id="contrastFinding"></p>
+<div id="contrastScale" aria-hidden="true"><i></i><i></i><i></i></div>
+<p id="contrastKey" class="muted"></p>
+<div id="contrastTable" class="scroll" aria-live="polite"></div>
+<p class="muted">The table uses the event and clock selected above. Only the highlighted rows can separate the two phases. An unavailable comparison color can mean a gap, a boundary or yellow. A dash means there were no seconds in that state or no qualifying passage in the period.</p>
+<p class="muted">Each run is one uninterrupted stretch with the indicated colors. The last column removes the run with the most events to show how heavily the result depends on it. Gaps can divide one signal cycle into several runs. These measurements cannot establish a controller assignment.</p>
+</details>
 <p class="muted">November 24 · Only Renaissance uses newly reported colors in the first 620 seconds. All other comparisons use retained colors. A stable second has the same supported color for two seconds on each side. Rates divide events by minutes of that color. A dash means there was no time of that color or no qualifying passage in the window.</p>
 <p class="muted">Crossings use the original trajectory strip and observed straight movements. Starts require a speed increase from 2.5 m/s or less to a higher speed upstream, followed by continuous movement to the gate. A selected five-minute row overlaps the periods above. This checks whether the measurements agree. It cannot prove a phase assignment, certify the stop line or fill an unknown signal.</p>
 <a href="/florida-gate-audit.html?date=nov&amp;site=2&amp;dir=westbound&amp;metric=visibility">Why the original strip missed westbound traffic at Renaissance</a>
