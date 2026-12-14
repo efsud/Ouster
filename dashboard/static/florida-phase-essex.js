@@ -48,12 +48,16 @@ const FloridaEssex=(()=>{
         if(!r.ok)throw Error('No Essex comparison');
         const report=await r.json();
         if(!await compatible(report,study,study.periods.boston))throw Error('Different Essex replay');
-        let supply;
+        let supply,carry;
         try{supply=FloridaAvailability.calculate(study,study.periods.boston,report,mesh);}
         catch{supply=null;}
-        return {report,supply};
+        if(supply){
+          try{carry=FloridaCarry.analyze(study,study.periods.boston,report,mesh);}
+          catch{carry=null;}
+        }
+        return {report,supply,carry};
       });
-      const {report,supply}=await request;
+      const {report,supply,carry}=await request;
       if(id!==ticket)return;
       const active=report.bins.find(r=>r.bin===chosen)||report.bins[1];
       $('essexFinding').textContent=finding(active,stamp,report.start);
@@ -68,7 +72,7 @@ const FloridaEssex=(()=>{
         const btn=line.querySelector('button');
         btn.onclick=()=>go(+btn.dataset.essex);
       }
-      if(supply)FloridaAvailability.display(supply,active.bin,stamp,grid,tr,go);
+      if(supply)FloridaAvailability.display(supply,active.bin,stamp,grid,tr,go,carry);
       else $('essexMass').hidden=true;
       $('essexThrough').hidden=false;
       if(jump&&location.hash==='#essexMass'&&supply){

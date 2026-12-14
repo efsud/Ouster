@@ -34,7 +34,7 @@ The unrounded fourth-interval input was 20.23686 already on the approach and 92.
 
 ## What if the five-minute boundary moves waiting traffic between rows?
 
-Adding the four starting stocks would credit the same waiting traffic more than once. The cumulative check starts with just 2.31 vehicle equivalents and adds the archived inflows from that point forward. The two replays have identical inflow totals in each ten-second block on this approach. This makes their cumulative optimistic limits equal even though their actual queues and discharges differ.
+Adding the four starting stocks would credit the same waiting traffic more than once. The cumulative check starts with just 2.31 vehicle equivalents and adds the archived inflows from that point forward. **Correction.** The two replays admit equal totals over each **five-minute interval**. Twelve individual ten-second blocks within the third interval differ. Computing each replay separately still gives the same cumulative optimistic limits at the four end times. The [joint check](florida-phase-carry.md) measures the timing difference and tests whether the same stock can support successive counts.
 
 | Time from recording start | All available | Through limit | Reached center | Observed on green |
 |---|---:|---:|---:|---:|

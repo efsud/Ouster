@@ -89,10 +89,8 @@ const FloridaAvailability=(()=>{
       noTurns:noTurns.value,neither:neither.value,stable:strict.value,cut:strict.cut};
   }
 
-  function calculate(study,boston,report,mesh){
+  function schedule(study,mesh){
     const base=study.periods.nov;
-    check(base.start===boston.start&&base.start===report.start&&report.bins.length===4);
-    check(study.geometry[4].name==='Plaza Entrance'&&study.geometry[3].name==='Essex Ave');
     const config=geometry(mesh,study.physics);
     const plaza=clock(base.evidence[4]),essex=clock(base.evidence[3]);
     const limits=plaza.slice(0,1200).map(s=>Math.min(config.entry,
@@ -101,16 +99,27 @@ const FloridaAvailability=(()=>{
       const stable=t>=2&&(t<618||t>=622)&&essex.slice(t-2,t+3).every(x=>x[1]==='G');
       return stable?config.exit:0;
     });
+    return {config,limits,service};
+  }
+  function admissions(timeline,limits){
+    check(timeline.length===120);
+    return timeline.flatMap((x,j)=>{
+      check(x.lo===10*j&&x.hi===10*j+10&&[x.feed,x.initial,x.final,x.service].every(valid));
+      if(j)near(x.initial,timeline[j-1].final);
+      near(x.initial+x.feed,x.final+x.service);
+      return earliest(x.feed,limits.slice(x.lo,x.hi));
+    });
+  }
+
+  function calculate(study,boston,report,mesh){
+    const base=study.periods.nov;
+    check(base.start===boston.start&&base.start===report.start&&report.bins.length===4);
+    check(study.geometry[4].name==='Plaza Entrance'&&study.geometry[3].name==='Essex Ave');
+    const {config,limits,service}=schedule(study,mesh);
     const result={start:base.start,steps:config.steps,share:config.through};
     for(const mode of ['before','after']){
       const timeline=boston.trace[mode]['3E'].timeline;
-      check(timeline.length===120);
-      const feed=timeline.flatMap((x,j)=>{
-        check(x.lo===10*j&&x.hi===10*j+10&&[x.feed,x.initial,x.final,x.service].every(valid));
-        if(j)near(x.initial,timeline[j-1].final);
-        near(x.initial+x.feed,x.final+x.service);
-        return earliest(x.feed,limits.slice(x.lo,x.hi));
-      });
+      const feed=admissions(timeline,limits);
       const window=(first,end)=>{
         const start=300*first,last=300*end,rows=report.bins.slice(first,end);
         const stats=checkWindow(timeline.slice(first*30,end*30),feed.slice(start,last),
@@ -140,7 +149,7 @@ const FloridaAvailability=(()=>{
     return now+'The upper bound allows the '+r.continued+
       ' tracks that reached the center. It does not establish that the CTM could reproduce their timing.';
   }
-  function display(data,selected,stamp,grid,tr,go){
+  function display(data,selected,stamp,grid,tr,go,carry){
     const $=id=>document.getElementById(id);
     $('essexMass').hidden=!data;
     if(!data)return;
@@ -161,6 +170,11 @@ const FloridaAvailability=(()=>{
         const btn=line.querySelector('button');
         btn.onclick=()=>go(+btn.dataset.available);
       }
+      const note=$('massCarry');
+      if(note){
+        note.hidden=!carry;
+        if(carry)note.textContent=FloridaCarry.explain(carry,mode,stamp);
+      }
       $('massLimits').textContent='At most '+roundUp(focus.stable)+' vehicle equivalents could pass on stable green using the modeled '+
         (100*data.share).toFixed(2)+'% through share and a minimum of '+data.steps+
         ' one-second steps. Ignoring turns alone gives '+roundUp(focus.noTurns)+
@@ -170,6 +184,6 @@ const FloridaAvailability=(()=>{
     draw();
   }
 
-  return {earliest,ceiling,geometry,checkWindow,calculate,roundUp,summary,display};
+  return {earliest,ceiling,geometry,checkWindow,schedule,admissions,calculate,roundUp,summary,display};
 })();
 if(typeof module!=='undefined')module.exports=FloridaAvailability;

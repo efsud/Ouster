@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -100,7 +100,8 @@
 <div id="massRows" class="scroll"></div>
 <p class="muted" id="massScopeNote"></p>
 <p id="massLimits"></p>
-<p class="muted">The limits assume fixed arrivals at the upstream end of the approach, full use of stable green and no downstream blocking. The clock menu above changes only this table. The map still compares both replays. Every vehicle already on the approach gets immediate access to the stop line. These are optimistic bounds. They do not measure actual demand or predict the effect of changing a signal.</p>
+<p id="massCarry" aria-live="polite" hidden></p>
+<p class="muted">The limits assume fixed arrivals at the upstream end of the approach, full use of stable green and no downstream blocking. The clock menu changes this table and its explanation. The map still compares both replays. Each calculation gives immediate access to the vehicles present at its start. The four-interval check starts once at the beginning of the recording. These are optimistic bounds. They do not measure actual demand or predict the effect of changing a signal.</p>
 </details>
 </details>
 </section>
