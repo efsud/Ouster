@@ -39,7 +39,7 @@ const FloridaEssex=(()=>{
       (a.stable&&a.stable===a.shared?' These crossings cannot tell the two green phases apart.':'');
   }
   let request,ticket=0,jump=true;
-  async function show(study,chosen,stamp,grid,tr,go){
+  async function show(study,chosen,stamp,grid,tr,go,mesh){
     const $=id=>document.getElementById(id),id=++ticket;
     $('essexThrough').hidden=true;
     if(!study)return;
@@ -48,9 +48,12 @@ const FloridaEssex=(()=>{
         if(!r.ok)throw Error('No Essex comparison');
         const report=await r.json();
         if(!await compatible(report,study,study.periods.boston))throw Error('Different Essex replay');
-        return report;
+        let supply;
+        try{supply=FloridaAvailability.calculate(study,study.periods.boston,report,mesh);}
+        catch{supply=null;}
+        return {report,supply};
       });
-      const report=await request;
+      const {report,supply}=await request;
       if(id!==ticket)return;
       const active=report.bins.find(r=>r.bin===chosen)||report.bins[1];
       $('essexFinding').textContent=finding(active,stamp,report.start);
@@ -65,7 +68,12 @@ const FloridaEssex=(()=>{
         const btn=line.querySelector('button');
         btn.onclick=()=>go(+btn.dataset.essex);
       }
+      if(supply)FloridaAvailability.display(supply,active.bin,stamp,grid,tr,go);
+      else $('essexMass').hidden=true;
       $('essexThrough').hidden=false;
+      if(jump&&location.hash==='#essexMass'&&supply){
+        $('essexThrough').open=true;$('essexMass').open=true;$('essexMass').scrollIntoView();
+      }
       if(jump&&location.hash==='#essexThrough'){
         $('essexThrough').open=true;$('essexThrough').scrollIntoView();
       }

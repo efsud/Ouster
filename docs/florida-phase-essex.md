@@ -21,6 +21,8 @@ In the third interval the original replay released a large pulse after the downs
 
 In every row, all stable phase 2 green seconds were also stable phase 6 green seconds. No track passed on stable phase 2 red on both clocks. These passages cannot determine which phase governed westbound traffic. The [separate edge check](florida-phase-edges.md) explains why matching green endings at Essex does not imply matching durations.
 
+[Check how much traffic was available in the fourth interval](florida-phase-availability.md). The recovered replay could supply at most 113.04 vehicle equivalents even if every movement went straight. Removing only the downstream restriction cannot reconcile that with the 127 tracks continuing to the center.
+
 ## Why 88 entries and 110 passages can coexist
 
 - **88** is the revised-demand dashboard's observed upstream gate count in the second interval. That gate is 70 m before the sensor center.

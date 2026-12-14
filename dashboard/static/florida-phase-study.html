@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -90,6 +90,18 @@
 <p id="essexClocks"></p>
 <p class="muted">Stable green requires two seconds of green on each side. “Reached center” is a subset of the observed passages. Each track stayed continuous over the next 10 m. The two timestamps come from the same recording. They cannot independently establish vehicle identity or phase assignments.</p>
 <p class="muted">Each CTM range bounds the modeled through flow during the same green seconds using ten-second downstream inflow, side-street phases and cell capacity. The observed subset excludes turns, timing uncertainty and estimated connections. Differences are diagnostic. These counts do not measure the upstream entries or the number of trips used for delay.</p>
+<details id="essexMass" hidden>
+<summary>Did enough traffic enter the modeled Essex approach?</summary>
+<div class="row">
+<label>Renaissance reports<select id="massClock"><option value="after">With recovered reports</option><option value="before">Before recovery</option></select></label>
+<label>Time span<select id="massScope"><option value="bins">Five minutes</option><option value="prefixes">From recording start</option></select></label>
+</div>
+<p id="massFinding" aria-live="polite"></p>
+<div id="massRows" class="scroll"></div>
+<p class="muted" id="massScopeNote"></p>
+<p id="massLimits"></p>
+<p class="muted">The limits assume fixed arrivals at the upstream end of the approach, full use of stable green and no downstream blocking. The clock menu above changes only this table. The map still compares both replays. Every vehicle already on the approach gets immediate access to the stop line. These are optimistic bounds. They do not measure actual demand or predict the effect of changing a signal.</p>
+</details>
 </details>
 </section>
 <section>

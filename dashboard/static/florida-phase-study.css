@@ -115,3 +115,9 @@
 #essexThrough{scroll-margin-top:14px}
 #essexFinding{padding:11px 14px;background:#f4f6f3;border-left:3px solid #507ba1}
 #essexTable tr.current td{background:#dcedea}
+#essexMass{scroll-margin-top:14px}
+#essexMass .row{align-items:end;flex-wrap:wrap;gap:12px}
+#essexMass select{display:block;max-width:100%}
+#massFinding{padding:11px 14px;background:#f2f7f4;border-left:3px solid #367265}
+#massRows tr.current td{background:#dcedea}
+@media(max-width:980px){#massRows td:first-child::before{content:'Ends at ';font-weight:400;color:var(--muted)}}

@@ -329,7 +329,7 @@
    const selectedEssex=idx===3&&dir==='westbound'?bin:0;
    BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex);
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
-   FloridaEssex.show(period.four&&supply?data:null,selectedEssex,stamp,grid,tr,chooseEssex);
+   FloridaEssex.show(period.four&&supply?data:null,selectedEssex,stamp,grid,tr,chooseEssex,mesh);
    FloridaBreaks.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,j=>{
      $('bin').value=String(j);$('dir').value=val('phase')==='2'?'westbound':'eastbound';
      refresh();$('maptitle').scrollIntoView();
