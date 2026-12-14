@@ -131,9 +131,72 @@ const GateChecks = (() => {
     }
   }
 
-  function peakView(peaks,grid,tr){
+  const factorText=v=>v?(v[0]/v[1]).toFixed(4):'—';
+  function factorVerdict(r){
+    if(r.status==='unsupported')return 'Insufficient data';
+    if(r.status==='zero-entry conflict')return 'Zero-entry conflict';
+    if(r.status==='incompatible')return 'No common factor';
+    return r.unity?'Includes 1':'Possible, excludes 1';
+  }
+  function factorEvidence(r,cap){
+    const local=seconds=>new Date(seconds*1000).toLocaleTimeString('en-GB',{
+      timeZone:'America/New_York',hourCycle:'h23'});
+    const window=w=>{
+      const day=w.period==='nov'?'Nov 24':'Nov 13';
+      return day+' '+local(w.origin+300*(w.first-1))+'–'+local(w.origin+300*w.last)+
+        ' had '+qty(w.entries)+' entries and '+qty(w.downstream)+' downstream crossings.';
+    };
+    if(r.status==='unsupported')return 'Each selected period needs at least one usable interval.';
+    if(r.zero)return window(r.zero)+' Downstream crossings exceed storage even with no entries to scale.';
+    if(!r.upper)return 'No entries were recorded in usable windows. Storage alone can cover the downstream totals.';
+    const low=r.left?window(r.left)+' The factor must be at least ('+r.left.downstream+' − '+
+      n(cap,1)+') / '+r.left.entries+' ≈ '+factorText(r.lower)+'.':'The factor must be nonnegative.';
+    const high=(r.left&&r.left.period===r.right.period&&r.left.first===r.right.first&&
+      r.left.last===r.right.last?'In that window, it':window(r.right)+' The factor')+
+      ' can be at most ('+r.right.downstream+' + '+n(cap,1)+') / '+r.right.entries+
+      ' ≈ '+factorText(r.upper)+'.';
+    return low+' '+high;
+  }
+
+  function factorView(data,cap,periods,guard,grid,tr){
+    const $=id=>document.getElementById(id);
+    $('gateProportion').hidden=!data;
+    if(!data)return;
+    const rows=guard?data.guard:data.timing;
+    const common=rows.all;
+    $('factorPlace').textContent=$('place').textContent+' · '+(guard?'Extra exclusions on':'Timing exclusions only');
+    const unit=' The 60 m segment holds '+n(cap,1)+' vehicle equivalents under the modeled lane and density assumptions.';
+    $('factorFinding').textContent=(common.status==='unsupported'?'Some periods have no usable interval.':
+      common.status==='compatible'?'A common factor is mathematically possible. This cannot establish a calibration.':
+      'No single percentage change to the entry counts reconciles all three periods.')+unit;
+    const head=['Period','5 min bins','Windows tested','Minimum factor','Maximum factor','Result'];
+    const labels=[...periods,['all','All three periods']];
+    const last=$('factorTable').querySelector('button[aria-pressed="true"]')?.dataset.factor;
+    $('factorTable').innerHTML=grid(head,labels.map(([key,label])=>{
+      const item=rows[key],active=item.status!=='unsupported'&&!item.zero;
+      return tr(['<button data-factor="'+key+'">'+label+'</button>',item.bins,item.windows,
+        active?factorText(item.lower):'—',active?(item.upper?factorText(item.upper):'Unbounded'):'—',factorVerdict(item)]);
+    }));
+    const lines=[...$('factorTable').querySelectorAll('tbody tr')];
+    const pick=key=>{
+      for(const line of lines){
+        const btn=line.querySelector('button'),current=btn.dataset.factor===key;
+        line.classList.toggle('current',current);btn.setAttribute('aria-pressed',current);
+      }
+      $('factorEvidence').textContent=factorEvidence(rows[key],cap);
+    };
+    for(const line of lines){
+      [...line.cells].forEach((cell,i)=>{cell.dataset.label=head[i];});
+      const btn=line.querySelector('button');
+      btn.onclick=()=>pick(btn.dataset.factor);
+    }
+    pick(labels.some(([key])=>key===last)?last:'all');
+  }
+
+  function peakView(peaks,grid,tr,proportion,capacity){
     const $=id=>document.getElementById(id);
     $('peakStorage').hidden=!peaks;
+    $('gateProportion').hidden=true;
     $('equalWindows').hidden=!peaks?.timing?.nov?.windows;
     if(!peaks)return;
     const periods=[['am','Nov 13 · 07–09'],['pm','Nov 13 · 16–18'],['nov','Nov 24 · 13:16:39–14:16:39']];
@@ -141,6 +204,7 @@ const GateChecks = (() => {
     $('peakStoragePlace').textContent=$('place').textContent+' · Vehicle equivalents beyond modeled storage';
     const draw=()=>{
       const selection=peaks[$('peakGuard').checked?'guard':'timing'];
+      factorView(proportion,capacity,periods,$('peakGuard').checked,grid,tr);
       $('peakStorageTable').innerHTML=grid(labels,periods.map(([key,title])=>{
         const r=selection[key];
         return tr([title,r.bins+' / '+r.available,r.bins?qty(r.entries)+' → '+qty(r.downstream):'—',
@@ -172,7 +236,7 @@ const GateChecks = (() => {
   function storageView(s,bin,stamp,grid,tr){
     const $=id=>document.getElementById(id);
     $('gateStorage').hidden=!s;
-    peakView(s?.peaks,grid,tr);
+    peakView(s?.peaks,grid,tr,s?.proportion,s?.capacity);
     if(!s)return;
     const titles=['November 24','Intervals','Sampled','Frame pairs','Flexible totals','Storage needed'];
     const variants=[['Full hour',s.all],['Visibility and timing checks',s.screened],['Also exclude clock corrections',s.strict]];
@@ -291,6 +355,6 @@ const GateChecks = (() => {
       }
     }
   }
-  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText};
+  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText,factorVerdict,factorEvidence};
 })();
 if(typeof module!=='undefined')module.exports=GateChecks;

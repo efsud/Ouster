@@ -17,11 +17,13 @@ if __package__:
     from .sr436_gate_storage import map_rows
     from .sr436_gate_peak_storage import peak_rows
     from .sr436_gate_windows import map_windows
+    from .sr436_gate_proportion import map_proportion
 else:
     from sr436_gate_overlap import for_site
     from sr436_gate_storage import map_rows
     from sr436_gate_peak_storage import peak_rows
     from sr436_gate_windows import map_windows
+    from sr436_gate_proportion import map_proportion
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'data/mgctm/gates-20261214'
@@ -123,6 +125,7 @@ def build(base=BASE, static=STATIC):
     storage = map_rows(base)
     recurrence = peak_rows(base) if storage else {}
     windows = map_windows(base) if recurrence else {}
+    factors = map_proportion(base) if recurrence else {}
     if windows:
         for (name, d, mask, archive), table in windows.items():
             info = recurrence[name,d][mask][archive]
@@ -151,6 +154,8 @@ def build(base=BASE, static=STATIC):
                     require([z[:2] for z in item['bins']] == [[r['count'], r['stop']] for r in refined])
                     if recurrence:
                         item['peaks'] = recurrence[name, d]
+                        if factors:
+                            item['proportion'] = factors[name,d]
                     approach['storage'] = item
             data = nov['sites'][i]['directions'][d]
             for gate, kind in [('70', 'entry'), ('10', 'stop')]:
@@ -234,7 +239,7 @@ def build(base=BASE, static=STATIC):
 def main():
     os.umask(0o077)
     with ExitStack() as stack:
-        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach','storage','peak-storage','gate-windows']:
+        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach','storage','peak-storage','gate-windows','gate-proportion']:
             lock = stack.enter_context((BASE / (name+'.lock')).open('a'))
             fcntl.flock(lock, (fcntl.LOCK_EX if name=='gate-view' else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         content = json.dumps(build(),allow_nan=False,separators=(',',':'))

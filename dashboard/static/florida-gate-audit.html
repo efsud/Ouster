@@ -71,6 +71,15 @@
 <label><input id="peakGuard" type="checkbox"> Also exclude the first and last intervals and the interval before each November 13 sensor break</label>
 <div id="peakStorageTable" class="scroll" aria-live="polite"></div>
 <p class="muted">This comparison screens timing only. Each row skips receipt gaps over 3 s on November 13 or 1.5 s on November 24, and sensor breaks including steps over 0.35 s. Storage resets after each break. Coverage, traffic and the number of uninterrupted intervals differ. These discrepancies cannot identify missing vehicles or determine delay.</p>
+<details id="gateProportion" hidden>
+<summary>Could one percentage explain the difference between the gates?</summary>
+<h3 id="factorPlace"></h3>
+<p id="factorFinding" aria-live="polite"></p>
+<p>Imagine multiplying every 70 m count by the same number while keeping the 10 m counts fixed. A factor of 1 leaves entries unchanged. If the required minimum exceeds the maximum, no single factor works.</p>
+<div id="factorTable" class="scroll"></div>
+<p id="factorEvidence" aria-live="polite"></p>
+<p class="muted">Select a period to see which windows set the limits. Times use America/New_York. Each uninterrupted block may start with any stock up to the modeled capacity. This check assumes no side traffic between gates. Side traffic, limited visibility, clock errors, geometry or tracking can all affect this test. Overlapping windows share data. No adjustment is applied to counts or CTM inputs.</p>
+</details>
 <details id="equalWindows" hidden>
 <summary>How often does the difference persist over equal lengths of time?</summary>
 <h3 id="windowPlace"></h3>

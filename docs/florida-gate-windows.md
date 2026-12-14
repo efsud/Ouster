@@ -4,6 +4,8 @@
 
 **At Boston westbound, the downstream excess recurs in separate ten-minute windows in both November 13 peaks.** On November 24 only one ten-minute window survived the timing checks. No uninterrupted 15-minute window was available there. Comparing the three full-period totals would give the November 24 result too much weight.
 
+[A test of a fixed percentage adjustment](florida-gate-proportion.md) found no common entry factor across all three periods on any of the 14 approaches under the assumed storage limits. The analysis leaves the counts unchanged.
+
 ## What the two gates counted at Boston
 
 Each row below is the largest ten-minute downstream excess remaining in that recording after applying the additional edge exclusions. The table illustrates how the arithmetic works. Choosing the largest discrepancy deliberately emphasizes extreme cases. The map also shows the median over all eligible starts.

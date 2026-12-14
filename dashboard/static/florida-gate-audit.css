@@ -59,7 +59,7 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 }
 #gateStorage{margin:12px 0;scroll-margin-top:16px}
 #storageFinding{padding:10px 13px;background:#ecf6f1;border-left:3px solid #117b70}
-:is(#storageTable,#peakStorageTable,#windowTable) th{white-space:normal;line-height:1.25}
+:is(#storageTable,#peakStorageTable,#windowTable,#factorTable) th{white-space:normal;line-height:1.25}
 #storageBins{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 #storageBins button{font-size:.85rem;padding:5px 9px;border:1px solid #c3cecb;color:#384e4f;background:#edf0ef}
 #storageBins button.strict{background:#d6efe3;color:#0a5a48;border-color:#7eb8a6}
@@ -67,11 +67,11 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 #storageBins button[aria-pressed=true]{outline:2px solid #173e40;outline-offset:1px}
 #storageBins button:focus-visible{outline:3px solid #dc933b}
 @media(max-width:875px){
-  :is(#storageTable,#peakStorageTable,#windowTable) table,:is(#storageTable,#peakStorageTable,#windowTable) tbody,:is(#storageTable,#peakStorageTable,#windowTable) tr{display:block;min-width:0}
-  :is(#storageTable,#peakStorageTable,#windowTable) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  :is(#storageTable,#peakStorageTable,#windowTable) td{display:flex;justify-content:space-between;gap:12px;padding:4px 7px;border:0}
-  :is(#storageTable,#peakStorageTable,#windowTable) td:first-child{font-weight:650;border-top:1px solid var(--edge);padding-top:8px}
-  :is(#storageTable,#peakStorageTable,#windowTable) td:not(:first-child)::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
+  :is(#storageTable,#peakStorageTable,#windowTable,#factorTable) table,:is(#storageTable,#peakStorageTable,#windowTable,#factorTable) tbody,:is(#storageTable,#peakStorageTable,#windowTable,#factorTable) tr{display:block;min-width:0}
+  :is(#storageTable,#peakStorageTable,#windowTable,#factorTable) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(#storageTable,#peakStorageTable,#windowTable,#factorTable) td{display:flex;justify-content:space-between;gap:12px;padding:4px 7px;border:0}
+  :is(#storageTable,#peakStorageTable,#windowTable,#factorTable) td:first-child{font-weight:650;border-top:1px solid var(--edge);padding-top:8px}
+  :is(#storageTable,#peakStorageTable,#windowTable,#factorTable) td:not(:first-child)::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
 }
 #peakStorage{scroll-margin-top:16px;border-top:1px solid var(--edge);padding-top:6px}
 #peakStorage label{display:block;line-height:1.5;margin:8px 0;color:var(--ink);font-size:.93rem}
@@ -80,3 +80,9 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 #equalWindows .windowControls{display:flex;flex-wrap:wrap;gap:6px 18px}
 #equalWindows select{display:block;min-width:150px;max-width:100%}
 #windowTable{margin:8px 0}
+#gateProportion{scroll-margin-top:14px;margin:12px 0 4px}
+#factorFinding{padding:10px 13px;background:#f3f6f4;border-left:3px solid #517a75}
+#factorTable button{font:inherit;white-space:normal;text-decoration:underline;text-align:left;background:transparent;border:0;color:#165a5a;padding:0}
+#factorTable tr.current{background:#e3f2ee}
+#factorTable tr.current button{font-weight:650}
+#factorEvidence{padding:10px 13px;border-left:3px solid #9d5d37;background:#fcf7f1}
