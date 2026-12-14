@@ -54,6 +54,49 @@
      return tr([name+' · '+units[key],format(metric(list,key).change),range('i'),range('bin')]);
    }));
  }
+ function windowView(){
+   $('windows').hidden=!!period.four;
+   if(period.four)return;
+   const z=PhaseWindows.analyze(period.rows),all=z.hour.delay;
+   const pair=x=>format(x.before)+' → '+format(x.after);
+   const pct=x=>Math.abs(all.totalChange)>1e-8?format(100*x.totalChange/all.totalChange,1)+'%':'—';
+   const delta=x=>{
+     const v=x.change;
+     if(v===null)return '—';
+     const value=Math.abs(v)<.005?'0.00':(v>0?'+':'')+format(v);
+     return '<span style="color:'+shade(Math.abs(v)<.005?0:v)+'">'+value+'</span> ('+x.n+')';
+   };
+   const names=['First 10 min','Middle 40 min','Last 10 min'];
+   $('timeWindowFinding').textContent='Of the net reduction in summed absolute delay error, '+pct(z.windows[0].delay)+
+     ' came from the first ten minutes and '+pct(z.windows[2].delay)+' from the last ten. The middle 40 minutes '+
+     (z.windows[1].passes?'also had lower delay error with neither direction’s count error higher.':
+       'did not meet both goals of lowering delay error and protecting count accuracy in each direction.');
+   $('windowResults').innerHTML=grid(['Window','Delay MAE','Δ delay','Δ EB delay','Δ WB delay','Δ EB count','Δ WB count'],
+     z.windows.map((v,j)=>tr([names[j],pair(v.delay),...[v.delay,v.eastDelay,v.westDelay,v.eb,v.wb].map(delta)],bin>=v.first&&bin<=v.last)));
+   $('lowTripFinding').textContent=z.sparse.n+' of '+all.n+' pairs had fewer than 15 simulated completions in at least one run. They account for '+
+     pct(z.sparse)+' of the net delay improvement. On the remaining '+z.enough.n+' pairs, delay error was '+pair(z.enough)+
+     ' s/vehicle overall and '+pair(z.enoughWest)+' westbound. This sensitivity check leaves the published scores unchanged.'+
+     (all.gain?' The '+all.gain+' trial-only intervals had a separate mean absolute delay error of '+format(z.gainedError)+' s/vehicle.':'');
+   const trips=v=>v>0&&v<.005?'&lt;0.005':format(v);
+   $('fewTrips').innerHTML=grid(['Site · Start','Comparison','Recorded trips','Trips before','Trips trial','Error before','Error trial'],
+     z.selected.map((r,j)=>tr(['<button data-j="'+j+'">'+esc(r.site)+(r.direction==='eastbound'?' EB':' WB')+' · '+stamp(r.start)+'</button>',
+       r.status,r.measured,trips(r.before),trips(r.after),format(r.oldError),format(r.newError)],
+       r.i===idx&&r.direction===dir&&r.bin===bin)));
+   for(const t of $('windows').querySelectorAll('table')){
+     const heads=Array.from(t.tHead.rows[0].cells,c=>c.textContent);
+     for(const cell of t.querySelectorAll('td'))cell.dataset.label=heads[cell.cellIndex];
+   }
+   for(const button of $('fewTrips').querySelectorAll('button'))button.onclick=()=>{
+     const r=z.selected[+button.dataset.j];
+     $('site').value=r.i;$('dir').value=r.direction;$('bin').value=r.bin;$('metric').value='delay';
+     refresh(true);$('maptitle').scrollIntoView({block:'start'});
+   };
+   const pending=side=>sum(data.geometry.flatMap((_,i)=>['eastbound','westbound'].map(d=>
+     PhaseWindows.stocks(period.rows.filter(r=>r.i===i&&r.direction===d),side).at(-1))));
+   $('tailNote').textContent='At the end of the hour, '+format(pending('before'),1)+' → '+format(pending('after'),1)+
+     ' modeled vehicle equivalents that entered during the hour remained inside the 14 arterial measurement segments. '+
+     'Their final delays are unknown. This excludes vehicles still waiting to enter.';
+ }
  function fit(){
    map.fitBounds(data.geometry.map(s=>[s.origin.lat,s.origin.lng]),{padding:[Math.min(65,map.getSize().x*.18),72],maxZoom:18,animate:false});
    drawMap();
@@ -132,6 +175,11 @@
    $('selected').textContent=name+' · '+note+(bin&&!s.n&&!modelQueue()?'Unscored · '+reasons(r)+'. ':'')+
      (bin&&finite(r.after.linkPct)?'Simulated upstream storage '+format(r.before.linkPct,1)+'% → '+format(r.after.linkPct,1)+'%. ':'')+
      'Through phase '+r.phase+(r.assumed?' (assumed)':'')+' · '+sum(scope.map(z=>z.added))+' s recovered, '+sum(scope.map(z=>z.remaining))+' s unknown.';
+   if(bin&&k==='delay'&&!period.four){
+     const end=side=>PhaseWindows.stocks(list,side)[bin-1];
+     $('selected').textContent+=' Simulated completions '+format(r.before.trips)+' → '+format(r.after.trips)+
+       '. Entered since the start and still in this segment at interval end '+format(end('before'))+' → '+format(end('after'))+'.';
+   }
    chart(list);
    $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
    $('rows').innerHTML=grid(['Start','Recorded','Before','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
@@ -150,7 +198,7 @@
    const stats=summarize(rows),local=summarize(shown(siteRows(idx))),edits=changes(rows);
    const sign=v=>finite(v)?Math.abs(v)<.005?'0.00':(v>0?'+':'')+format(v):'—';
    const pair=s=>s.n?format(s.before)+' → '+format(s.after):'—';
-   const signed=v=>'<span style="color:'+shade(v)+'">'+sign(v)+'</span>';
+   const signed=v=>'<span style="color:'+shade(Math.abs(v)<.005?0:v)+'">'+sign(v)+'</span>';
    const a=dirName(dir);
    $('queueFocus').textContent=a+' · Full hour. The recorded queue p95 was zero in '+stats.recordedZero+' of '+
      stats.queue.n+' scored intervals. '+stats.zeroDelayPositive+' of those still had positive average delay. '+
@@ -214,7 +262,7 @@
  function refresh(resetPhase=false){
    dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
    if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
-   drawMap();details();queueView();signals();
+   drawMap();details();queueView();signals();windowView();
    BostonPhase.display(period,data.geometry,idx===3&&dir==='westbound'?bin:0,j=>{
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
@@ -273,6 +321,7 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
+   if(location.hash==='#windows'&&!$('windows').hidden){$('windows').open=true;$('windows').scrollIntoView();}
    if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
    if(location.hash==='#gaps'&&val('date')!=='dec8'){$('gaps').open=true;$('phaseTitle').scrollIntoView();}
