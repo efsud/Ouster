@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -322,13 +322,20 @@
    drawMap();details();queueView();signals();windowView();
    FloridaSlots.show(period===data.periods.nov?period:null,idx,grid,tr,i=>{select(i);$('maptitle').scrollIntoView();});
    FloridaPassage.show(period===data.periods.nov?period:null,idx,dir,bin,+val('phase'),stamp,grid,tr);
-   const chooseEssex=j=>{
-     $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
+   const chooseFlow=(site,j)=>{
+     $('site').value=String(site);$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
    };
+   const chooseEssex=j=>chooseFlow(3,j);
    const selectedEssex=idx===3&&dir==='westbound'?bin:0;
    BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex);
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
+   $('plazaFlow').hidden=!period.four||!plaza;
+   if(period.four&&plaza){
+     $('plazaFinding').textContent=FloridaPlaza.describe(plaza,stamp);
+     $('plazaComparison').textContent=FloridaPlaza.comparison(plaza,stamp);
+     $('plazaJump').onclick=()=>chooseFlow(4,plaza.bin);
+   }
    FloridaEssex.show(period.four&&supply?data:null,selectedEssex,stamp,grid,tr,chooseEssex,mesh);
    FloridaBreaks.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,j=>{
      $('bin').value=String(j);$('dir').value=val('phase')==='2'?'westbound':'eastbound';
@@ -386,12 +393,17 @@
    if(data.periods.boston){
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}
+     if(supply){
+       try{plaza=FloridaPlaza.analyze(data,data.periods.boston,mesh);}
+       catch{plaza=null;}
+     }
    }
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
    if(location.hash==='#blockCheck'&&!$('blockCheck').hidden){$('timeSensitivity').open=true;$('blockCheck').scrollIntoView();}
    if(location.hash==='#windows'&&!$('windows').hidden){$('windows').open=true;$('windows').scrollIntoView();}
    if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
    if(location.hash==='#supply'&&period.four&&supply){$('supplyDetails').open=true;$('supply').scrollIntoView();}
+   if(location.hash==='#plazaFlow'&&period.four&&plaza){$('supplyDetails').open=true;$('plazaFlow').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
    if(location.hash==='#gaps'&&val('date')!=='dec8'){$('gaps').open=true;$('phaseTitle').scrollIntoView();}
    if(location.hash==='#edges'&&val('date')!=='dec8')$('edges').scrollIntoView();

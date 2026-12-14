@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-plaza.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -81,6 +81,12 @@
 <div id="supplyRows" class="scroll"></div>
 <p id="supplyEvidence"></p>
 <p class="muted">Select a time to see the revised-demand run on the map. Original and revised Boston demand are 409 and 1,437 westbound entries per hour. Both have five-minute densities. Only the revised case has the ten-second flow and storage summaries needed here to bound blocking. The first 620 seconds overlap the rows above.</p>
+<div id="plazaFlow" hidden>
+<h3>How far upstream did the change reach?</h3>
+<p id="plazaFinding"></p>
+<p id="plazaComparison"></p>
+<button id="plazaJump">Show Plaza Entrance westbound on the map</button>
+</div>
 </details></div>
 <details id="essexThrough" hidden>
 <summary>Did the recorded traffic move through Essex on green?</summary>

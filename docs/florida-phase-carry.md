@@ -25,6 +25,8 @@ One way to meet the smaller minima is to release 94, 91, 144.12 and 127 vehicle 
 
 Both simulations admitted the same amounts from Plaza over each five-minute interval. **Within** the third interval, 12 ten-second blocks differed between 13:26:49 and 13:28:49. By 13:27:59 the recovered replay had admitted 59.12 vehicle equivalents more since recording start. The difference closed by 13:28:49. These are CTM flows. The previous note incorrectly described every ten-second inflow as identical. The prior calculations used each trace separately, so their limits remain unchanged.
 
+[How much could the link receive from Plaza?](florida-phase-plaza.md) The thirty seconds immediately after the Renaissance gap show why similar five-minute totals can coexist with different modeled delays.
+
 ## How the check works
 
 1. Hold the accepted inflow in each archived ten-second block fixed. Place it as early as the feeding Plaza greens and the first Essex cell's capacity allow. Multiply each admission by 1,767 / 1,842, the frozen share that continues straight. Credit all initial stock to through traffic at the stop line. Incoming traffic must traverse at least 11 one-second steps.
