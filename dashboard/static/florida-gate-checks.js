@@ -134,6 +134,7 @@ const GateChecks = (() => {
   function peakView(peaks,grid,tr){
     const $=id=>document.getElementById(id);
     $('peakStorage').hidden=!peaks;
+    $('equalWindows').hidden=!peaks?.timing?.nov?.windows;
     if(!peaks)return;
     const periods=[['am','Nov 13 · 07–09'],['pm','Nov 13 · 16–18'],['nov','Nov 24 · 13:16:39–14:16:39']];
     const labels=['Period','Intervals','70 m → 10 m','Excess at 10 m','Excess at 70 m','Total per 5 min'];
@@ -145,11 +146,26 @@ const GateChecks = (() => {
         return tr([title,r.bins+' / '+r.available,r.bins?qty(r.entries)+' → '+qty(r.downstream):'—',
           n(r.downstream_excess,1),n(r.entry_excess,1),n(r.per_bin)]);
       }));
+      if(!$('equalWindows').hidden){
+        const width=$('windowMinutes').value,side=$('windowGate').value;
+        const head=['Period','Starts with excess','Disjoint with excess','Median excess','Largest excess','Storage needed'];
+        $('windowPlace').textContent=$('place').textContent+' · '+width+' minutes · '+
+          ($('peakGuard').checked?'Extra exclusions on':'Timing exclusions only');
+        $('windowTable').innerHTML=grid(head,periods.map(([key,title])=>{
+          const w=selection[key].windows[width],a=w[side];
+          if(!w.starts)return tr([title,'No windows','—','—','—','—']);
+          return tr([title,a.positive+' of '+w.starts,a.disjoint+' of '+w.disjoint,
+            n(a.median,2),n(a.max,1),n(w.storage,1)]);
+        }));
+        for(const row of $('windowTable').querySelectorAll('tbody tr')){
+          [...row.cells].forEach((cell,i)=>{cell.dataset.label=head[i];});
+        }
+      }
       for(const row of $('peakStorageTable').querySelectorAll('tbody tr')){
         [...row.cells].forEach((cell,i)=>{cell.dataset.label=labels[i];});
       }
     };
-    $('peakGuard').onchange=draw;
+    for(const id of ['peakGuard','windowMinutes','windowGate'])$(id).onchange=draw;
     draw();
   }
 

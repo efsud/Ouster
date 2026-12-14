@@ -6,6 +6,8 @@
 
 The third period is the November 24 calibration hour. Only four of its twelve intervals passed the timing screen at Boston. A smaller discrepancy there gives limited information about relative accuracy. The two earlier periods also come from the same date and share the same sensors and assumed geometry. Recurrence can reveal a persistent limitation without validating a correction.
 
+[Compare equal lengths of time](florida-gate-windows.md). Boston westbound has enough evidence to compare several ten-minute windows in both earlier peaks. November 24 supplies just one.
+
 ## Read one block on the map
 
 On November 13 from 16:30 to 16:55 New York time, the 10 m gate at Boston westbound counted **982 crossings** and the 70 m gate counted **792**, a difference of 190. Even if the 60 m segment started completely full and ended empty, the model allows it to supply just 43.5 vehicle equivalents. This leaves **190 − 43.5 = 146.5** unexplained in those 25 minutes. Other nonoverlapping portions of that peak account for the rest of the 321.0. Each new block after a gap may start with any feasible number of vehicles.

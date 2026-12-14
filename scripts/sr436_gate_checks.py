@@ -16,10 +16,12 @@ if __package__:
     from .sr436_gate_overlap import for_site
     from .sr436_gate_storage import map_rows
     from .sr436_gate_peak_storage import peak_rows
+    from .sr436_gate_windows import map_windows
 else:
     from sr436_gate_overlap import for_site
     from sr436_gate_storage import map_rows
     from sr436_gate_peak_storage import peak_rows
+    from sr436_gate_windows import map_windows
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'data/mgctm/gates-20261214'
@@ -120,6 +122,12 @@ def build(base=BASE, static=STATIC):
     result = dict(version=1, comparison=hashlib.sha256(source).hexdigest(), approaches={})
     storage = map_rows(base)
     recurrence = peak_rows(base) if storage else {}
+    windows = map_windows(base) if recurrence else {}
+    if windows:
+        for (name, d, mask, archive), table in windows.items():
+            info = recurrence[name,d][mask][archive]
+            require(table['5']['starts'] == info['bins'])
+            info['windows'] = table
     nov = report['periods']['nov']
     for i, site in enumerate(report['geometry']):
         name = site['name']
@@ -226,7 +234,7 @@ def build(base=BASE, static=STATIC):
 def main():
     os.umask(0o077)
     with ExitStack() as stack:
-        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach','storage','peak-storage']:
+        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach','storage','peak-storage','gate-windows']:
             lock = stack.enter_context((BASE / (name+'.lock')).open('a'))
             fcntl.flock(lock, (fcntl.LOCK_EX if name=='gate-view' else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         content = json.dumps(build(),allow_nan=False,separators=(',',':'))

@@ -71,6 +71,17 @@
 <label><input id="peakGuard" type="checkbox"> Also exclude the first and last intervals and the interval before each November 13 sensor break</label>
 <div id="peakStorageTable" class="scroll" aria-live="polite"></div>
 <p class="muted">This comparison screens timing only. Each row skips receipt gaps over 3 s on November 13 or 1.5 s on November 24, and sensor breaks including steps over 0.35 s. Storage resets after each break. Coverage, traffic and the number of uninterrupted intervals differ. These discrepancies cannot identify missing vehicles or determine delay.</p>
+<details id="equalWindows" hidden>
+<summary>How often does the difference persist over equal lengths of time?</summary>
+<h3 id="windowPlace"></h3>
+<div class="windowControls">
+<label>Window length<select id="windowMinutes"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></label>
+<label>Excess to inspect<select id="windowGate"><option value="downstream_excess">Downstream · 10 m</option><option value="entry_excess">Upstream · 70 m</option></select></label>
+</div>
+<div class="scroll" id="windowTable" aria-live="polite"></div>
+<p class="muted">A window starts every five minutes where coverage permits. Windows never cross an excluded interval. Starts can overlap. The next column compares two maxima, the most nonoverlapping windows showing excess and the most nonoverlapping windows available. These can come from different starts.</p>
+<p class="muted">Each window starts with any feasible number of vehicles. Median and largest excess use all eligible starts on the selected side in vehicle equivalents. Storage needed is the largest capacity required to reconcile both gates in a single window. These are descriptive comparisons. No windows means insufficient continuous coverage.</p>
+</details>
 </div>
 </details>
 <details id="sampling" hidden><summary id="samplingLabel"></summary><p id="samplingText"></p><p id="clockText"></p><p id="localCase" hidden></p></details>
