@@ -1,0 +1,157 @@
+'use strict';
+// All calculations use the archived map rows. No changes to the gate decisions.
+const GateChecks = (() => {
+  const metrics = typeof module !== 'undefined' ? require('./florida-gate-metrics.js') : GateMetrics;
+  const sum = values => values.reduce((a,b)=>a+b,0);
+  const mean = values => values.length ? sum(values)/values.length : null;
+  const n = (v,d=2) => Number.isFinite(v) ? v.toFixed(d) : '—';
+  const qty = v => v.toLocaleString('en-US');
+  const share = (v,total) => total ? n(100*v/total,1)+'%' : '—';
+
+  // A stop-only flag keeps the published count on the original strip. Use
+  // the same strip at both lines here to measure intact delay traversals.
+  function reach(approach,bin=-1) {
+    const mapped = approach.flags.entry || approach.flags.stop;
+    const rows = approach[mapped?'road':'legacy'].rows.filter((r,j)=>bin===-1||j===bin);
+    const count = key => sum(rows.map(r=>r[key]));
+    const entries=count('count'), exits=count('stop'), complete=count('n');
+    return {mapped,entries,exits,complete,pct:share(complete,exits),
+      pass:exits ? 2*complete>=exits : null, split:mapped&&!approach.flags.entry};
+  }
+
+  function errors(rows,metric,mode,equalSite=false) {
+    const groups = new Map();
+    let count=0;
+    for(const row of rows){
+      const v=metrics.values(row,metric,mode);
+      if(v.delta===null) continue;
+      if(!groups.has(row.i))groups.set(row.i,[]);
+      groups.get(row.i).push(v);count++;
+    }
+    const sites=[...groups.values()];
+    const avg = fn => equalSite ? mean(sites.map(g=>mean(g.map(fn)))) : mean(sites.flat().map(fn));
+    return {count,sites:sites.length,before:avg(v=>Math.abs(v.oldError)),after:avg(v=>Math.abs(v.newError)),
+      biasBefore:avg(v=>v.oldError),biasAfter:avg(v=>v.newError)};
+  }
+
+  function comparisons(rows,mode,grid,tr){
+    const show=(name,metric,select)=>{
+      const selected=rows.filter(select);
+      const a=errors(selected,metric,mode), b=errors(selected,metric,mode,true);
+      const pair=(x,y)=>x===null?'—':n(x)+' → '+n(y);
+      return tr([name,a.count,a.sites,pair(a.biasBefore,a.biasAfter),pair(a.before,a.after),pair(b.before,b.after)]);
+    };
+    return grid(['Whole hour','Pairs','Sites','Signed mean','MAE per bin','MAE per site'],[
+      show('EB entries · veh/5 min','count',r=>r.direction==='eastbound'),
+      show('WB entries · veh/5 min','count',r=>r.direction==='westbound'),
+      show('All delay · s/veh','delay',()=>true),
+      show('Delay without input approaches','delay',r=>!r.boundary),
+      show('Delay without both end sites','delay',r=>r.i!==0&&r.i!==6),
+      show('Delay at Renaissance and Plaza','delay',r=>r.assumed),
+      show('Delay at the other five sites','delay',r=>!r.assumed)
+    ]);
+  }
+
+  async function compatible(checks,report){
+    if(checks?.version!==1||!globalThis.crypto?.subtle) return false;
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(report.csv));
+    const hash=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+    return checks.comparison===hash && report.geometry.length===7 && report.geometry.every((_,i)=>
+      ['eastbound','westbound'].every(d=>checks.approaches?.[i+'-'+d]?.hours?.nov&&checks.approaches[i+'-'+d].hours.dec));
+  }
+
+  function localCase(info,gate){
+    if(!info||info.gate!==gate)return '';
+    if(info.added){
+      const a=info.added;
+      return 'Cranes Roost · Of '+a.n+' additional sampled entries under the mapped strip, '+a.sample_left+
+        ' were classified as left turns, '+a.sample_unknown+' were unclassified and '+a.sample_through+' as through traffic. Speed alone cannot identify a turn.';
+    }
+    if(info.timing){
+      const t=info.timing;
+      return 'Cranes Roost · At 13:36:39, changing the clock moved mean delay for '+t.shared+' shared trips from '+n(t.raw)+' to '+n(t.adjusted)+
+        ' s/vehicle. The adjusted sample included '+t.more+' more trips averaging '+n(t.newDelay)+' s/vehicle, raising the overall mean to '+n(t.full)+'.';
+    }
+    if(info.lost){
+      const m=info.lost;
+      return 'Essex · The mapped strip excluded '+m.n+' apparent left turns, including '+m.complete+' complete trips averaging '+n(m.delay)+
+        ' s/vehicle. The mix of turns changes the delay reference.';
+    }
+    if(info.repeats){
+      const [old,road]=info.repeats;
+      return 'Boston · Counting every forward crossing adds '+old+' sampled entries on the original strip and '+road+
+        ' on the road strip. Repeated crossings cannot explain the large entry difference. Vehicle identity remains uncertain.';
+    }
+    return '';
+  }
+
+  function render({checks,day,period,idx,dir,bin,mode,gate,time,grid,tr}){
+    const $=id=>document.getElementById(id);
+    const nov=day==='nov', date=nov?'Nov 24':'Dec 10', slot=bin<0?'whole hour':time(period.start+bin*300);
+    const record=checks?.approaches[idx+'-'+dir], hour=record?.hours[day];
+    const a=period.sites[idx].directions[dir], v=reach(a,bin);
+    const gateInfo=record?.gates[gate];
+    $('reachTitle').textContent='Observed paths · '+date+' · '+slot;
+    $('reachNumbers').innerHTML=[['At 70 m',qty(v.entries)],['At 10 m',qty(v.exits)],['Both gates',qty(v.complete)],['Complete share',v.pct]]
+      .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');
+    $('reachMeter').style.width=(v.exits?100*v.complete/v.exits:0)+'%';
+    $('reachMeter').style.background=v.pass?'#117b70':'#b94725';
+    const strip=v.mapped?'mapped road':'original sensor';
+    $('reachText').textContent='Of '+qty(v.exits)+' downstream crossings, '+qty(v.complete)+' had an intact entry on the '+strip+
+      ' strip. Trips are grouped by exit time. '+(v.split?'The count chart keeps the original strip. ':'')+
+      (hour&&bin<0?hour.visible+' of 12 bins met the 50% visibility check. ':'')+
+      (bin>=0?'Entries and exits may fall in different bins. ':'')+'Clock and signal checks apply separately.';
+    $('reachContext').hidden=!hour||bin>=0;
+    if(hour&&bin<0){
+      const access=hour.near===null?'Access outside the mapped corridor is unknown.':
+        hour.near+' mapped access '+(hour.near===1?'point overlaps':'points overlap')+' this area within the mapping allowance.';
+      $('reachContext').textContent='The downstream count minus entries is '+qty(v.exits-v.entries)+
+        '. The modeled segment holds '+n(hour.capacity,1)+' vehicles. '+access+
+        ' Side movements, incomplete detection and uncertain geometry can all affect the difference.';
+    }
+    $('reachMissing').hidden=!(nov&&record?.missing&&bin<0);
+    if(!$('reachMissing').hidden){
+      const m=record.missing, span=m.shorter?'before the downstream crossing':'anywhere in the hour';
+      $('reachMissing').textContent='For '+qty(m.no_upstream)+' of '+qty(m.incomplete)+' incomplete tracks, no raw vehicle point under the same local ID and session lay beyond 70 m '+span+'. '+
+        (m.shorter?'Moving the entry to 50 or 30 m gives '+qty(m.shorter[0])+' or '+qty(m.shorter[1])+' complete paths. These shorter paths cannot replace a 60 m delay.':'A vehicle can change IDs or enter locally.');
+    }
+    $('sampling').hidden=!(nov&&gateInfo);
+    if(nov&&gateInfo){
+      const note=localCase(checks.cases?.[idx+'-'+dir],gate);
+      $('localCase').hidden=!note;
+      $('localCase').textContent=note;
+      const c=gateInfo;
+      $('samplingLabel').textContent='Sampling and clock checks · Nov 24 · '+gate+' m · whole hour';
+      $('samplingText').textContent='At the mapped gate, adjacent raw frames gave '+qty(c.direct)+' crossings and half-second samples gave '+qty(c.half)+
+        ' before rounding. '+qty(c.direct_only)+' appeared only in raw pairs and '+qty(c.half_only)+' only in samples. Of the raw-only cases, '+
+        c.no_sample_bracket+' lacked a pair of sampled points around the line. '+c.short_pre_visibility+' of those had under half a second of continuous visibility before crossing.';
+      $('clockText').textContent='On the '+(c.road?'mapped':'original')+' strip, the receipt clock gave '+qty(c.unadjusted)+' events and the adjusted clock gave '+
+        qty(c.corrected)+'. '+qty(c.corrected_exposed_brackets)+' adjusted crossing brackets touched a sensor time break. '+
+        (c.six_supported?'Both clipping shares reached 2% in '+c.six_passes+' of '+c.six_supported+' supported six-bin subsets. ':'')+
+        'These checks do not establish absolute clock alignment.';
+    }
+    $('continuous').hidden=!gateInfo;
+    if(gateInfo){
+      $('continuousTable').innerHTML=grid(['Peak','Outside strip / continuous','Share','Bins with paths','Small clock step / gaps'],
+        ['am','pm'].map(p=>{
+          const r=gateInfo.peaks[p];
+          return tr([p.toUpperCase(),qty(r.clean_clipped)+' / '+qty(r.clean),share(r.clean_clipped,r.clean),
+            r.bins_clean+' of 24',r.sensor_continuous+' / '+(r.sensor_continuous+r.sensor_break+r.edge)]);
+        }));
+    }
+    const trace=nov&&mode==='demand'&&dir==='westbound'&&checks?.trace;
+    $('signalTrace').hidden=!trace;
+    if(trace){
+      const essex=period.rows.filter(r=>r.i===3&&r.direction==='westbound'&&[2,3].includes(r.bin));
+      $('traceRows').innerHTML=grid(['Essex WB · local start','Observed trips','Observed delay','CTM delay before → after','CTM exits after','Link storage used after'],
+        essex.map(r=>tr(['<button data-trace="'+r.bin+'">'+time(r.start)+'</button>',r.revised.n,n(r.revised.delay),
+          n(r.baseline.delay)+' → '+n(r.boston.delay),n(r.boston.trips),n(trace[r.bin-1].linkPct,1)+'%'],idx===3&&bin+1===r.bin?'focus':'')));
+      const headers=[...$('traceRows').querySelectorAll('th')].map(x=>x.textContent);
+      for(const row of $('traceRows').querySelectorAll('tbody tr')){
+        [...row.cells].forEach((cell,i)=>{cell.dataset.label=headers[i];});
+      }
+    }
+  }
+  return {reach,errors,comparisons,render,compatible,localCase};
+})();
+if(typeof module!=='undefined')module.exports=GateChecks;

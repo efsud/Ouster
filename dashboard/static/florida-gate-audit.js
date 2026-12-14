@@ -12,7 +12,7 @@
  const rows=(i,d=dir)=>period.rows.filter(r=>r.i===i&&r.direction===d);
  const label=d=>d==='eastbound'?'Eastbound':'Westbound';
  const flags=a=>a.entry?'Entry + delay':a.stop?'Delay only':a.mixed?'Mixed evidence':'No repeat flag';
- let report,peaks,period,map,cells,marks,locations,roads,dir,mode,bin,idx,detail=false;
+ let report,peaks,checks,period,map,cells,marks,locations,roads,dir,mode,bin,idx,detail=false;
  function score(label,s,unit){
    const tag=s.delta===null?'Unavailable':Math.abs(s.delta)<1e-7?'Unchanged':n(Math.abs(s.delta))+(s.delta<0?' lower':' higher');
    return '<div class="score"><h3>'+label+'</h3><strong>'+n(s.before)+' → '+n(s.after)+'</strong><small>'+unit+' · '+s.n+
@@ -34,6 +34,7 @@
      'Separately, '+(eb.gained+wb.gained)+' count and '+delay.gained+' delay intervals became usable. '+(eb.lost+wb.lost)+' count and '+delay.lost+' delay intervals lost support. ':
      'The two demand counts are excluded. ')+
      'This exploratory replay keeps the earlier CTM evaluation unchanged.';
+   $('weights').innerHTML=GateChecks.comparisons(period.rows,mode,grid,tr);
    const ranges=[['delay',null],['count','eastbound'],['count','westbound']].map(([k,d])=>{
      const rows=period.rows.filter(r=>!d||r.direction===d);
      const range=(key,ids)=>{
@@ -83,14 +84,16 @@
        .bindTooltip(geo.site.name+' · '+c.group+' cell '+c.id+'<br>'+n(m,1)+' vehicles/km/lane · '+n(c.dx,1)+' m')
        .on('click',()=>choose(parseInt(c.approach,10))).addTo(cells);
    }
-   const title=label(dir)+' · '+(k==='entries'?'Gate counts':k==='count'?'Count error':'Delay error');
+   const title=label(dir)+' · '+(k==='visibility'?'Two-gate visibility':k==='entries'?'Gate counts':k==='count'?'Count error':'Delay error');
    $('maptitle').textContent=detail?report.geometry[idx].name+' · '+label(dir):title;
-   $('key').textContent=detail?'Original and mapped gate locations':k==='entries'?'Original → revised entries':bin>=0?'Absolute error before → after':'Mean absolute error before → after';
-   $('maplegend').innerHTML=detail?dot(red,'Original strip')+dot(teal,'Road strip'):k==='entries'?
+   $('key').textContent=detail?'Original and mapped gate locations':k==='visibility'?'Share of exits with an intact entry':k==='entries'?'Original → revised entries':bin>=0?'Absolute error before → after':'Mean absolute error before → after';
+   $('maplegend').innerHTML=detail?dot(red,'Original strip')+dot(teal,'Road strip'):k==='visibility'?
+      dot(teal,'At least 50%')+dot(red,'Below 50%')+dot(grey,'No exits'):k==='entries'?
       dot(teal,'Entry gate moved')+dot(blue,'Delay only')+dot(grey,'Entry unchanged'):
       dot(teal,'Lower error')+dot(red,'Higher error')+dot(grey,'Unchanged or unavailable');
    const when=bin<0?'Full hour':time(period.start+300*bin)+'–'+time(period.start+300*bin+300);
    $('mapnote').textContent=when+' · '+(detail?'The orange dashed line spans 36 m. The teal line spans 24 m and follows the mapped carriageway. The projected positions are approximate.':
+     k==='visibility'?'The revised delay measurements use intact observed tracks. The hour is pooled. The 50% rule is applied to five-minute bins. Blue shading shows simulated density.':
      'Blue shading shows simulated density after the change. Select a site for details. A dash means no paired score. Inputs are excluded from count error.');
    if(detail){
      const a=period.sites[idx].directions[dir];
@@ -109,7 +112,11 @@
      const a=period.sites[i].directions[dir],list=rows(i).filter(r=>bin<0||r.bin===bin+1);
      const small=compact&&idx!==i;
      let display,shade;
-     if(k==='entries'){
+     if(k==='visibility'){
+       const observation=GateChecks.reach(a,bin);
+       display=observation.pct;
+       shade=observation.pass===null?grey:observation.pass?teal:red;
+     }else if(k==='entries'){
        display=sum(list.map(r=>r.original.count))+' → '+sum(list.map(r=>r.revised.count));
        shade=a.flags.entry?teal:a.flags.stop?blue:grey;
      }else{
@@ -136,6 +143,7 @@
    $('finding').textContent=(a.flags[k]?'Repeated clipping':a.flags.mixed&&g===70?'Mixed evidence':'No repeat flag')+' · '+w.clippedOnRoad.toLocaleString()+' of '+w.through.toLocaleString()+' through crossings';
    $('description').textContent='These crossings fell on the mapped carriageway outside the original strip. The mapped road centre is '+n(center,1)+' m from the sensor axis. The median through crossing was at '+n(w.median,1)+' m. '+(a.flags.entry?'Use the road strip for count and delay.':a.flags.stop?'Keep the original count. Use road-aligned trips for delay.':'Keep the original measurements.');
    $('raw').textContent='Across '+s.raw.toLocaleString()+' raw frames, '+p.outsideOnRoad.toLocaleString()+' of '+p.road.toLocaleString()+' qualifying road crossings fell outside the original strip. This check includes turns and unclassified movements. Among full-rate through fragments, the same pattern occurred in '+full.clippedOnRoad+' of '+full.through+'.';
+   GateChecks.render({checks,day:$('date').value,period,idx,dir,bin,mode,gate:g,time,grid,tr});
    if(peaks){
      const table=['am','pm'].map(t=>{
        const record=peaks[t][idx],pair=record.directions[dir][g];
@@ -244,7 +252,19 @@
      const value=params.get(id);
      $(id).value=[...$(id).options].some(o=>o.value===value)?value:fallback;
    }
-   pickDate();fit();map.on('zoomend resize',drawMap);
+   pickDate();
+   // Shareable five-minute links count from one, like the CSV.
+   const incoming=Number(params.get('bin'));
+   if(Number.isInteger(incoming)&&incoming>=1&&incoming<=12){$('bin').value=incoming-1;refresh();}
+   fit();map.on('zoomend resize',drawMap);
+   $('traceRows').onclick=e=>{
+     const jump=e.target.closest('button[data-trace]');
+     if(!jump)return;
+     $('bin').value=Number(jump.dataset.trace)-1;
+     $('metric').value='delay';
+     detail=false;choose(3);fit();
+     $('maptitle').scrollIntoView({block:'start'});
+   };
    if(params.has('detail'))zoom();
    $('fit').onclick=fit;$('zoom').onclick=zoom;$('date').onchange=pickDate;
    $('site').onchange=()=>choose(+$('site').value);
@@ -255,6 +275,13 @@
        peaks=data;evidence();
      }
    }).catch(()=>{ /* The separate peak check is optional. */ });
+   get('florida-simulation-gate-checks.local.json').then(async data=>{
+     if(!await GateChecks.compatible(data,report))throw Error('Supplement mismatch');
+     checks=data;evidence();
+   }).catch(()=>{
+     $('supplementStatus').hidden=false;
+     $('supplementStatus').textContent='The optional sampling, timing and continuity checks are unavailable for this local export. The original gate comparisons remain available.';
+   });
    $('download').disabled=false;
    $('download').onclick=()=>{
      const a=document.createElement('a');

@@ -85,6 +85,66 @@ These comparisons use 31 and 33 westbound count pairs and 84 and 97 delay pairs.
 
 **Decision.** Keep the corrections in the diagnostic tab. The Boston input helps westbound counts on both dates, but November delay and eastbound count error worsen. Both dates informed the gate decisions, so neither is a fresh test of those decisions. An independently verified approach count, confirmed rotations and stop bars, and a later untouched recording are needed before adopting a new model.
 
+## Which observations can support a delay estimate?
+
+[Compare eastbound visibility on November 24](http://127.0.0.1:8773/florida-gate-audit.html?date=nov&dir=eastbound&site=6&metric=visibility) · [Check Hattaway westbound](http://127.0.0.1:8773/florida-gate-audit.html?date=nov&dir=westbound&site=1&metric=visibility) · [Trace the Essex delay spike](http://127.0.0.1:8773/florida-gate-audit.html?date=nov&dir=westbound&site=3&metric=delay&bin=2)
+
+**Two-gate visibility** divides the number of intact observed traversals by the number of downstream crossings on the same strip. Select a five-minute interval or the full hour. The hour pools observations and the eligibility check uses individual intervals. At Cranes Roost and Essex westbound the map keeps the original entry count for scoring, but uses the mapped strip at both ends of the delay segment. This avoids assigning delay across two incompatible samples.
+
+| November 24 approach | Crossings at 10 m | Intact from 70 m | Incomplete | Incomplete with no raw evidence beyond 70 m |
+| --- | ---: | ---: | ---: | ---: |
+| Boston EB | 1,862 | 524 | 1,338 | 1,178 |
+| Renaissance EB | 1,954 | 631 | 1,323 | 1,109 |
+| Essex EB | 1,984 | 807 | 1,177 | 1,034 |
+| Hattaway WB | 2,029 | 597 | 1,432 | 1,366 |
+
+All four approaches fell below 50% visibility in every interval. Eastbound, the raw search used every same-session local vehicle ID over the hour without lateral cuts. Of the 3,838 incomplete cases across those three sites, only five had upstream positions exclusively outside the old lateral strip. At Hattaway the search used earlier observations up to the downstream crossing. Moving Hattaway's entry to 50 or 30 m yielded 1,055 or 1,776 complete paths. These shorter paths measure different segments. Preserve the original 60 m delay comparison. ID changes, limited range, occlusion and vehicles entering locally remain possible.
+
+**Check storage before interpreting counts.** Downstream minus upstream counts equal net side inflow minus change in stock, plus the difference in measurement errors. At Boston WB the surplus was 543 in November and 483 in December. The modeled 60 m approach holds 43.5 vehicles. The upstream road beyond Boston lies outside the intersignal access inventory. Across both hours, all 28 approach totals had differences larger than modeled storage on a consistent strip, including 15 that met the visibility threshold every interval. An independent frame-pair tally exceeded storage on 26 of 28. The tally includes turning traffic. These differences cannot identify lost vehicles or justify forcing equal counts.
+
+### Why counting methods disagree
+
+Open **Sampling and clock checks** for the selected November gate. The raw check uses adjacent frames. A separate measurement pipeline samples at half-second intervals and applies track filters. The sampling comparison uses unrounded positions on the mapped road. Neither sum can be added to an existing count.
+
+- **Boston WB, entry.** There were 1,624 direct and 1,437 sampled events. Among 193 local keys found only in direct counts, 119 lacked sampled points bracketing the line. Of these, 107 had less than half a second of continuous prior visibility. Six keys occurred only in samples. Counting repeated forward crossings would add three sampled entries on each strip. The measured difference remains 1,028. Receipt-clock adjustment changed mapped entries from 1,435 to 1,437, with 13 adjusted brackets touching a sensor break.
+- **Cranes Roost EB, entry.** Of 148 sampled entries added by the road strip, 62 were classified as left turns, 85 were unclassified and one as through traffic. At Essex EB, widening the mapped half-width from 10 to 14 m added 162 direct entries. Only two of the 137 with compatible sampled evidence were classified through. Speed alone cannot identify a turn.
+- **Essex WB, downstream.** The road strip removed 26 apparent left turns, including 17 complete traversals averaging 100.97 s/vehicle delay. With the simulation fixed, delay MAE on ten paired intervals was 5.85 using the original sample, 7.02 after excluding only those turns and 7.31 using the road strip. Changes in movement mix affect the comparison.
+- **Cranes Roost WB, downstream.** At 13:36:39 on November 24, 103 common paths averaged 2.27 s/vehicle before the existing clock adjustment and 2.62 after it. Another 30 paths averaging 85.94 entered the adjusted sample, lifting its mean to 21.41. This checks the effect of sample selection. Absolute clock alignment remains unverified.
+
+### Does clipping persist over time?
+
+All 12 flagged gates and 16 unflagged gates retained the same November decision when any contiguous 5, 10, 15 or 30 minutes were omitted. The two clipping shares both reached 2% in all 924 six-interval subsets at Boston WB entry and 920 of 924 at Essex WB downstream. These subsets overlap. They are sensitivity checks, not independent trials.
+
+The **November 13** table also reports a stricter subset. Require the same local session, class and ID in consecutive frames from the selected gate through the sensor origin to 30 m downstream. Check ordered crossings on the mapped carriageway and remove paths that touch any five-minute interval with a receipt gap over 3 s. Keep the November 24 projections fixed. The same five WB entry gates and seven WB downstream gates remained above 2% in both peaks. At Boston WB entry the proportions were 1,617/2,221 (72.8%) in the morning and 2,133/2,901 (73.5%) in the afternoon. Cranes EB entry fell to 0/2,278 and 1/3,526.
+
+Across the 14 streams, 50 of 55 long receipt gaps had sensor time increments greater than zero and at most 0.35 seconds, including all seven Boston gaps. This suggests delayed delivery. Two morning gaps each at Renaissance and Plaza also interrupted sensor timing. Essex PM ended 10.11 seconds short. No trajectories were joined, filled or treated as verified identities.
+
+## Why the delay result changes
+
+The November 24 replay at Renaissance starts with 620 seconds of unknown signal state. The engine allows discharge only on green. It therefore held traffic at Renaissance in both runs despite 263 complete observed approaches in the first ten minutes. Approaches stop at the 10 m proxy and do not identify the actual light. Both first intervals were excluded at Renaissance. Their effect on neighboring approaches can persist.
+
+| Essex WB, Nov 24 local start | Observed trips | Observed delay | Baseline CTM delay | Revised Boston input delay | Revised CTM exits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 13:21:39 | 82 | 14.81 | 19.67 | 126.10 | 1.55 |
+| 13:26:39 | 121 | 9.84 | 13.17 | 65.70 | 245.59 |
+
+These two intervals accounted for 55.4% of the sum of increases in absolute delay error before improvements elsewhere. Both had 300 s of known local through phase. During the first listed interval, the modeled link from Essex to Renaissance averaged 100% of storage with revised Boston input and 50.1% before. The revised delay is especially sensitive to its denominator of just 1.55 simulated vehicle equivalents. The model suggests spillback. Confirming actual signals and queues requires independent observations.
+
+**Weighting matters.** Open the weighting table for the selected comparison. Signed mean error is positive for overprediction. Equal-site MAE first averages eligible intervals within each physical site. The site means receive equal weight even when some approaches have little coverage.
+
+| Boston input · paired corridor delay MAE in s/vehicle | November 24 | December 10 |
+| --- | ---: | ---: |
+| Equal weight per approach interval | 17.61 → 18.46 (109) | 13.98 → 13.03 (124) |
+| Equal weight per represented site | 16.77 → 18.33 (7) | 13.47 → 12.75 (7) |
+| Omit delays on both input approaches | 15.91 → 16.70 (87) | 11.80 → 10.47 (100) |
+| Omit both directions at both end sites | 14.81 → 16.79 (75) | 10.75 → 10.53 (89) |
+
+Cranes WB improved in all 11 eligible December intervals. Removing both end sites reduces the apparent improvement to 0.21 s/vehicle using unrounded values. Excluding a site from a score does not remove its influence from the simulation. The November eastbound count and delay penalties remain reasons to retain the baseline.
+
+### Optional local evidence
+
+The map computes visibility and weighting directly from the saved rows. With the private diagnostic aggregates from the December 14 review available, run `.venv-deepctm/bin/python -B scripts/sr436_gate_checks.py` to package the additional evidence. This reads aggregate tables only. The browser checks the comparison CSV digest before displaying the supplement. Without those local files the original results remain available. The query parameter `bin` uses the CSV's 1–12 numbering. Run `node --test dashboard/tests/test_gate_checks.js` and `.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_gate_checks` to verify the calculations and local package.
+
 ## Reproduce locally
 
 Run at the Ouster repository root with the existing private archives, cached directed road geometry, recorded signal inputs and saved CTM results.
