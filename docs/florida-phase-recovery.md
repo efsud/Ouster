@@ -6,6 +6,8 @@
 
 [Can earlier cycles predict a complete outage?](florida-phase-outages.md) covers a separate check on the November clock. Its forecasts do not enter the CTM results below.
 
+[Revised Boston demand and the Renaissance signal gap](florida-boston-phase-interaction.md) compares all four input combinations using a separate, fixed set of gate observations. The results below retain the earlier reference.
+
 ## Paired results
 
 Each cell reports mean absolute error before → after. Parentheses give the number of comparable five-minute approach intervals. An interval is one intersection, one direction and one time bin. Delay is in seconds per vehicle. Entry count errors are vehicles per five minutes. Queue errors are in metres.

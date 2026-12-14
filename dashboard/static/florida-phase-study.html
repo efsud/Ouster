@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -21,9 +21,11 @@
 <label>Map &amp; chart<select id="metric"><option value="delay">Delay · s/vehicle</option><option value="count">Entries · vehicles/5 min</option><option value="queue">Queue p95 · metres</option></select></label>
 <label>Map interval<select id="bin"></select></label><label>Intersection<select id="site"></select></label>
 </div>
+<p id="noBoston" class="bad" hidden>The optional Boston input comparison is unavailable. The selected recording uses its original inputs.</p>
 <p id="decision">The trial uses additional reports from the recorded phase IDs. Traffic inputs and CTM settings stay fixed. Every comparison reads <b>retained model → trial</b>.</p>
 <div id="scores"></div>
 <p class="muted" id="support"></p>
+<p class="muted" id="flowLink" hidden><a href="/florida-phase-study.html?date=boston&dir=westbound&site=3&bin=2#flow">Trace how the missing Renaissance signal affected Essex with revised Boston demand</a></p>
 <section class="overview">
 <div class="row"><h2 id="maptitle"></h2><button id="fit">Fit corridor</button></div>
 <div class="maphead"><b id="key"></b><div id="legend"><i class="good"></i>Lower error <i class="worse"></i>Higher error <i class="neutral"></i>Unchanged or unscored</div></div>
@@ -31,10 +33,26 @@
 <div class="maphead"><span><i class="blues"></i> Trial density · 0 to 90+ vehicles/km/lane</span>
 <span>Approximate road alignment · Select a marker or cell</span></div>
 <p id="selected"></p>
-<div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Retained CTM <i class="good"></i>Trial CTM</div></div>
+<div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Before <i class="good"></i>Trial CTM</div></div>
 <div class="scroll"><div id="plot"></div></div>
 <p class="muted" id="chartnote"></p>
 <details id="breakdown"><summary>View the twelve five-minute intervals and exclusions</summary><div class="scroll" id="rows"></div></details>
+</section>
+<section id="flow" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; Westbound &nbsp; / &nbsp; Fixed Boston demand</div>
+<h2>How did the signal gap at Renaissance affect Essex?</h2>
+<p id="chainFinding"></p>
+<h3>Simulated storage use between Essex and Renaissance</h3>
+<p class="muted"><span class="priorStroke">Before</span> · <span class="nextStroke">With recovered reports</span> · 10-second averages, America/New_York</p>
+<div class="scroll" id="flowChart"></div>
+<p class="muted" id="jam"></p>
+<div class="scroll" id="flowRows"></div>
+<p class="muted">Select a time to inspect that interval on the map. Entries cross 70 m upstream. Delay uses vehicles that crossed both gates during the hour and left the segment in that interval. Simulated exits may be fractional. The local signal at Essex stayed fixed. A full model link does not establish spillback in the field.</p>
+<details><summary>Separate the Boston input change from phase recovery</summary>
+<div id="factorial" class="scroll"></div>
+<p class="muted">Each row compares mean absolute error on identical intervals using the gate audit’s revised measurements. The original Boston input supplies 409 westbound entries. The mapped strip supplies 1,437. Only the last two columns include the recovered reports. The other November view uses the earlier study’s observation filters and cannot be compared directly.</p></details>
+<details><summary>See side-street delay and queues separately</summary><div id="side" class="scroll"></div>
+<p class="muted">These are simulated values for the modeled approaches, grouped by direction of origin. No approach from the south is modeled at Renaissance. Side-street phase assignments and hourly demand profiles remain uncertain. A 60 m queue reaches the limit of the measurement segment.</p></details>
 </section>
 <section>
 <div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>

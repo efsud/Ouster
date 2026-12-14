@@ -25,3 +25,11 @@
 #outages td,#outages th{padding:8px 6px}
 #outages td:first-child,#outages th:first-child{white-space:nowrap}
 @media(max-width:650px){#silentBands svg{min-width:770px}}
+#flow{scroll-margin-top:12px}
+#flow h2,#flow summary{margin-top:8px}
+#flowChart svg{width:100%;min-width:655px;display:block}
+#flow td,#flow th{padding:7px 6px}
+#flow tr.active{background:#e5f4ed}
+#flowLink{margin-top:5px}
+.priorStroke,.nextStroke{font-weight:650}.priorStroke{color:#ac481e}.nextStroke{color:#00756a}
+#flow table{min-width:740px}#flow th{white-space:normal;line-height:1.25}

@@ -14,6 +14,8 @@
  const tr=(a,active=false)=>'<tr'+(active?' class="current"':'')+'>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
  const siteRows=i=>period.rows.filter(r=>r.i===i&&r.direction===dir).sort((a,b)=>a.bin-b.bin);
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
+ const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
+ const originalDecision=$('decision').innerHTML;
  let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells;
 
  function metric(list,key=k){
@@ -28,18 +30,21 @@
  }
  function overview(){
    const s=period.summary,t=period.byDirection;
+   $('flowLink').hidden=!data.periods.boston||!!period.four;
+   $('decision').innerHTML=period.four?'Both runs use the revised gate measurements and the <b>same 1,437 westbound entries at Boston</b>. Only the additional phase reports at Renaissance change. <a href="#flow">Inspect the Essex delays</a>.':originalDecision;
+   $('download').textContent=period.four?'Export Boston scenario · CSV':'Export both hours · CSV';
    $('scores').innerHTML=card('Corridor delay error',s.delay,units.delay)+card('Eastbound count error',s.east,units.count)+card('Westbound count error',s.west,units.count);
    const render=(name,x)=>name+' <b style="color:'+shade(x.change)+'">'+format(x.before)+' → '+format(x.after)+'</b>';
    $('support').innerHTML='Whole hour · '+stamp(period.start)+'–'+stamp(period.end)+' Eastern · Mean absolute error on paired intervals. Delay in s/vehicle · '+
      render('Eastbound',t.eastbound)+' · '+render('Westbound',t.westbound)+'. '+s.delay.gain+' additional delay intervals and '+s.delay.loss+' lost intervals excluded.';
    const items=[['Corridor delay · s/vehicle',s.delay],['Eastbound delay · s/vehicle',t.eastbound],['Westbound delay · s/vehicle',t.westbound],
-     ['Eastbound entries · vehicles/5 min',s.east],['Westbound entries · vehicles/5 min',s.west],['Queue proxy · m',s.queue]];
+     ['Eastbound entries · vehicles/5 min',s.east],['Westbound entries · vehicles/5 min',s.west],[period.four?'Eastbound queue proxy · m':'Queue proxy · m',s.queue]];
    $('matrix').innerHTML=grid(['Full hour','Pairs','Added','Lost','MAE before','MAE after','Bias before','Bias after'],
      items.map(([name,x])=>tr([name,x.n,x.gain,x.loss,format(x.before),format(x.after),format(x.biasBefore),format(x.biasAfter)])));
  }
  function sensitivity(){
    const items=[['Corridor delay','delay'],['Eastbound delay','delay','eastbound'],['Westbound delay','delay','westbound'],
-     ['Eastbound counts','count','eastbound'],['Westbound counts','count','westbound'],['Queue proxy','queue']];
+     ['Eastbound counts','count','eastbound'],['Westbound counts','count','westbound'],[period.four?'Eastbound queue proxy':'Queue proxy','queue']];
    $('sensitivity').innerHTML=grid(['Change in error','Full hour','Omit a site','Omit an interval'],items.map(([name,key,d])=>{
      const list=period.rows.filter(r=>!d||r.direction===d);
      const range=field=>{
@@ -58,8 +63,10 @@
    cells.clearLayers();marks.clearLayers();
    const compact=map.getSize().x<770;
    const when=bin?stamp(period.start+300*(bin-1))+'–'+stamp(period.start+300*bin):'Full hour';
-   $('maptitle').textContent=dirName(dir)+' · '+title[k]+' error';
-   $('key').textContent=when+' · '+(bin?'Absolute error':'Mean absolute error')+' ('+units[k]+')';
+   $('maptitle').textContent=dirName(dir)+' · '+title[k]+(modelQueue()?' · simulated only':' error');
+   $('legend').hidden=modelQueue();
+   $('key').textContent=when+' · '+(modelQueue()?(bin?'Modeled 95th percentile':'Mean of five-minute model percentiles'):
+     (bin?'Absolute error':'Mean absolute error'))+' ('+units[k]+')';
    for(const c of mesh.cells){
      if(c.approach.at(-1)!==(dir==='eastbound'?'W':'E'))continue;
      const d=arm=>bin?period.density[arm][bin-1][c.id]:avg(period.density[arm].map(b=>b[c.id]));
@@ -71,6 +78,9 @@
    }
    data.geometry.forEach((site,i)=>{
      const list=shown(siteRows(i)),s=metric(list),small=compact&&idx!==i;
+     if(modelQueue()){
+       s.before=avg(list.map(r=>r.before.queue));s.after=avg(list.map(r=>r.after.queue));s.n=list.length;
+     }
      const display=k==='count'&&list[0].boundary?'Demand input':s.n?format(s.before,1)+' → '+format(s.after,1):'No pair';
      const origin=[site.origin.lat,site.origin.lng],point=map.latLngToContainerPoint(origin).add([0,small?0:i%2?51:-51]);
      if(compact&&!small)point.x=Math.max(62,Math.min(point.x,map.getSize().x-62));
@@ -81,7 +91,7 @@
      }
      const html=small?String(i+1):'<b>'+esc(site.name)+'</b><span>'+display+'</span>';
      const marker=L.marker(ll,{title:site.name+' · '+display,icon:L.divIcon({html,className:'gateMarker'+(small?' dot':'')+(idx===i?' selected':''),
-       iconSize:small?[24,24]:[118,46]})}).bindTooltip(esc(site.name)+' · '+display+' · '+s.n+' pairs').on('click',()=>select(i)).addTo(marks);
+       iconSize:small?[24,24]:[118,46]})}).bindTooltip(esc(site.name)+' · '+display+(modelQueue()?' m · model only':' · '+s.n+' pairs')).on('click',()=>select(i)).addTo(marks);
      marker.getElement().style.setProperty('--marker',shade(s.change));
    });
  }
@@ -101,7 +111,7 @@
        if(f==='observed')svg+='<path d="M'+(cx-22)+' '+y(v)+'h44" stroke="'+colors[a]+'" stroke-width="3"/><circle cx="'+cx+'" cy="'+y(v)+'" r="4" fill="'+colors[a]+'"/>';
        else svg+='<rect x="'+(cx-16+17*a)+'" y="'+y(v)+'" width="15" height="'+(183-y(v))+'" fill="'+colors[a]+'"/>';
      }
-     const label=stamp(r.start)+' · Recorded '+format(r.observed[k])+' · Retained '+format(r.before[k])+' · Trial '+format(r.after[k])+' · '+(paired(r.errors[k])?'paired':'unscored');
+     const label=stamp(r.start)+' · Recorded '+format(r.observed[k])+' · Before '+format(r.before[k])+' · Trial '+format(r.after[k])+' · '+(paired(r.errors[k])?'paired':'unscored');
      svg+='<text x="'+cx+'" y="205" text-anchor="middle">'+stamp(r.start)+'</text><rect data-bin="'+r.bin+'" tabindex="0" role="button" aria-label="'+label+
        '" x="'+x(j)+'" y="17" width="70" height="194" fill="transparent"><title>'+label+'</title></rect>';
    });
@@ -116,14 +126,15 @@
    $('place').textContent=name+' · '+dirName(dir)+' · '+title[k]+' ('+units[k]+')';
    const reasons=a=>[...new Set([...a.errors[k].beforeReasons,...a.errors[k].afterReasons])].join(' · ');
    const fmt=a=>format(a[k]);
-   const note=bin?'Recorded '+fmt(r.observed)+' · Retained '+fmt(r.before)+' · Trial '+fmt(r.after)+' '+units[k]+'. ':
+   const note=modelQueue()?'Modeled queue '+format(avg(scope.map(r=>r.before.queue)),1)+' → '+format(avg(scope.map(r=>r.after.queue)),1)+
+     ' m. No comparable mapped westbound queue measurement. ':bin?'Recorded '+fmt(r.observed)+' · Before '+fmt(r.before)+' · Trial '+fmt(r.after)+' '+units[k]+'. ':
      s.n?'Paired error '+format(s.before)+' → '+format(s.after)+' '+units[k]+' across '+s.n+' of 12 intervals. ':r.boundary&&k==='count'?'Supplied boundary demand is excluded from count scoring. ':'No eligible pairs. See the exclusions below. ';
-   $('selected').textContent=name+' · '+note+(bin&&!s.n?'Unscored · '+reasons(r)+'. ':'')+
+   $('selected').textContent=name+' · '+note+(bin&&!s.n&&!modelQueue()?'Unscored · '+reasons(r)+'. ':'')+
      (bin&&finite(r.after.linkPct)?'Simulated upstream storage '+format(r.before.linkPct,1)+'% → '+format(r.after.linkPct,1)+'%. ':'')+
      'Through phase '+r.phase+(r.assumed?' (assumed)':'')+' · '+sum(scope.map(z=>z.added))+' s recovered, '+sum(scope.map(z=>z.remaining))+' s unknown.';
    chart(list);
    $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
-   $('rows').innerHTML=grid(['Start','Recorded','Retained','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
+   $('rows').innerHTML=grid(['Start','Recorded','Before','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
      '<tr'+(a.bin===bin?' class="focus"':'')+'><td><button data-t="'+a.bin+'">'+stamp(a.start)+'</button></td>'+
      [fmt(a.observed),fmt(a.before),fmt(a.after),format(a.errors[k].before),format(a.errors[k].after),a.completed+' / '+a.exits,
        format(a.before.linkPct,1)+' → '+format(a.after.linkPct,1)].map(v=>'<td>'+v+'</td>').join('')+
@@ -164,7 +175,11 @@
    dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
    if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
    drawMap();details();signals();
-   FloridaOutages.show(val('date'),idx,dir,period,data.geometry);
+   BostonPhase.display(period,data.geometry,idx===3&&dir==='westbound'?bin:0,j=>{
+     $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
+     refresh(true);$('maptitle').scrollIntoView({block:'start'});
+   });
+   FloridaOutages.show(period.four?'nov':val('date'),idx,dir,period,data.geometry);
    const url=new URL(location.href);
    for(const id of ['date','site','dir','metric','bin','phase'])url.searchParams.set(id,val(id));
    history.replaceState(null,'',url);
@@ -182,8 +197,17 @@
    let roads;
    [data,roads]=await Promise.all([get('florida-simulation-phase-study.local.json'),get('sr436-heatmap-roads.json')]);
    if(data.version!==1)throw Error('Unexpected export version');
-   $('report').hidden=false;$('status').hidden=true;
    const params=new URLSearchParams(location.search);
+   try{
+     const other=await get('florida-simulation-phase-boston.local.json');
+     if(!BostonPhase.valid(other,data.periods.nov))throw Error('Different November study');
+     data.periods.boston={...other,evidence:data.periods.nov.evidence};
+     $('date').add(new Option('Nov 24, 2026 · Revised Boston input','boston'));
+   }catch{
+     $('noBoston').hidden=false;
+     if(params.get('date')==='boston')params.set('date','nov');
+   }
+   $('report').hidden=false;$('status').hidden=true;
    $('site').replaceChildren(...data.geometry.map((s,i)=>new Option((i+1)+' · '+s.name,i)));
    $('phase').replaceChildren(...Array.from({length:8},(_,i)=>new Option('Phase '+(i+1),i+1)));
    $('site').value='3';
@@ -197,13 +221,14 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
-   if(location.hash==='#outages'&&val('date')==='nov')$('outages').scrollIntoView();
+   if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
+   if(location.hash==='#outages'&&val('date')!=='dec8')$('outages').scrollIntoView();
    map.on('zoomend',drawMap);map.on('resize',fit);
    $('fit').onclick=fit;$('date').onchange=pickDate;
    for(const id of ['dir','site','phase','metric','bin'])$(id).onchange=()=>refresh(id==='dir'||id==='site');
    $('download').disabled=false;$('download').onclick=()=>{
-     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.csv],{type:'text/csv'}));
-     a.download='sr436-phase-study.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([period.four?period.csv:data.csv],{type:'text/csv'}));
+     a.download=period.four?'sr436-boston-phase.csv':'sr436-phase-study.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
    };
  }
  start().catch(e=>{$('report').hidden=true;$('status').hidden=false;$('status').textContent='Local phase comparison unavailable. '+e.message;console.error(e);});
