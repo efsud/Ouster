@@ -6,6 +6,8 @@
 
 We tested two conditions. First, keep every unknown indication on the original second and phase ID. Second, require explicit red on the opposing channels during both intervals that exchange time. For example, if a side-street status is missing while SR-436 has green, the record cannot confirm that the side street was red.
 
+[Checking the rest of the November hour](florida-phase-cycles.md) found one separate Essex event that permits transfers in both directions under the same tests. Its two reference phases cover the same recorded event. No disjoint window at Essex reproduced it.
+
 ## Why the choice of interval matters
 
 **Boston Ave.** An alternative pair has complete phase reports in both intervals. Taking one second out of the arterial interval and putting it into the later side-street interval leaves every phase's total unknown time unchanged. It also shifts the intervening states by a second. Across the eight channels, ten phase-and-second positions change between known and unknown. Comparing only total missing time would overlook that shift.
