@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -36,6 +36,18 @@
 <div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Before <i class="good"></i>Trial CTM</div></div>
 <div class="scroll"><div id="plot"></div></div>
 <p class="muted" id="chartnote"></p>
+<details id="queues" hidden>
+<summary>Why can delay improve while the queue error grows?</summary>
+<p id="queueFocus"></p>
+<p class="muted">The recorded queue follows a line of vehicles moving at most 2.5 m/s, starting within 12 m of the stop line and allowing gaps up to 12 m. A zero 95th percentile (p95) can miss short or disconnected queues. Delay covers completed trips, including vehicles that slowed without stopping. The CTM counts consecutive congested 20 m cells. Both measures end at 60 m.</p>
+<h3>Full hour · Same five-minute intervals in both runs</h3>
+<div class="scroll" id="queueAudit"></div>
+<p class="muted">Queue MAE uses every eligible queue pair. The last three columns use only intervals with paired queue and delay scores. Negative changes mean less error. Every interval has equal weight.</p>
+<h3 id="queueHeading"></h3>
+<div class="scroll" id="queueChanges"></div>
+<p class="muted">Select an intersection and time to show that interval on the map. Changes are trial minus retained absolute error. A dash means the comparison is unavailable. Times use America/New_York.</p>
+<p class="muted" id="queueStress"></p>
+</details>
 <details id="breakdown"><summary>View the twelve five-minute intervals and exclusions</summary><div class="scroll" id="rows"></div></details>
 </section>
 <section id="flow" hidden>

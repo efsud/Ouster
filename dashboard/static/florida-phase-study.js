@@ -141,6 +141,46 @@
        '<td class="reason">'+esc(reasons(a)||'Paired')+'</td></tr>'));
    for(const el of $('rows').querySelectorAll('button'))el.onclick=()=>{$('bin').value=el.dataset.t;refresh();};
  }
+ function queueView(){
+   const wrap=$('queues');
+   wrap.hidden=k!=='queue'||!!period.four;
+   if(wrap.hidden)return;
+   const {summarize,changes,change}=FloridaQueues;
+   const rows=period.rows.filter(r=>r.direction===dir);
+   const stats=summarize(rows),local=summarize(shown(siteRows(idx))),edits=changes(rows);
+   const sign=v=>finite(v)?Math.abs(v)<.005?'0.00':(v>0?'+':'')+format(v):'—';
+   const pair=s=>s.n?format(s.before)+' → '+format(s.after):'—';
+   const signed=v=>'<span style="color:'+shade(v)+'">'+sign(v)+'</span>';
+   const a=dirName(dir);
+   $('queueFocus').textContent=a+' · Full hour. The recorded queue p95 was zero in '+stats.recordedZero+' of '+
+     stats.queue.n+' scored intervals. '+stats.zeroDelayPositive+' of those still had positive average delay. '+
+     'The CTM queue p95 reached 60 m in '+stats.capBefore+' intervals before recovery and '+stats.capAfter+' after. '+
+     data.geometry[idx].name+(bin?' · '+stamp(shown(siteRows(idx))[0].start):' · Full hour')+' · '+
+     (local.queue.n?local.queue.n===1?(local.changed?'The paired estimate changed.':'The paired estimate stayed the same.'):
+       local.changed+' of '+local.queue.n+' paired queue estimates changed.':'No paired queue measurement.');
+   const groups=[['Corridor',summarize(period.rows)],...['eastbound','westbound'].map(d=>
+     [dirName(d),summarize(period.rows.filter(r=>r.direction===d))])];
+   $('queueAudit').innerHTML=grid(['Scope','Scored','Queue MAE (m)','Lower / same / higher','Both scored','Δ queue (m)','Δ delay (s/veh)'],
+     groups.map(([label,s])=>tr([label,s.queue.n+' / '+s.total,pair(s.queue),s.improved+' / '+s.tied+' / '+s.worse,
+       s.jointQueue.n,signed(s.jointQueue.change),signed(s.jointDelay.change)],label===a)));
+   $('queueHeading').textContent=a+' · Where the simulated queue changed during the hour';
+   $('queueChanges').innerHTML=edits.length?grid(['Intersection · Start','Recorded (m)','Model (m)','Δ queue (m)','Δ delay (s/veh)','Δ entries (veh)'],
+     edits.map((r,j)=>tr(['<button data-j="'+j+'">'+esc(r.site)+' · '+stamp(r.start)+'</button>',
+       format(r.observed.queue),format(r.before.queue)+' → '+format(r.after.queue),signed(change(r,'queue')),
+       signed(change(r,'delay')),signed(change(r,'count'))],r.i===idx&&r.bin===bin))):'No scored queue estimates changed.';
+   for(const t of wrap.querySelectorAll('table')){
+     const headers=Array.from(t.tHead.rows[0].cells,c=>c.textContent);
+     for(const cell of t.querySelectorAll('td'))cell.dataset.label=headers[cell.cellIndex];
+   }
+   for(const el of $('queueChanges').querySelectorAll('button'))el.onclick=()=>{
+     const r=edits[+el.dataset.j];
+     $('site').value=String(r.i);$('bin').value=String(r.bin);refresh(true);$('maptitle').scrollIntoView();
+   };
+   const range=s=>Math.abs(s.low-s.high)<1e-8?sign(s.low)+' m':sign(s.low)+' to '+sign(s.high)+' m';
+   $('queueStress').textContent='Sensitivity check · If each recorded tail could move by up to 12 m within the visible 60 m, '+
+     'the change in queue MAE would be '+range(stats)+' '+a.toLowerCase()+' and '+range(groups[0][1])+
+     ' corridor-wide. Both predictions stay fixed. The 12 m gap is an illustrative scale. Actual measurement uncertainty is unknown.';
+ }
  function signals(){
    const p=+val('phase'),site=period.evidence[idx],obs=site.observed;
    const a=bin?(bin-1)*300:0,b=bin?a+300:3600;
@@ -174,7 +214,7 @@
  function refresh(resetPhase=false){
    dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
    if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
-   drawMap();details();signals();
+   drawMap();details();queueView();signals();
    BostonPhase.display(period,data.geometry,idx===3&&dir==='westbound'?bin:0,j=>{
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
@@ -233,6 +273,7 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
+   if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
    if(location.hash==='#gaps'&&val('date')!=='dec8'){$('gaps').open=true;$('phaseTitle').scrollIntoView();}
    if(location.hash==='#edges'&&val('date')!=='dec8')$('edges').scrollIntoView();
