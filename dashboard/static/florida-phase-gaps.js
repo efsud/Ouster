@@ -38,6 +38,33 @@ const FloridaGaps=(()=>{
     return d;
   }
 
+  let receiptLoad;
+  async function receiptNote(i,p){
+    const note=$('receiptNote'),activeView=view;
+    note.hidden=true;
+    if(![2,6].includes(p)||!data.sites[i].phases[p].hour.residual.ahead)return;
+    try{
+      receiptLoad??=fetch('/florida-simulation-phase-receipts.local.json',{cache:'no-store'}).then(async res=>{
+        if(!res.ok)throw Error('Missing optional evidence');
+        const evidence=await res.json();
+        if(evidence.version!==1||evidence.start!==data.start||evidence.sites.length!==7||
+          !evidence.sites.every((s,k)=>s.name===data.sites[k].name&&[2,6].every(q=>
+            s.phases[q].n===(data.sites[k].phases[q].hour.residual.ahead||0))))throw Error('Mismatched evidence');
+        return evidence;
+      });
+      const evidence=await receiptLoad;
+      if(view!==activeView||$('gaps').hidden)return;
+      const x=evidence.sites[i].phases[p];
+      const green=x.repeat.green+x.sequence.green,missing=x.repeat.sideUnknown+x.sequence.sideUnknown;
+      note.textContent='Full hour · The recorder timestamps each poll before reading the channels. The next report repeated '+
+        x.next+' of '+x.events+' later updates on phase '+p+'. Of '+x.n+' affected seconds, '+x.repeat.seconds+
+        ' fit a repeated report and '+x.sequence.seconds+' more fit a sequence of changes within 10 s. '+
+        (green?'Side-street evidence was incomplete for '+missing+' of '+green+' possible green seconds. ':'')+
+        'All affected seconds remain unknown in the replay.';
+      note.hidden=false;
+    }catch{receiptLoad=null;}
+  }
+
   function draw(){
     const {i,p,bin,select}=view,site=data.sites[i],z=site.phases[p];
     const a=bin?(bin-1)*300:0,b=bin?a+300:3600;
@@ -51,6 +78,8 @@ const FloridaGaps=(()=>{
     const keys=Object.keys(reasons).filter(k=>window.strict[k]||window.residual[k]);
     $('gapCauses').innerHTML=keys.length?table(['Reason','Original gaps · s','Trial gaps · s'],
       keys.map(k=>[reasons[k],window.strict[k]||0,window.residual[k]||0])):'';
+    $('receiptNote').hidden=true;
+    if(window.residual.ahead)receiptNote(i,p);
     const first=z.opening.residual,renew=first.restart||0;
     $('gapOpening').hidden=!(p===2||p===6)||!renew;
     if(!$('gapOpening').hidden){
