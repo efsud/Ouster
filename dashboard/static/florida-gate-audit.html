@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Gate audit · Florida SR-436</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-accuracy.css"><link rel="stylesheet" href="/florida-gate-audit.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-gate-metrics.js"></script><script defer src="/florida-gate-audit.js"></script></head>
+<body data-florida-page="audit"><main>
+<header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Recorded hours</div>
+<h1>Where the count gates miss traffic</h1></div><button id="download" disabled>Export both hours · CSV</button></header>
+<div id="status" role="status">Reading the two local archives…</div>
+<div id="report" hidden>
+<div class="toolbar">
+<label>Recording · America/New_York<select id="date"><option value="dec">Dec 10, 2026 · Afternoon</option><option value="nov">Nov 24, 2026 · Afternoon</option></select></label>
+<label>Comparison<select id="mode"><option value="demand">Boston input · CTM response</option><option value="gates">Gates only · Fixed CTM</option><option value="combined">Gates + Boston input</option><option value="extra">Cranes Roost input · Sensitivity</option></select></label>
+<label>Travel direction<select id="dir"><option value="westbound">Westbound</option><option value="eastbound">Eastbound</option></select></label>
+<label>Map interval<select id="bin"></select></label></div>
+<div id="decision"></div>
+<div id="scores" aria-live="polite"></div><p id="support" class="muted"></p>
+<section class="overview">
+<div class="row"><h2 id="maptitle"></h2><div class="toolbar">
+<label>Map labels<select id="metric"><option value="count">Count error · vehicles / 5 min</option><option value="delay">Delay error · seconds / vehicle</option><option value="entries">Observed entries · vehicles</option></select></label>
+<button id="zoom">Inspect gates</button><button id="fit">Fit corridor</button></div></div>
+<div class="maphead"><div id="key"></div><div id="maplegend"></div></div>
+<div id="map" aria-label="Florida corridor with selectable intersections and gate locations"></div>
+<div class="muted" id="mapnote"></div></section>
+<section><div class="row"><h2 id="place"></h2><div class="toolbar">
+<label>Intersection<select id="site"></select></label><label>Gate evidence<select id="gate"><option value="entry">Entry · 70 m upstream</option><option value="stop">Exit · 10 m upstream</option></select></label></div></div>
+<div class="evidence"><div><div id="finding"></div><p id="description"></p><p class="muted" id="raw"></p></div>
+<div><h3>Where through traffic crossed</h3><div id="histogram"></div>
+<div class="muted">Lateral distance from the sensor axis, in metres. Each bar spans 2 m. Sensor angles and road centres remain approximate.</div></div></div>
+<div id="earlier" hidden>
+<h3>Earlier peak check · November 13, 2026</h3>
+<div id="peakdata" class="scroll"></div>
+<p class="muted">These two-hour checks use adjacent raw frames and the same assumed orientation. Counts include turns and unclassified movements. Gaps over three seconds are listed by receipt time. These peaks supply no CTM inputs or scores.</p>
+</div>
+<div id="plots"></div><p class="muted">Click any five-minute interval on a chart to update the map. Grey marks indicate unscored intervals. Values below are unrounded in the CSV.</p>
+<details><summary>Five-minute values, signed errors and exclusions</summary><div class="scroll" id="rows"></div></details></section>
+<section><h2>All seven intersections</h2><p class="muted">Hour totals at the 70 m gate and mean absolute errors for each approach. Choose a row to inspect its map location. Each pair uses the same supported intervals.</p>
+<div class="scroll" id="matrix"></div></section>
+<section><details><summary>Does the result depend on a single intersection or five-minute interval?</summary>
+<p>Each column shows the change in error after the selected correction. Negative values mean lower error. The last two columns show the smallest and largest change when each time interval or site is omitted from scoring in turn. A range across zero means one omission can reverse the result. The simulations stay fixed. These are sensitivity ranges. They are not confidence intervals.</p>
+<div class="scroll" id="sensitivity"></div></details></section>
+<section><details><summary>How the gates and errors were checked</summary>
+<p>Using the same timestamps and orientations, the audit compared a strip 18 m either side of the sensor axis with a strip 12 m either side of the mapped carriageway. A wider 60 m search on each side located through crossings beyond the original strip. It supplied no demand or reference counts.</p>
+<p>The screen requires at least 50 through crossings and at least 2% outside the original strip but on the mapped road, with evidence in at least six five-minute intervals on each date. The independent test requires at least 2% of road crossings outside the original strip in adjacent raw frames on each date. These are diagnostic choices. Agreement does not establish the exact number of vehicles.</p>
+<p>Count corrections use only supported entry gates. A flag at either end replaces the complete 60 m delay measurement with intact road-aligned tracks. Entry time determines the count interval. Exit time determines the delay interval. Each scored interval needs at least 240 s each of frame and known through phase coverage, and at least half of exit crossings with an observed entry. Delay requires 15 complete observations and at least one simulated completion. Counts supplied as demand and zero counts without independent visibility are excluded. No estimated tracks supply reference values.</p>
+<p>The original CTM study already used a mapped Palm Springs westbound reference. Its <a href="/florida-accuracy.html?period=test">published scores</a> remain unchanged. These comparisons use new measurement masks and the same CTM settings and recorded signal clocks. Both simulations keep the assumed phase assignments at Renaissance and Plaza Entrance. Both dates informed the gate screen. This is a retrospective sensitivity analysis. December 8 lacks the discarded raw positions required to repeat this check.</p>
+<div id="auditnote" class="muted"></div></details></section>
+</div></main></body></html>

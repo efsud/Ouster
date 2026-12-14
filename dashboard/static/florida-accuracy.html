@@ -27,7 +27,7 @@
 <p class="muted">Markers show five-minute means for delay and totals for entries. Open circles indicate excluded observations. A gap means a value is unavailable. Select a time on either chart to update the map. All times use America/New_York.</p>
 <details><summary>All twelve intervals and exclusions</summary><div class="scroll" id="intervals"></div></details></section>
 <section><h2>Errors by intersection</h2><p class="muted">Mean absolute errors on the same supported intervals. Select a row to inspect the approach. Counts at the two demand boundaries are inputs.</p><div id="sites" class="scroll"></div></section>
-<section><h2>Where the counts diverge</h2><p id="boundary"></p><div id="training"></div><p id="sensitivity" class="muted"></p></section>
+<section><div class="row"><h2>Where the counts diverge</h2><a href="/florida-gate-audit.html">Inspect gates and CTM errors on all 14 approaches →</a></div><p id="boundary"></p><div id="training"></div><p id="sensitivity" class="muted"></p></section>
 <section><details open><summary>How to read this comparison</summary><div id="method"></div>
 <p>The model uses recorded signals and external demand. It measures delay over the last 60 m between the 70 m and 10 m gates, subtracting free-flow time. Entry counts use the upstream crossing time. Delay uses the downstream crossing time. Each eligible approach and interval receives equal weight.</p>
 <p>Each interval needs 240 seconds of frames and of known through signal, and at least half of the downstream crossings must have a continuous upstream observation. Delay also needs 15 observed trips and one simulated completion. Missing data cannot improve the score. Matches are a sensitivity check only.</p>

@@ -1,0 +1,15 @@
+main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:clamp(1.2rem,2vw,1.6rem)}
+#map{height:clamp(315px,36vh,460px)}.overview{padding:15px 18px}
+.gateMarker{border:1px solid #a6b5ae;border-top:4px solid var(--marker,#87918e);border-radius:5px;background:#fff;text-align:center;padding:5px 2px;color:#173c3a;font:12px/1.32 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 1px 4px #173b3a26}
+.gateMarker span,.gateMarker b{display:block}.gateMarker.selected{background:#143d40;color:#fff;outline:2px solid white}.gateMarker.dot{border-radius:50%;border-width:2px;padding:3px;font-weight:650}
+.gateMarker[data-x]{font-variant-numeric:tabular-nums}.maphead b{font-weight:650}.swatch{display:inline-block;vertical-align:middle;height:9px;width:9px;background:var(--chip);margin:0 5px 2px 12px;border-radius:50%}
+.evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:25px;padding:16px 0;border-bottom:1px solid var(--edge);margin-bottom:15px}
+#finding{font:bold 1.1rem/1.4 -apple-system,sans-serif}#histogram svg{display:block;width:100%}
+#plots svg{min-height:155px}#plots h3{font-size:.92rem}#plots p{font-size:.8rem;color:var(--muted)}
+#matrix tr.current{background:#dcedea}#rows tr.focus{background:#edf5ec}
+#matrix td:nth-child(3){text-align:left}#rows th{position:sticky;top:0}#rows{max-height:440px}
+#maplegend{display:flex;flex-wrap:wrap}#rows td.reason{min-width:220px}#report a{color:#126e66}
+#map .leaflet-tooltip{color:var(--ink)}.gate-label{background:white;text-align:center;box-shadow:0 1px 3px #0003;font-size:11px;line-height:1.2;font-weight:bold;border:none;padding:5px;border-radius:3px;color:#173f41}
+@media(max-width:910px){.evidence{grid-template-columns:1fr;gap:10px}.overview{padding:11px}#maplegend span:first-child i{margin-left:0}#map{height:323px}}
+@media(max-width:600px){.toolbar button{flex:1}#map{height:300px}.score strong{display:block}#scores .score{padding:8px 12px}#plots svg{min-height:0}.maphead{gap:5px}}
+#earlier{padding:0 0 16px;margin-bottom:14px;border-bottom:1px solid var(--edge)}
