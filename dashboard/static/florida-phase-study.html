@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -77,6 +77,14 @@
 <div id="lightkey" class="muted"><i class="green"></i>Green <i class="yellow"></i>Yellow <i class="red"></i>Red <i class="striped"></i>Unknown</div>
 <div id="timeline" class="scroll"></div><p id="recovery"></p><p class="muted" id="relation"></p>
 <p id="budgetJump" hidden><a id="budgetLink" href="/florida-simulation.html#greenBudget">Inspect the green transfer by phase ID</a> · Repeating what-if cycle, separate from the recorded-phase comparison</p>
+<details id="transferCheck" hidden>
+<summary>Can we transfer green without moving gaps in the phase record?</summary>
+<p id="transferFocus"></p>
+<p class="muted">November 24 · One repeated cycle per intersection. Each pair combines an interval when both SR-436 phases are green with one when at least one side-street phase is green. The counts below refer to pairs of intervals. Select a site to inspect it on the map.</p>
+<div class="scroll" id="transferTable"></div>
+<p class="muted">Same duration keeps each phase’s total unknown time. Same seconds keeps every missing indication at the exact same second. The last two columns also require all opposing phases to report red during both transfer intervals. A pair can support one direction of transfer or both.</p>
+<p class="muted">This is an offline check of alternative intervals. The editor keeps its original choice. The test retains the recorded state order, yellow and known all-red durations, cycle and 15 s donor floor. Pedestrian timing and controller rules still require verification.</p>
+</details>
 <details id="passage" hidden>
 <summary>Did through traffic move during the reported greens?</summary>
 <h3 id="passagePlace"></h3>

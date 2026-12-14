@@ -4,6 +4,8 @@
 
 **At six intersections the existing transfer changes how many seconds lack a reported indication on at least one phase.** The displayed change in SR-436 green can be correct even when an unobserved interval also grows or shrinks. The editor now shows both effects for all eight phase IDs. Keep these comparisons as hypothetical schedules. There is no recommended controller change.
 
+[Check other transfer intervals in the same cycles](florida-phase-slots.md). Two pairs at Hattaway can preserve the missing indications and explicit opposing red when transferring time to the side street. None passed both checks for an increase to SR-436.
+
 ## Boston Avenue, one cycle
 
 The dashboard's opening example delays the Boston cycle by ten seconds and transfers five seconds to SR-436. The offset rotates the pattern without changing any duration. The transfer repeats five more seconds of a state with both arterial greens, and five fewer seconds of a state with both side-street greens.
