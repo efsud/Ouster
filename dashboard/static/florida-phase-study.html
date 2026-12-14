@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-plaza.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-plaza.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-accounting.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -36,6 +36,8 @@
 <div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Before <i class="good"></i>Trial CTM</div></div>
 <div class="scroll"><div id="plot"></div></div>
 <p class="muted" id="chartnote"></p>
+<p id="timeAccounting" hidden aria-live="polite"></p>
+<p id="completionSensitivity" class="muted" hidden></p>
 <details id="queues" hidden>
 <summary>Why can delay improve while the queue error grows?</summary>
 <p id="queueFocus"></p>

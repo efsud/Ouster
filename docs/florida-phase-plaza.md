@@ -50,6 +50,8 @@ The 12 ten-second blocks with different inflows span 13:26:49–13:28:49. Over t
 
 Presence and completed-trip travel time differ by 4.66 vehicle-seconds in each replay because the interval and completed-trip accounting use different boundaries. Those residuals happen to cancel here, and both runs have the same number of completions. That explains the matching reductions. Do not assume these measures are interchangeable for other intervals. Agreement checks the internal accounting of a model. It cannot establish whether the model reproduced the actual traffic.
 
+[Do the same time reductions agree across all seven intersections?](florida-phase-accounting.md) The corridor check includes seven intervals where mean delay fell while the delay summed over completed trips rose.
+
 ## Reproduction
 
 Run `node scripts/sr436_phase_plaza.cjs` after the [joint Essex check](florida-phase-carry.md). The [dashboard code](../dashboard/static/florida-phase-plaza.js) reads the existing local aggregate files. [JavaScript tests](../dashboard/tests/test_phase_plaza.js) check 1,500 synthetic cases and the archived comparison. The [independent optimization](../dashboard/tests/test_phase_plaza.py) uses SciPy. No new CTM run, schedule change, fitted demand or revision of the study scores was needed.

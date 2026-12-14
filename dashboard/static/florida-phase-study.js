@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -200,6 +200,12 @@
      $('selected').textContent+=' Simulated completions '+format(r.before.trips)+' → '+format(r.after.trips)+
        '. Entered since the start and still in this segment at interval end '+format(end('before'))+' → '+format(end('after'))+'.';
    }
+   const timeNote=period.four&&k==='delay'&&accounting?FloridaAccounting.describe(accounting,idx,dir,bin):'';
+   $('timeAccounting').hidden=!timeNote;
+   $('timeAccounting').textContent=timeNote;
+   const sensitivity=timeNote&&!bin?FloridaAccounting.sensitivity(accounting.summary):'';
+   $('completionSensitivity').hidden=!sensitivity;
+   $('completionSensitivity').textContent=sensitivity;
    chart(list);
    $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
    $('rows').innerHTML=grid(['Start','Recorded','Before','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
@@ -391,6 +397,8 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    if(data.periods.boston){
+     try{accounting=FloridaAccounting.analyze(data,data.periods.boston,mesh);}
+     catch{accounting=null;}
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}
      if(supply){
