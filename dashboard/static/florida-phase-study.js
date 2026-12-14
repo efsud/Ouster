@@ -164,6 +164,7 @@
    dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
    if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
    drawMap();details();signals();
+   FloridaOutages.show(val('date'),idx,dir,period,data.geometry);
    const url=new URL(location.href);
    for(const id of ['date','site','dir','metric','bin','phase'])url.searchParams.set(id,val(id));
    history.replaceState(null,'',url);
@@ -196,6 +197,7 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
+   if(location.hash==='#outages'&&val('date')==='nov')$('outages').scrollIntoView();
    map.on('zoomend',drawMap);map.on('resize',fit);
    $('fit').onclick=fit;$('date').onchange=pickDate;
    for(const id of ['dir','site','phase','metric','bin'])$(id).onchange=()=>refresh(id==='dir'||id==='site');

@@ -15,3 +15,13 @@
 #rows td.reason{min-width:180px}
 .toolbar label{min-width:0}
 @media(max-width:650px){#chartkey{font-size:.74rem}#map{height:260px}#maptitle{font-size:1.13rem}.row{gap:5px}#fit{font-size:.83rem}}
+#outages{scroll-margin-top:16px}
+#outages h2{margin:5px 0}
+#silentBands svg{width:100%;display:block;min-width:615px}
+#silentSummary{padding:11px 13px;border-left:3px solid #b35025;background:#fcf7f0}
+#silentSite{margin-top:18px}
+#outages table{min-width:840px}
+#outages th{white-space:normal;line-height:1.25}
+#outages td,#outages th{padding:8px 6px}
+#outages td:first-child,#outages th:first-child{white-space:nowrap}
+@media(max-width:650px){#silentBands svg{min-width:770px}}

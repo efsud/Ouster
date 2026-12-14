@@ -4,6 +4,8 @@
 
 **The signal feed sometimes reported an individual phase before the full intersection snapshot was ready.** The retained physical CTM cannot release traffic on an unknown indication. This can create a queue even when the phase channel actually reported green. A second replay recovers only supported reports, keeping all existing indications. It leaves the original dashboard, calibration and test scores in place.
 
+[Can earlier cycles predict a complete outage?](florida-phase-outages.md) covers a separate check on the November clock. Its forecasts do not enter the CTM results below.
+
 ## Paired results
 
 Each cell reports mean absolute error before → after. Parentheses give the number of comparable five-minute approach intervals. An interval is one intersection, one direction and one time bin. Delay is in seconds per vehicle. Entry count errors are vehicles per five minutes. Queue errors are in metres.

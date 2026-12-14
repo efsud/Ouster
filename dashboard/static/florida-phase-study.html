@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -44,6 +44,28 @@
 <div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
 <p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>
 </section>
+<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a></p>
+<section id="outages" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; Phase ID forecast &nbsp; / &nbsp; Separate diagnostic</div>
+<h2>Can an earlier cycle predict a silent signal?</h2>
+<p id="outageStatus" class="muted">Loading the November diagnostic…</p>
+<div id="outageReady" hidden>
+<p>The test covers the last 20 minutes. At each outage start we hide every report until the end of that window. The forecast uses only earlier cycles from the same intersection. The CTM scores above use no forecast colors.</p>
+<div class="toolbar">
+<label>Outage test<select id="silentMode"><option value="long">One 20-minute outage</option><option value="rolling">Four separate 5-minute outages</option></select></label>
+<label>Repeat which cycle?<select id="silentMethod"><option value="representative">Closest to typical timings</option><option value="latest">Last complete pair</option></select></label></div>
+<p id="silentSummary" class="muted"></p>
+<details><summary>Compare this test across all seven intersections</summary><div class="scroll" id="silentSites"></div></details>
+<h3 id="silentSite"></h3>
+<div id="silentBands" class="scroll"></div>
+<div class="muted">America/New_York · Stripes indicate no measurement or forecast. In the four-window test each dashed line marks a fresh start using earlier reports.</div>
+<p id="silentResult"></p>
+<div id="silentNumbers" class="scroll"></div>
+<p class="muted">False green means the forecast predicted green during a recorded red or yellow. Missed green means it predicted red or yellow during recorded green. Start errors include one-to-one matches within 60 s. Duration errors also require both ends of each green to be visible within the window. MAE means mean absolute error. The comparison excludes unknown seconds.</p>
+<div class="row"><h3>Which phase relationships repeat?</h3><label>Phase pair<select id="silentPair"></select></label></div>
+<div id="silentPairs" class="scroll"></div>
+<p class="muted">The cycle columns require full observations during a phase 2 cycle. The overlap columns compare individual green periods with visible starts and ends. A negative lag means the second phase led the first. A dash indicates insufficient evidence. Concurrent endings alone do not establish equal green times.</p>
+</div></section>
 <section><h2>What the scores cover</h2>
 <div class="scroll" id="matrix"></div>
 <details><summary>Does one site or one interval drive the result?</summary><div class="scroll" id="sensitivity"></div><p class="muted">The ranges show the change in mean absolute error after leaving out one site or one five-minute interval at a time across the corridor. Negative values mean lower error. A range that crosses zero indicates that the conclusion depends on which observations are included. These ranges are sensitivity checks.</p></details>
