@@ -65,23 +65,23 @@
 #breakRows .seconds i[data-state=Y]{background:#e9b133}
 #breakFinding{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}
 :is(#queues,#windows){margin:12px 0;scroll-margin-top:16px}
-:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) h3{margin-top:14px}
+:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) h3{margin-top:14px}
 #queueFocus,#timeWindowFinding,#blockResult{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}
-:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) table{min-width:740px}
-:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) th{white-space:normal;line-height:1.25}
-:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) tr.current{background:#dcedea}
-:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) td span{font-weight:600}
+:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) table{min-width:740px}
+:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) th{white-space:normal;line-height:1.25}
+:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) tr.current{background:#dcedea}
+:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) td span{font-weight:600}
 #queueChanges button,#fewTrips button{text-align:left}
 #queueChanges td:first-child{position:sticky;left:0;background:var(--paper)}
 #queueChanges .current td:first-child{background:#dcedea}
 @media(max-width:980px){
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) table,:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) tbody,:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) tr{display:block;min-width:0}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) td{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 8px;white-space:normal}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) td:first-child{font-weight:650;background:#f1f5f1;padding:8px;margin-top:8px}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) tr.current td:first-child{background:#dcedea}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) td:not(:first-child)::before{content:attr(data-label);text-align:left;color:var(--muted)}
-  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply) td span{flex-shrink:0}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) table,:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) tbody,:is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) tr{display:block;min-width:0}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) td{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 8px;white-space:normal}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) td:first-child{font-weight:650;background:#f1f5f1;padding:8px;margin-top:8px}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) tr.current td:first-child{background:#dcedea}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) td:not(:first-child)::before{content:attr(data-label);text-align:left;color:var(--muted)}
+  :is(#queues,#windows,#blockCheck,#passage,#transferCheck,#supply,#essexThrough) td span{flex-shrink:0}
 }
 #fewTrips td:first-child{text-align:left}
 #blockCheck{scroll-margin-top:16px;margin:12px 0}
@@ -112,3 +112,6 @@
 #supplyRows tr:last-child{font-weight:650}
 #transferFocus{background:#f4f6f3;padding:10px 12px;border-left:3px solid #507ba1}
 #transferTable button{text-align:left;white-space:nowrap}
+#essexThrough{scroll-margin-top:14px}
+#essexFinding{padding:11px 14px;background:#f4f6f3;border-left:3px solid #507ba1}
+#essexTable tr.current td{background:#dcedea}

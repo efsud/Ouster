@@ -6,6 +6,8 @@
 
 The recovered reports improved the inputs to a replay of the same hour. Neither a timing intervention nor field spillback has been demonstrated. The saved results do not establish a reduction over the entire 620-second gap.
 
+[Check the recorded through passages at Essex](florida-phase-essex.md). During the second interval, 110 tracks crossed the assumed stop line on stable green under both receipt timestamps. The near-zero modeled discharge before recovery conflicts with that observation.
+
 ## What changed in the comparison
 
 | Essex westbound, second five minutes | Recorded reference | Before recovery | With recovered reports |
