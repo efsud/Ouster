@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -76,6 +76,20 @@
 <div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>
 <div id="lightkey" class="muted"><i class="green"></i>Green <i class="yellow"></i>Yellow <i class="red"></i>Red <i class="striped"></i>Unknown</div>
 <div id="timeline" class="scroll"></div><p id="recovery"></p><p class="muted" id="relation"></p>
+<details id="passage" hidden>
+<summary>Did through traffic move during the reported greens?</summary>
+<h3 id="passagePlace"></h3>
+<p id="passageFinding"></p>
+<div class="row">
+<label>Observed event<select id="passageKind"><option value="pass">Crossing the 10 m gate</option><option value="continued">Also reached the sensor center</option><option value="release">Started moving before crossing</option></select></label>
+<label>Event time<select id="passageAxis"><option value="0">Adjusted trajectory time</option><option value="1">Original receipt time</option></select></label>
+</div>
+<div class="scroll" id="passageTable" aria-live="polite"></div>
+<p id="passageMask" class="muted"></p>
+<p class="muted">November 24 · Only Renaissance uses newly reported colors in the first 620 seconds. All other comparisons use retained colors. A stable second has the same supported color for two seconds on each side. Rates divide events by minutes of that color. A dash means there was no time of that color or no qualifying passage in the window.</p>
+<p class="muted">Crossings use the original trajectory strip and observed straight movements. Starts require a speed increase from 2.5 m/s or less to a higher speed upstream, followed by continuous movement to the gate. A selected five-minute row overlaps the periods above. This checks whether the measurements agree. It cannot prove a phase assignment, certify the stop line or fill an unknown signal.</p>
+<a href="/florida-gate-audit.html?date=nov&amp;site=2&amp;dir=westbound&amp;metric=visibility">Why the original strip missed westbound traffic at Renaissance</a>
+</details>
 <details id="gaps" hidden>
 <summary>Why are there gaps in the phase clock?</summary>
 <div id="gapStatus" class="muted">Checking the archived phase reports…</div>

@@ -318,6 +318,7 @@
    dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
    if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
    drawMap();details();queueView();signals();windowView();
+   FloridaPassage.show(period===data.periods.nov?period:null,idx,dir,bin,+val('phase'),stamp,grid,tr);
    BostonPhase.display(period,data.geometry,idx===3&&dir==='westbound'?bin:0,j=>{
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});

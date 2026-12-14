@@ -45,6 +45,8 @@ The initialization check hides the snapshot-ready flag in each of four later fiv
 
 Use full phase 2 red-to-green starts, one green, yellow and red sequence, and 40–360 seconds between starts. For each pair require both colors throughout the window and track inactive phases separately. On November 24 there are 86 complete phase 2 cycles. None has all eight channels continuously observed. Phases 2 and 4 are jointly observable and both active on 15 cycles, with no shared green and no equal green budgets. There are no qualifying pairs at Renaissance or Plaza. A universal rule tying those IDs together is unsupported. The map shows each site's evidence, including missing cases. Any future simulated schedule must preserve local phase relationships, cycle length, yellow and all-red. No schedule was recommended from these gaps.
 
+[Check the recovered indications against observed through traffic](florida-phase-passage.md). Eastbound crossings at Renaissance agree with the stable colors where both sources have support. The original westbound strip has no eligible crossing during the opening gap.
+
 ## Reproduce locally
 
 The four source archives and earlier [accuracy study](florida-accuracy-study.md) artifacts must already be present locally. The scripts below keep intermediate outputs under the ignored data directory. The local JSON includes the map and CSV without polls, individual tracks or credentials. Use a clean study directory for a new independent experiment. The replay command refuses to overwrite existing runs.
