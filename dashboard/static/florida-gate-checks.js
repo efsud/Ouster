@@ -131,9 +131,32 @@ const GateChecks = (() => {
     }
   }
 
+  function peakView(peaks,grid,tr){
+    const $=id=>document.getElementById(id);
+    $('peakStorage').hidden=!peaks;
+    if(!peaks)return;
+    const periods=[['am','Nov 13 · 07–09'],['pm','Nov 13 · 16–18'],['nov','Nov 24 · 13:16:39–14:16:39']];
+    const labels=['Period','Intervals','70 m → 10 m','Excess at 10 m','Excess at 70 m','Total per 5 min'];
+    $('peakStoragePlace').textContent=$('place').textContent+' · Vehicle equivalents beyond modeled storage';
+    const draw=()=>{
+      const selection=peaks[$('peakGuard').checked?'guard':'timing'];
+      $('peakStorageTable').innerHTML=grid(labels,periods.map(([key,title])=>{
+        const r=selection[key];
+        return tr([title,r.bins+' / '+r.available,r.bins?qty(r.entries)+' → '+qty(r.downstream):'—',
+          n(r.downstream_excess,1),n(r.entry_excess,1),n(r.per_bin)]);
+      }));
+      for(const row of $('peakStorageTable').querySelectorAll('tbody tr')){
+        [...row.cells].forEach((cell,i)=>{cell.dataset.label=labels[i];});
+      }
+    };
+    $('peakGuard').onchange=draw;
+    draw();
+  }
+
   function storageView(s,bin,stamp,grid,tr){
     const $=id=>document.getElementById(id);
     $('gateStorage').hidden=!s;
+    peakView(s?.peaks,grid,tr);
     if(!s)return;
     const titles=['November 24','Intervals','Sampled','Frame pairs','Flexible totals','Storage needed'];
     const variants=[['Full hour',s.all],['Visibility and timing checks',s.screened],['Also exclude clock corrections',s.strict]];

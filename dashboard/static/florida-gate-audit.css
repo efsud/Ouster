@@ -59,7 +59,7 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 }
 #gateStorage{margin:12px 0;scroll-margin-top:16px}
 #storageFinding{padding:10px 13px;background:#ecf6f1;border-left:3px solid #117b70}
-#storageTable th{white-space:normal;line-height:1.25}
+:is(#storageTable,#peakStorageTable) th{white-space:normal;line-height:1.25}
 #storageBins{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 #storageBins button{font-size:.85rem;padding:5px 9px;border:1px solid #c3cecb;color:#384e4f;background:#edf0ef}
 #storageBins button.strict{background:#d6efe3;color:#0a5a48;border-color:#7eb8a6}
@@ -67,9 +67,12 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 #storageBins button[aria-pressed=true]{outline:2px solid #173e40;outline-offset:1px}
 #storageBins button:focus-visible{outline:3px solid #dc933b}
 @media(max-width:875px){
-  #storageTable table,#storageTable tbody,#storageTable tr{display:block;min-width:0}
-  #storageTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  #storageTable td{display:flex;justify-content:space-between;gap:12px;padding:4px 7px;border:0}
-  #storageTable td:first-child{font-weight:650;border-top:1px solid var(--edge);padding-top:8px}
-  #storageTable td:not(:first-child)::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
+  :is(#storageTable,#peakStorageTable) table,:is(#storageTable,#peakStorageTable) tbody,:is(#storageTable,#peakStorageTable) tr{display:block;min-width:0}
+  :is(#storageTable,#peakStorageTable) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(#storageTable,#peakStorageTable) td{display:flex;justify-content:space-between;gap:12px;padding:4px 7px;border:0}
+  :is(#storageTable,#peakStorageTable) td:first-child{font-weight:650;border-top:1px solid var(--edge);padding-top:8px}
+  :is(#storageTable,#peakStorageTable) td:not(:first-child)::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
 }
+#peakStorage{scroll-margin-top:16px;border-top:1px solid var(--edge);padding-top:6px}
+#peakStorage label{display:block;line-height:1.5;margin:8px 0;color:var(--ink);font-size:.93rem}
+#peakStorage input{width:auto;vertical-align:middle;accent-color:#117b70}

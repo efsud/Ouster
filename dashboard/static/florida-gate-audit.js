@@ -286,8 +286,9 @@
    get('florida-simulation-gate-checks.local.json').then(async data=>{
      if(!await GateChecks.compatible(data,report))throw Error('Supplement mismatch');
      checks=data;evidence();
-     if(location.hash==='#gateStorage'&&!$('gateStorage').hidden){
-       $('gateStorage').open=true;$('gateStorage').scrollIntoView();
+     if(['#gateStorage','#peakStorage'].includes(location.hash)&&!$('gateStorage').hidden){
+       $('gateStorage').open=true;
+       $(location.hash==='#peakStorage'&&!$('peakStorage').hidden?'peakStorage':'gateStorage').scrollIntoView();
      }
      if(location.hash==='#overlap'&&!$('reachSplit').hidden&&!$('overlap').hidden){
        $('reachSplit').open=true;$('reachSplit').scrollIntoView();

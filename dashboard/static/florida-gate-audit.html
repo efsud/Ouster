@@ -64,6 +64,14 @@
 <h3>Five-minute starts · America/New_York</h3>
 <div id="storageBins"></div><p id="storageSelected"></p>
 <p class="muted">Green times pass all checks. Tan times have a clock correction. Grey times fail the visibility or timing checks. Select a time again to return to the full hour. Side traffic, track loss, filtering and approximate geometry can all affect the result. These are diagnostic bounds in vehicle equivalents. No counts were added.</p>
+<div id="peakStorage" hidden>
+<h3>Does the difference recur in both peaks?</h3>
+<p id="peakStoragePlace"></p>
+<p class="muted">All mapped frame pairs, including turns and short tracks. Each row covers the entire indicated period in New York time, regardless of the selected five minutes. The two excess columns show the minimum discrepancy on each side after allowing for storage. The last column divides their sum by the number of retained five-minute intervals.</p>
+<label><input id="peakGuard" type="checkbox"> Also exclude the first and last intervals and the interval before each November 13 sensor break</label>
+<div id="peakStorageTable" class="scroll" aria-live="polite"></div>
+<p class="muted">This comparison screens timing only. Each row skips receipt gaps over 3 s on November 13 or 1.5 s on November 24, and sensor breaks including steps over 0.35 s. Storage resets after each break. Coverage, traffic and the number of uninterrupted intervals differ. These discrepancies cannot identify missing vehicles or determine delay.</p>
+</div>
 </details>
 <details id="sampling" hidden><summary id="samplingLabel"></summary><p id="samplingText"></p><p id="clockText"></p><p id="localCase" hidden></p></details>
 <div id="earlier" hidden>

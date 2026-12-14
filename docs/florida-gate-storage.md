@@ -6,6 +6,8 @@
 
 The check uses November 24 only. It reads saved five-minute aggregates, with no new frame scan, track matching, model runs or changes to the published CTM scores. Entry is 70 m upstream and exit is 10 m upstream. Both are proxy locations. A positive difference means more exits than entries. Some vehicles may already have been present at the start of an interval.
 
+[See whether the gate discrepancy recurs in both November 13 peaks](florida-gate-peak-storage.md)
+
 ## One Boston example
 
 In the five minutes beginning at 13:46:39 America/New_York, the sampled trajectories gave **158 entries and 221 exits**. The adjacent-frame calculation gave **175 and 222**. Let each gate take any count between its two readings. Even the most favorable difference is 221 − 175 = 46 vehicles. If the segment started full and ended empty, the modeled storage of 43.5 vehicle equivalents could account for at most 43.5. At least **2.5 vehicle equivalents** remain unexplained under those assumptions. With 46 available spaces, that lower bound becomes zero. The actual storage has not been surveyed.
