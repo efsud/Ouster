@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Accuracy study · Florida SR-436</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-accuracy.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-accuracy.js"></script></head>
+<body data-florida-page="accuracy"><main>
+<header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Physical CTM</div>
+<h1>Does the model reproduce delay?</h1></div><button id="download" disabled>Export all dates · CSV</button></header>
+<p id="status" role="status">Reading local comparisons…</p>
+<div id="results" hidden>
+<div class="toolbar"><label>Recording<select id="period"><option value="train">Nov 24 · Calibration</option><option value="valid">Dec 8 · Validation</option><option value="test" selected>Dec 10 · Retrospective test</option></select></label>
+<label>Travel direction<select id="direction"><option>Eastbound</option><option>Westbound</option></select></label>
+<label>Intersection<select id="site"></select></label><label>Five-minute interval<select id="bin"></select></label></div>
+<div id="decision" aria-live="polite"></div><div id="scores"></div>
+<p id="support" class="muted"></p>
+<section><div class="row"><h2>Traffic on the corridor</h2><div class="toolbar">
+<label>Marker values<select id="metric"><option value="delay">Delay · s/vehicle</option><option value="count">Entries · vehicles</option></select></label>
+<label>Cell density<select id="layer"><option value="1">Candidate</option><option value="0">Baseline</option></select></label><button id="fit">Fit corridor</button></div></div>
+<div class="maphead"><div id="legend"></div><div class="ramp">0 <span></span> 100+ &nbsp;·&nbsp; vehicles/km/lane</div></div>
+<div id="map" aria-label="SR-436 model cells and comparison values"></div>
+<div id="mapnote" class="muted"></div></section>
+<section><div class="row"><h2 id="place"></h2><label class="inline"><input type="checkbox" id="estimates"> Show matched reference separately</label></div>
+<div id="chartkey" class="muted"></div><div id="selected"></div><div id="plots"></div>
+<p class="muted">Markers show five-minute means for delay and totals for entries. Open circles indicate excluded observations. A gap means a value is unavailable. Select a time on either chart to update the map. All times use America/New_York.</p>
+<details><summary>All twelve intervals and exclusions</summary><div class="scroll" id="intervals"></div></details></section>
+<section><h2>Errors by intersection</h2><p class="muted">Mean absolute errors on the same supported intervals. Select a row to inspect the approach. Counts at the two demand boundaries are inputs.</p><div id="sites" class="scroll"></div></section>
+<section><h2>Where the counts diverge</h2><p id="boundary"></p><div id="training"></div><p id="sensitivity" class="muted"></p></section>
+<section><details open><summary>How to read this comparison</summary><div id="method"></div>
+<p>The model uses recorded signals and external demand. It measures delay over the last 60 m between the 70 m and 10 m gates, subtracting free-flow time. Entry counts use the upstream crossing time. Delay uses the downstream crossing time. Each eligible approach and interval receives equal weight.</p>
+<p>Each interval needs 240 seconds of frames and of known through signal, and at least half of the downstream crossings must have a continuous upstream observation. Delay also needs 15 observed trips and one simulated completion. Missing data cannot improve the score. Matches are a sensitivity check only.</p>
+<p>Lane positions and road axes are approximate. Renaissance and Plaza have assumed phase assignments. The map offsets turn cells for visibility. December 10 overlapped earlier dashboard work. A fresh recording is needed for a blind test.</p>
+<div id="inventory" class="scroll"></div></details></section>
+</div></main></body></html>

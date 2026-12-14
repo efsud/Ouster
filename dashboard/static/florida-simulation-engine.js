@@ -27,13 +27,17 @@ const FloridaSimulation = (() => {
 
   function network(input, physics=input.physics??{}) {
     const capacity=physics.arterialCapacityVph;
+    const eastOnly=physics.eastOnly===true;
+    if(eastOnly && !(physics.referenceCapacityVph>0 && Number.isFinite(physics.referenceCapacityVph)))
+      throw Error('Directional run requires the frozen westbound capacity');
     if(capacity!==undefined && (!Number.isFinite(capacity) || capacity<=0))
       throw Error('A fitted capacity must be positive and finite');
     const cells=[], approaches=[], byKey=new Map(), edges=[], sources=[];
     function section(a, length, lanes, group, inside, start) {
       // Keep free speed and jam density fixed. Infer the backward-wave speed
       // from the fitted per-lane capacity of the triangular diagram.
-      const q=a.main && capacity!==undefined ? capacity/3600 : null;
+      const fitted=eastOnly&&a.arm==='E'?physics.referenceCapacityVph:capacity;
+      const q=a.main && fitted!==undefined ? fitted/3600 : null;
       if(q!==null && q>=jam*a.speed)throw Error('Capacity exceeds the free-flow branch');
       const w=q===null ? wave : q/(jam-q/a.speed);
       const count=Math.max(1,Math.floor(length/Math.max(15,a.speed,w))), dx=length/count;
@@ -58,7 +62,10 @@ const FloridaSimulation = (() => {
         const a={...spec,key:i+arm,i,arm,main,mix:spec.turnCounts.map(v=>v/total),groupsByMove:[],stop:[],inside:[]};
         a.index=approaches.length;approaches.push(a);byKey.set(a.key,a);
         const head=a.length-60;
-        const upstream=head>0?section(a,head,a.groups.shared,'link',false,-10-a.length):[];
+        // Inventory lanes apply to the link only. Keep the final 60 m turn pockets.
+        const linkLanes=physics.inventoryLinks && a.main && a.linkLanes!=null ? a.linkLanes : a.groups.shared;
+        if(!Number.isInteger(linkLanes)||linkLanes<1)throw Error('Invalid lane inventory');
+        const upstream=head>0?section(a,head,linkLanes,'link',false,-10-a.length):[];
         const groups={};
         for(const [group,lanes] of Object.entries(a.groups)){
           groups[group]=section(a,60,lanes,group,true,-70);
@@ -117,6 +124,18 @@ const FloridaSimulation = (() => {
 
   function simulate(input,edits={},mode='baseline',options={}){
     const {cells,edges,approaches,sources}=network(input,options.physics);
+    // Optional arterial discharge hypotheses. Defaults preserve the reference replay.
+    const {laneRelease=0,startupSeconds=0,eastOnly=false}=options.physics??input.physics??{};
+    if(!Number.isFinite(laneRelease)||laneRelease<0||laneRelease>1||
+       !Number.isInteger(startupSeconds)||startupSeconds<0||startupSeconds>4)
+      throw Error('Invalid shared-lane release or startup time');
+    const signalCells=[];
+    if(laneRelease||startupSeconds)for(const a of approaches.filter(a=>a.main && (!eastOnly||a.arm==='W'))){
+      for(const id of new Set(a.stop)){
+        const moves=[0,1,2].filter(m=>a.stop[m]===id);
+        signalCells.push({a,id,moves,prior:['?','?','?'],wait:[0,0,0]});
+      }
+    }
     const firstBin=options.firstBin??0,lastBin=options.endBin??12;
     if(!Number.isInteger(firstBin)||!Number.isInteger(lastBin)||firstBin<0||lastBin>12||lastBin<=firstBin)throw Error('Invalid replay interval');
     const begin=firstBin*300,end=lastBin*300;
@@ -142,6 +161,7 @@ const FloridaSimulation = (() => {
     });
     const n=new Float64Array(cells.length*3),dn=n.slice(),total=new Float64Array(cells.length);
     const send=total.slice(),receive=total.slice(),requests=total.slice(),scale=total.slice();
+    const released=new Float64Array(3*cells.length);
     const demand=new Float64Array(edges.length),reservoir=new Float64Array(sources.length);
     // First moments travel with the same share of tagged vehicles as each cell flux.
     // Only cohorts entering the 60 m footprint during this hour qualify.
@@ -180,9 +200,35 @@ const FloridaSimulation = (() => {
         const v=a.rate[Math.max(firstBin,Math.floor(t/300))]*a.mix[m];
         reservoir[j]+=v; arrived+=v;
       }
+      // Partial blocking at a multi-lane stop cell. Green movements may use
+      // some unused sending capacity, capped by their own stock and free speed.
+      // The receiving constraints and route weights still apply downstream.
+      for(const {a,id,moves,prior,wait} of signalCells){
+        let active=0;
+        for(const m of moves){
+          const color=colors[a.i][a.phases[m]-1];
+          if(color==='G' && (prior[m]==='R'||prior[m]==='Y'))wait[m]=startupSeconds;
+          if(color!=='G')wait[m]=0;
+          const k=3*id+m;
+          released[k]=color==='G' && !wait[m]?n[k]:0;
+          active+=released[k];
+          if(wait[m])wait[m]--;
+          prior[m]=color;
+        }
+        if(active>0){
+          const c=cells[id],proportional=send[id]/total[id];
+          const independent=Math.min(c.speed/c.dx,send[id]/active);
+          const share=c.lanes>1?laneRelease:0;
+          const rate=proportional+share*(independent-proportional);
+          for(const m of moves)released[3*id+m]*=rate;
+        }
+      }
       for(let j=0;j<edges.length;j++){
         const e=edges[j],i=e.from;
+
         let v=i<0?reservoir[e.source]:total[i]>0?send[i]*n[3*i+e.m]/total[i]*e.weight:0;
+        if(signalCells.length && e.leave!==undefined && approaches[e.leave].main && (!eastOnly||approaches[e.leave].arm==='W'))
+          v=released[3*i+e.m]*e.weight;
         if(e.phase && colors[e.site][e.phase-1]!=='G')v=0;
         demand[j]=v;if(e.to>=0)requests[e.to]+=v;
       }
