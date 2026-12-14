@@ -45,7 +45,15 @@
 </div>
 <details id="reachSplit" hidden><summary>What did the raw frames show for incomplete westbound tracks?</summary>
 <div id="reachSegments" aria-hidden="true"></div><div id="reachKeys"></div>
-<p id="reachOverlap"></p><p class="muted">November 24 · Grouped by the selected downstream crossing time. A raw entry needs adjacent frames crossing the 70 m gate on the mapped road. Continuity requires the same local ID, session and vehicle class in every frame through the end of the 10 m crossing bracket, with positive sensor steps up to 0.35 s and speeds up to 60 m/s. Broken runs include timing and class changes. Continuity cannot verify vehicle identity.</p>
+<p id="reachOverlap"></p>
+<div id="overlap" hidden>
+<h3>How many continuous tracks already appear in the entry count?</h3>
+<p id="overlapFinding"></p><p id="overlapTiming"></p>
+<div class="scroll" id="overlapTable"></div>
+<p class="muted">The saved totals show how many IDs were in each group, without listing which ones overlapped. Each range gives the limits those totals allow. Movement labels are provisional. The movement rows and time rows describe the same events in different ways. Do not add them together.</p>
+<p class="muted">A sample timing flag means the interval between sensor timestamps and the interval between processed sample times disagreed just before the fragment began. A separate check flags entire five-minute intervals with a delivery gap or sensor break. A track can begin in an earlier interval. Timing flags alone cannot explain a missing track.</p>
+</div>
+<p class="muted">November 24 · Grouped by the selected downstream crossing time. A raw entry needs adjacent frames crossing the 70 m gate on the mapped road. Continuity requires the same local ID, session and vehicle class in every frame through the end of the 10 m crossing bracket, with positive sensor steps up to 0.35 s and speeds up to 60 m/s. Broken runs include timing and class changes. Continuity cannot verify vehicle identity.</p>
 </details>
 <details id="sampling" hidden><summary id="samplingLabel"></summary><p id="samplingText"></p><p id="clockText"></p><p id="localCase" hidden></p></details>
 <div id="earlier" hidden>

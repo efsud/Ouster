@@ -44,3 +44,16 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
 #reachKeys i{display:inline-block;width:10px;height:10px;flex-shrink:0}
 #reachKeys b{margin-left:auto}
 @media(max-width:850px){#reachKeys{grid-template-columns:1fr}}
+#overlap{padding:12px 0;margin:10px 0;border-block:1px solid var(--edge);scroll-margin-top:16px}
+#overlapFinding{padding:10px 13px;background:#ecf6f1;border-left:3px solid #117b70}
+#overlapTable table{min-width:775px}
+#overlapTable th{white-space:normal;line-height:1.25}
+#overlapTable td:first-child{white-space:nowrap}
+#overlapTable tr.current{background:#e4f2ed}
+@media(max-width:650px){
+  #overlapTable table,#overlapTable tbody,#overlapTable tr{display:block;min-width:0}
+  #overlapTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #overlapTable td{display:flex;justify-content:space-between;gap:12px;padding:4px 7px;border:0}
+  #overlapTable td:first-child{font-weight:650;border-top:1px solid var(--edge);padding-top:8px}
+  #overlapTable td:not(:first-child)::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
+}

@@ -12,6 +12,11 @@ import os
 from contextlib import ExitStack
 from pathlib import Path
 
+if __package__:
+    from .sr436_gate_overlap import for_site
+else:
+    from sr436_gate_overlap import for_site
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'data/mgctm/gates-20261214'
 STATIC = ROOT / 'dashboard/static'
@@ -103,6 +108,8 @@ def build(base=BASE, static=STATIC):
     clock = index(base/'clock-gates.csv', keys, 28)
     blocks = index(base/'nov-block-summary.csv', keys, 28)
     sequences = index(base/'peak-continuity.csv', ['peak', *keys], 56)
+    intervals = (index(base/'clock-intervals.csv', ['site','direction','bin'], 168)
+                 if (base/'clock-intervals.csv').exists() else None)
     streams = index(base/'peak-clock-streams.csv', ['peak', 'site'], 14)
     balance = index(base/'gate-balance.csv', ['archive', 'site', 'direction'], 28)
     chain = index(base/'nov-essex-chain.csv', ['site', 'bin'], 24)
@@ -182,6 +189,8 @@ def build(base=BASE, static=STATIC):
                 require(missing['incomplete'] == int(balance['nov',name,d]['downstream_only']))
                 require(missing['no_upstream'] <= missing['incomplete'])
                 approach['missing'] = missing
+                if kind == 'west' and intervals is not None:
+                    approach['overlap'] = for_site(obs, intervals, data[strip]['rows'])
 
     # Check the paired, archived trace before offering an interval shortcut.
     trace = []

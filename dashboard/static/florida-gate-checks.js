@@ -94,6 +94,43 @@ const GateChecks = (() => {
     ];
   }
 
+  const range=([a,b])=>a===b?qty(a):qty(a)+'–'+qty(b);
+
+  function overlapText(row){
+    if(!row.continuous)return 'There were no continuous raw crossings in this selection.';
+    const [lo,hi]=row.unlisted;
+    const shared=range([row.continuous-hi,row.continuous-lo]);
+    return 'Among '+qty(row.continuous)+' continuous raw '+(row.continuous===1?'crossing':'crossings')+
+      ', the sampled entry list already includes '+shared+' local '+(shared==='1'?'ID':'IDs')+
+      '. The number absent from that list is '+range(row.unlisted)+'. These bounds cannot establish additional vehicles or delay.';
+  }
+
+  function overlapTable(evidence,bin,slot,grid,tr){
+    const $=id=>document.getElementById(id);
+    const row=bin<0?evidence.hour:evidence.bins[bin];
+    $('overlapFinding').textContent=overlapText(row);
+    $('overlapTiming').textContent='The sample timing check flagged '+range(row.timedContinuous)+' of the '+
+      qty(row.continuous)+' continuous cases. Of '+qty(row.absent)+' incomplete cases without a raw point beyond 70 m, '+
+      qty(row.absentNoPrior)+' also had no earlier sample under the same local ID.';
+    const renderRow=(label,v,active=false)=>tr([label,qty(v.incomplete),qty(v.absent),qty(v.continuous),
+      range(v.unlisted),range(v.timedContinuous),range(v.timedUnlisted)],active?'current':'');
+    const rows=[renderRow('Whole hour',evidence.hour,bin<0)];
+    if(bin>=0)rows.push(renderRow(slot+(row.flagged?' · flagged':' · unflagged'),row,true));
+    for(const [k,label] of [['through','Through'],['other','Other movements'],['unknown','Unclassified']]){
+      if(evidence.movement[k])rows.push(renderRow(label+' · hour',evidence.movement[k]));
+    }
+    for(const key of ['clear','flagged']){
+      const v=evidence.groups[key];
+      if(v)rows.push(renderRow((key==='clear'?'Unflagged':'Flagged')+' intervals · '+v.nBins,v));
+    }
+    const labels=['Group','Incomplete','No point beyond 70 m','Continuous','Continuous, absent from entries',
+      'Continuous with timing flag','Absent and continuous with timing flag'];
+    $('overlapTable').innerHTML=grid(labels,rows);
+    for(const row of $('overlapTable').querySelectorAll('tbody tr')){
+      [...row.cells].forEach((cell,i)=>{cell.dataset.label=labels[i];});
+    }
+  }
+
   function render({checks,day,period,idx,dir,bin,mode,gate,time,grid,tr}){
     const $=id=>document.getElementById(id);
     const nov=day==='nov', date=nov?'Nov 24':'Dec 10', slot=bin<0?'whole hour':time(period.start+bin*300);
@@ -119,6 +156,7 @@ const GateChecks = (() => {
         ' Side movements, incomplete detection and uncertain geometry can all affect the difference.';
     }
     const missing=nov?(bin<0?record?.missing:record?.missing?.bins?.[bin]):null;
+    $('overlap').hidden=true;
     $('reachMissing').hidden=!missing;
     $('reachSplit').hidden=!missing||missing.pair===undefined||!missing.incomplete;
     if(missing){
@@ -129,6 +167,10 @@ const GateChecks = (() => {
         ' incomplete tracks, no raw vehicle point under the same local ID and session lay beyond 70 m '+span+'. '+extra:
         'Every downstream crossing in this interval had an intact observed entry.';
       if(!$('reachSplit').hidden){
+        if(record?.overlap){
+          overlapTable(record.overlap,bin,slot,grid,tr);
+          $('overlap').hidden=false;
+        }
         const parts=partition(missing);
         $('reachSegments').innerHTML=parts.map(([label,count,color])=>
           '<span style="background:'+color+';width:'+100*count/missing.incomplete+'%" title="'+label+' · '+qty(count)+'"></span>').join('');
@@ -175,6 +217,6 @@ const GateChecks = (() => {
       }
     }
   }
-  return {reach,errors,comparisons,render,compatible,localCase,partition};
+  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText};
 })();
 if(typeof module!=='undefined')module.exports=GateChecks;

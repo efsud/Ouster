@@ -85,3 +85,11 @@ test('November reach diagnostics match the intact-traversal denominator in every
      assert.equal(m.bins.reduce((s,r)=>s+r[name],0),total);
  }
 });
+
+test('bounds show the complement of the absent IDs and handle singletons',()=>{
+ const {overlapText}=require('../static/florida-gate-checks.js');
+ assert.match(overlapText({continuous:219,unlisted:[77,126]}),/93–142 local IDs.*77–126/);
+ assert.match(overlapText({continuous:22,unlisted:[6,6]}),/16 local IDs.*is 6\./);
+ assert.match(overlapText({continuous:1,unlisted:[0,0]}),/1 local ID\./);
+ assert.match(overlapText({continuous:0,unlisted:[0,0]}),/no continuous/);
+});

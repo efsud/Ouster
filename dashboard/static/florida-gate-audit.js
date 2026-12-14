@@ -278,6 +278,9 @@
    get('florida-simulation-gate-checks.local.json').then(async data=>{
      if(!await GateChecks.compatible(data,report))throw Error('Supplement mismatch');
      checks=data;evidence();
+     if(location.hash==='#overlap'&&!$('reachSplit').hidden&&!$('overlap').hidden){
+       $('reachSplit').open=true;$('reachSplit').scrollIntoView();
+     }
    }).catch(()=>{
      $('supplementStatus').hidden=false;
      $('supplementStatus').textContent='The optional sampling, timing and continuity checks are unavailable for this local export. The original gate comparisons remain available.';
