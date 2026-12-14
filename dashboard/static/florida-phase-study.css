@@ -1,0 +1,17 @@
+.fl-rail{overflow-y:auto}
+#map{height:clamp(255px,31vh,365px)}
+#support{max-width:118ch}
+#plot svg,#timeline svg{display:block;width:100%;min-width:615px}
+#plot svg{max-height:286px}
+#plot rect[data-bin]{cursor:pointer}#plot rect[data-bin]:hover,#plot rect[data-bin]:focus{fill:#145b5617;outline:none}
+#lightkey{margin:12px 0}
+#lightkey i,.blues{display:inline-block;width:21px;height:10px;margin:0 5px 0 12px}
+#lightkey i:first-child,.blues{margin-left:0}
+.blues{background:linear-gradient(to right,#acc8d5,#355672,#1e4056);width:78px}
+.observed{background:#163e40}.old{background:#b35025}.good{background:#007a69}.worse{background:#b94725}.neutral{background:#838c8e}
+.green{background:#258672}.yellow{background:#e9b133}.red{background:#c75544}.striped{background:repeating-linear-gradient(110deg,#e4e7e4 0 3px,#a5b3ac 3px 4px)}
+#support b{font-weight:600}#timeline{margin:0}
+#pairs{max-height:285px}#pairs th{position:sticky;top:0}
+#rows td.reason{min-width:180px}
+.toolbar label{min-width:0}
+@media(max-width:650px){#chartkey{font-size:.74rem}#map{height:260px}#maptitle{font-size:1.13rem}.row{gap:5px}#fit{font-size:.83rem}}

@@ -311,6 +311,8 @@ const FloridaSimulation = (() => {
       groupResults[key]=subset(a=>ids.has(a.key));
     }
     return {...(density?{cellDensity:density}:{}),...(options.kpiGroups?{groupResults}:{}),
+      // Optional read-only series for five-minute comparisons on common seconds.
+      ...(options.queueSeries?{queueSeries:Object.fromEntries(approaches.map(a=>[a.key,stats[a.index].queue]))}:{}),
       ...(options.fiveMinute?{fiveMinute}:{}),corridor:subset(a=>a.main),eastbound:subset(a=>a.arm==='W'),westbound:subset(a=>a.arm==='E'),
       local:Object.fromEntries(approaches.map(a=>[a.key,{...summarize([stats[a.index]]),
         backlog:sources.reduce((v,src,j)=>v+(src.a===a?reservoir[j]:0),0)}])),

@@ -1,0 +1,208 @@
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id),val=id=>$(id).value;
+ const finite=Number.isFinite,format=(x,k=2)=>finite(x)?x.toFixed(k):'—';
+ const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:null;
+ const stamp=t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'});
+ const paired=e=>finite(e.before)&&finite(e.after);
+ const shade=x=>x==null||Math.abs(x)<1e-7?'#838c8e':x<0?'#007a69':'#b94725';
+ const units={delay:'s/vehicle',count:'vehicles/5 min',queue:'m'};
+ const title={delay:'Delay',count:'Entry count',queue:'Queue p95'};
+ const dirName=d=>d==='eastbound'?'Eastbound':'Westbound';
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const grid=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+ const tr=(a,active=false)=>'<tr'+(active?' class="current"':'')+'>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ const siteRows=i=>period.rows.filter(r=>r.i===i&&r.direction===dir).sort((a,b)=>a.bin-b.bin);
+ const shown=list=>list.filter(r=>!bin||r.bin===bin);
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells;
+
+ function metric(list,key=k){
+   const good=list.map(r=>r.errors[key]).filter(paired);
+   const before=avg(good.map(x=>Math.abs(x.before))),after=avg(good.map(x=>Math.abs(x.after)));
+   return {n:good.length,before,after,change:good.length?after-before:null};
+ }
+ function card(label,s,unit){
+   return '<div class="score"><h3>'+label+'</h3><strong>'+format(s.before)+' → '+format(s.after)+'</strong>'+
+     '<small>'+unit+' · '+s.n+' pairs · <b style="color:'+shade(s.change)+'">'+
+     (s.change==null?'Unscored':Math.abs(s.change)<1e-7?'Unchanged':format(Math.abs(s.change))+(s.change<0?' lower':' higher'))+'</b></small></div>';
+ }
+ function overview(){
+   const s=period.summary,t=period.byDirection;
+   $('scores').innerHTML=card('Corridor delay error',s.delay,units.delay)+card('Eastbound count error',s.east,units.count)+card('Westbound count error',s.west,units.count);
+   const render=(name,x)=>name+' <b style="color:'+shade(x.change)+'">'+format(x.before)+' → '+format(x.after)+'</b>';
+   $('support').innerHTML='Whole hour · '+stamp(period.start)+'–'+stamp(period.end)+' Eastern · Mean absolute error on paired intervals. Delay in s/vehicle · '+
+     render('Eastbound',t.eastbound)+' · '+render('Westbound',t.westbound)+'. '+s.delay.gain+' additional delay intervals and '+s.delay.loss+' lost intervals excluded.';
+   const items=[['Corridor delay · s/vehicle',s.delay],['Eastbound delay · s/vehicle',t.eastbound],['Westbound delay · s/vehicle',t.westbound],
+     ['Eastbound entries · vehicles/5 min',s.east],['Westbound entries · vehicles/5 min',s.west],['Queue proxy · m',s.queue]];
+   $('matrix').innerHTML=grid(['Full hour','Pairs','Added','Lost','MAE before','MAE after','Bias before','Bias after'],
+     items.map(([name,x])=>tr([name,x.n,x.gain,x.loss,format(x.before),format(x.after),format(x.biasBefore),format(x.biasAfter)])));
+ }
+ function sensitivity(){
+   const items=[['Corridor delay','delay'],['Eastbound delay','delay','eastbound'],['Westbound delay','delay','westbound'],
+     ['Eastbound counts','count','eastbound'],['Westbound counts','count','westbound'],['Queue proxy','queue']];
+   $('sensitivity').innerHTML=grid(['Change in error','Full hour','Omit a site','Omit an interval'],items.map(([name,key,d])=>{
+     const list=period.rows.filter(r=>!d||r.direction===d);
+     const range=field=>{
+       const deltas=[...new Set(list.map(r=>r[field]))].map(j=>metric(list.filter(r=>r[field]!==j),key).change).filter(finite);
+       return deltas.length?format(Math.min(...deltas))+' to '+format(Math.max(...deltas)):'—';
+     };
+     return tr([name+' · '+units[key],format(metric(list,key).change),range('i'),range('bin')]);
+   }));
+ }
+ function fit(){
+   map.fitBounds(data.geometry.map(s=>[s.origin.lat,s.origin.lng]),{padding:[Math.min(65,map.getSize().x*.18),72],maxZoom:18,animate:false});
+   drawMap();
+ }
+ function drawMap(){
+   if(!period)return;
+   cells.clearLayers();marks.clearLayers();
+   const compact=map.getSize().x<770;
+   const when=bin?stamp(period.start+300*(bin-1))+'–'+stamp(period.start+300*bin):'Full hour';
+   $('maptitle').textContent=dirName(dir)+' · '+title[k]+' error';
+   $('key').textContent=when+' · '+(bin?'Absolute error':'Mean absolute error')+' ('+units[k]+')';
+   for(const c of mesh.cells){
+     if(c.approach.at(-1)!==(dir==='eastbound'?'W':'E'))continue;
+     const d=arm=>bin?period.density[arm][bin-1][c.id]:avg(period.density[arm].map(b=>b[c.id]));
+     const m=d('after'),color=['#acc8d5','#84adc3','#547f9a','#355672','#1e4056'][[10,25,50,90].filter(v=>m>=v).length];
+     L.polyline(loc(c).coords,{weight:['link','shared'].includes(c.group)?9:4,color,opacity:.96})
+       .bindTooltip(esc(data.geometry[parseInt(c.approach,10)].name)+' · '+c.group+' cell '+c.id+' · '+format(c.dx,1)+' m<br>'+
+         format(d('before'),1)+' → '+format(m,1)+' vehicles/km/lane')
+       .on('click',()=>select(parseInt(c.approach,10))).addTo(cells);
+   }
+   data.geometry.forEach((site,i)=>{
+     const list=shown(siteRows(i)),s=metric(list),small=compact&&idx!==i;
+     const display=k==='count'&&list[0].boundary?'Demand input':s.n?format(s.before,1)+' → '+format(s.after,1):'No pair';
+     const origin=[site.origin.lat,site.origin.lng],point=map.latLngToContainerPoint(origin).add([0,small?0:i%2?51:-51]);
+     if(compact&&!small)point.x=Math.max(62,Math.min(point.x,map.getSize().x-62));
+     const ll=map.containerPointToLatLng(point);
+     if(!small){
+       L.polyline([origin,ll],{color:'#748982',weight:1.3,interactive:false}).addTo(marks);
+       L.circleMarker(origin,{radius:4,fillColor:'#143d40',fillOpacity:1,color:'white',weight:1.5}).addTo(marks);
+     }
+     const html=small?String(i+1):'<b>'+esc(site.name)+'</b><span>'+display+'</span>';
+     const marker=L.marker(ll,{title:site.name+' · '+display,icon:L.divIcon({html,className:'gateMarker'+(small?' dot':'')+(idx===i?' selected':''),
+       iconSize:small?[24,24]:[118,46]})}).bindTooltip(esc(site.name)+' · '+display+' · '+s.n+' pairs').on('click',()=>select(i)).addTo(marks);
+     marker.getElement().style.setProperty('--marker',shade(s.change));
+   });
+ }
+
+ function chart(list){
+   const fields=['before','after','observed'],colors=['#b35025','#007a69','#163e40'];
+   const max=Math.max(1,...list.flatMap(r=>fields.map(f=>r[f][k])).filter(finite));
+   const step=Math.max(1,Math.ceil(max/4)),x=j=>46+j*71,y=v=>183-155*v/(4*step);
+   let svg='<svg viewBox="0 0 910 222" role="group" aria-label="Five-minute '+title[k]+' in '+units[k]+'"><g font-size="12" fill="#415c5c">';
+   for(let j=0;j<=4;j++)svg+='<path d="M43 '+y(j*step)+'H896" stroke="#dce6e1"/><text text-anchor="end" x="36" y="'+(y(j*step)+4)+'">'+j*step+'</text>';
+   list.forEach((r,j)=>{
+     if(!paired(r.errors[k]))svg+='<rect x="'+x(j)+'" y="18" width="69" height="166" fill="#7c84831a"/>';
+     if(bin===r.bin)svg+='<rect x="'+x(j)+'" y="18" width="69" height="166" fill="none" stroke="#183f41" stroke-width="2"/>';
+     const cx=x(j)+34;
+     for(const [a,f] of fields.entries()){
+       const v=r[f][k];if(!finite(v))continue;
+       if(f==='observed')svg+='<path d="M'+(cx-22)+' '+y(v)+'h44" stroke="'+colors[a]+'" stroke-width="3"/><circle cx="'+cx+'" cy="'+y(v)+'" r="4" fill="'+colors[a]+'"/>';
+       else svg+='<rect x="'+(cx-16+17*a)+'" y="'+y(v)+'" width="15" height="'+(183-y(v))+'" fill="'+colors[a]+'"/>';
+     }
+     const label=stamp(r.start)+' · Recorded '+format(r.observed[k])+' · Retained '+format(r.before[k])+' · Trial '+format(r.after[k])+' · '+(paired(r.errors[k])?'paired':'unscored');
+     svg+='<text x="'+cx+'" y="205" text-anchor="middle">'+stamp(r.start)+'</text><rect data-bin="'+r.bin+'" tabindex="0" role="button" aria-label="'+label+
+       '" x="'+x(j)+'" y="17" width="70" height="194" fill="transparent"><title>'+label+'</title></rect>';
+   });
+   $('plot').innerHTML=svg+'</g></svg>';
+   for(const el of $('plot').querySelectorAll('[data-bin]')){
+     el.onclick=()=>{ $('bin').value=Number(el.dataset.bin)===bin?'0':el.dataset.bin;refresh(); };
+     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick();$('plot').querySelector('[data-bin="'+el.dataset.bin+'"]').focus();}};
+   }
+ }
+ function details(){
+   const list=siteRows(idx),scope=shown(list),s=metric(scope),r=scope[0],name=data.geometry[idx].name;
+   $('place').textContent=name+' · '+dirName(dir)+' · '+title[k]+' ('+units[k]+')';
+   const reasons=a=>[...new Set([...a.errors[k].beforeReasons,...a.errors[k].afterReasons])].join(' · ');
+   const fmt=a=>format(a[k]);
+   const note=bin?'Recorded '+fmt(r.observed)+' · Retained '+fmt(r.before)+' · Trial '+fmt(r.after)+' '+units[k]+'. ':
+     s.n?'Paired error '+format(s.before)+' → '+format(s.after)+' '+units[k]+' across '+s.n+' of 12 intervals. ':r.boundary&&k==='count'?'Supplied boundary demand is excluded from count scoring. ':'No eligible pairs. See the exclusions below. ';
+   $('selected').textContent=name+' · '+note+(bin&&!s.n?'Unscored · '+reasons(r)+'. ':'')+
+     (bin&&finite(r.after.linkPct)?'Simulated upstream storage '+format(r.before.linkPct,1)+'% → '+format(r.after.linkPct,1)+'%. ':'')+
+     'Through phase '+r.phase+(r.assumed?' (assumed)':'')+' · '+sum(scope.map(z=>z.added))+' s recovered, '+sum(scope.map(z=>z.remaining))+' s unknown.';
+   chart(list);
+   $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
+   $('rows').innerHTML=grid(['Start','Recorded','Retained','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
+     '<tr'+(a.bin===bin?' class="focus"':'')+'><td><button data-t="'+a.bin+'">'+stamp(a.start)+'</button></td>'+
+     [fmt(a.observed),fmt(a.before),fmt(a.after),format(a.errors[k].before),format(a.errors[k].after),a.completed+' / '+a.exits,
+       format(a.before.linkPct,1)+' → '+format(a.after.linkPct,1)].map(v=>'<td>'+v+'</td>').join('')+
+       '<td class="reason">'+esc(reasons(a)||'Paired')+'</td></tr>'));
+   for(const el of $('rows').querySelectorAll('button'))el.onclick=()=>{$('bin').value=el.dataset.t;refresh();};
+ }
+ function signals(){
+   const p=+val('phase'),site=period.evidence[idx],obs=site.observed;
+   const a=bin?(bin-1)*300:0,b=bin?a+300:3600;
+   const seq=key=>site[key].flatMap(([n,state])=>Array(n).fill(state[p-1])).slice(a,b);
+   const before=seq('prior'),after=seq('trial');
+   const colors={G:'#258672',Y:'#e9b133',R:'#c75544','?':'url(#unknown)'};
+   let svg='<svg viewBox="0 0 930 94" role="img" aria-label="Retained and trial phase colors"><defs><pattern id="unknown" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e4e7e4"/><path d="M5 0L0 5" stroke="#a5b3ac"/></pattern></defs><g font-size="12" fill="#163e40">';
+   for(const [row,seq] of [before,after].entries()){
+     svg+='<text x="0" y="'+(23+row*29)+'">'+(row?'Trial':'Retained')+'</text>';
+     for(let j=0,end;j<seq.length;j=end){
+       end=j+1;while(end<seq.length&&seq[j]===seq[end])end++;
+       svg+='<rect x="'+(95+800*j/seq.length)+'" y="'+(7+row*29)+'" height="23" width="'+800*(end-j)/seq.length+'" fill="'+colors[seq[j]]+'"><title>'+
+         stamp(period.start+a+j)+' · '+({G:'Green',R:'Red',Y:'Yellow','?':'Unknown'})[seq[j]]+' · '+(end-j)+' s</title></rect>';
+     }
+   }
+   for(let t=0;t<=5;t++)svg+='<text text-anchor="middle" x="'+(95+160*t)+'" y="82">'+stamp(period.start+a+(b-a)*t/5)+'</text>';
+   $('timeline').innerHTML=svg+'</g></svg>';
+   const added=after.filter((v,j)=>before[j]==='?'&&v!=='?');
+   $('phaseTitle').textContent=data.geometry[idx].name+' · Phase '+p;
+   $('recovery').textContent=added.length+' of '+(b-a)+' seconds recovered from additional phase reports, including '+added.filter(x=>x==='G').length+
+     ' s of green. Unknown time totals '+after.filter(x=>x==='?').length+' s.';
+   const pair=obs.pairs['2-4'];
+   $('relation').textContent='Original hour · '+obs.cycles+' complete phase 2 cycles. '+(pair.both?
+     'Phases 2 and 4 both ran with full observations in '+pair.both+' cycles. They shared green in '+pair.overlap+' and had equal total green in '+pair.equalGreen+'.':
+     'No complete cycle with both phases 2 and 4 active and fully observed. Their relationship is unresolved.');
+   $('durations').innerHTML=grid(['Phase','Complete greens','Shortest · s','Median · s','Longest · s'],Object.entries(obs.durations).map(([id,v])=>
+     tr([id,v.n,format(v.minimum,0),format(v.median,1),format(v.maximum,0)],+id===p)));
+   $('pairs').innerHTML=grid(['Phase IDs','Complete','Inactive','Both ran','Overlapping green','Equal green time','Identical colors'],
+     Object.entries(obs.pairs).map(([pair,v])=>tr([pair,v.complete,v.inactive,v.both,v.overlap,v.equalGreen,v.identical],pair.split('-').includes(String(p)))));
+ }
+ function refresh(resetPhase=false){
+   dir=val('dir');idx=+val('site');k=val('metric');bin=+val('bin');
+   if(resetPhase)$('phase').value=String(siteRows(idx)[0].phase);
+   drawMap();details();signals();
+   const url=new URL(location.href);
+   for(const id of ['date','site','dir','metric','bin','phase'])url.searchParams.set(id,val(id));
+   history.replaceState(null,'',url);
+ }
+ function select(i){$('site').value=i;refresh(true);}
+ function pickDate(){
+   const bin=val('bin');
+   period=data.periods[val('date')];
+   $('bin').replaceChildren(new Option('Full hour','0'),...Array.from({length:12},(_,j)=>
+     new Option(stamp(period.start+j*300)+'–'+stamp(period.start+(j+1)*300),j+1)));
+   $('bin').value=bin||'0';overview();sensitivity();refresh(true);
+ }
+ async function start(){
+   const get=async name=>{const res=await fetch('/'+name,{cache:'no-store'});if(!res.ok)throw Error('Missing '+name);return res.json();};
+   let roads;
+   [data,roads]=await Promise.all([get('florida-simulation-phase-study.local.json'),get('sr436-heatmap-roads.json')]);
+   if(data.version!==1)throw Error('Unexpected export version');
+   $('report').hidden=false;$('status').hidden=true;
+   const params=new URLSearchParams(location.search);
+   $('site').replaceChildren(...data.geometry.map((s,i)=>new Option((i+1)+' · '+s.name,i)));
+   $('phase').replaceChildren(...Array.from({length:8},(_,i)=>new Option('Phase '+(i+1),i+1)));
+   $('site').value='3';
+   function fromUrl(id){
+     if([...$(id).options].some(x=>x.value===params.get(id)))$(id).value=params.get(id);
+   }
+   for(const id of ['date','site','dir','metric'])fromUrl(id);
+   map=L.map('map',{zoomSnap:.2,minZoom:12,maxZoom:21,scrollWheelZoom:false}).setView([28.663,-81.378],16);
+   map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('© OpenStreetMap contributors');
+   for(const [kind,line] of roads.roads)L.polyline(line,{weight:kind==='main'?4:1.3,color:'#d3dacf',interactive:false}).addTo(map);
+   cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
+   mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
+   pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
+   map.on('zoomend',drawMap);map.on('resize',fit);
+   $('fit').onclick=fit;$('date').onchange=pickDate;
+   for(const id of ['dir','site','phase','metric','bin'])$(id).onchange=()=>refresh(id==='dir'||id==='site');
+   $('download').disabled=false;$('download').onclick=()=>{
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.csv],{type:'text/csv'}));
+     a.download='sr436-phase-study.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+   };
+ }
+ start().catch(e=>{$('report').hidden=true;$('status').hidden=false;$('status').textContent='Local phase comparison unavailable. '+e.message;console.error(e);});
+})();

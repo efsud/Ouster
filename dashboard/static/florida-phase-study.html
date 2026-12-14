@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Phase recovery · SR-436</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-accuracy.css"><link rel="stylesheet" href="/florida-gate-audit.css">
+<link rel="stylesheet" href="/florida-phase-study.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-phase-study.js"></script></head>
+<body data-florida-page="phases"><main>
+<header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
+<h1>What changes when we recover signal phases?</h1></div>
+<button id="download" disabled>Export both hours · CSV</button></header>
+<div id="status" role="status">Reading the local phase study…</div>
+<div id="report" hidden>
+<div class="toolbar">
+<label>Recording · America/New_York<select id="date">
+<option value="dec8">Dec 8, 2026 · Comparison</option><option value="nov">Nov 24, 2026 · Development</option>
+</select></label><label>Direction<select id="dir"><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label>
+<label>Map &amp; chart<select id="metric"><option value="delay">Delay · s/vehicle</option><option value="count">Entries · vehicles/5 min</option><option value="queue">Queue p95 · metres</option></select></label>
+<label>Map interval<select id="bin"></select></label><label>Intersection<select id="site"></select></label>
+</div>
+<p id="decision">The trial uses additional reports from the recorded phase IDs. Traffic inputs and CTM settings stay fixed. Every comparison reads <b>retained model → trial</b>.</p>
+<div id="scores"></div>
+<p class="muted" id="support"></p>
+<section class="overview">
+<div class="row"><h2 id="maptitle"></h2><button id="fit">Fit corridor</button></div>
+<div class="maphead"><b id="key"></b><div id="legend"><i class="good"></i>Lower error <i class="worse"></i>Higher error <i class="neutral"></i>Unchanged or unscored</div></div>
+<div id="map" aria-label="SR-436 intersection errors and simulated traffic densities"></div>
+<div class="maphead"><span><i class="blues"></i> Trial density · 0 to 90+ vehicles/km/lane</span>
+<span>Approximate road alignment · Select a marker or cell</span></div>
+<p id="selected"></p>
+<div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Retained CTM <i class="good"></i>Trial CTM</div></div>
+<div class="scroll"><div id="plot"></div></div>
+<p class="muted" id="chartnote"></p>
+<details id="breakdown"><summary>View the twelve five-minute intervals and exclusions</summary><div class="scroll" id="rows"></div></details>
+</section>
+<section>
+<div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>
+<div id="lightkey" class="muted"><i class="green"></i>Green <i class="yellow"></i>Yellow <i class="red"></i>Red <i class="striped"></i>Unknown</div>
+<div id="timeline" class="scroll"></div><p id="recovery"></p><p class="muted" id="relation"></p>
+<details><summary>Observed green durations and phase pairs</summary>
+<div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
+<p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>
+</section>
+<section><h2>What the scores cover</h2>
+<div class="scroll" id="matrix"></div>
+<details><summary>Does one site or one interval drive the result?</summary><div class="scroll" id="sensitivity"></div><p class="muted">The ranges show the change in mean absolute error after leaving out one site or one five-minute interval at a time across the corridor. Negative values mean lower error. A range that crosses zero indicates that the conclusion depends on which observations are included. These ranges are sensitivity checks.</p></details>
+<p class="muted">The hour uses the mean absolute error across the same eligible five-minute approaches in both runs. Bias is the mean signed error, simulated minus recorded. Added or lost rows are listed separately. The two boundary demands are inputs and excluded from count error. Missing times stay unknown. A signal-controlled movement needs a reported green for the CTM to serve it.</p>
+<p class="muted">The queue comparison uses the 95th percentile within the visible 60 m. The recording measures a connected line of slow vehicles. The model uses contiguous congested cells. This is a proxy. Storage farther upstream is model-only.</p>
+<p class="muted">Assignments at Renaissance and Plaza and cross-street movements remain assumptions. December 8 was previously reviewed. The original model stays in place. <a href="/florida-accuracy.html">Original accuracy study</a> · <a href="/florida-gate-audit.html">Separate gate audit</a></p>
+</section>
+</div></main></body></html>
