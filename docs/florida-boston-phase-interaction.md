@@ -37,6 +37,8 @@ Both intervals had complete local through-phase support at Essex. The first mode
 
 The comparison keeps unknown seconds, excludes unsupported bins and never upgrades a phase-to-movement assumption. The first two Renaissance bins remain unscored even after recovery. The link behavior is a modeled response. Independent traffic or controller observations are needed to verify real spillback, phase assignments and demand.
 
+[Check when the modeled receiving cell blocked traffic on green](florida-phase-supply.md). In the second five-minute interval the archived summaries establish at least 14 fewer Essex green seconds with blocking under revised Boston demand. The direction of change over the full 620 seconds remains uncertain.
+
 ## Checks and reproduction
 
 The experiment reuses the three archived predictions and runs one additional physical CTM scenario. Both revised-Boston cases use the same 600-second warm-up, geometry, turn mixes, rates and 2,300 vehicles/hour/lane calibrated arterial capacity. A separate calculation uses the same network and signal clock to check the one-second sending and receiving flows. It carries tagged vehicle mass and elapsed time across the 60 m segment. All 217 cell densities in all 12 bins, entry counts, completed mass and delay were checked in both runs. An early implementation of this separate check omitted cell length from receiving flow. The storage bound caught the mistake. The checker now uses backward wave speed divided by cell length, and the original engine and cached trial predictions stayed unchanged.

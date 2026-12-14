@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -322,10 +322,13 @@
    drawMap();details();queueView();signals();windowView();
    FloridaSlots.show(period===data.periods.nov?period:null,idx,grid,tr,i=>{select(i);$('maptitle').scrollIntoView();});
    FloridaPassage.show(period===data.periods.nov?period:null,idx,dir,bin,+val('phase'),stamp,grid,tr);
-   BostonPhase.display(period,data.geometry,idx===3&&dir==='westbound'?bin:0,j=>{
+   const chooseEssex=j=>{
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
-   });
+   };
+   const selectedEssex=idx===3&&dir==='westbound'?bin:0;
+   BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex);
+   FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
    FloridaBreaks.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,j=>{
      $('bin').value=String(j);$('dir').value=val('phase')==='2'?'westbound':'eastbound';
      refresh();$('maptitle').scrollIntoView();
@@ -379,10 +382,15 @@
    for(const [kind,line] of roads.roads)L.polyline(line,{weight:kind==='main'?4:1.3,color:'#d3dacf',interactive:false}).addTo(map);
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
+   if(data.periods.boston){
+     try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
+     catch{supply=null;}
+   }
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
    if(location.hash==='#blockCheck'&&!$('blockCheck').hidden){$('timeSensitivity').open=true;$('blockCheck').scrollIntoView();}
    if(location.hash==='#windows'&&!$('windows').hidden){$('windows').open=true;$('windows').scrollIntoView();}
    if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
+   if(location.hash==='#supply'&&period.four&&supply){$('supplyDetails').open=true;$('supply').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
    if(location.hash==='#gaps'&&val('date')!=='dec8'){$('gaps').open=true;$('phaseTitle').scrollIntoView();}
    if(location.hash==='#edges'&&val('date')!=='dec8')$('edges').scrollIntoView();

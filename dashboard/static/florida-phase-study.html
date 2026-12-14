@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -71,6 +71,17 @@
 <p class="muted">Each row compares mean absolute error on identical intervals using the gate audit’s revised measurements. The original Boston input supplies 409 westbound entries. The mapped strip supplies 1,437. Only the last two columns include the recovered reports. The other November view uses the earlier study’s observation filters and cannot be compared directly.</p></details>
 <details><summary>See side-street delay and queues separately</summary><div id="side" class="scroll"></div>
 <p class="muted">These are simulated values for the modeled approaches, grouped by direction of origin. No approach from the south is modeled at Renaissance. Side-street phase assignments and hourly demand profiles remain uncertain. A 60 m queue reaches the limit of the measurement segment.</p></details>
+<div id="supply" hidden>
+<h3>Did the downstream link block traffic on green?</h3>
+<p id="supplyFinding"></p>
+<p class="muted">Revised Boston demand · November 24 · Simulated seconds, before → with recovered reports. A blocked second means that the next cell could not accept all the through traffic trying to enter it. Even a small shortfall counts. This does not measure lost vehicles or confirm a queue in the field.</p>
+<details id="supplyDetails">
+<summary>Compare the five-minute bounds under both Boston inputs</summary>
+<p>Reduced supply means that the first cell toward Renaissance could receive less than its normal capacity. Blocking also requires more traffic trying to enter than that cell can accept. The ranges are conservative bounds from archived model outputs. For the full 620-second gap the ranges overlap, so the total change in blocking remains uncertain.</p>
+<div id="supplyRows" class="scroll"></div>
+<p id="supplyEvidence"></p>
+<p class="muted">Select a time to see the revised-demand run on the map. Original and revised Boston demand are 409 and 1,437 westbound entries per hour. Both have five-minute densities. Only the revised case has the ten-second flow and storage summaries needed here to bound blocking. The first 620 seconds overlap the rows above.</p>
+</details></div>
 </section>
 <section>
 <div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>
