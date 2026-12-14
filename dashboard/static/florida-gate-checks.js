@@ -131,12 +131,47 @@ const GateChecks = (() => {
     }
   }
 
+  function storageView(s,bin,stamp,grid,tr){
+    const $=id=>document.getElementById(id);
+    $('gateStorage').hidden=!s;
+    if(!s)return;
+    const titles=['November 24','Intervals','Sampled','Frame pairs','Flexible totals','Storage needed'];
+    const variants=[['Full hour',s.all],['Visibility and timing checks',s.screened],['Also exclude clock corrections',s.strict]];
+    $('storageTable').innerHTML=grid(titles,variants.map(([label,z])=>tr([label,z.kept.length+' / 12',
+      n(z.sampled,1),n(z.pairs,1),n(z.envelope,1),n(z.required,1)])));
+    for(const row of $('storageTable').querySelectorAll('tbody tr')){
+      [...row.cells].forEach((cell,i)=>{cell.dataset.label=titles[i];});
+    }
+    const z=s.strict;
+    const finding=!z.kept.length?'No intervals passed all checks.':
+      z.envelope>0?'Even with flexible gate totals, the strict selection leaves at least '+n(z.envelope,1)+
+        ' vehicle equivalents unexplained by storage.':
+      'With flexible gate totals, storage could account for the strict selection. This cannot establish count accuracy.';
+    $('storageFinding').textContent=$('place').textContent+' · The modeled 60 m segment holds '+n(s.capacity,1)+' vehicle equivalents. '+finding;
+    $('storageBins').innerHTML=s.bins.map((v,j)=>{
+      const state=s.strict.kept.includes(j+1)?'strict':s.screened.kept.includes(j+1)?'corrected':'excluded';
+      return '<button type="button" class="'+state+'" aria-pressed="'+(bin===j)+'" data-stock="'+j+
+        '" aria-label="'+stamp(j)+' · '+state+'">'+stamp(j)+'</button>';
+    }).join('');
+    const describe=()=>{
+      const [e,x,pe,px]=s.bins[bin];
+      const lo=Math.min(x,px)-Math.max(e,pe),hi=Math.max(x,px)-Math.min(e,pe);
+      const one=Math.max(0,lo-s.capacity,-hi-s.capacity);
+      return stamp(bin)+' · Sampled entries and exits '+e+' → '+x+'. Frame pairs '+pe+' → '+px+
+        '. Flexible exit minus entry range '+lo+' to '+hi+'. With any starting stock, this interval alone leaves at least '+
+        n(one,1)+' unexplained. '+(z.kept.includes(bin+1)?'Included in all rows.':s.screened.kept.includes(bin+1)?
+          'Excluded from the last row because of a clock correction.':'Only the full hour includes this interval.');
+    };
+    $('storageSelected').textContent=bin<0?'Choose a five-minute start to see both sets of counts.':describe();
+  }
+
   function render({checks,day,period,idx,dir,bin,mode,gate,time,grid,tr}){
     const $=id=>document.getElementById(id);
     const nov=day==='nov', date=nov?'Nov 24':'Dec 10', slot=bin<0?'whole hour':time(period.start+bin*300);
     const record=checks?.approaches[idx+'-'+dir], hour=record?.hours[day];
     const a=period.sites[idx].directions[dir], v=reach(a,bin);
     const gateInfo=record?.gates[gate];
+    storageView(nov&&record?.storage,bin,j=>time(period.start+j*300),grid,tr);
     $('reachTitle').textContent='Observed paths · '+date+' · '+slot;
     $('reachNumbers').innerHTML=[['At 70 m',qty(v.entries)],['At 10 m',qty(v.exits)],['Both gates',qty(v.complete)],['Complete share',v.pct]]
       .map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('');

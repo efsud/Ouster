@@ -14,8 +14,10 @@ from pathlib import Path
 
 if __package__:
     from .sr436_gate_overlap import for_site
+    from .sr436_gate_storage import map_rows
 else:
     from sr436_gate_overlap import for_site
+    from sr436_gate_storage import map_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'data/mgctm/gates-20261214'
@@ -114,6 +116,7 @@ def build(base=BASE, static=STATIC):
     balance = index(base/'gate-balance.csv', ['archive', 'site', 'direction'], 28)
     chain = index(base/'nov-essex-chain.csv', ['site', 'bin'], 24)
     result = dict(version=1, comparison=hashlib.sha256(source).hexdigest(), approaches={})
+    storage = map_rows(base)
     nov = report['periods']['nov']
     for i, site in enumerate(report['geometry']):
         name = site['name']
@@ -131,6 +134,11 @@ def build(base=BASE, static=STATIC):
                     require(sum(r[key] for r in refined) == int(b[field]))
                 approach['hours'][day] = dict(capacity=float(b['capacity']),
                     near=None if not b['near'] else int(b['near']), visible=int(b['visible_bins']))
+                if day == 'nov' and storage:
+                    item = storage[name, d]
+                    require(item['capacity'] == float(b['capacity']))
+                    require([z[:2] for z in item['bins']] == [[r['count'], r['stop']] for r in refined])
+                    approach['storage'] = item
             data = nov['sites'][i]['directions'][d]
             for gate, kind in [('70', 'entry'), ('10', 'stop')]:
                 key = name, d, gate
@@ -213,7 +221,7 @@ def build(base=BASE, static=STATIC):
 def main():
     os.umask(0o077)
     with ExitStack() as stack:
-        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach']:
+        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach','storage']:
             lock = stack.enter_context((BASE / (name+'.lock')).open('a'))
             fcntl.flock(lock, (fcntl.LOCK_EX if name=='gate-view' else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         content = json.dumps(build(),allow_nan=False,separators=(',',':'))

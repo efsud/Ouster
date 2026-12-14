@@ -55,6 +55,16 @@
 </div>
 <p class="muted">November 24 · Grouped by the selected downstream crossing time. A raw entry needs adjacent frames crossing the 70 m gate on the mapped road. Continuity requires the same local ID, session and vehicle class in every frame through the end of the 10 m crossing bracket, with positive sensor steps up to 0.35 s and speeds up to 60 m/s. Broken runs include timing and class changes. Continuity cannot verify vehicle identity.</p>
 </details>
+<details id="gateStorage" hidden>
+<summary>Can the road between the gates hold enough vehicles to explain the difference?</summary>
+<p id="storageFinding"></p>
+<div id="storageTable" class="scroll"></div>
+<p class="muted">Each row shows the smallest total discrepancy left over after allowing for vehicles already on the road. Sampled tracks and adjacent raw frame pairs use separate crossing rules. Flexible totals let each gate count vary between those two readings every five minutes. Storage needed is the smallest capacity that permits at least one choice of flexible counts with zero discrepancy throughout. A dash means no usable intervals.</p>
+<p class="muted">The middle row requires at least half the downstream tracks to have a measured entry, 240 seconds of coverage and no flagged sensor or delivery break. The last row also excludes clock correction windows. After each excluded interval, the segment can start with any number of vehicles up to its capacity.</p>
+<h3>Five-minute starts · America/New_York</h3>
+<div id="storageBins"></div><p id="storageSelected"></p>
+<p class="muted">Green times pass all checks. Tan times have a clock correction. Grey times fail the visibility or timing checks. Select a time again to return to the full hour. Side traffic, track loss, filtering and approximate geometry can all affect the result. These are diagnostic bounds in vehicle equivalents. No counts were added.</p>
+</details>
 <details id="sampling" hidden><summary id="samplingLabel"></summary><p id="samplingText"></p><p id="clockText"></p><p id="localCase" hidden></p></details>
 <div id="earlier" hidden>
 <h3>Earlier peak check · November 13, 2026</h3>

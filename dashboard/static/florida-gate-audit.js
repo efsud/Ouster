@@ -257,6 +257,14 @@
    const incoming=Number(params.get('bin'));
    if(Number.isInteger(incoming)&&incoming>=1&&incoming<=12){$('bin').value=incoming-1;refresh();}
    fit();map.on('zoomend resize',drawMap);
+   $('storageBins').onclick=e=>{
+     const jump=e.target.closest('button[data-stock]');
+     if(!jump)return;
+     const next=Number(jump.dataset.stock);
+     $('bin').value=next===bin?-1:next;
+     refresh();
+     $('storageBins').querySelectorAll('button')[next]?.focus({preventScroll:true});
+   };
    $('traceRows').onclick=e=>{
      const jump=e.target.closest('button[data-trace]');
      if(!jump)return;
@@ -278,6 +286,9 @@
    get('florida-simulation-gate-checks.local.json').then(async data=>{
      if(!await GateChecks.compatible(data,report))throw Error('Supplement mismatch');
      checks=data;evidence();
+     if(location.hash==='#gateStorage'&&!$('gateStorage').hidden){
+       $('gateStorage').open=true;$('gateStorage').scrollIntoView();
+     }
      if(location.hash==='#overlap'&&!$('reachSplit').hidden&&!$('overlap').hidden){
        $('reachSplit').open=true;$('reachSplit').scrollIntoView();
      }
