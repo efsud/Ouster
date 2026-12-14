@@ -65,22 +65,24 @@
 #breakRows .seconds i[data-state=Y]{background:#e9b133}
 #breakFinding{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}
 :is(#queues,#windows){margin:12px 0;scroll-margin-top:16px}
-:is(#queues,#windows) h3{margin-top:14px}
-#queueFocus,#timeWindowFinding{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}
-:is(#queues,#windows) table{min-width:740px}
-:is(#queues,#windows) th{white-space:normal;line-height:1.25}
-:is(#queues,#windows) tr.current{background:#dcedea}
-:is(#queues,#windows) td span{font-weight:600}
+:is(#queues,#windows,#blockCheck) h3{margin-top:14px}
+#queueFocus,#timeWindowFinding,#blockResult{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}
+:is(#queues,#windows,#blockCheck) table{min-width:740px}
+:is(#queues,#windows,#blockCheck) th{white-space:normal;line-height:1.25}
+:is(#queues,#windows,#blockCheck) tr.current{background:#dcedea}
+:is(#queues,#windows,#blockCheck) td span{font-weight:600}
 #queueChanges button,#fewTrips button{text-align:left}
 #queueChanges td:first-child{position:sticky;left:0;background:var(--paper)}
 #queueChanges .current td:first-child{background:#dcedea}
 @media(max-width:980px){
-  :is(#queues,#windows) table,:is(#queues,#windows) tbody,:is(#queues,#windows) tr{display:block;min-width:0}
-  :is(#queues,#windows) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  :is(#queues,#windows) td{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 8px;white-space:normal}
-  :is(#queues,#windows) td:first-child{font-weight:650;background:#f1f5f1;padding:8px;margin-top:8px}
-  :is(#queues,#windows) tr.current td:first-child{background:#dcedea}
-  :is(#queues,#windows) td:not(:first-child)::before{content:attr(data-label);text-align:left;color:var(--muted)}
-  :is(#queues,#windows) td span{flex-shrink:0}
+  :is(#queues,#windows,#blockCheck) table,:is(#queues,#windows,#blockCheck) tbody,:is(#queues,#windows,#blockCheck) tr{display:block;min-width:0}
+  :is(#queues,#windows,#blockCheck) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(#queues,#windows,#blockCheck) td{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 8px;white-space:normal}
+  :is(#queues,#windows,#blockCheck) td:first-child{font-weight:650;background:#f1f5f1;padding:8px;margin-top:8px}
+  :is(#queues,#windows,#blockCheck) tr.current td:first-child{background:#dcedea}
+  :is(#queues,#windows,#blockCheck) td:not(:first-child)::before{content:attr(data-label);text-align:left;color:var(--muted)}
+  :is(#queues,#windows,#blockCheck) td span{flex-shrink:0}
 }
 #fewTrips td:first-child{text-align:left}
+#blockCheck{scroll-margin-top:16px;margin:12px 0}
+#blockTable td:last-child{background:#edf5f1}

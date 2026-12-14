@@ -54,6 +54,26 @@
      return tr([name+' · '+units[key],format(metric(list,key).change),range('i'),range('bin')]);
    }));
  }
+ function blockCheck(){
+   $('blockCheck').hidden=!!period.four;
+   if(period.four)return;
+   const results=PhaseBlocks.analyze(period.rows),count=v=>v.toLocaleString('en-US');
+   const labels=['Blocks','Selections','Delay error fell','EB count error rose','WB count error rose','All checks passed'];
+   $('blockTable').innerHTML=grid(labels,results.map(t=>tr([t.blocks.length+' × '+t.minutes+' min',count(t.total),
+     count(t.stats.delay.lower),count(t.stats.eb.higher),count(t.stats.wb.higher),
+     '<b>'+format(100*t.pass/t.total,1)+'%</b> · '+count(t.pass)])));
+   for(const row of $('blockTable').querySelectorAll('tbody tr')){
+     for(const cell of row.cells)cell.dataset.label=labels[cell.cellIndex];
+   }
+   const ten=results[0],threshold=ten.stats.wb.threshold;
+   const support=results.every(t=>t.eligible===t.total)?'All selections retained usable pairs. ':
+     'Selections missing a required comparison cannot pass. ';
+   const note=threshold.status==='boundary'?
+     'Westbound count error can rise even when every block is kept. In the most sensitive case the ten-minute weights need to change by about '+format(100*threshold.radius,2)+'% up or down.':
+     threshold.status==='stable'?'No positive weighting of the ten-minute blocks makes westbound count error rise.':'';
+   $('blockResult').textContent=support+note+(ten.stats.delay.tied?' With ten-minute blocks, '+count(ten.stats.delay.tied)+
+     ' selections tied on delay. A tie fails the improvement test.':'');
+ }
  function windowView(){
    $('windows').hidden=!!period.four;
    if(period.four)return;
@@ -290,7 +310,7 @@
    period=data.periods[val('date')];
    $('bin').replaceChildren(new Option('Full hour','0'),...Array.from({length:12},(_,j)=>
      new Option(stamp(period.start+j*300)+'–'+stamp(period.start+(j+1)*300),j+1)));
-   $('bin').value=bin||'0';overview();sensitivity();refresh(true);
+   $('bin').value=bin||'0';overview();sensitivity();blockCheck();refresh(true);
  }
  async function start(){
    const get=async name=>{const res=await fetch('/'+name,{cache:'no-store'});if(!res.ok)throw Error('Missing '+name);return res.json();};
@@ -321,6 +341,7 @@
    cells=L.layerGroup().addTo(map);marks=L.layerGroup().addTo(map);loc=FloridaCellMap.geometry(data.geometry,roads);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
+   if(location.hash==='#blockCheck'&&!$('blockCheck').hidden){$('timeSensitivity').open=true;$('blockCheck').scrollIntoView();}
    if(location.hash==='#windows'&&!$('windows').hidden){$('windows').open=true;$('windows').scrollIntoView();}
    if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();

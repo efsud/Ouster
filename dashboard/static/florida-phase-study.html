@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -162,7 +162,14 @@
 <p class="muted">Select an interval to inspect the map. Times use America/New_York. Errors are absolute delay errors in seconds per vehicle. Low completions means fewer than 15 simulated traversals in at least one run. Trial only means the retained run completed less than one vehicle equivalent. Its delay is unavailable and the interval contributes nothing to the paired improvement.</p>
 <p id="tailNote" class="muted"></p>
 </details>
-<details><summary>Does one site or one interval drive the result?</summary><div class="scroll" id="sensitivity"></div><p class="muted">The ranges show the change in mean absolute error after leaving out one site or one five-minute interval at a time across the corridor. Negative values mean lower error. A range that crosses zero indicates that the conclusion depends on which observations are included. These ranges are sensitivity checks.</p></details>
+<details id="timeSensitivity"><summary>Does one site or one interval drive the result?</summary><div class="scroll" id="sensitivity"></div><p class="muted">The ranges show the change in mean absolute error after leaving out one site or one five-minute interval at a time across the corridor. Negative values mean lower error. A range that crosses zero indicates that the conclusion depends on which observations are included. These ranges are sensitivity checks.</p>
+<div id="blockCheck" hidden>
+<h3>How much depends on the mix of traffic periods?</h3>
+<p class="muted">We reweighted the same hour by drawing whole time blocks with replacement. All seven intersections and both directions move together. A pass requires lower corridor delay error, no increase in either direction’s count error and no loss of paired coverage.</p>
+<div class="scroll" id="blockTable"></div>
+<p id="blockResult"></p>
+<p class="muted">All comparisons use unrounded errors and the original tolerance. Counts in different columns can overlap. These percentages describe repeated selections from this hour. They cannot predict performance on a new day.</p>
+</div></details>
 <p class="muted">The hour uses the mean absolute error across the same eligible five-minute approaches in both runs. Bias is the mean signed error, simulated minus recorded. Added or lost rows are listed separately. The two boundary demands are inputs and excluded from count error. Missing times stay unknown. A signal-controlled movement needs a reported green for the CTM to serve it.</p>
 <p class="muted">The queue comparison uses the 95th percentile within the visible 60 m. The recording measures a connected line of slow vehicles. The model uses contiguous congested cells. This is a proxy. Storage farther upstream is model-only.</p>
 <p class="muted">Assignments at Renaissance and Plaza and cross-street movements remain assumptions. December 8 was previously reviewed. The original model stays in place. <a href="/florida-accuracy.html">Original accuracy study</a> · <a href="/florida-gate-audit.html">Separate gate audit</a></p>
