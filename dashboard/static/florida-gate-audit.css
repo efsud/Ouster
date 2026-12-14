@@ -37,3 +37,10 @@ main{max-width:1650px}#decision{max-width:112ch}#scores .score strong{font-size:
   #traceRows td{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:3px 7px;border:none;font-size:.8rem}
   #traceRows td::before{content:attr(data-label);white-space:normal;text-align:left;color:var(--muted)}
 }
+#reachSplit{padding:12px 0;border-top:1px solid var(--edge)}
+#reachSegments{height:14px;display:flex;margin:14px 0;border-radius:3px;overflow:hidden}
+#reachKeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 28px;font-size:.86rem}
+#reachKeys div{display:flex;align-items:baseline;gap:7px}
+#reachKeys i{display:inline-block;width:10px;height:10px;flex-shrink:0}
+#reachKeys b{margin-left:auto}
+@media(max-width:850px){#reachKeys{grid-template-columns:1fr}}

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const {errors,reach,compatible}=require('../static/florida-gate-checks.js');
+const {errors,reach,compatible,partition}=require('../static/florida-gate-checks.js');
 const {summarize,modes}=require('../static/florida-gate-metrics.js');
 
 test('one strip per traversal, entries counted by arrival and visibility by exit',()=>{
@@ -62,4 +62,26 @@ test('case notes do not leak across gates and never connect local IDs',()=>{
  assert.equal(localCase(note,10),'');
  assert.equal(localCase(undefined,70),'');
  assert.match(localCase(note,70),/Vehicle identity remains uncertain/);
+});
+
+test('raw crossing subsets do not count one key twice',()=>{
+ const sample={no_upstream:509,beyond:5,pair:307,continuous:219,shared:171};
+ const values=partition(sample).map(item=>item[1]);
+ assert.deepEqual(values,[509,5,88,219]);
+ assert.equal(values.reduce((a,b)=>a+b),821);
+});
+test('November reach diagnostics match the intact-traversal denominator in every bin',{skip:!available},()=>{
+ const g=JSON.parse(fs.readFileSync(data('audit'))),extra=JSON.parse(fs.readFileSync(data('checks')));
+ for(const [i,s] of g.periods.nov.sites.entries())for(const d of ['eastbound','westbound']){
+   const m=extra.approaches[i+'-'+d].missing;
+   if(!m?.bins)continue;
+   assert.equal(m.bins.length,12);
+   for(const [j,r] of m.bins.entries()){
+     const item=reach(s.directions[d],j);
+     assert.equal(item.exits-item.complete,r.incomplete);
+     if(r.pair!==undefined)assert.equal(partition(r).reduce((sum,v)=>sum+v[1],0),r.incomplete);
+   }
+   for(const [name,total] of Object.entries(m))if(Number.isInteger(total))
+     assert.equal(m.bins.reduce((s,r)=>s+r[name],0),total);
+ }
 });

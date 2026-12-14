@@ -85,6 +85,15 @@ const GateChecks = (() => {
     return '';
   }
 
+  function partition(m){
+    return [
+      ['No raw point beyond 70 m',m.no_upstream,'#57727e'],
+      ['Upstream point without a qualifying crossing',m.beyond,'#d29b4b'],
+      ['Raw crossing with a break before the downstream sample',m.pair-m.continuous,'#ba5736'],
+      ['Raw crossing with continuous same-class observations',m.continuous,'#147767']
+    ];
+  }
+
   function render({checks,day,period,idx,dir,bin,mode,gate,time,grid,tr}){
     const $=id=>document.getElementById(id);
     const nov=day==='nov', date=nov?'Nov 24':'Dec 10', slot=bin<0?'whole hour':time(period.start+bin*300);
@@ -109,11 +118,25 @@ const GateChecks = (() => {
         '. The modeled segment holds '+n(hour.capacity,1)+' vehicles. '+access+
         ' Side movements, incomplete detection and uncertain geometry can all affect the difference.';
     }
-    $('reachMissing').hidden=!(nov&&record?.missing&&bin<0);
-    if(!$('reachMissing').hidden){
-      const m=record.missing, span=m.shorter?'before the downstream crossing':'anywhere in the hour';
-      $('reachMissing').textContent='For '+qty(m.no_upstream)+' of '+qty(m.incomplete)+' incomplete tracks, no raw vehicle point under the same local ID and session lay beyond 70 m '+span+'. '+
-        (m.shorter?'Moving the entry to 50 or 30 m gives '+qty(m.shorter[0])+' or '+qty(m.shorter[1])+' complete paths. These shorter paths cannot replace a 60 m delay.':'A vehicle can change IDs or enter locally.');
+    const missing=nov?(bin<0?record?.missing:record?.missing?.bins?.[bin]):null;
+    $('reachMissing').hidden=!missing;
+    $('reachSplit').hidden=!missing||missing.pair===undefined||!missing.incomplete;
+    if(missing){
+      const span=dir==='westbound'?'up to the downstream crossing':'anywhere in the hour';
+      const extra=missing.shorter?'Moving the entry to 50 or 30 m gives '+qty(missing.shorter[0])+' or '+qty(missing.shorter[1])+
+        ' complete paths. These shorter paths cannot replace a 60 m delay.':'A vehicle can change IDs or enter locally.';
+      $('reachMissing').textContent=missing.incomplete?'For '+qty(missing.no_upstream)+' of '+qty(missing.incomplete)+
+        ' incomplete tracks, no raw vehicle point under the same local ID and session lay beyond 70 m '+span+'. '+extra:
+        'Every downstream crossing in this interval had an intact observed entry.';
+      if(!$('reachSplit').hidden){
+        const parts=partition(missing);
+        $('reachSegments').innerHTML=parts.map(([label,count,color])=>
+          '<span style="background:'+color+';width:'+100*count/missing.incomplete+'%" title="'+label+' · '+qty(count)+'"></span>').join('');
+        $('reachKeys').innerHTML=parts.map(([label,count,color])=>
+          '<div><i style="background:'+color+'"></i>'+label+' <b>'+qty(count)+'</b></div>').join('');
+        $('reachOverlap').textContent=qty(missing.shared)+' of the '+qty(missing.incomplete)+
+          ' incomplete downstream IDs also appear at the sampled entry somewhere in the hour. Counts can overlap. No crossings or delays have been added.';
+      }
     }
     $('sampling').hidden=!(nov&&gateInfo);
     if(nov&&gateInfo){
@@ -152,6 +175,6 @@ const GateChecks = (() => {
       }
     }
   }
-  return {reach,errors,comparisons,render,compatible,localCase};
+  return {reach,errors,comparisons,render,compatible,localCase,partition};
 })();
 if(typeof module!=='undefined')module.exports=GateChecks;

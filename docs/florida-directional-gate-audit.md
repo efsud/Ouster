@@ -100,6 +100,28 @@ These comparisons use 31 and 33 westbound count pairs and 84 and 97 delay pairs.
 
 All four approaches fell below 50% visibility in every interval. Eastbound, the raw search used every same-session local vehicle ID over the hour without lateral cuts. Of the 3,838 incomplete cases across those three sites, only five had upstream positions exclusively outside the old lateral strip. At Hattaway the search used earlier observations up to the downstream crossing. Moving Hattaway's entry to 50 or 30 m yielded 1,055 or 1,776 complete paths. These shorter paths measure different segments. Preserve the original 60 m delay comparison. ID changes, limited range, occlusion and vehicles entering locally remain possible.
 
+### How far upstream can we see the incomplete westbound paths?
+
+[Open the Boston westbound evidence](http://127.0.0.1:8773/florida-gate-audit.html?date=nov&dir=westbound&site=6&metric=visibility). Select November 24 and expand **What did the raw frames show for incomplete westbound tracks?** Switch between the full hour and one five-minute interval. The downstream crossing determines the bin.
+
+On November 24 the seven westbound approaches recorded 5,412 downstream events without an intact sampled entry. For 4,287 of those events (79.2%), the same sensor, session and local vehicle ID never appeared beyond 70 m upstream in the available raw positions through the downstream crossing bracket. This search includes points outside both lateral strips. Even within the 49 five-minute approach intervals without a flagged delivery gap or sensor break, 2,420 of 2,998 incomplete events (80.7%) lacked that evidence. This is a check on the downstream bin. A path may have begun in a different bin.
+
+| Westbound site | Incomplete downstream events | No raw point beyond 70 m | Median farthest point, m | Earlier raw entry and continuous observations to downstream sample |
+| --- | ---: | ---: | ---: | ---: |
+| Cranes Roost | 358 | 213 | 66.8 | 136 |
+| Hattaway Dr | 1,432 | 1,366 | 47.0 | — |
+| Renaissance Dr | 572 | 408 | 63.6 | 144 |
+| Essex Ave | 743 | 588 | 60.9 | 120 |
+| Plaza Entrance | 845 | 684 | 55.5 | 144 |
+| Palm Springs Dr | 641 | 519 | 56.9 | 113 |
+| Boston Ave | 821 | 509 | 67.4 | 219 |
+
+The last column uses a separate raw check at six sites. Hattaway's earlier distance study supplies its reach data but did not evaluate this stricter continuity criterion. The columns do not exhaust all cases. A raw crossing requires consecutive frames straddling 70 m westbound on the mapped strip, longitudinal progress at least as large as lateral movement and a plausible speed. From that bracket through the last raw frame of the selected sampled 10 m bracket, the same local key and class must appear in every frame with a positive sensor time step at most 0.35 s and speed at most 60 m/s. Continuous detections can still include turns, misassigned identities or off-road points. This test alone cannot certify a raw 60 m traversal or its delay.
+
+At Boston the 821 incomplete cases split into 509 with no upstream point, five with an upstream position but no qualifying raw entry, 88 with a raw entry and a break in the continuity check, and 219 with a raw entry and uninterrupted observations. A separate check found 171 of the incomplete keys somewhere in the sampled entry list. That figure overlaps the categories. The observations cannot be added to demand or delay as new vehicles. Of the 509 without an upstream point, 446 carry a provisional through label. Six appear within three seconds of the recording start. Limited range, local arrivals, occlusion and track changes remain unresolved.
+
+The new checks use November 24 only. They leave all CTM scores and clocks unchanged. With local gate aggregates available, `scripts/sr436_wb_reach.py` produces missing westbound reach summaries for the six additional sites. The script skips completed summaries. Rebuild the optional supplement with `scripts/sr436_gate_checks.py` to see the reach evidence in the map.
+
 **Check storage before interpreting counts.** Downstream minus upstream counts equal net side inflow minus change in stock, plus the difference in measurement errors. At Boston WB the surplus was 543 in November and 483 in December. The modeled 60 m approach holds 43.5 vehicles. The upstream road beyond Boston lies outside the intersignal access inventory. Across both hours, all 28 approach totals had differences larger than modeled storage on a consistent strip, including 15 that met the visibility threshold every interval. An independent frame-pair tally exceeded storage on 26 of 28. The tally includes turning traffic. These differences cannot identify lost vehicles or justify forcing equal counts.
 
 ### Why counting methods disagree

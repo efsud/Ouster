@@ -68,6 +68,31 @@ def case_details(base, nov):
     }
 
 
+def reach_bins(obs, rows, kind):
+    """Use the downstream event's bin. Do not pair fragments or infer delay."""
+    values = []
+    source = obs[{'east':'bins', 'hattaway':'by_downstream_bin', 'west':'rows'}[kind]]
+    require(len(source) == len(rows) == 12)
+    for j, (v, r) in enumerate(zip(source, rows)):
+        if kind == 'east':
+            require(v['bin'] == j+1)
+            fields = dict(incomplete=v['incomplete'], no_upstream=v.get('no_upstream',0))
+        elif kind == 'hattaway':
+            fields = dict(incomplete=v['missing'], no_upstream=v.get('never_above70',0))
+        else:
+            fields = dict(incomplete=v['missing'], no_upstream=v.get('no_above70',0),
+                          pair=v.get('raw_entry_pair',0), continuous=v.get('raw_continuous',0),
+                          beyond=v.get('above_no_pair',0), shared=v.get('sample_entry_key',0))
+            require(fields['continuous'] <= fields['pair'])
+            require(fields['incomplete'] == fields['no_upstream']+fields['pair']+fields['beyond'])
+            require(fields['shared'] <= fields['incomplete'])
+        require(all(type(n) is int and n >= 0 for n in fields.values()))
+        require(fields['incomplete'] == r['stop'] - r['n'])
+        require(fields['no_upstream'] <= fields['incomplete'])
+        values.append(fields)
+    return values
+
+
 def build(base=BASE, static=STATIC):
     report = read(static / 'florida-simulation-gate-audit.local.json')
     peaks = read(static / 'florida-simulation-gate-peaks.local.json')
@@ -127,14 +152,33 @@ def build(base=BASE, static=STATIC):
                 obs = read(base / f'nov-eb-visibility-{i}.json')
                 require(obs['name']==name and obs['raw_frames']==nov['sites'][i]['raw'])
                 missing = counts(obs, 'incomplete no_upstream')
+                kind = 'east'
             elif name == 'Hattaway Dr':
                 obs = read(base / 'hattaway-visibility.json')
                 require(obs['site']==name and obs['raw']==nov['sites'][i]['raw'])
                 missing = dict(incomplete=obs['total']['missing'], no_upstream=obs['total']['never_above70'])
+                kind = 'hattaway'
                 missing['shorter'] = [sum(r['n'] for r in obs['distance_checks'][g]['bins']) for g in ('50','30')]
+            elif (base/f'nov-wb-reach-{i}.json').exists():
+                obs = read(base/f'nov-wb-reach-{i}.json')
+                require(obs['site'] == name and obs['raw'] == nov['sites'][i]['raw'])
+                kind = 'west'
+                missing = dict(incomplete=obs['total']['missing'], no_upstream=obs['total']['no_above70'])
             else:
                 missing = None
             if missing:
+                strip = 'road' if d == 'westbound' else 'legacy'
+                bins = reach_bins(obs, data[strip]['rows'], kind)
+                for field in bins[0]:
+                    total = sum(row[field] for row in bins)
+                    if field in missing:
+                        require(missing[field] == total)
+                    else:
+                        key = dict(pair='raw_entry_pair',continuous='raw_continuous',
+                                   beyond='above_no_pair',shared='sample_entry_key')[field]
+                        require(total == obs['total'].get(key,0))
+                        missing[field] = total
+                missing['bins'] = bins
                 require(missing['incomplete'] == int(balance['nov',name,d]['downstream_only']))
                 require(missing['no_upstream'] <= missing['incomplete'])
                 approach['missing'] = missing
@@ -160,7 +204,7 @@ def build(base=BASE, static=STATIC):
 def main():
     os.umask(0o077)
     with ExitStack() as stack:
-        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway']:
+        for name in ['gate-view','sample','pairs','peaks','balance','bias','continuity','blocks','gate-clock','nov-attrition','hattaway','wb-reach']:
             lock = stack.enter_context((BASE / (name+'.lock')).open('a'))
             fcntl.flock(lock, (fcntl.LOCK_EX if name=='gate-view' else fcntl.LOCK_SH) | fcntl.LOCK_NB)
         content = json.dumps(build(),allow_nan=False,separators=(',',':'))
