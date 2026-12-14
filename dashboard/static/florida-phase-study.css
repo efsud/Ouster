@@ -55,3 +55,12 @@
 #gapRuns th:last-child{text-align:left}
 #gapReady h3{margin-top:12px}
 #gapReady details{margin:12px 0}
+#shortBreaks{margin:12px 0;scroll-margin-top:16px}
+#breakRows table{min-width:790px}
+#breakRows td,#breakRows th{padding:7px;text-align:left}
+#breakRows .seconds{display:inline-flex;gap:1px;vertical-align:middle}
+#breakRows .seconds i{width:9px;height:16px;background:#c8cfca}
+#breakRows .seconds i[data-state=G]{background:#258672}
+#breakRows .seconds i[data-state=R]{background:#c75544}
+#breakRows .seconds i[data-state=Y]{background:#e9b133}
+#breakFinding{padding:10px 12px;background:#f1f5f1;border-left:3px solid #367265}

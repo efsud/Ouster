@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -77,6 +77,16 @@
 <p class="muted">Select a direction to change the map and phase together. The totals above count the two through phases separately. The phase assignments at Renaissance and Plaza remain assumptions.</p></details>
 <p class="muted">The original and trial columns account for each unknown second once. The trial can identify a more specific reason when the full snapshot was incomplete. A report older than 180 s cannot establish a current color. A channel time later than the poll label can reflect the order of local reads. These are limits of the saved evidence. The recorded and modeled results are unchanged.</p>
 </div></details>
+<details id="shortBreaks" hidden>
+<summary>What happens if we keep the last color during a short gap?</summary>
+<p id="breakIntro"></p>
+<h3 id="breakTitle"></h3>
+<div id="breakRows" class="scroll"></div>
+<p class="muted">Each square represents one second. Select a start time to inspect that interval on the map. The first bar shows the original clock after revealing the hidden polls. The second holds the last color as a test. The third requires the same color and update time on both sides. Grey means unknown or withheld.</p>
+<p id="breakFinding"></p>
+<p class="muted" id="breakTail"></p>
+<p class="muted">The test uses the last 20 minutes of November 24. An earlier update repeated by the same cache cannot verify what the controller did during a communication failure. The original 166-second gap at Renaissance lacked initialized snapshots. We leave that gap unknown. No test color changes the model.</p>
+</details>
 <details><summary>Observed green durations and phase pairs</summary>
 <div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
 <p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>

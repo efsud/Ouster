@@ -179,6 +179,10 @@
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
    });
+   FloridaBreaks.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,j=>{
+     $('bin').value=String(j);$('dir').value=val('phase')==='2'?'westbound':'eastbound';
+     refresh();$('maptitle').scrollIntoView();
+   });
    FloridaGaps.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,(i,p,j)=>{
      $('site').value=String(i);$('phase').value=String(p);$('bin').value=String(j);
      if(p===2||p===6)$('dir').value=p===2?'westbound':'eastbound';
