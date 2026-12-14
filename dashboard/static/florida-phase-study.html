@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -62,7 +62,30 @@
 <div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
 <p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>
 </section>
-<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a></p>
+<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a> · <a id="openEdges">Test one missing phase</a></p>
+<section id="edges" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; One phase hidden &nbsp; / &nbsp; Recorded hour</div>
+<h2>When one phase goes silent, can its partner help?</h2>
+<p id="edgeStatus" class="muted">Loading the November phase comparison…</p>
+<div id="edgeReady" hidden>
+<p>We hid one phase for the last 20 minutes and kept the other visible. The test asks whether they changed at the same second. The colored bars reveal the recording after the test. No estimated signal enters the model.</p>
+<div class="row"><h3 id="edgeTitle"></h3>
+<div class="toolbar">
+<label>Hide which phase?<select id="edgeDir"><option value="westbound">Westbound · P2</option><option value="eastbound">Eastbound · P6</option></select></label>
+<label>Compare<select id="edgeKind"><option value="GY">End of green</option><option value="RG">Start of green</option></select></label>
+</div></div>
+<p id="edgeFinding"></p>
+<div id="edgeBands" class="scroll"></div>
+<div class="muted">America/New_York · Stripes show missing reports. Diamonds mark the times suggested by the visible phase. No diamond means the test made no estimate.</div>
+<p id="edgeCoverage" class="muted"></p>
+<div class="scroll" id="edgeEvents"></div>
+<p class="muted">Select a time to inspect that five-minute interval on the map. The test above always covers the last 20 minutes. Both directions can refer to the same event. The assignments at Renaissance and Plaza are assumed.</p>
+<details><summary>Review the evidence at each intersection</summary>
+<p>Each site needs at least three complete earlier cycles with the same transition and no observed counterexample in the first 39 minutes 50 seconds. A further check blocks a marker if a side-street through phase shows green or yellow at the implied green second. Missing side-street reports leave clearance uncertain. A common end alone cannot determine green duration.</p>
+<div class="scroll" id="edgeSites"></div>
+<p class="muted">Earlier conflicts and unknowns include events outside complete cycles. The final column shows what copying every change without checking the relationship would have gotten right among observable cases.</p>
+</details>
+</div></section>
 <section id="outages" hidden>
 <div class="eyebrow">November 24 &nbsp; / &nbsp; Phase ID forecast &nbsp; / &nbsp; Separate diagnostic</div>
 <h2>Can an earlier cycle predict a silent signal?</h2>

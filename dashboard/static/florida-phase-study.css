@@ -33,3 +33,13 @@
 #flowLink{margin-top:5px}
 .priorStroke,.nextStroke{font-weight:650}.priorStroke{color:#ac481e}.nextStroke{color:#00756a}
 #flow table{min-width:740px}#flow th{white-space:normal;line-height:1.25}
+#edges{scroll-margin-top:12px}
+#edges h2{margin:5px 0}
+#edgeFinding{padding:11px 13px;border-left:3px solid #367265;background:#f2f7f4}
+#edgeBands svg{display:block;width:100%;min-width:730px}
+#edgeEvents table,#edgeSites table{min-width:670px}
+#edgeSites table{min-width:880px}
+#edges th{white-space:normal;line-height:1.25}
+#edges details{margin-top:12px}
+#edgeEvents{max-height:268px}
+#edgeEvents th{position:sticky;top:0}

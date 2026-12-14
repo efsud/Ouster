@@ -179,6 +179,9 @@
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
    });
+   FloridaEdges.show(val('date')!=='dec8',idx,dir,period,data.geometry,(j,p)=>{
+     $('bin').value=String(j);$('phase').value=String(p);refresh();$('maptitle').scrollIntoView();
+   });
    FloridaOutages.show(period.four?'nov':val('date'),idx,dir,period,data.geometry);
    const url=new URL(location.href);
    for(const id of ['date','site','dir','metric','bin','phase'])url.searchParams.set(id,val(id));
@@ -222,6 +225,7 @@
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
+   if(location.hash==='#edges'&&val('date')!=='dec8')$('edges').scrollIntoView();
    if(location.hash==='#outages'&&val('date')!=='dec8')$('outages').scrollIntoView();
    map.on('zoomend',drawMap);map.on('resize',fit);
    $('fit').onclick=fit;$('date').onchange=pickDate;
