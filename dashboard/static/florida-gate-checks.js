@@ -158,6 +158,22 @@ const GateChecks = (() => {
     return low+' '+high;
   }
 
+  function storageSensitivity(r,cap){
+    const test=r?.storageTest;
+    if(!test||!Array.isArray(test.minimum)||test.minimum.length!==2||
+       !['compatible','incompatible','zero-entry conflict'].includes(r.status)||
+       !Number.isFinite(cap)||!Number.isFinite(test.extra))return '';
+    const [num,den]=test.minimum;
+    const base=Math.round(10*cap),extra=Math.round(10*test.extra);
+    if(!Number.isSafeInteger(num)||!Number.isSafeInteger(den)||num<0||den<1||
+       !Number.isSafeInteger(test.unchanged)||test.unchanged*den<num||
+       base<0||extra!==base+87||test.possible!==(10*num<=extra*den)||
+       (r.status==='compatible')!==(10*num<=base*den)||r.unity!==(10*test.unchanged<=base))return '';
+    const verdict=test.possible?'enough to allow a constant factor':'still too little for a constant factor';
+    return 'For the selected period, unchanged counts need space for '+qty(test.unchanged)+
+      ' vehicle equivalents. With one fixed percentage adjustment to entries, the minimum is about '+n(num/den)+
+      '. A hypothetical extra 60 m lane would increase storage to '+n(test.extra,1)+', '+verdict+'.';
+  }
   function factorView(data,cap,periods,guard,grid,tr){
     const $=id=>document.getElementById(id);
     $('gateProportion').hidden=!data;
@@ -184,6 +200,11 @@ const GateChecks = (() => {
         line.classList.toggle('current',current);btn.setAttribute('aria-pressed',current);
       }
       $('factorEvidence').textContent=factorEvidence(rows[key],cap);
+      const note=$('factorStorage');
+      if(note){
+        note.textContent=storageSensitivity(rows[key],cap);
+        note.hidden=!note.textContent;
+      }
     };
     for(const line of lines){
       [...line.cells].forEach((cell,i)=>{cell.dataset.label=head[i];});
@@ -355,6 +376,6 @@ const GateChecks = (() => {
       }
     }
   }
-  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText,factorVerdict,factorEvidence};
+  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText,factorVerdict,factorEvidence,storageSensitivity};
 })();
 if(typeof module!=='undefined')module.exports=GateChecks;

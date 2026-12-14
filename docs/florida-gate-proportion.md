@@ -6,6 +6,8 @@
 
 We compared mapped all-movement crossings between adjacent raw frames at 70 m and 10 m upstream. A separate check addresses the [original road clipping at Boston](florida-directional-gate-audit.md). The frame-pair counts include short tracks and turns, so they differ from the dashboard's filtered entries and cannot simply replace them.
 
+[How sensitive is that conclusion to available storage?](florida-gate-capacity.md) Allowing the space of one extra 60 m lane changes the combined result at Cranes Roost westbound alone.
+
 ## Boston westbound in one afternoon
 
 The 60 m segment has space for 43.5 vehicle equivalents under the existing model assumptions. Imagine multiplying each upstream entry count by the same nonnegative number, leaving all downstream counts unchanged. A value of 1 leaves everything unchanged.
