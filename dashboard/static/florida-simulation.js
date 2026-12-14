@@ -90,7 +90,34 @@
       ['replay',...modes].map((m,i)=>{const a=results[m].audit;return [i?headings[i-1]:'Phase replay',num(a.initial),num(a.entered),
         num(a.exited),num(a.final),num(a.originBacklog),a.massResidual.toExponential(1)];}));
   }
+  function drawBudget(site,base,edited){
+    const b=FloridaPhaseBudget.preview(site,base,edited);
+    const pair=(x,y)=>x===y?String(x):x+' → '+y;
+    const gap=b.phases.some(r=>r.missingChange);
+    $('budgetTitle').textContent=site.name+' · What-if timing for all eight phase IDs';
+    $('budgetFinding').textContent=FloridaPhaseBudget.summary(b);
+    $('budgetFinding').classList.toggle('caution',gap);
+    const start=new Date((input.start+site.template.anchor)*1000).toLocaleTimeString('en-GB',
+      {timeZone:'America/New_York',hourCycle:'h23'});
+    const assumed=site.approaches.W.assumed||site.approaches.E.assumed;
+    $('budgetCoverage').textContent='Source cycle at '+start+' America/New_York · '+b.base.cycle+
+      ' s. Seconds with at least one missing phase report · '+pair(b.base.incomplete,b.edit.incomplete)+
+      '. Seconds with all eight phases explicitly red · '+pair(b.base.allRed,b.edit.allRed)+
+      '. '+(assumed?'Through phase assignments are assumed.':'Through phase assignments are provisional.');
+    const heads=['Phase ID','Modeled movement','Green (s)','Change (s)','Yellow (s)','Unknown (s)'];
+    table('budgetTable',heads,b.phases.map(r=>['P'+r.id,r.role,
+      pair(r.before.green,r.after.green),(r.delta>0?'+':'')+r.delta,
+      pair(r.before.yellow,r.after.yellow),pair(r.before.unknown,r.after.unknown)]));
+    for(const [index,row] of [...$('budgetTable').querySelectorAll('tbody tr')].entries()){
+      const r=b.phases[index];
+      row.classList.toggle('changed',!!r.delta);
+      row.cells[5].classList.toggle('gap',!!r.missingChange);
+      [...row.cells].forEach((cell,j)=>{cell.dataset.label=heads[j];});
+    }
+    $('greenBudget').hidden=false;
+  }
   function drawTimeline(){
+    $('greenBudget').hidden=true;
     if(!input)return;
     const i=Number($('preview').value),site=input.sites[i],plan=site.template;
     const offset=$('offset-'+i).valueAsNumber,split=$('split-'+i).valueAsNumber;
@@ -99,6 +126,7 @@
       box.textContent='Enter timing values within the indicated range.';return;
     }
     const base=E.clock(site),edited=E.clock(site,offset,split);
+    drawBudget(site,base,edited);
     const greenPhases=slot=>Array.from(plan.runs[slot][1],(s,j)=>s==='G'?j+1:null).filter(Boolean);
     box.append(el('p','Transfer intervals · SR-436 phase '+greenPhases(plan.main).join(' + ')+' and side-street phase '+greenPhases(plan.side).join(' + ')+'. Cycle '+plan.cycle+' s.'));
     for(const p of new Set([...greenPhases(plan.main),...greenPhases(plan.side)])){
@@ -137,7 +165,9 @@
       const assumed=s.approaches.W.assumed||s.approaches.E.assumed;
       tr.insertCell().append(el('span',assumed?'Assumed movement assignment':'Provisional replay assignment',assumed?'assumed':''));
     }
-    $('preview').value=input.sites.length-1;drawTimeline();drawCells();
+    const preview=new URLSearchParams(location.search).get('preview');
+    $('preview').value=preview!==null&&/^[0-6]$/.test(preview)?preview:input.sites.length-1;
+    drawTimeline();drawCells();
     table('sources',['Site / approach','Road & OSM way','Lane groups','Through / left / right phase','Through phase coverage','Demand & geometry'],
       input.sites.flatMap(s=>Object.entries(s.approaches).map(([arm,a])=>[s.name+' · '+arms[arm],
         (a.street||'Unnamed / unavailable')+' · '+(a.way||'unavailable'),Object.entries(a.groups).map(([k,n])=>n+' '+k).join(', ')+' · '+a.laneBasis,
@@ -178,6 +208,7 @@
   async function load(){
     const current=++version;worker?.terminate();results=null;input=null;reportPeriod=null;loaded=false;setBusy(false);cellMap.setData(null,null);plaza.reset();boston.reset();updateFigures();
     ['arterial','side-results','fidelity','balance','sources','cells','access','mouths','fit-note','timeline','edits','stamp','pending','model-summary','preview','cell-site'].forEach(id=>$(id).replaceChildren());
+    $('greenBudget').hidden=true;
     notice('Loading recording…');
     try{
       const selection=$('window').value,calibrated=selection.startsWith('fit-');
@@ -194,6 +225,7 @@
       }
       const format=(t)=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
       $('stamp').textContent=format(data.start)+' – '+format(data.end)+' · America/New_York';
+      if(location.hash==='#greenBudget')$('greenBudget').scrollIntoView();
       worker=new Worker('/florida-simulation-worker.js');
       worker.onerror=()=>{setBusy(false);notice('The simulation worker could not run. Reload the tab to retry.',true);};
       run();

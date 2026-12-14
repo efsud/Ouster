@@ -3,7 +3,7 @@
 <title>Signal timing study · Florida SR-436</title>
 <link rel="stylesheet" href="/florida-navigation.css"><link rel="stylesheet" href="/florida-simulation.css">
 <link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-ctm-views.css">
-<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-ctm-map.js"></script><script defer src="/florida-ctm-figures.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-plaza-gap.js"></script><script defer src="/florida-boston-gap.js"></script><script defer src="/florida-simulation.js"></script>
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-ctm-map.js"></script><script defer src="/florida-ctm-figures.js"></script><script defer src="/florida-navigation.js"></script><script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-plaza-gap.js"></script><script defer src="/florida-boston-gap.js"></script><script defer src="/florida-phase-budget.js"></script><script defer src="/florida-simulation.js"></script>
 </head><body data-florida-page="simulation"><main>
 <header><div><p class="location">Florida / SR-436 · Altamonte Springs</p><h1>Signal timing study</h1>
 <p>Compare a change in green start with a transfer of green time across seven intersections. <a href="/florida-model-check.html">See observed and simulated five-minute KPIs</a> · <a href="?model=fit-check&amp;gap=plaza#ctm-map">Inspect the December 8 Plaza signal gap</a> · <a href="?model=fit-check&amp;gap=boston#ctm-map">Trace the Boston update westbound</a> · <a href="/florida-palm-gates.html">Live Palm Springs gate check</a></p></div>
@@ -43,7 +43,14 @@
 <form id="editor"><div class="scroll"><table><thead><tr><th>Intersection</th><th>Cycle</th><th>Offset (s)</th><th>Green transfer (s)</th><th>Transfer range</th><th>Through phase source</th></tr></thead><tbody id="edits"></tbody></table></div>
 <div class="actions"><button class="primary" id="run" type="submit">Compare schedules</button><button type="button" id="reset">Clear edits</button><span id="pending" aria-live="polite"></span></div></form>
 <details open><summary>Green times for the selected intersection</summary><label>Intersection<select id="preview"></select></label><div id="timeline"></div>
-<p class="note">Each strip covers one local cycle on the same clock. Green marks service, amber marks yellow, grey marks red and hatching marks missing indications. The split moves time between two recorded green intervals.</p></details></section>
+<p class="note">Each strip covers one local cycle on the same clock. Green marks service, amber marks yellow, grey marks red and hatching marks missing indications. The split moves time between two recorded green intervals.</p>
+<div id="greenBudget" hidden>
+<h3 id="budgetTitle"></h3>
+<p id="budgetFinding" aria-live="polite"></p>
+<p class="note" id="budgetCoverage"></p>
+<div id="budgetTable" class="scroll"></div>
+<p class="note">Seconds per repeated cycle, baseline → edited. Unknown seconds remain unassigned. A zero for green means no reported green in this slice. Right turns use the modeled through phase. The 15 s transfer floor is a planning assumption. These scenarios cannot confirm pedestrian clearance, minimum greens or controller programming.</p>
+</div></details></section>
 <section><div class="row"><div><h2>Arterial results</h2><p>Each edited value includes its change from the fixed baseline.</p></div><label>SR-436 traffic<select id="scope"><option value="corridor">Both directions</option><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label></div>
 <p id="fit-note" class="fit-note"></p><div class="scroll" id="arterial"></div></section>
 <section><h2>Side-street effects</h2><p>Delay covers completed trips in the final 60 m. The queue measure reaches its limit at 60 m. The waiting demand view shows vehicles held outside that boundary at the end of the hour.</p>

@@ -303,6 +303,8 @@
    $('timeline').innerHTML=svg+'</g></svg>';
    const added=after.filter((v,j)=>before[j]==='?'&&v!=='?');
    $('phaseTitle').textContent=data.geometry[idx].name+' · Phase '+p;
+   $('budgetJump').hidden=period!==data.periods.nov;
+   $('budgetLink').href='/florida-simulation.html?preview='+idx+'#greenBudget';
    $('recovery').textContent=added.length+' of '+(b-a)+' seconds recovered from additional phase reports, including '+added.filter(x=>x==='G').length+
      ' s of green. Unknown time totals '+after.filter(x=>x==='?').length+' s.';
    const pair=obs.pairs['2-4'];
