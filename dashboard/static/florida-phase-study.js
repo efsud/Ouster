@@ -179,6 +179,11 @@
      $('site').value='3';$('dir').value='westbound';$('bin').value=j;$('metric').value='delay';
      refresh(true);$('maptitle').scrollIntoView({block:'start'});
    });
+   FloridaGaps.show(val('date')!=='dec8',idx,+val('phase'),bin,period,data.geometry,(i,p,j)=>{
+     $('site').value=String(i);$('phase').value=String(p);$('bin').value=String(j);
+     if(p===2||p===6)$('dir').value=p===2?'westbound':'eastbound';
+     refresh();$('maptitle').scrollIntoView();
+   });
    FloridaEdges.show(val('date')!=='dec8',idx,dir,period,data.geometry,(j,p)=>{
      $('bin').value=String(j);$('phase').value=String(p);refresh();$('maptitle').scrollIntoView();
    });
@@ -225,6 +230,7 @@
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    pickDate();fromUrl('bin');fromUrl('phase');refresh();fit();
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();
+   if(location.hash==='#gaps'&&val('date')!=='dec8'){$('gaps').open=true;$('phaseTitle').scrollIntoView();}
    if(location.hash==='#edges'&&val('date')!=='dec8')$('edges').scrollIntoView();
    if(location.hash==='#outages'&&val('date')!=='dec8')$('outages').scrollIntoView();
    map.on('zoomend',drawMap);map.on('resize',fit);

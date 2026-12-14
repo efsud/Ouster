@@ -43,3 +43,15 @@
 #edges details{margin-top:12px}
 #edgeEvents{max-height:268px}
 #edgeEvents th{position:sticky;top:0}
+#gaps{margin:13px 0}
+#gapReady{border-top:1px solid var(--edge);margin:12px 0 20px;padding-top:15px}
+#gapOpening{padding:10px 14px;border-left:3px solid #b35025;background:#fcf7f0}
+#gapCauses table{max-width:790px}
+#gapCauses td:first-child,#gapCauses th,#gapRuns td:last-child{white-space:normal}
+#gapCauses th{min-width:80px}
+#gapRuns{max-height:290px}
+#gapRuns th{position:sticky;top:0}
+#gapRuns td:last-child{min-width:200px;text-align:left}
+#gapRuns th:last-child{text-align:left}
+#gapReady h3{margin-top:12px}
+#gapReady details{margin:12px 0}

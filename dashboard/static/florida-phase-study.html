@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="/florida-phase-study.css">
 <script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
-<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-study.js"></script></head>
 <body data-florida-page="phases"><main>
 <header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
 <h1>What changes when we recover signal phases?</h1></div>
@@ -58,11 +58,30 @@
 <div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>
 <div id="lightkey" class="muted"><i class="green"></i>Green <i class="yellow"></i>Yellow <i class="red"></i>Red <i class="striped"></i>Unknown</div>
 <div id="timeline" class="scroll"></div><p id="recovery"></p><p class="muted" id="relation"></p>
+<details id="gaps" hidden>
+<summary>Why are there gaps in the phase clock?</summary>
+<div id="gapStatus" class="muted">Checking the archived phase reports…</div>
+<div id="gapReady" hidden>
+<h3 id="gapPlace"></h3><p id="gapFinding"></p>
+<div id="gapCauses" class="scroll"></div>
+<p id="gapOpening" hidden></p>
+<div id="gapJournal" hidden><h3>Did vehicle reports stop at the same time?</h3>
+<p id="gapFrame"></p><p class="muted" id="gapBurst"></p></div>
+<h3>Where the timing is still unknown</h3>
+<p class="muted">These are whole gaps touching the selected interval. Select a start time to inspect that five-minute interval on the map. Colors on either side do not establish what happened inside the gap.</p>
+<div id="gapRuns" class="scroll"></div>
+<p class="muted" id="gapOpposing"></p>
+<details><summary>Compare the seven sites and both directions</summary>
+<p id="gapTotal"></p>
+<div id="gapAll" class="scroll"></div>
+<p class="muted">Select a direction to change the map and phase together. The totals above count the two through phases separately. The phase assignments at Renaissance and Plaza remain assumptions.</p></details>
+<p class="muted">The original and trial columns account for each unknown second once. The trial can identify a more specific reason when the full snapshot was incomplete. A report older than 180 s cannot establish a current color. A channel time later than the poll label can reflect the order of local reads. These are limits of the saved evidence. The recorded and modeled results are unchanged.</p>
+</div></details>
 <details><summary>Observed green durations and phase pairs</summary>
 <div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
 <p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>
 </section>
-<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a> · <a id="openEdges">Test one missing phase</a></p>
+<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a> · <a id="openEdges">Test one missing phase</a> · <a id="openGaps">Explain the November gaps</a></p>
 <section id="edges" hidden>
 <div class="eyebrow">November 24 &nbsp; / &nbsp; One phase hidden &nbsp; / &nbsp; Recorded hour</div>
 <h2>When one phase goes silent, can its partner help?</h2>
