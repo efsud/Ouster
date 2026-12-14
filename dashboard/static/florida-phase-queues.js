@@ -50,6 +50,23 @@ const FloridaQueues=(()=>{
     return rows.filter(r=>paired(r,'queue')&&Math.abs(r.after.queue-r.before.queue)>eps)
       .sort((a,b)=>a.bin-b.bin||a.i-b.i);
   }
-  return {summarize,bounds,changes,change};
+  function verifyEvidence(source,nov){
+    if(source?.version!==1||source.start!==nov.start||!Array.isArray(source.rows))return false;
+    const list=nov.rows.filter(r=>paired(r,'queue'));
+    if(source.rows.length!==list.length||!list.length)return false;
+    const keys=new Set();
+    for(const a of source.rows){
+      const row=list.find(r=>r.i===a.i&&r.direction===a.direction&&r.bin===a.bin);
+      if(!row||row.observed.coveredSeconds!==300||row.observed.n!==a.complete||
+         !length(row.observed.queue)||!length(a.queue)||Math.abs(row.observed.queue-a.queue)>eps)return false;
+      const times=[a.near,a.eligible,a.consistent,a.turns];
+      if(!times.every(x=>Number.isInteger(x)&&x>=0&&x<=300)||a.near>a.eligible||a.consistent>a.eligible||
+         (a.near>=15)!==(a.queue>0))return false;
+      if(a.eligible<15?a.fifteenth!==null:!length(a.fifteenth)||(a.fifteenth<=12)!==(a.near>=15))return false;
+      keys.add([a.i,a.direction,a.bin].join('|'));
+    }
+    return keys.size===list.length;
+  }
+  return {summarize,bounds,changes,change,verifyEvidence};
 })();
 if(typeof module!=='undefined')module.exports=FloridaQueues;

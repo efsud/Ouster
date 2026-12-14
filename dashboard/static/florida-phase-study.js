@@ -209,7 +209,42 @@
        '<td class="reason">'+esc(reasons(a)||'Paired')+'</td></tr>'));
    for(const el of $('rows').querySelectorAll('button'))el.onclick=()=>{$('bin').value=el.dataset.t;refresh();};
  }
+ let sourcePromise,sourceGeneration=0;
+ async function queueSource(){
+   const generation=++sourceGeneration;
+   $('queueSource').hidden=true;
+   if(period!==data.periods.nov||k!=='queue')return;
+   try{
+     sourcePromise??=fetch('/florida-simulation-phase-queue-evidence.local.json',{cache:'no-store'}).then(async r=>{
+       if(!r.ok)throw Error('Optional November queue check missing');
+       const z=await r.json();
+       if(!FloridaQueues.verifyEvidence(z,data.periods.nov))throw Error('Different queue comparison');
+       return z.rows;
+     });
+     const all=await sourcePromise;
+     if(generation!==sourceGeneration)return;
+     const rows=all.filter(r=>r.i===idx&&r.direction===dir&&(!bin||bin===r.bin));
+     if(!rows.length)return;
+     const total=rows.length*300,slow=sum(rows.map(r=>r.eligible)),near=sum(rows.map(r=>r.near));
+     $('queueSourceTitle').textContent='Where did slow traffic appear? · '+data.geometry[idx].name+' · '+
+       dirName(dir)+(bin?' · '+stamp(period.start+(bin-1)*300):' · '+rows.length+' scored intervals');
+     $('queueSourceCounts').textContent='In '+slow.toLocaleString('en-US')+' of '+total.toLocaleString('en-US')+
+       ' seconds, measured traffic met the speed and movement rules. '+(near?near.toLocaleString('en-US')+' of those seconds had':
+         'None of those seconds had')+' a slow vehicle within 12 m upstream of the assumed stop line.';
+     const bars=$('queueSourceScale').children;
+     bars[0].style.width=100*near/total+'%';bars[1].style.width=100*(slow-near)/total+'%';
+     const v=rows[0],m=rows.filter(r=>r.queue===0).length;
+     const note=bin?'A positive p95 needs 15 seconds with a connected queue. '+
+       (finite(v.fifteenth)?'Ranking each second’s closest slow vehicle by distance, the 15th was '+format(v.fifteenth)+' m upstream. ':
+         'Fewer than 15 seconds contained eligible slow traffic. '):
+       m+' of '+rows.length+' intervals had a zero p95. Select a five-minute interval above for its distance check. ';
+     $('queueSourceDetail').textContent='The bar groups seconds by the closest eligible slow vehicle. Green means within 12 m, blue means farther back and grey means none. '+
+       note+'The stop line is a proxy 10 m upstream of the sensor origin. Its field position is unverified.';
+     $('queueSource').hidden=false;
+   }catch{sourcePromise=null;}
+ }
  function queueView(){
+   queueSource();
    const wrap=$('queues');
    wrap.hidden=k!=='queue'||!!period.four;
    if(wrap.hidden)return;

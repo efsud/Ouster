@@ -86,3 +86,9 @@
 #fewTrips td:first-child{text-align:left}
 #blockCheck{scroll-margin-top:16px;margin:12px 0}
 #blockTable td:last-child{background:#edf5f1}
+#queueSource{margin:12px 0;padding:12px;background:#f4f6f3;border-left:3px solid #668496}
+#queues #queueSource h3{margin-top:0}
+#queueSourceScale{display:flex;background:#dae2e1;height:12px;overflow:hidden;border-radius:3px}
+#queueSourceScale i:first-child{background:#007a69}
+#queueSourceScale i:last-child{background:#507ba1}
+#queueSourceDetail{margin-bottom:0}

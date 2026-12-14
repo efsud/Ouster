@@ -39,7 +39,13 @@
 <details id="queues" hidden>
 <summary>Why can delay improve while the queue error grows?</summary>
 <p id="queueFocus"></p>
-<p class="muted">The recorded queue follows a line of vehicles moving at most 2.5 m/s, starting within 12 m of the stop line and allowing gaps up to 12 m. A zero 95th percentile (p95) can miss short or disconnected queues. Delay covers completed trips, including vehicles that slowed without stopping. The CTM counts consecutive congested 20 m cells. Both measures end at 60 m.</p>
+<p class="muted">The recorded queue follows a line of vehicles moving at most 2.5 m/s, starting within 12 m of the assumed stop line and allowing gaps up to 12 m. A zero 95th percentile (p95) can miss short or disconnected queues. Delay covers completed trips, including vehicles that slowed without stopping. The CTM counts consecutive congested 20 m cells. Both measures end at 60 m.</p>
+<div id="queueSource" hidden>
+<h3 id="queueSourceTitle"></h3>
+<p id="queueSourceCounts"></p>
+<div id="queueSourceScale" aria-hidden="true"><i></i><i></i></div>
+<p id="queueSourceDetail" class="muted"></p>
+</div>
 <h3>Full hour · Same five-minute intervals in both runs</h3>
 <div class="scroll" id="queueAudit"></div>
 <p class="muted">Queue MAE uses every eligible queue pair. The last three columns use only intervals with paired queue and delay scores. Negative changes mean less error. Every interval has equal weight.</p>
