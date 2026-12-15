@@ -250,6 +250,9 @@
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
+   const timing=$('plazaTiming');
+   timing.hidden=!local||site!==4||dir!=='westbound'||!p.timing;
+   timing.innerHTML=timing.hidden?'':PlazaTiming.render(p,bin);
    $('reviewLink').hidden=local||!localStudy;
    $('reviewLink').href='?mode=local&dir=westbound&metric=delay&site=4&date='+$('date').value;
    if(local){
@@ -307,6 +310,12 @@
        if(waitStudy.ok)ApproachReview.attachWaits(localStudy,await waitStudy.json());
      }catch(error){console.warn('November Plaza detail unavailable',error.message);}
    }
+   if(localStudy){
+     try{
+       const timing=await fetch('/florida-simulation-plaza-timing.local.json',{cache:'no-store'});
+       if(timing.ok)PlazaTiming.attach(localStudy.periods.nov,await timing.json());
+     }catch(error){console.warn('November Plaza timing unavailable',error.message);}
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
@@ -353,6 +362,15 @@
      if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
      else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}
    };
+   $('plazaTiming').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b)return;
+     if(b.hasAttribute('data-timing'))saveCsv(PlazaTiming.csv(p),'SR436-Plaza-westbound-5s-Nov24.csv');
+     else if(b.hasAttribute('data-cycle')){
+       chooseBin(Number(b.dataset.cycle));
+       $('plazaTiming').scrollIntoView({block:'nearest'});
+     }
+   };
    $('fit').onclick=fit;
    function saveCsv(csv,name){
      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
@@ -362,6 +380,7 @@
    $('download').onclick=()=>saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
+   if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
  }
  start().catch(error=>{$('status').textContent='Cannot display the local replay. '+error.message;$('report').hidden=true;console.error(error);});
 })();

@@ -92,3 +92,22 @@ a{color:#106858;text-underline-offset:3px}
  #plazaWaits th{vertical-align:bottom}
  #plazaWaits table{font-variant-numeric:tabular-nums}
 }
+
+#plazaTiming svg{width:100%;display:block;min-width:820px;max-width:1240px;margin:auto;font:13px system-ui;fill:#163e40}
+#plazaTiming .timingKey{font-size:.89rem}
+.timingKey i,.timingKey b,.barTiming i,.barTiming b{display:inline-block;width:11px;height:11px;background:#143f41;border-radius:50%}
+.timingKey b,.barTiming b{background:#b36329;border-radius:1px}
+.releaseTiming{min-width:610px;font-size:.91rem}
+.releaseTiming>div,.releaseTiming>button{display:grid;grid-template-columns:95px 1fr 134px 125px;gap:22px;align-items:center;padding:9px 12px}
+.releaseTiming>div{font-size:.8rem;color:var(--muted);font-weight:600}
+.releaseTiming>button{text-align:left;border:0;border-top:1px solid #e3ebe6;border-radius:0;width:100%}
+.releaseTiming>button:hover{background:#edf6f2}
+.releaseTiming>button:focus-visible{outline-offset:-3px}
+.barTiming{position:relative;height:2px;background:#dce6e0}
+.barTiming i,.barTiming b{position:absolute;transform:translate(-50%,-50%);top:50%}
+@media(max-width:660px){
+ .releaseTiming{font-size:.78rem;min-width:0}
+ .releaseTiming>div,.releaseTiming>button{grid-template-columns:60px minmax(0,1fr) 85px;gap:12px;padding:9px 2px}
+ .releaseTiming>div{font-size:.72rem}
+ .releaseTiming>div>span:last-child,.releaseTiming>button>span:last-child{display:none}
+}

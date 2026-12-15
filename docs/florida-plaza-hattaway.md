@@ -56,6 +56,31 @@ For each five-minute interval, let *p* and *q* be the measured and modeled share
 
 Across eight intervals the signed difference was −1.645 s/vehicle, including −1.775 from shares, +0.129 from waits and +0.001 from one-sided states. Errors in opposite directions cancel. Replacing only the modeled shares with measured shares **worsened MAE from 3.122 to 4.019**. On just the six intervals with 300 local reports it reduced MAE from 2.940 to 2.437. This diagnostic uses recorded outcomes, so it stays outside the CTM. All eight intervals remain in the score.
 
+## Does the timing of arrivals explain some of the missed wait?
+
+[Compare the Plaza arrival times](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaTiming). Choose a green start to see the recorded phase strip, measured traffic and physical CTM flows in five-second buckets. The download covers all 720 buckets. It separates all upstream entries from complete traversals reaching the 10 m gate. The former count the first crossing per local key, while the latter favor the most complete continuous fragment. They need not refer to the same arrivals.
+
+For each continuous red or yellow period bounded by reported greens, keep only whole five-second buckets inside that period. Measure how many seconds each 70 m entry precedes the next green. Use the bucket midpoint for recorded counts and the original one-second flow times for the CTM. The midpoint leaves a ±2.5 s range for each measured mean before clock uncertainty. Do not treat time until green as actual delay. The through-phase assignment is provisional and the queue can persist after green.
+
+- Of seven periods wholly within a scored five-minute interval with all local reports, six had at least one recorded and one modeled entry. Across 49 measured and 53.63 modeled entries, **the average window had arrivals 34.86 s before green in the recording and 23.32 s before green in the CTM**. The 11.54 s difference ranges from 5.26 to 15.30 s when omitting one window at a time. Moving both eligibility boundaries inward by another second left this comparison unchanged.
+- The effect varies between cycles. In three windows the measured arrivals were earlier by more than 2.5 s. In two they were later by more than 2.5 s. One difference fell inside that range. Including every supported period across the hour, even those crossing interval boundaries or in excluded bins, reduced the mean difference to 6.84 s across 13 windows. Neither analysis changes scoring.
+- At the [13:34:26 green](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&bin=4&metric=delay#plazaTiming) the recorded arrivals averaged 55.61 s before green versus 35.50 s modeled. At the [13:53:46 green](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&bin=8&metric=delay#plazaTiming) the difference was 42.93 s. These comparisons show a timing discrepancy. They cannot identify its source or justify shifting every arrival by one offset.
+
+### Could the starting queue explain the error?
+
+The pre-recording runs use the existing repeating signal templates and first-interval demand. Every case then receives the same recorded-hour demand and phases. These are sensitivity checks on November 24 only. The opening stock includes queues waiting outside the modeled links. The three error columns for the corridor use the same 52 westbound count, 36 eastbound count and 109 delay observations. Plaza uses the same eight delay observations in all four cases.
+
+| Warm-up (s) | Opening stock (vehicles) | WB count MAE | EB count MAE | Corridor delay MAE | Plaza WB delay MAE |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.0 | 25.176 | 23.272 | 12.004 | 3.122 |
+| 300 | 296.9 | 25.082 | 20.064 | 11.389 | 3.122 |
+| **600 · current** | 427.9 | 24.379 | 20.045 | 11.346 | 3.122 |
+| 1,200 | 561.4 | 24.382 | 20.048 | 11.343 | 3.122 |
+
+The first two Plaza intervals have inadequate visibility. By the first eligible interval, the largest change in any scored Plaza delay across these runs was below 0.00002 s/vehicle relative to the current replay. The starting queue matters elsewhere in the network. None of the alternative initializations protected both count errors. The baseline remains at 600 s.
+
+The independent replay reproduced 168 five-minute approach records and 2,604 cell-density values. It checked nonnegative stocks, finite storage, mass conservation including the external queues and separate balances on the Palm Springs–Plaza link and final 60 m. The maximum absolute balance residual was less than 4 × 10⁻⁹ vehicles. These checks verify numerical consistency only.
+
 ## Hattaway's visibility limit
 
 The read-only check reproduced all original road-aligned rows. For downstream detections missing an upstream crossing, it scanned raw positions of the same session and local ID up to the downstream sample, including observations outside the lateral selection strip. On November 24, 1,366 of 1,432 incomplete tracks had no earlier point beyond 70 m. On December 10, that was 1,407 of 1,521. The median farthest upstream position for all incomplete keys was 47.0 m and 48.9 m, respectively. More lateral coverage alone cannot recover most missing crossings. Late detection, occlusion, ID turnover and driveway entries remain possible.
@@ -127,8 +152,10 @@ node scripts/sr436_local_study.cjs publish
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_report.py
 .venv-deepctm/bin/python -B scripts/sr436_plaza_traversals.py
 .venv-deepctm/bin/python -B scripts/sr436_plaza_breakdown.py
+node scripts/sr436_plaza_cycles.cjs
+.venv-deepctm/bin/python -B scripts/sr436_plaza_timing.py
 .venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_waits dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
-node --test dashboard/tests/test_plaza_waits.js dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
+node --test dashboard/tests/test_plaza_cycles.js dashboard/tests/test_plaza_timing.js dashboard/tests/test_plaza_waits.js dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
 ```
 
 Use **Westbound CTM → What changed → Plaza delay + Hattaway gates**. Select a marker or use the two buttons below the map. The local export contains 768 rows, with distinct lengths, observation and eligibility fields. Regression checks reproduced all three prior simulations. A second calculation with the dashboard engine, the same timed demand and its inner gate setting checked both shorter locations, all 217 cell densities and the remaining original results. Numerical agreement and browser tests verify implementation only.
