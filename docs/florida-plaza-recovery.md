@@ -55,7 +55,7 @@ The six visible portions total 71 seconds. There was zero simulated service on p
 
 A five-second bucket fully inside a gap contributes all its completions. A bucket touching either edge can contribute anywhere from zero to its full count. The archived total with unknown phase at exit tightens those bounds. For instance, the first two spells must sum to eight, so their two upper bounds cannot occur together. Missing fields in the CSV mean the hour ended, a gap could not be isolated, or the cohort could not be bounded.
 
-The model’s handling of unavailable reports can miss a discharge opportunity and hold traffic into a long red. The recorded evidence cannot tell us when the real green ended. It also cannot rule out movement assignment, road geometry or clock errors. Treat this as a priority for controller records or an independent synchronized observation. The physical model, all scores, the separate delay adjustment and every original exclusion remain unchanged.
+The model’s handling of unavailable reports can miss a discharge opportunity and hold traffic into a long red. The recorded evidence cannot tell us when the real green ended. It also cannot rule out movement assignment, road geometry or clock errors. Treat this as a priority for controller records or an independent synchronized observation. The physical model, all scores, the separate delay adjustment and every original exclusion remain unchanged. The [signal receipt audit](florida-plaza-phase-support.md) explains why even a shared yellow update cannot establish when both greens started.
 
 ## Reproduce locally
 
