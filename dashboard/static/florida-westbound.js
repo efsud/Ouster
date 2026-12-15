@@ -252,7 +252,8 @@
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
    const timing=$('plazaTiming');
    timing.hidden=!local||site!==4||dir!=='westbound'||!p.timing;
-   timing.innerHTML=timing.hidden?'':PlazaTiming.render(p,bin);
+   const expanded=$('plazaRelease')?.open??(location.hash==='#plazaRelease');
+   timing.innerHTML=timing.hidden?'':PlazaTiming.render(p,bin)+(p.release?PlazaRelease.render(p,bin,expanded):'');
    $('reviewLink').hidden=local||!localStudy;
    $('reviewLink').href='?mode=local&dir=westbound&metric=delay&site=4&date='+$('date').value;
    if(local){
@@ -316,6 +317,12 @@
        if(timing.ok)PlazaTiming.attach(localStudy.periods.nov,await timing.json());
      }catch(error){console.warn('November Plaza timing unavailable',error.message);}
    }
+   if(localStudy?.periods.nov.timing){
+     try{
+       const detail=await fetch('/florida-simulation-plaza-release.local.json',{cache:'no-store'});
+       if(detail.ok)PlazaRelease.attach(localStudy.periods.nov,await detail.json());
+     }catch(error){console.warn('Plaza release comparison unavailable',error.message);}
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
@@ -366,6 +373,7 @@
      const b=e.target.closest('button');
      if(!b)return;
      if(b.hasAttribute('data-timing'))saveCsv(PlazaTiming.csv(p),'SR436-Plaza-westbound-5s-Nov24.csv');
+     else if(b.hasAttribute('data-release'))saveCsv(PlazaRelease.csv(p),'SR436-Plaza-green-periods-Nov24.csv');
      else if(b.hasAttribute('data-cycle')){
        chooseBin(Number(b.dataset.cycle));
        $('plazaTiming').scrollIntoView({block:'nearest'});
@@ -381,6 +389,7 @@
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
+   if(location.hash==='#plazaRelease')$('plazaRelease')?.scrollIntoView();
  }
  start().catch(error=>{$('status').textContent='Cannot display the local replay. '+error.message;$('report').hidden=true;console.error(error);});
 })();

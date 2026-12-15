@@ -81,6 +81,28 @@ The first two Plaza intervals have inadequate visibility. By the first eligible 
 
 The independent replay reproduced 168 five-minute approach records and 2,604 cell-density values. It checked nonnegative stocks, finite storage, mass conservation including the external queues and separate balances on the Palm Springs–Plaza link and final 60 m. The maximum absolute balance residual was less than 4 × 10⁻⁹ vehicles. These checks verify numerical consistency only.
 
+### Do the completed trajectories leave too soon after green?
+
+[Open the Plaza completion ranges](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaRelease). The local download lists all 19 green periods, including five with an unobserved start or fewer than 30 consecutive green seconds. All comparisons here use the physical replay and the 60 m traversals.
+
+Among trips completed at the 10 m gate in the first 30 seconds of green, compare the fraction completed in the first 10 seconds. In the **seven** windows wholly within fully reported, scored intervals, the model put more of its volume into the first 10 seconds in **six** cases. Average each window equally. The modeled share exceeded the measured share by 35.3 to 65.3 percentage points. Mean completion time fell 3.9 to 14.4 seconds earlier in the model. The seventh window had nearly identical shares of 33.3%. The previous arrival check used only six windows because that seventh window had very little modeled traffic arriving during red or yellow.
+
+| November green start | Measured early share | Modeled early share | Modeled queue at green |
+| --- | ---: | ---: | ---: |
+| [13:34:26](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&bin=4&metric=delay#plazaRelease) | 18.2–38.9% | 80.1–98.3% | 20 m |
+| [13:53:46](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&bin=8&metric=delay#plazaRelease) | 15.0–33.3% | 87.2–99.5% | 40 m |
+
+**How the ranges work.** A bucket can straddle green start, second 10 or second 30. To minimize the early share, place every ambiguous completion as late as possible within the 30 s window or before green. Reverse these choices to maximize it. At the 10 s boundary assign the bucket to only one group at a time. If early and later counts have bounds [E₁, E₂] and [L₁, L₂], the share lies between E₁/(E₁ + L₂) and E₂/(E₂ + L₁). Require at least one guaranteed completion on each side. For the modeled group, the exact first five seconds of discharge constrain the opening bucket after allowing for all vehicles that entered before the recording. Bound mean time by placing completions at the earliest or latest permitted instant and including only the edge volumes that widen the range. These are timing bounds, not confidence intervals.
+
+- All five windows with a modeled queue showed earlier modeled discharge. One of the other two did too. Two windows had later measured arrivals before green but earlier modeled completions after green. A mismatch in arrival time alone does not establish why service differed.
+- The six differences in early share survived moving the observed gate lookup one second each way and, separately, removing as many later completions as the whole interval's non-through or unclassified total permits. The assumed through phase and actual sensor alignment remain uncertain.
+- Assigning every incomplete downstream detection in the affected five-minute interval to the first ten seconds, one window at a time, left **three of seven** differences distinguishable. At 13:34:26, as few as 38 added early crossings could close the gap, with 66 incomplete detections available. At 13:53:46 even all 59 would be insufficient. These are stress tests. No missing track was reclassified or inserted into the model.
+- Of the 14 periods with a known onset and 30 green seconds across the hour, ten showed higher early shares in the CTM. The mean time difference ranged from −0.2 to +12.6 s across those windows, so the wider comparison does not establish a uniform shift.
+
+Some measured trips may never have stopped. Stop-line location, vehicle movements, upstream arrival shape and incomplete tracking can all affect these results. They motivate testing slower initial discharge from a simulated queue. They do not measure a field saturation flow or justify delaying every green.
+
+See the [protocol for the physical discharge test](florida-plaza-discharge.md).
+
 ## Hattaway's visibility limit
 
 The read-only check reproduced all original road-aligned rows. For downstream detections missing an upstream crossing, it scanned raw positions of the same session and local ID up to the downstream sample, including observations outside the lateral selection strip. On November 24, 1,366 of 1,432 incomplete tracks had no earlier point beyond 70 m. On December 10, that was 1,407 of 1,521. The median farthest upstream position for all incomplete keys was 47.0 m and 48.9 m, respectively. More lateral coverage alone cannot recover most missing crossings. Late detection, occlusion, ID turnover and driveway entries remain possible.
@@ -154,8 +176,10 @@ node scripts/sr436_local_study.cjs publish
 .venv-deepctm/bin/python -B scripts/sr436_plaza_breakdown.py
 node scripts/sr436_plaza_cycles.cjs
 .venv-deepctm/bin/python -B scripts/sr436_plaza_timing.py
-.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_waits dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
-node --test dashboard/tests/test_plaza_cycles.js dashboard/tests/test_plaza_timing.js dashboard/tests/test_plaza_waits.js dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
+.venv-deepctm/bin/python -B scripts/sr436_plaza_release.py
+.venv-deepctm/bin/python -B scripts/sr436_plaza_release_report.py
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_release dashboard.tests.test_plaza_waits dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
+node --test dashboard/tests/test_plaza_release.js dashboard/tests/test_plaza_cycles.js dashboard/tests/test_plaza_timing.js dashboard/tests/test_plaza_waits.js dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
 ```
 
 Use **Westbound CTM → What changed → Plaza delay + Hattaway gates**. Select a marker or use the two buttons below the map. The local export contains 768 rows, with distinct lengths, observation and eligibility fields. Regression checks reproduced all three prior simulations. A second calculation with the dashboard engine, the same timed demand and its inner gate setting checked both shorter locations, all 217 cell densities and the remaining original results. Numerical agreement and browser tests verify implementation only.

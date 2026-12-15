@@ -111,3 +111,17 @@ a{color:#106858;text-underline-offset:3px}
  .releaseTiming>div{font-size:.72rem}
  .releaseTiming>div>span:last-child,.releaseTiming>button>span:last-child{display:none}
 }
+
+#plazaRelease{margin-top:14px;border-top:1px solid var(--edge);padding-top:12px}
+#plazaRelease .releaseRow{display:grid;grid-template-columns:92px 1fr 115px 115px;align-items:center;gap:20px;padding:7px 4px;font-size:.89rem;border-bottom:1px solid #e8eeea}
+#plazaRelease .releaseHead{font-weight:600;font-size:.78rem;color:var(--muted)}
+#plazaRelease .releaseHead span:nth-child(3){box-shadow:inset 0 -3px #143f41;padding-bottom:5px}
+#plazaRelease .releaseHead span:nth-child(4){box-shadow:inset 0 -3px #b36329;padding-bottom:5px}
+.releaseTrack{position:relative;display:block;height:24px;background:linear-gradient(90deg,#eef3f1 0 49.9%,#c2d4ca 49.9% 50.1%,#eef3f1 50.1%)}
+.releaseTrack i{position:absolute;display:block;min-width:2px;height:7px;border-radius:2px}
+.releaseTrack .obsBand{background:#143f41;top:3px}
+.releaseTrack .modelBand{background:#b36329;bottom:3px}
+@media(max-width:660px){
+ #plazaRelease .releaseRow{grid-template-columns:58px minmax(40px,1fr) 76px 76px;gap:6px;font-size:.73rem;padding:7px 0}
+ #plazaRelease .releaseHead{font-size:.68rem}
+}
