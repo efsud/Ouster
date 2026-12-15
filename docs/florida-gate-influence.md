@@ -6,6 +6,8 @@
 
 The test asks whether one multiplier on upstream counts can reconcile them with downstream crossings at every usable five-minute boundary. Each direction at each site gets its own test. The map shows the result under **All three periods**. Each omission is temporary. Every observation remains in the original dataset.
 
+[Could a timestamp put a crossing in the wrong interval?](florida-gate-retiming.md) At Boston westbound, even ignoring all five-minute boundaries inside each uninterrupted block leaves a conflict across the three periods. The morning alone is more sensitive to timing.
+
 ## How to read the exceptions
 
 - **Essex westbound** still fails after each individual interval is removed. Leaving out November 24 lets one factor reconcile the two November 13 peaks. That factor would have to change the entry counts. Unchanged counts still fail. This makes the November 24 evidence important, without establishing which recording is more accurate.
