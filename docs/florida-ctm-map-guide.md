@@ -1,6 +1,8 @@
 # A five-minute tour of the SR-436 model
 
-**Keep the 217-cell physical CTM.** Both trials reduced delay error on November 24, 2026. Both increased eastbound count error. We required counts to hold or improve in each direction separately. Neither trial qualified for a December comparison.
+**Keep the 217-cell physical CTM.** The shared-lane and graph trials reduced delay error on November 24, 2026. Both increased eastbound count error. We required counts to hold or improve in each direction separately. Neither trial qualified for a December comparison.
+
+The [right-turn speed trial](florida-right-phase-results.md) reduced both full-hour count errors slightly. Delay error rose and the last half hour also lost westbound count accuracy. The linked report includes both maps and the missing-phase check.
 
 The links open on the computer running the Florida dashboard with the saved study files. All times use America/New_York.
 

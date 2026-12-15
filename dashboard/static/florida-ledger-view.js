@@ -1,4 +1,4 @@
-/* A read-only explanation for the two fixed November trials. */
+/* A read-only explanation for the fixed November trials. */
 'use strict';
 const LedgerView=(()=>{
   const ledger=typeof module!=='undefined'?require('./florida-error-ledger.js'):ErrorLedger;
@@ -32,7 +32,7 @@ const LedgerView=(()=>{
   }
   function reading(data,i,direction,bin){
     const {q,measures,first,last,delayContribution,countContribution}=ledger.select(data,i,direction,bin);
-    const trial=data.trial==='graph'?'Graph CTM':'Shared lanes',east=direction==='eastbound';
+    const trial=data.trial==='right'?'Right-turn trial':data.trial==='graph'?'Graph CTM':'Shared lanes',east=direction==='eastbound';
     const label=esc(data.sites[i])+' · '+(east?'Eastbound':'Westbound')+' · '+ledger.clock(first.start)+
       '–'+ledger.clock(last.start+300)+' America/New_York';
     const numbers=table(['Measure','Pairs','Recorded','Timed CTM',trial,'Error before','Error after','Change in error'],

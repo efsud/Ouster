@@ -17,6 +17,7 @@
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
  let turnStudy,accessView=null,choices,choiceSpan='full',mixKey=null;
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
+ let rightPacket,rightMode=false;
  let movementStudy,sharedPacket,shared=false,jointStudy,graphPacket,graphMode=false;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
@@ -59,11 +60,11 @@
  }
  function scores(){
    const s=p.scores[mode],start=time(p.start);
-   $('decision').innerHTML=graphMode?GraphPilot.headline(p):shared?SharedTurn.headline(p):clock?PlazaClock.headline(p):isTrial?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
+   $('decision').innerHTML=rightMode?RightTurn.headline(p):graphMode?GraphPilot.headline(p):shared?SharedTurn.headline(p):clock?PlazaClock.headline(p):isTrial?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
    $('scores').innerHTML=Object.entries(names).map(([key,title])=>{
      const v=s[key],d=key==='delay',active=d?metric==='delay':metric==='count'&&dir===key+'bound';
      const amount=Math.abs(v.change);
-     const note=amount<tolerance?'Unchanged':((shared||graphMode)&&amount<.00001?amount.toExponential(2):num(amount,isTrial?5:amount<.01?4:2))+(v.change<0?' lower':' higher');
+     const note=amount<tolerance?'Unchanged':((shared||graphMode||rightMode)&&amount<.00001?amount.toExponential(2):num(amount,isTrial?5:amount<.01?4:2))+(v.change<0?' lower':' higher');
      return '<button data-key="'+key+'" class="score'+(active?' active':'')+'" aria-pressed="'+active+'"><span class="title">'+title+
        '</span><strong>'+fmt(v,isTrial?4:amount>tolerance&&amount<.01?3:2)+'</strong><small>'+(d?'s/vehicle · both directions':'vehicles / 5 min')+
        ' · '+v.n+' pairs</small><small class="'+(v.change>tolerance?'bad':'ok')+'">'+note+'</small></button>';
@@ -77,7 +78,7 @@
    if(metric==='count'&&rows[0].boundary)return 'Demand input';
    if(!s.n)return rows.every(r=>r.reasons[metric].includes('weak two-gate visibility'))?'Low visibility':'No paired score';
    if(isTrial&&Math.abs(s.change)>=tolerance&&Math.abs(s.change)<.0001)return num(s.before,2)+' · |Δ| < 0.0001';
-   const digits=s.before.toFixed(2)===s.after.toFixed(2)&&Math.abs(s.change)>tolerance?(isTrial?4:3):2;
+   const digits=rightMode&&Math.abs(s.change)<.01&&Math.abs(s.change)>tolerance?4:s.before.toFixed(2)===s.after.toFixed(2)&&Math.abs(s.change)>tolerance?(isTrial?4:3):2;
    return fmt(s,digits);
  }
  function plazaLabels(width){
@@ -196,7 +197,7 @@
      $('mapnote').textContent='CTM only means no paired count score. Blue cells show density on approximate streets.';
    }
    if(isTrial){
-     $('units').textContent=$('units').textContent.replace('before → after',graphMode?'timed CTM → rejected graph pilot':clock?'timed CTM → '+PlazaClock.title(p):'timed CTM → rejected trial');
+     $('units').textContent=$('units').textContent.replace('before → after',rightMode?'timed CTM → rejected right-turn trial':graphMode?'timed CTM → rejected graph pilot':clock?'timed CTM → '+PlazaClock.title(p):'timed CTM → rejected trial');
      $('mapnote').textContent='Blue cells show physical CTM density. The lanes and signal assignments are approximate. Choose a marker to inspect the five-minute records.';
    }
    if(local){
@@ -316,17 +317,17 @@
    notes.push('Charts show all 12 intervals in America/New_York.');
    $('support').textContent=notes.join(' ');
    $('dischargeTables').hidden=$('dischargeSupport').hidden=!isTrial;
-   $('estimateLabel').hidden=shared||graphMode||!(isTrial&&metric==='delay'&&site===4&&dir==='westbound');
+   $('estimateLabel').hidden=shared||graphMode||rightMode||!(isTrial&&metric==='delay'&&site===4&&dir==='westbound');
    if(isTrial){
      if(bin)$('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+line;
      $('selected').innerHTML+=DischargeReview.highlight(current,metric);
      $('chartkey').innerHTML=graphMode?
        '<i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>Timed CTM <i style="background:#276ca3"></i>Graph CTM · Shading marks unscored intervals. Dashed lines separate training, validation and the final 30 minutes.':
-       DischargeReview.legend(!shared&&site===4&&dir==='westbound',shared?'Shared-lane trial':clock?PlazaClock.title(p):undefined);
+       DischargeReview.legend(!shared&&!rightMode&&site===4&&dir==='westbound',rightMode?'Right-turn trial':shared?'Shared-lane trial':clock?PlazaClock.title(p):undefined);
      if(clock)$('selected').innerHTML+=PlazaClock.signal(current);
      $('plots').innerHTML=chart(all,'count')+chart(all,'delay');
-     $('rows').innerHTML=shared||graphMode?SharedTurn.intervals(all,bin,metric):DischargeReview.intervalTable(all,bin,metric);
-     $('coverageRows').innerHTML=graphMode?GraphPilot.support(all,bin):shared?SharedTurn.support(all,bin):DischargeReview.support(all,bin,clock);
+     $('rows').innerHTML=shared||graphMode||rightMode?SharedTurn.intervals(all,bin,metric):DischargeReview.intervalTable(all,bin,metric);
+     $('coverageRows').innerHTML=graphMode?GraphPilot.support(all,bin):(shared||rightMode)?SharedTurn.support(all,bin,rightMode):DischargeReview.support(all,bin,clock);
      for(const btn of $('dischargeTables').querySelectorAll('[data-error]'))
        btn.setAttribute('aria-pressed',String(btn.dataset.error===selectedMetric));
      return;
@@ -351,6 +352,12 @@
      }));
  }
  function method(){
+   if(rightMode){
+     $('method').textContent='The trial limits right-turn speed on green using the first half’s moving approach observations. Each limit uses the 85th percentile of at least five eligible tracks over at least two intervals at the same approach. No change to red, missing or yellow signals, downstream capacity or the measurement gates.';
+     $('stages').innerHTML=SharedTurn.stages(p);
+     $('sensitivity').textContent='Both direction count errors had to stay level or fall while pooled delay error fell. The last 30 minutes failed on delay and westbound counts. This hour also informed calibration. The retained CTM remains unchanged.';
+     return;
+   }
    if(graphMode){
      $('method').textContent='The graph uses neighboring cell occupancy and signal status to divide traffic among movements within a shared lane group. It cannot change the accepted total at that step, cross a red or unknown stop line or modify the signal schedule. We fitted six shared weights on the first four November bins. All later checks used those fixed weights.';
      $('stages').innerHTML=GraphPilot.stages(p);
@@ -397,7 +404,8 @@
    const discharge=$('mode').value==='discharge';
    shared=$('mode').value==='shared';
    graphMode=$('mode').value==='graph';
-   const turningOn=discharge||clock||shared||graphMode;
+   rightMode=$('mode').value==='right';
+   const turningOn=discharge||clock||shared||graphMode||rightMode;
    if(turningOn&&!isTrial){
      previousDate=$('date').value;$('date').value='nov';setBins();
    }else if(isTrial&&!turningOn&&previousDate){
@@ -405,7 +413,7 @@
    }
    isTrial=turningOn;
    $('date').disabled=isTrial;
-   $('studyHeading').textContent=graphMode?'SR-436 · Graph CTM pilot':shared?'SR-436 · When left turns block a shared lane':clock?'What if green continued at Plaza Entrance?':isTrial?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
+   $('studyHeading').textContent=rightMode?'SR-436 · Slower right turns on green':graphMode?'SR-436 · Graph CTM pilot':shared?'SR-436 · When left turns block a shared lane':clock?'What if green continued at Plaza Entrance?':isTrial?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
    $('neutralLabel').textContent=isTrial?'No visible change or unscored':'Unchanged or unscored';
    $('rampPicker').hidden=!discharge;
    $('clockPicker').hidden=!clock;
@@ -413,16 +421,18 @@
    $('dischargeLink').hidden=discharge||!packet;
    $('sharedLink').hidden=shared||!sharedPacket;
    $('graphLink').hidden=graphMode||!graphPacket;
-   $('sharedDetail').hidden=!shared&&!graphMode;
-   $('sharedDetail').textContent=graphMode?'Previous interval benchmark and side streets ↓':'Trial turns and side streets ↓';
+   $('rightLink').hidden=rightMode||!rightPacket;
+   $('sharedDetail').hidden=!shared&&!graphMode&&!rightMode;
+   $('sharedDetail').textContent=rightMode?'Turn speeds, phase gaps and side streets ↓':graphMode?'Previous interval benchmark and side streets ↓':'Trial turns and side streets ↓';
    $('dischargeFocus').hidden=!isTrial;
    $('archiveNote').hidden=isTrial;
    $('exportError').hidden=true;
-   $('download').textContent=shared||graphMode?'Export five-minute comparison · CSV':clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
-   $('layer').options[0].textContent=graphMode?'Graph CTM':clock?'Assumption':isTrial?'Trial':'After';
+   $('download').textContent=shared||graphMode||rightMode?'Export five-minute comparison · CSV':clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
+   $('layer').options[0].textContent=rightMode?'Right-turn trial':graphMode?'Graph CTM':clock?'Assumption':isTrial?'Trial':'After';
    $('layer').options[1].textContent=isTrial?'Timed CTM':'Before';
    $('report').classList.toggle('trialView',isTrial);
-   if(graphMode)p=graphPacket;
+   if(rightMode)p=rightPacket;
+   else if(graphMode)p=graphPacket;
    else if(shared)p=sharedPacket;
    else if(clock)p=clockPacket.trials.find(t=>t.mode===$('assumption').value);
    else if(discharge)p=packet.trials[Number($('ramp').value)-1];
@@ -431,7 +441,7 @@
    // The optional views reuse phase/timed for baseline versus either
    // the separate adjustment (local) or a physical sensitivity trial.
    mode=local||isTrial?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
-   $('dischargeFocus').innerHTML=graphMode?GraphPilot.focus(p,bin,site,dir,metric):shared?SharedTurn.focus(p,bin,site,dir,metric):clock?PlazaClock.focus(p,bin,site,dir,metric):
+   $('dischargeFocus').innerHTML=rightMode?RightTurn.focus(p,bin,site,dir):graphMode?GraphPilot.focus(p,bin,site,dir,metric):shared?SharedTurn.focus(p,bin,site,dir,metric):clock?PlazaClock.focus(p,bin,site,dir,metric):
      discharge?DischargeReview.focus(p,bin,site,dir):'';
    const road=isTrial&&roadTime?.get(p);
    const panel=$('roadTime');
@@ -467,7 +477,7 @@
      if(atHattaway())ApproachReview.hattaway(p,bin,gateDistance);
      else if(site===4&&dir==='westbound')ApproachReview.plaza(p,bin);
    }
-   const showCells=plazaStudy&&!shared&&!graphMode&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
+   const showCells=plazaStudy&&!shared&&!graphMode&&!rightMode&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
    const eligible=turnStudy&&local&&p.start===turnStudy.start&&dir==='westbound'&&(site===4||site===5);
    $('palmAccess').hidden=!eligible;
    if(accessView&&!eligible){accessView=null;fit();}
@@ -514,7 +524,7 @@
  const ledgerFields=[['ledgerSite','site'],['ledgerBin','bin'],['ledgerDir','dir']];
  function showLedger(){
    const panel=$('errorLedger');
-   panel.hidden=$('ledgerLink').hidden=!shared&&!graphMode;
+   panel.hidden=$('ledgerLink').hidden=!shared&&!graphMode&&!rightMode;
    if(panel.hidden||!panel.open)return;
    for(const [dest,src] of ledgerFields){
      if($(dest).innerHTML!==$(src).innerHTML)$(dest).innerHTML=$(src).innerHTML;
@@ -675,11 +685,21 @@
      if(params.get('mode')==='graph')throw error;
      console.warn('Graph pilot unavailable',error.message);
    }
+   try{
+     const response=await fetch('/florida-simulation-right-turn.local.json',{cache:'no-store'});
+     if(response.ok){
+       rightPacket=RightTurn.adapt(await response.json(),report);
+       $('mode').add(new Option('Right-turn speeds · Nov 24 trial','right'));
+     }else if(params.get('mode')==='right')throw Error('The November right-turn comparison is unavailable');
+   }catch(error){
+     if(params.get('mode')==='right')throw error;
+     console.warn('Right-turn comparison unavailable',error.message);
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
      const focus=['local','discharge','clock'].includes(params.get('mode'));
-     const defaults=['shared','graph'].includes(params.get('mode'))?{date:'nov',dir:'eastbound',site:'5',metric:'delay'}:focus?{site:'4',metric:'delay',bin:params.get('mode')==='clock'?'6':null}:{site:'5'};
+     const defaults=params.get('mode')==='right'?{date:'nov',dir:'westbound',site:'4',metric:'delay'}:['shared','graph'].includes(params.get('mode'))?{date:'nov',dir:'eastbound',site:'5',metric:'delay'}:focus?{site:'4',metric:'delay',bin:params.get('mode')==='clock'?'6':null}:{site:'5'};
      const value=params.get(id)??defaults[id];
      if([...$(id).options].some(o=>o.value===value))$(id).value=value;
      $(id).onchange=()=>{
@@ -687,7 +707,7 @@
        if(id==='mode'&&['shared','graph'].includes($('mode').value)){
          $('dir').value='eastbound';$('metric').value='delay';$('site').value='5';$('bin').value='0';
        }
-       if(id==='mode'&&['local','discharge','clock'].includes($('mode').value)){
+       if(id==='mode'&&['local','discharge','clock','right'].includes($('mode').value)){
          $('dir').value='westbound';$('metric').value='delay';$('site').value='4';$('bin').value=$('mode').value==='clock'?'6':'0';
        }
        update();
@@ -1001,6 +1021,11 @@
      $('roadTime').querySelector(selector).focus({preventScroll:true});
    };
    $('dischargeFocus').onclick=e=>{
+     if(rightMode){
+       if(e.target.closest('#rightEvidence'))saveCsv(RightTurn.exportEvidence(p),'SR436-Nov24-right-turn-evidence.csv');
+       if(e.target.closest('#rightMoves'))saveCsv(SharedTurn.exportTurns(p),'SR436-Nov24-right-turn-movements.csv');
+       return;
+     }
      if(graphMode){
        const interval=e.target.closest('[data-graph-bin]');
        if(interval){
@@ -1046,7 +1071,7 @@
      }
    });
    for(const id of ['ledgerCsv','omitCsv'])$(id).onclick=()=>{
-     if(!errorPanels.has(p)||(!shared&&!graphMode))return;
+     if(!errorPanels.has(p)||(!shared&&!graphMode&&!rightMode))return;
      const d=errorPanels.get(p),omit=id==='omitCsv';
      saveCsv(omit?ErrorLedger.exportSensitivity(d):ErrorLedger.exportPairs(d),
        'SR436-Nov24-'+d.trial+(omit?'-omissions.csv':'-delay-terms.csv'));
@@ -1054,6 +1079,7 @@
    const studyName=()=>local?'SR436-Plaza-Hattaway':'SR436-westbound-replay';
    $('archiveCsv').onclick=()=>saveCsv(local?localStudy.csv:data.csv,studyName()+'.csv');
    $('download').onclick=()=>{
+     if(rightMode)return saveCsv(SharedTurn.exportPairs(p),'SR436-Nov24-right-turn.csv');
      if(graphMode)return saveCsv(GraphPilot.exportPairs(p),'SR436-Nov24-graph-pilot.csv');
      if(shared)return saveCsv(SharedTurn.exportPairs(p),'SR436-Nov24-shared-lanes.csv');
      if(clock)return saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv');
@@ -1081,6 +1107,7 @@
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
    if(location.hash==='#errorLedger'&&!$('errorLedger').hidden)$('errorLedger').scrollIntoView();
+   if(location.hash==='#dischargeFocus'&&isTrial)$('dischargeFocus').scrollIntoView();
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    // These two sections are filled after the browser's initial anchor lookup.
    if(['#explainLocal','#plazaWaits'].includes(location.hash)&&!$('explainLocal').hidden)

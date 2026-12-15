@@ -34,6 +34,7 @@
 <script defer src="/florida-ctm-labels.js"></script>
 <script defer src="/florida-movements.js"></script>
 <script defer src="/florida-shared-turn.js"></script>
+<script defer src="/florida-right-turn.js"></script>
 <script defer src="/florida-joint-phases.js"></script>
 <script defer src="/florida-graph-pilot.js"></script>
 <script defer src="/florida-error-ledger.js"></script>
@@ -62,6 +63,7 @@
 <label>Map labels<select id="metric"><option value="count">Entry error</option><option value="delay">Delay error</option><option value="entries">CTM entries</option></select></label>
 <label>Map interval<select id="bin"></select></label>
 </div>
+<a hidden id="rightLink" href="?date=nov&amp;mode=right&amp;site=4&amp;dir=westbound&amp;metric=delay&amp;bin=0#overview">Check right-turn speeds · November 24 →</a>
 <a hidden id="graphLink" href="?date=nov&amp;mode=graph&amp;site=5&amp;dir=eastbound&amp;metric=delay&amp;bin=0#overview">Graph CTM pilot · November 24 →</a>
 <a hidden id="sharedLink" href="?date=nov&amp;mode=shared&amp;site=5&amp;dir=eastbound&amp;metric=delay&amp;bin=0#overview">Compare shared lanes · November 24 →</a>
 <a id="reviewLink" hidden href="?mode=local&amp;site=4&amp;metric=delay">Explore Plaza delay and Hattaway track coverage →</a>
@@ -124,7 +126,7 @@
 <button type="button" id="ledgerCsv">Download 168 comparisons · CSV</button>
 <button type="button" id="omitCsv">Download 17 omission checks · CSV</button>
 </div>
-<p class="muted">November 24 calibration hour · Both trials were rejected. Fractional vehicles represent traffic in the model. The observed counts and completed tracks have different coverage.</p>
+<p class="muted">November 24 calibration hour · The selected trial was rejected. Fractional vehicles represent traffic in the model. The observed counts and completed tracks have different coverage.</p>
 </details>
 <details id="movements" hidden>
 <summary>Through, left and right turns · Signal coverage</summary>

@@ -21,7 +21,7 @@ const SharedTurn=(()=>{
   function check(ok){if(!ok)throw Error('Inconsistent November shared-lane comparison');}
   const near=(a,b)=>a===b||Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-7;
 
-  function adapt(packet,archive){
+  function paired(packet,archive){
     const {start,before,after,scores,sites}=packet,period=archive.periods.nov;
     check(packet.version===1&&new Date(start*1000).toISOString().startsWith('2026-11-24')&&start===period.start&&packet.retained==='timed'&&!packet.qualifies);
     check(sites.length===7&&sites.every((s,i)=>s===archive.geometry[i].name));
@@ -67,8 +67,12 @@ const SharedTurn=(()=>{
       }
       check(s.pass===(s.delay.change< -tolerance&&Math.max(s.west.change,s.east.change)<=tolerance));
     }
-    check(scores.early.pass&&!scores.later.pass&&!scores.full.pass&&scores.full.east.change>tolerance&&scores.full.delay.change<0);
     return {...packet,rows,density:{phase:before.density,timed:after.density}};
+  }
+  function adapt(packet,archive){
+    const p=paired(packet,archive),{scores}=p;
+    check(!p.study&&scores.early.pass&&!scores.later.pass&&!scores.full.pass&&scores.full.east.change>tolerance&&scores.full.delay.change<0);
+    return p;
   }
   function headline(p){
     const q=p.scores.full;
@@ -140,9 +144,9 @@ const SharedTurn=(()=>{
       '</div><p>Served gives simulated vehicles crossing the stop line. Unknown gives vehicle-seconds held at the stop cell while a movement’s indication was missing.</p>'+
       '<button id="sharedMovements">Export all modeled turns · CSV</button>';
   }
-  function support(rows,bin){
+  function support(rows,bin,right=false){
     return '<p>Signal coverage uses the original reports for scoring. The timed replay includes recovered reports. Gate ratios give linked tracks / downstream detections. Queues cover up to 60 m.</p><div class="scroll">'+
-      table(['Start · NY','Frame s','Signal s','Replay s','Green s','Raised offer s','Entry gate','Delay gate','Mean queue m','P95 m'],rows.map(r=>{
+      table(['Start · NY','Frame s','Signal s','Replay s','Green s',right?'Right limit active s':'Raised offer s','Entry gate','Delay gate','Mean queue m','P95 m'],rows.map(r=>{
         const v=r.ref,c=v.countGate;
         return row([ny(r.start),v.covered,r.known,r.replayKnown,r.timed.green,r.timed.activeSeconds,c.n+'/'+c.stop,v.n+'/'+v.stop,
           pair(r.phase.queueMean,r.timed.queueMean,1),pair(r.phase.queue95,r.timed.queue95,1)],r.bin===bin?'current':'');
@@ -161,7 +165,7 @@ const SharedTurn=(()=>{
   function exportPairs(p){
     const fields=['recorded','timed','trial','signed_timed','signed_trial','abs_timed','abs_trial','delta_abs','paired','excluded_reason'];
     const result=[['site','direction','start_epoch','start_America_New_York','bin','block','trial_status','boundary','frames_s','original_signal_s',
-      'replay_signal_s','green_s','raised_offer_s','entry_linked','entry_downstream','delay_linked','delay_downstream',
+      'replay_signal_s','green_s',p.study==='right'?'right_speed_limit_active_s':'raised_offer_s','entry_linked','entry_downstream','delay_linked','delay_downstream',
       ...['count_veh','delay_s_per_veh'].flatMap(k=>fields.map(f=>k+'_'+f))]];
     for(const r of p.rows){
       const v=r.ref;
@@ -186,6 +190,6 @@ const SharedTurn=(()=>{
     }));
     return csv(result);
   }
-  return {adapt,headline,focus,stages,support,intervals,exportPairs,exportTurns};
+  return {adapt,paired,headline,focus,stages,support,intervals,exportPairs,exportTurns};
 })();
 if(typeof module!=='undefined')module.exports=SharedTurn;

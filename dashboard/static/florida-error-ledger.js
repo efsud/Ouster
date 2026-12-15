@@ -1,4 +1,4 @@
-/* Attribute changes in the two November comparisons without touching the
+/* Attribute changes in the November comparisons without touching the
  * solvers. Each row comes from the existing masked, paired map sample. */
 'use strict';
 const ErrorLedger=(()=>{
@@ -90,7 +90,7 @@ const ErrorLedger=(()=>{
       for(const f of ['before','after','change'])close(q[f],score[f]);
       close(total(scored,r=>k==='delay'?r.delayContribution:r.countContribution),q.change);
     }
-    return {rows,whole,sites:p.sites,start:p.start,trial:p.blocks?'graph':'shared'};
+    return {rows,whole,sites:p.sites,start:p.start,trial:p.study==='right'?'right':p.blocks?'graph':'shared'};
   }
   function metric(rows,field){
     return {n:rows.length,before:mean(rows,r=>Math.abs(r[field].old)),
