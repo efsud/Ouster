@@ -32,6 +32,12 @@ The [middle 20 m cell](http://127.0.0.1:8773/florida-westbound.html?mode=local&d
 
 [Inspect the December tracks by length](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&metric=delay&site=1&gate=30&bin=3#hattawayBounds). Over the **same pavement**, the extra December tracks took 0.51 seconds longer over the final 20 m and 1.27 seconds longer over the final 40 m, after balancing the five-minute groups. This suggests the complete tracks underrepresent slower traffic. The [partial-time check](florida-hattaway-bounds.md) cannot recover the missing portion. All 60 m Hattaway westbound scores remain excluded.
 
+## Why the same five minutes can have a count score and no delay score
+
+[Essex westbound, November 24 at 13:36:39](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=3&bin=5#overview) illustrates the two checks. The entry strip linked 51 of 99 downstream detections to an upstream crossing, just above the 50% requirement. The CTM predicted 107.545 entries against 71 recorded, a signed error of +36.545 vehicles. The delay strip linked 51 of 104, just below 50%. Both delay values are visible, but neither contributes to the score for that interval.
+
+[Plaza westbound, December 10 at 14:49:20](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&metric=delay&site=4&bin=3#detail) had all 300 seconds of phase coverage. The separate adjustment therefore appears. Only 56 of 116 tracks linked both gates, so the adjusted delay is excluded too. In the [next five minutes](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&metric=delay&site=4&bin=4#overview), 97 of 184 linked both gates. Here the signed delay error changed from −0.341 to +2.085 seconds per vehicle. This overshoot explains why the first half got worse despite a smaller error over the hour.
+
 ## Read the seven-site comparison
 
 1. Open **Westbound CTM** and expand **Why we kept the timed CTM**. The three time buttons change the comparison table only. Select a model link to see its map. The dashboard’s older **Boston gate + arrival timing** mode compares an earlier baseline with the current timed CTM.

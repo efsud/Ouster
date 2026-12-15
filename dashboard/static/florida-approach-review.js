@@ -10,6 +10,48 @@ const ApproachReview=(()=>{
   const grid=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+
     '</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
   const selected=(rows,bin)=>rows.filter(r=>!bin||r.bin===bin);
+  // Entry and delay can use different strips. A valid count does not imply
+  // that the delay on the same approach can be scored, or vice versa.
+  function intervalError(r,metric){
+    const api=typeof module!=='undefined'?require('./florida-westbound-metrics.js'):WestboundMetrics;
+    const v=api.values(r,metric,'full'),delay=metric==='delay';
+    const sample=delay?r.ref:r.ref.countGate;
+    const support=sample.n+'/'+sample.stop+' linked';
+    const signed=x=>(x>0?'+':'')+num(x,3);
+    const ok=v.change!==null,apply=delay&&r.applied;
+    const reason=[...new Set(v.why)].join(' · ');
+    const estimate=apply&&ok?' → '+signed(v.next):'';
+    const label=ok?signed(v.old)+estimate:reason==='demand input'?'Demand input':'Excluded';
+    let note=support;
+    if(!ok&&label!=='Demand input')note+=' · '+reason;
+    if(!ok&&apply)note+=' · adjustment unscored';
+    return {label,note,ok};
+  }
+  function errorText(r,k,onMap=false){
+    const {label,note,ok}=intervalError(r,k),delay=k==='delay';
+    const title=onMap?(delay?'Delay':'Entries')+' · ':'';
+    const units=ok&&onMap?(delay?' s/veh':' veh'):'';
+    return '<span class="intervalError" data-measure="'+k+'"><b>'+title+label+units+'</b><small>'+note+'</small></span>';
+  }
+  function localRow(r,bin,calibrated){
+    const fields=[num(r.ref.count,0),num(r.phase.count),num(r.ref.delay),num(r.phase.delay)];
+    if(calibrated)fields.push(num(r.timed.delay)+(r.applied?'':' (raw)'));
+    fields.push(r.known+' s',errorText(r,'count'),errorText(r,'delay'));
+    return '<tr class="'+(r.bin===bin?'current':'')+'"><td><button data-bin="'+r.bin+'">'+time(r.start)+'</button></td>'+
+      fields.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  }
+  function observation(r){
+    const entries=r.boundary?'Demand input '+num(r.ref.count,0)+' vehicles':
+      'Entries '+num(r.ref.count,0)+' recorded, '+num(r.phase.count,3)+' CTM';
+    const delay='Delay (s/veh) '+num(r.ref.delay,3)+' recorded, '+num(r.phase.delay,3)+' CTM'+
+      (r.applied?', '+num(r.timed.delay,3)+' adjusted':'');
+    return entries+' &nbsp; · &nbsp; '+delay;
+  }
+  function intervalNote(r,length){
+    const label=r.applied&&!r.reasons.delay.length?' · CTM → separate estimate':'';
+    return '<div class="intervalReadout"><b>'+time(r.start)+' · '+length+' m<br>Signed error'+label+'</b>'+
+      errorText(r,'count',true)+errorText(r,'delay',true)+'</div>';
+  }
   function reach(h,g,bin=0){
     const rr=selected(h.shorter[g].rows,bin);
     const n=total(rr,r=>r.ref.n),stop=total(rr,r=>r.ref.stop);
@@ -299,6 +341,6 @@ const ApproachReview=(()=>{
       num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
       num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
   }
-  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts,attachWaits,waitTable,waitCsv};
+  return {intervalError,localRow,intervalNote,observation,adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts,attachWaits,waitTable,waitCsv};
 })();
 if(typeof module!=='undefined')module.exports=ApproachReview;

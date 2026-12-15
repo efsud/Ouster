@@ -390,3 +390,16 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
  #modelChoice th:first-child{position:sticky;left:0;max-width:110px;white-space:normal}
  .studyNav{font-size:.8rem}
 }
+
+.intervalReadout{display:flex;flex-wrap:wrap;gap:5px 25px;margin-top:7px;padding-top:7px;border-top:1px solid #c3d7d0}
+.intervalReadout>b{font-weight:550}
+.intervalError{display:block}
+.intervalError small{display:block;font-size:.8rem;color:#526866;line-height:1.4;white-space:normal}
+#rows .intervalError{min-width:135px;max-width:190px;white-space:normal}
+#rows .intervalError b{font-weight:570}
+@media(max-width:700px){
+ .intervalReadout{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+ .intervalReadout>b{grid-column:1/-1}
+ #rows:has(.intervalError) tr>:first-child{position:sticky;left:0;background:white}
+ #rows:has(.intervalError) tr.current>:first-child{background:#eaf3ef}
+}

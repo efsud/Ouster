@@ -277,14 +277,20 @@
    const input=boundary&&selectedMetric==='count';
    const line=s.n?(selectedMetric==='count'?'Entry':'Delay')+' error '+fmt(s,isTrial&&Math.abs(s.change)<.01&&Math.abs(s.change)>tolerance?4:2)+' across '+s.n+' paired interval'+(s.n===1?'':'s')+'.':
      (input?'Boundary counts supply demand and cannot earn prediction credit.':'No paired score. '+why.join(' · ')+'.');
-   const supplied=sum(current.map(beforeInput));
+   const supplied=sum(current.map(beforeInput)),entryScore=summary(current,'count',mode);
    const counts=boundary?'Supplied entries '+num(supplied,0)+' → '+num(total('ref'),0)+'.':
-     'Modeled entries '+num(total(a),1)+' → '+num(total(b),1)+' · '+num(total('ref'),0)+' detected'+(s.n<current.length?' (includes unscored intervals).':'.');
-   $('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+line+' '+counts;
+     'Modeled entries '+num(total(a),1)+' → '+num(total(b),1)+' · '+num(total('ref'),0)+' detected'+(entryScore.n<current.length?' (includes unscored intervals).':'.');
+   const message=local&&bin?ApproachReview.observation(current[0]):line+' '+counts;
+   $('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+message;
    $('place').textContent=g.name+' · '+label(dir)+(atHattaway()?' · Final '+(gateDistance-10)+' m':'');
    if(atHattaway()){
      const a=ApproachReview.reach(p.h,gateDistance,bin);
      $('selected').textContent='Hattaway westbound · '+a.n+' of '+a.stop+' downstream tracks traversed the selected '+(gateDistance-10)+' m segment. The original 60 m result stays unscored.';
+   }
+   if(local&&bin){
+     const selected=all.find(r=>r.bin===bin);
+     if(atHattaway())$('selected').innerHTML+='<br>'+ApproachReview.observation(selected);
+     $('selected').innerHTML+=ApproachReview.intervalNote(selected,atHattaway()?gateDistance-10:60);
    }
    const notes=[];
    if(boundary)notes.push('External demand. Only eligible delays can be scored.');
@@ -294,6 +300,10 @@
    if(delay.n&&delay.change>tolerance){
      const digits=isTrial&&delay.change<.01?5:2;
      notes.push((isTrial?'Full-hour local':'Local')+' delay error rose from '+num(delay.before,digits)+' to '+num(delay.after,digits)+' s/vehicle.');
+   }
+   if(local){
+     notes.push('Signed errors are model minus recorded. Linked means a continuous crossing of both gates. Each ratio uses downstream detections from that gate check. Signal seconds are those used for scoring.');
+     if(site===4&&dir==='westbound')notes.push('Delay errors show CTM → separate estimate when applied. An adjustment cannot make an excluded interval eligible.');
    }
    notes.push('Charts show all 12 intervals in America/New_York.');
    $('support').textContent=notes.join(' ');
@@ -316,17 +326,10 @@
      (showCalibration?'<i style="background:#276ca3"></i>Calibrated delay ':'')+' · Shaded intervals are unscored':defaultKey;
    $('plots').innerHTML=chart(all,'count')+chart(all,'delay');
    if(local){
-     const head=['Start','Measured entries','CTM entries','Measured delay','CTM delay'];
-     if(showCalibration)head.push('Estimate','Phase known');
-     $('rows').innerHTML=table([...head,'Eligibility'],all.map(r=>{
-       const c=values(r,'count',mode),d=values(r,'delay',mode);
-       const flags=[...new Set([...c.why,...d.why])].join(' · ');
-       const fields=[num(c.obs,0),num(c.x),num(d.obs),num(d.x)];
-       if(showCalibration)fields.push(num(d.y)+(r.applied?'':' (raw)'),r.known+' s');
-       const note=flags||('Entries and delay scored');
-       return '<tr class="'+(r.bin===bin?'current':'')+'"><td><button data-bin="'+r.bin+'">'+time(r.start)+'</button></td>'+
-         fields.map(v=>'<td>'+v+'</td>').join('')+'<td>'+note+'</td></tr>';
-     }));
+     const head=['Start · NY','Measured entries','CTM entries','Measured delay','CTM delay'];
+     if(showCalibration)head.push('Estimate');
+     $('rows').innerHTML=table([...head,'Signal','Entry error · veh','Delay error · s/veh'],
+       all.map(r=>ApproachReview.localRow(r,bin,showCalibration)));
      return;
    }
    $('rows').innerHTML=table(['Start','Entries observed','Before','After','Delay observed','Before','After','Exclusions'],

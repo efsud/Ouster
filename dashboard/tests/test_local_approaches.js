@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),test=require('node:test');
 const {configure,speed}=require('../../scripts/sr436_local_solver.cjs');
 const {fitBias,calibrate,score,median,shortRows,candidates,csv}=require('../../scripts/sr436_local_study.cjs');
-const {adapt,reach}=require('../static/florida-approach-review.js');
+const {adapt,reach,intervalError,intervalNote,localRow,observation}=require('../static/florida-approach-review.js');
 function sample(bin,diff,i=4,direction='westbound',known=300){
   return {i,bin,direction,known,ref:{count:40,delay:10+diff},timed:{delay:10,count:38},reasons:{count:[],delay:[]}};
 }
@@ -80,4 +80,54 @@ test('local export and coverage match the gate archives and frozen counts',{skip
   adapt(report,prior);
   report.periods.dec.rows[0].timed.count++;
   assert.throws(()=>adapt(report,prior),/changed/);
+});
+
+test('the two gate checks remain independent for a single interval',()=>{
+  const r=calibrate([sample(1,1)],2.5)[0];
+  r.start=1795545399.120136;
+  Object.assign(r.ref,{n:5,stop:12,countGate:{n:5,stop:9}});
+  r.reasons.delay.push('weak two-gate visibility');
+  assert.deepEqual(intervalError(r,'count'),{label:'-2.000',note:'5/9 linked',ok:true});
+  const delay=intervalError(r,'delay');
+  assert.equal(delay.label,'Excluded');
+  assert.match(delay.note,/5\/12 linked.*weak two-gate visibility.*adjustment unscored/);
+  assert.doesNotMatch(intervalNote(r,60),/2\.500|1\.500|separate estimate/);
+  assert.match(observation(r),/11.000 recorded, 10.000 CTM, 12.500 adjusted/);
+  r.reasons.delay=[];
+  r.reasons.count=['demand input'];r.boundary=true;
+  assert.equal(intervalError(r,'count').label,'Demand input');
+  assert.equal(intervalError(r,'delay').label,'-1.000 → +1.500');
+  assert.match(observation(r),/Demand input 40 vehicles/);
+  assert.match(localRow(r,1,true),/current.*13:36:39.*12.50.*Demand input.*-1.000 → \+1.500/);
+});
+test('the local map reports each original scored pair and each eligible shorter segment',{skip:!fs.existsSync(source)},()=>{
+  const report=JSON.parse(fs.readFileSync(source));
+  for(const [day,p] of Object.entries(report.periods)){
+    const isScored=(r,k)=>intervalError(r,k).ok;
+    const boundary=p.rows.filter(r=>r.boundary&&isScored(r,'delay'));
+    assert.equal(boundary.length,day==='nov'?22:24);
+    assert.equal(p.rows.filter(r=>r.applied&&!isScored(r,'delay')).length,1);
+    for(const r of p.rows){
+      for(const k of ['count','delay']){
+        const e=intervalError(r,k);
+        assert.equal(e.ok,!r.reasons[k].length);
+        const gate=k==='count'?r.ref.countGate:r.ref;
+        assert.ok(e.note.startsWith(gate.n+'/'+gate.stop+' linked'));
+        if(e.ok){
+          const diff=r.phase[k]-r.ref[k];
+          assert.ok(Math.abs(parseFloat(e.label)-diff)<.000501);
+          assert.equal(e.label.includes(' → '),!!r.applied&&k==='delay');
+        }
+      }
+    }
+    for(const g of [30,50,70]){
+      const rows=p.h.shorter[g].rows;
+      assert.equal(rows.filter(r=>isScored(r,'delay')).length,reach(p.h,g).bins);
+      for(const r of rows)assert.ok(intervalNote(r,g-10).includes((g-10)+' m'));
+    }
+  }
+  const r=report.periods.nov.rows.find(r=>r.i===3&&r.direction==='westbound'&&r.bin===5);
+  assert.deepEqual(intervalError(r,'count'),{label:'+36.545',note:'51/99 linked',ok:true});
+  assert.equal(intervalError(r,'delay').ok,false);
+  assert.match(intervalError(r,'delay').note,/51\/104/);
 });
