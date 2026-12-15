@@ -6,6 +6,8 @@
 
 A vehicle-second means one vehicle present for one second. These are totals for a section. The published mean delay errors still use the original 60 m journeys and the original eight scored intervals.
 
+[Can earlier arrivals from Palm Springs close the gap?](florida-plaza-arrival-limits.md) In the five minutes starting at 13:31:39, the full 60 m section was short by at least 391 vehicle-seconds. With the same Palm Springs releases and Plaza exits, even the most favorable time of arrival leaves at least 189 vehicle-seconds unexplained.
+
 ## Compare the same pavement
 
 The model divides the 60 m between the two observation gates into three 20 m cells of five shared lanes each. Westbound traffic enters the upstream cell first. The map draws west on the left. The signal location, road geometry and lane use remain approximate.

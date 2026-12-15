@@ -14,7 +14,7 @@
    gate:'Both runs spread arrivals evenly over five minutes. Only Boston’s westbound demand changes from the original strip to the mapped road.',
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
- let plazaStudy,cellZoom=null,cellModel;
+ let plazaStudy,arrivalStudy,cellZoom=null,cellModel;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -417,6 +417,9 @@
      cellModel=local||$('layer').value==='before'?'timed':clock?p.mode:'ramp'+p.periods;
      cellPanel.innerHTML=PlazaCells.render(plazaStudy,cellModel,bin,cellZoom,detailOpen);
    }else cellPanel.innerHTML='';
+   const supply=$('plazaSupply');
+   supply.hidden=!(showCells&&arrivalStudy);
+   $('supplyBody').innerHTML=supply.hidden?'':PlazaArrivals.render(arrivalStudy,cellModel,bin);
    $('cellLegend').hidden=cellZoom===null;
    if(cellZoom!==null){
      const w=PlazaCells.span(plazaStudy,bin),i=cellZoom-132,c=plazaStudy.cells[i];
@@ -572,6 +575,12 @@
        }
      }catch(error){console.warn('Plaza cell comparison unavailable',error.message);}
    }
+   if(plazaStudy){
+     try{
+       const response=await fetch('/florida-simulation-plaza-arrival-limits.local.json',{cache:'no-store'});
+       if(response.ok)arrivalStudy=PlazaArrivals.adapt(await response.json(),plazaStudy,data,mesh);
+     }catch(error){console.warn('Plaza arrival limits unavailable',error.message);}
+   }
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -648,6 +657,18 @@
        $('plazaCells').querySelector('[data-plaza-interval="'+n+'"]').focus({preventScroll:true});
      }
    };
+   $('supplyBody').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b||$('plazaSupply').hidden)return;
+     if(b.hasAttribute('data-arrival-csv'))saveCsv(PlazaArrivals.csv(arrivalStudy),'SR436-Nov24-Plaza-arrival-limits.csv');
+     else if(b.hasAttribute('data-arrival-interval')){
+       const n=b.dataset.arrivalInterval;
+       $('bin').value=n;$('metric').value='delay';update();
+       history.replaceState(null,'',location.search+'#plazaSupply');
+       $('plazaSupply').scrollIntoView({block:'start'});
+       $('supplyBody').querySelector('[data-arrival-interval="'+n+'"]').focus({preventScroll:true});
+     }
+   };
    $('missingLink').onclick=()=>{
      const limits=$('missingDelay').querySelector('details');
      if(limits)limits.open=true;
@@ -712,6 +733,10 @@
    $('download').disabled=false;$('status').hidden=true;
    if(cellZoom!==null&&location.hash==='#overview')$('overview').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
+   if(location.hash==='#plazaSupply'&&!$('plazaSupply').hidden){
+     $('plazaSupply').querySelector('details').open=true;
+     $('plazaSupply').scrollIntoView();
+   }
    if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
    if(location.hash==='#missingDelay'&&!$('missingDelay').hidden)$('missingDelay').scrollIntoView();
    if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();
