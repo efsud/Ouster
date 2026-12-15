@@ -4,6 +4,8 @@
 
 **Plaza's delay estimate improved with a local correction. Physical CTM predictions remain unchanged.** Hattaway has a much larger observed sample on a shorter segment. Its full 60 m measurement still has insufficient coverage.
 
+[Could unobserved travel time explain Hattaway’s delay?](florida-hattaway-bounds.md) The measured portions alone exceed the CTM time in two December intervals even with all downstream detections and pooled movement labels. A third depends on how movements are grouped. This conditional check leaves every full-length exclusion in place.
+
 ## Same scoring intervals before and after
 
 The baseline is the [Boston gate and arrival timing replay](florida-westbound-replay.md). The after column applies a separate calibration to Plaza westbound delay only. Count errors are in vehicles per five minutes. Delay errors are in seconds per vehicle. Each mean absolute error weights eligible approach intervals equally. Every original scoring interval was retained.

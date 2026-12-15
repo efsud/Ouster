@@ -211,3 +211,27 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
  #roadTime .row{gap:6px}
  #roadTime .timeButtons button{padding:5px 7px;font-size:.82rem}
 }
+
+#boundsLink:not([hidden]){display:inline-block;margin-top:10px;font-weight:600;font-size:.9rem}
+#hattawayBounds[hidden]{display:none}
+#hattawayBounds{scroll-margin-top:10px}
+#hattawayBounds button{font-size:.87rem}
+#hattawayBounds details{margin-top:16px}
+.boundCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:770px;gap:10px;margin-top:16px}
+.boundCounts div{border-top:2px solid #83a39a;padding:7px 0}
+.boundCounts span{display:block;font-size:.85rem;color:var(--muted)}
+.boundCounts strong{font:normal 1.55rem Georgia,serif}
+.boundSummary{background:#f2f6f3;border-left:3px solid #42786c;margin:14px 0;padding:2px 14px}
+.boundConflict{background:#fff8f1}
+.boundBelow{font-weight:650;color:#963c1b}
+#hattawayBounds tr.current{background:#daede6}
+#hattawayBounds td button[aria-pressed=true]{font-weight:bold}
+@media(max-width:620px){
+ .boundCounts{gap:8px}
+ .boundCounts span{min-height:3em;font-size:.8rem}
+ .boundCounts strong{font-size:1.2rem}
+ #hattawayBounds p{font-size:.87rem}
+ #hattawayBounds th,#hattawayBounds td{padding:6px}
+ #hattawayBounds td:first-child,#hattawayBounds th:first-child{position:sticky;left:0;background:var(--paper)}
+ #hattawayBounds tr.current td:first-child{background:#daede6}
+}

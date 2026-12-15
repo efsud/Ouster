@@ -14,7 +14,7 @@
    gate:'Both runs spread arrivals evenly over five minutes. Only Boston’s westbound demand changes from the original strip to the mapped road.',
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
- let localStudy,local=false,gateDistance=30,defaultKey;
+ let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
@@ -325,6 +325,11 @@
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
+   const bound=atHattaway()&&hattawayBounds?.get(p);
+   const section=$('hattawayBounds');
+   $('boundsLink').hidden=section.hidden=!bound;
+   const expandedBounds=section.querySelector('details')?.open??false;
+   section.innerHTML=bound?HattawayBounds.render(bound,bin,expandedBounds):'';
    const biasVisible=local&&dir==='westbound'&&site===4&&$('date').value==='nov'&&plazaBias;
    $('plazaBias').hidden=!biasVisible;
    $('biasBody').innerHTML=biasVisible?PlazaBias.render(plazaBias,bin):'';
@@ -389,6 +394,12 @@
          if(mix.ok)ApproachReview.attachMix(localStudy,await mix.json());
        }
      }catch(error){console.warn('Hattaway group comparison unavailable',error.message);}
+     if(localStudy.periods.nov.h.groups){
+       try{
+         const response=await fetch('/florida-simulation-hattaway-bounds.local.json',{cache:'no-store'});
+         if(response.ok)hattawayBounds=HattawayBounds.adapt(await response.json(),localStudy);
+       }catch(error){console.warn('Hattaway travel time diagnostic unavailable',error.message);}
+     }
    }
    if(localStudy){
      try{
@@ -491,6 +502,17 @@
      if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
      else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}
    };
+   $('hattawayBounds').onclick=e=>{
+     const b=e.target.closest('button'),panel=$('hattawayBounds');
+     if(!b||panel.hidden)return;
+     if(b.hasAttribute('data-bound-csv'))saveCsv(HattawayBounds.csv(hattawayBounds),'SR436-Hattaway-conditional-time.csv');
+     else if(b.hasAttribute('data-bound-bin')){
+       const n=b.dataset.boundBin;
+       $('bin').value=n;$('metric').value='delay';update();
+       panel.scrollIntoView({block:'start'});
+       panel.querySelector('[data-bound-bin="'+n+'"]').focus({preventScroll:true});
+     }
+   };
    $('biasBody').onclick=e=>{
      const b=e.target.closest('button');
      if(!b||$('plazaBias').hidden)return;
@@ -561,6 +583,7 @@
      saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
+   if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
    if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();
    if(isTrial&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
