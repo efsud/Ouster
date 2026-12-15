@@ -147,3 +147,16 @@ a{color:#106858;text-underline-offset:3px}
  .dischargeChoices button{gap:2px;padding:8px}
  .trialView #decision{font-size:.91rem}
 }
+
+#biasBody{margin-top:15px}
+#biasBody h3{margin:14px 0 7px}
+#biasBody .row h3{margin:0}
+.biasStrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.biasStrip button{display:grid;text-align:center;font-size:.78rem;padding:8px 0;gap:2px;color:#153f40}
+.biasStrip .biasFit{background:#e2eef8}
+.biasStrip .biasAdjusted{background:#def1e6}
+.biasStrip .biasHeld{background:#f9edd9}
+.biasStrip .biasExcluded{background:#f2f3f1;color:#586965}
+.biasStrip button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #143f41}
+@media(max-width:1220px){.biasStrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:530px){.biasStrip{grid-template-columns:repeat(3,minmax(0,1fr))}}

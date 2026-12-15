@@ -37,6 +37,38 @@ For the **separate estimate**, use the median of observed minus modeled delay on
 - Withhold one 15-minute November block at a time and learn the median from the other blocks. Pooled MAE falls from 3.12 to 1.64 with the full-report rule, versus 1.89 applying it everywhere. This is a sensitivity check within one hour.
 - On December 10, four eligible intervals improved, one worsened and five retained the original value. The 14:54:20 interval got 1.74 s/vehicle worse. The first interval stayed unadjusted. The decision to examine incomplete phase reports followed inspection of these recordings. Neither date is a blind test.
 
+## Did an adjustment fitted earlier still help?
+
+[Open the November chronological check](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaBias). This checks only the separate adjustment. The physical CTM, Boston input, through-phase assignment and full-report rule were already developed using these recordings. Holding future delays out of this one calculation cannot make the full model an independent forecast.
+
+Use the original eligibility rules and assign delay by completion time. Subtract the timed CTM mean delay from the measured mean in each eligible **training** interval. Take the median over those intervals. In each **test** interval, add that median to the timed CTM only when 300 seconds of through-phase reports are present. Keep delay nonnegative. An incomplete phase record can contribute to the median if it passes the original 240-second minimum and other checks. The same record gets no adjustment when scored. A failed visibility check receives no error score.
+
+**First half to second half.** Four eligible intervals supplied a median of +1.862 s/vehicle. Four of the six later intervals qualified. Plaza MAE fell from 2.844 to 1.448 s/vehicle. Three improved, none worsened, and one stayed unchanged with only 286 signal seconds. At [13:51:39](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay&bin=8#plazaBias) the observed mean was 7.798 s/vehicle, the timed CTM gave 4.399, and adding the earlier estimate gave 6.261. Absolute error fell from 3.398 to 1.536. The main map still uses the original +2.426 full-hour adjustment where applicable.
+
+The decrease in the sum of absolute errors was 3 × 1.862 = 5.586. Dividing by 4 gives the 1.397 s/vehicle decrease at Plaza. Dividing by 57 gives the 0.098 s/vehicle decrease across the same eligible corridor pairs, from 11.606 to 11.508. Both count MAEs remained unchanged at 22.230 westbound (28 pairs) and 15.366 eastbound (18 pairs) in vehicles per five minutes. The correction has no path into the simulation. There is no predicted change in capacity, volume or queues.
+
+**Repeat using all earlier pairs every 15 minutes.** Each test interval contributes at most once to the pooled result. Times use America/New_York.
+
+| Test start | Earlier pairs | Added s/vehicle | Plaza test pairs | Plaza delay MAE | Corridor test pairs | Corridor delay MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 13:31:39 | 1 | 1.412 | 3 | 4.063 → 3.122 | 27 | 11.612 → 11.507 |
+| 13:46:39 | 4 | 1.862 | 3 | 2.946 → 1.705 | 30 | 11.252 → 11.128 |
+| 14:01:39 | 7 | 2.313 | 1 | 2.539 → 0.227 | 27 | 12.000 → 11.914 |
+| Pooled | | | 7 | 3.367 → 2.101 | 84 | 11.608 → 11.503 |
+
+Only one pair set the first adjustment. Five of seven scored intervals improved and two with incomplete reports stayed unchanged. The half-hour and quarter-hour checks reuse observations. The smaller last-interval error does not justify increasing the saved correction.
+
+**Sensitivity to the training sample.** Leaving out every possible block of three consecutive five-minute intervals produced ten fits. The medians ranged from +1.872 to +3.398 s/vehicle. These blocks overlap and can learn from either side of the omitted period. This range shows how much the estimate depends on which observations were available. It has no statistical confidence level.
+
+The panel's **Export checks** download has 57 rows. The published reference covers 12 intervals, the half-hour check covers 6, the three forward checks cover 9 and the ten omissions cover 30. Each row supplies training interval numbers, shift, signal coverage, application flag, error and exclusions. Filter by study and test window before aggregating. The separate [physical discharge experiment](florida-plaza-discharge-results.md) retained the timed physical model.
+
+```sh
+node --test dashboard/tests/test_plaza_bias.js
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_bias
+```
+
+The browser computes these comparisons from the local November aggregates. The Python tests rebuild the interval sets, adjustments and scores independently from the archived timed CTM and compare each exported row. No simulation rerun is needed.
+
 ## Which Plaza arrivals account for the delay?
 
 [Inspect November on the map](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4#plazaWaits). Select a five-minute interval or export all 12 as 36 rows, one per entry state. Each traversal uses one measured fragment from 70 to 10 m upstream. The completion time selects the interval. The entry time selects the reported phase 2 state, whose assignment to this movement is provisional. The table pools completions across the original eight scored intervals. CTM volumes are fractional because the model moves flows.

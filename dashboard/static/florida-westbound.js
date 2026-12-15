@@ -15,7 +15,7 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let localStudy,local=false,gateDistance=30,defaultKey;
- let packet,discharge=false,previousDate=null;
+ let packet,discharge=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
    if(local||discharge||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
@@ -306,6 +306,9 @@
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
+   const biasVisible=local&&dir==='westbound'&&site===4&&$('date').value==='nov'&&plazaBias;
+   $('plazaBias').hidden=!biasVisible;
+   $('biasBody').innerHTML=biasVisible?PlazaBias.render(plazaBias,bin):'';
    const timing=$('plazaTiming');
    timing.hidden=!local||site!==4||dir!=='westbound'||!p.timing;
    const expanded=$('plazaRelease')?.open??(location.hash==='#plazaRelease');
@@ -353,6 +356,9 @@
      console.warn('Local approach study unavailable',error.message);
    }
    if(localStudy){
+     try{
+       plazaBias=PlazaBias.inspect(localStudy,report);
+     }catch(error){console.warn('November delay adjustment checks unavailable',error.message);}
      try{
        const groups=await fetch('/florida-simulation-hattaway-cohorts.local.json',{cache:'no-store'});
        if(groups.ok){
@@ -439,6 +445,15 @@
      if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
      else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}
    };
+   $('biasBody').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b||$('plazaBias').hidden)return;
+     if(b.hasAttribute('data-bias-csv'))saveCsv(PlazaBias.csv(plazaBias),'SR436-Plaza-delay-checks-Nov24.csv');
+     else if(b.dataset.biasBin){
+       $('metric').value='delay';$('bin').value=b.dataset.biasBin;
+       update();$('overview').scrollIntoView({block:'start'});
+     }
+   };
    $('plazaTiming').onclick=e=>{
      const b=e.target.closest('button');
      if(!b)return;
@@ -471,6 +486,10 @@
    $('download').disabled=false;$('status').hidden=true;
    if(discharge&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
+   if(location.hash==='#plazaBias'&&!$('plazaBias').hidden){
+     $('plazaBias').querySelector('details').open=true;
+     $('plazaBias').scrollIntoView();
+   }
    if(location.hash==='#plazaRelease')$('plazaRelease')?.scrollIntoView();
  }
  start().catch(error=>{$('status').textContent='Cannot display the local replay. '+error.message;$('report').hidden=true;console.error(error);});
