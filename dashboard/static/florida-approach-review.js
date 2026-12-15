@@ -1,0 +1,115 @@
+'use strict';
+const ApproachReview=(()=>{
+  const $=id=>document.getElementById(id);
+  const num=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+  const total=(a,fn)=>a.reduce((s,r)=>s+fn(r),0);
+  const percent=(n,count)=>count?num(100*n/count,1)+'%':'—';
+  const fmt=s=>num(s.before)+' → '+num(s.after);
+  const time=t=>new Date(t*1000).toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'});
+  const tr=cols=>'<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  const grid=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  const selected=(rows,bin)=>rows.filter(r=>!bin||r.bin===bin);
+  function reach(h,g,bin=0){
+    const rr=selected(h.shorter[g].rows,bin);
+    const n=total(rr,r=>r.ref.n),stop=total(rr,r=>r.ref.stop);
+    return {n,stop,pct:percent(n,stop),bins:rr.filter(r=>r.reasons.delay.length===0&&Number.isFinite(r.phase.delay)).length};
+  }
+  function adapt(report,data){
+    if(report.version!==1)throw Error('Incompatible local comparison');
+    for(const [day,p] of Object.entries(report.periods)){
+      const base=data.periods[day];
+      if(p.start!==base.start||p.rows.length!==168)throw Error('Local study dates differ');
+      p.rows.forEach((r,j)=>{
+        const b=base.rows[j];
+        if(b.i!==r.i||b.direction!==r.direction||b.start!==r.start||r.phase.count!==b.timed.count||
+           r.phase.delay!==b.timed.delay||r.timed.count!==r.phase.count)throw Error('Local model changed');
+      });
+      p.density={phase:base.density.timed,timed:base.density.timed};
+      p.scores={full:p.scores};
+    }
+    return report;
+  }
+  function overview(p,bin,site,dir,gate){
+    const stats=p.scores.full,rr=selected(p.rows.filter(r=>r.direction==='westbound'&&r.i===4),bin);
+    const score=WestboundMetrics.summary(rr,'delay','full');
+    const old=reach(p.h,70,bin),next=reach(p.h,gate,bin);
+    const jump=(i,label,big,small)=>'<button data-jump="'+i+'" aria-pressed="'+(site===i&&dir==='westbound')+'"><b>'+label+
+      '</b><strong>'+big+'</strong><span>'+small+'</span></button>';
+    $('compareLocal').innerHTML=jump(4,'Plaza Entrance · WB delay error',score.n?fmt(score)+' s/veh':'No eligible pair',
+      (bin?'Selected five minutes':stats.plaza.n+' pairs')+' · CTM → calibrated estimate')+
+      jump(1,'Hattaway Dr · WB track coverage',old.pct+' → '+next.pct,
+      '60 m → '+(gate-10)+' m segment · '+next.n+' of '+next.stop+' crossings');
+  }
+  function hattaway(p,bin,gate){
+    const h=p.h;
+    const buttons=[70,50,30].map(g=>{
+      const a=reach(h,g,bin);
+      return '<button data-gate="'+g+'" aria-pressed="'+(gate===g)+'"><b>'+g+' → 10 m</b><span>'+a.n+' / '+a.stop+' · '+a.pct+
+         '</span><i><em style="width:'+(a.stop?100*a.n/a.stop:0)+'%"></em></i><small>'+a.bins+' of '+(bin?1:12)+' usable intervals</small></button>';
+    }).join('');
+    const head='<div class="row"><h2>Hattaway · Where tracks start</h2><span class="muted">Westbound · '+(bin?'Selected interval':'Full hour')+'</span></div>';
+    const desc='<p>Of '+h.missing+' incomplete tracks in this hour, <b>'+h.neverBeyond70+' ('+percent(h.neverBeyond70,h.missing)+
+      ')</b> had no earlier raw position beyond 70 m under the same local ID. Across all incomplete tracks, the median farthest position was '+num(h.medianMax,1)+
+      ' m upstream. The recording cannot distinguish late tracking, a new ID, an obstruction or a driveway entry.</p>';
+    const cols=['Segment','Matched / downstream','Measured entries','CTM entries','Entry MAE','Delay MAE','Delay pairs'];
+    const rows=[70,50,30].map(g=>{
+      const xs=selected(h.shorter[g].rows,bin),a=reach(h,g,bin);
+      const score=k=>num(WestboundMetrics.summary(xs,k,'full').before);
+      return tr([(g-10)+' m',a.n+' / '+a.stop,total(xs,r=>r.ref.count),num(total(xs,r=>r.phase.count),1),
+        score('count'),score('delay'),a.bins]);
+    });
+    $('explainLocal').innerHTML=head+desc+'<div id="reach">'+buttons+'</div>'+
+      '<p class="muted">Choose a gate above to change the charts below. Every segment ends at 10 m. Shorter segments exclude unobserved road and remain outside the corridor scores. Coverage is the share of downstream crossings observed at both gates on one continuous track.</p>'+
+      grid(cols,rows);
+  }
+  function plaza(p,bin){
+    const z=p.p,example=bin||(z.byBin[0].scored?1:4),r=z.byBin[example-1];
+    const row=p.rows.find(x=>x.i===4&&x.direction==='westbound'&&x.bin===example);
+    const supported=z.byBin.filter(b=>b.scored);
+    function share(key){
+      return percent(total(supported,b=>b[key].split.green.trips),total(supported,b=>b[key].trips));
+    }
+    const errors=p.rows.filter(x=>x.i===4&&x.direction==='westbound'&&!x.reasons.delay.length&&Number.isFinite(x.phase.delay));
+    const delta=x=>Math.abs(x.timed.delay-x.ref.delay)-Math.abs(x.phase.delay-x.ref.delay);
+    const better=errors.filter(x=>delta(x)<-1e-8),worse=errors.filter(x=>delta(x)>1e-8);
+    const details='The calibration lowered error in '+better.length+' intervals, raised it in '+worse.length+
+      ' and left '+(errors.length-better.length-worse.length)+' unchanged.'+
+      (worse.length?' Largest increase at '+time(worse.slice().sort((a,b)=>delta(b)-delta(a))[0].start)+
+        ' (+'+num(Math.max(...worse.map(delta)))+' s/vehicle).':'');
+    const note='On the scored intervals this hour, the share of modeled completions that entered on the assumed through green rose from <b>'+
+      share('phase')+' to '+share('timed')+'</b>. More traffic reached Plaza with little modeled waiting. Missing reports can also produce long simulated waits.';
+    const stages=['phase','flat','timed'].map((k,i)=>{
+      const x=r[k];
+      return tr([['Earlier Boston demand','Corrected gate','Current CTM'][i],num(x.trips,1),
+        num(x.delaySeconds,1),num(x.split.green.contribution),num(x.split.redYellow.contribution),
+        num(x.split.unknown.contribution),num(x.delay)]);
+    });
+    const stamp=time(row.start)+'–'+time(row.start+300);
+    $('explainLocal').innerHTML='<h2>Plaza · Why the delay changed</h2><p>Westbound delay error went from <b>'+
+      num(z.combined.before)+' to '+num(z.gate.after)+'</b> with the revised Boston gate, then to <b>'+num(z.combined.after)+
+      '</b> with arrival timing. The same recorded phases drive all three replays.</p><p>'+note+'</p>'+
+      '<div class="row"><h3>'+stamp+' · '+(r.scored?'Scored':'Excluded')+'</h3><button data-example="'+example+'">'+
+      (bin?'Show full hour':'Show this interval on the map')+'</button></div>'+
+      grid(['Replay','Completions','Total delay (s)','Green','Red / yellow','Unknown','Mean (s/veh)'],stages)+
+      '<p class="muted">The three signal columns add to mean delay, apart from rounding. Each is the total delay for vehicles entering the segment in that state divided by all modeled completions. Signal state on entry alone does not establish the cause of a wait.</p>'+
+      '<p><b>Measured '+num(row.ref.delay)+' · CTM '+num(row.phase.delay)+' · Estimate '+num(row.timed.delay)+' s/vehicle.</b> '+
+      row.known+' of 300 through-phase seconds known. '+(row.applied?'The November correction applies.':'Signal coverage is incomplete, so the estimate stays at the CTM value.')+
+      ' '+r.refs.unknown+' of '+row.ref.n+' measured trips entered with unknown phase.</p><p class="muted">'+details+'</p>';
+  }
+  function method(report,p){
+    const s=p.scores.full;
+    $('method').textContent='All '+report.physical+' changes to local lanes, speeds or discharge failed one or more November checks. The CTM still uses its original physics. The separate Plaza estimate adds '+
+      num(report.fit.shift,3)+' s/vehicle, the median observed minus simulated delay over '+report.fit.n+
+      ' November pairs, only when all 300 seconds of the through phase are known. All eligible intervals remain in the score.';
+    $('stages').innerHTML=grid(['Mean absolute error','Before','After','Pairs','Lost'],[['Plaza WB delay','plaza'],
+      ['Corridor delay','delay'],['WB entries','west'],['EB entries','east']].map(([name,key])=>{
+        const x=s[key];return tr([name,num(x.before),num(x.after),x.n,x.lost]);
+      }));
+    $('sensitivity').textContent='Leaving out each quarter-hour in November and refitting on the rest gave '+
+      num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
+      num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
+  }
+  return {adapt,overview,hattaway,plaza,method,reach};
+})();
+if(typeof module!=='undefined')module.exports=ApproachReview;

@@ -14,8 +14,10 @@
    gate:'Both runs spread arrivals evenly over five minutes. Only Boston’s westbound demand changes from the original strip to the mapped road.',
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
+ let localStudy,local=false,gateDistance=30,defaultKey;
+ const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
-   if(r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
+   if(local||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
    return gate[$('date').value].rows.find(x=>x.i===6&&x.direction===r.direction&&x.bin===r.bin).original.count;
  };
  function entryTotals(list){
@@ -50,7 +52,7 @@
  }
  function scores(){
    const s=p.scores[mode],start=time(p.start);
-   $('decision').innerHTML='<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+text[mode];
+   $('decision').innerHTML='<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
    $('scores').innerHTML=Object.entries(names).map(([key,title])=>{
      const v=s[key],d=key==='delay',active=d?metric==='delay':metric==='count'&&dir===key+'bound';
      const amount=Math.abs(v.change);
@@ -76,9 +78,11 @@
    const extent=Math.abs(map.latLngToContainerPoint(coord(data.geometry[6])).x-map.latLngToContainerPoint(coord(data.geometry[0])).x);
    data.geometry.forEach((g,i)=>{
      const list=siteRows(i),s=summary(list,metric==='entries'?'count':metric,mode);
-     const tag=markerText(list,s),active=i===site,small=(width<790||extent<600)&&!active;
+     const coverage=local&&i===1&&dir==='westbound'&&metric!=='entries';
+     const tag=coverage?ApproachReview.reach(p.h,70,bin).pct+' → '+ApproachReview.reach(p.h,gateDistance,bin).pct:markerText(list,s);
+     const active=i===site,small=(width<790||extent<600)&&!active;
      const origin=coord(g),point=map.latLngToContainerPoint(origin);
-     const w=small?24:140,h=small?24:(metric==='entries'&&!s.n?70:54);
+     const w=small?24:140,h=small?24:(coverage||metric==='entries'&&!s.n?70:54);
      if(!small){
        point.y+=i%2?57:-57;
        if(point.x>=0&&point.x<=width)point.x=Math.max(w/2+3,Math.min(point.x,width-w/2-3));
@@ -89,9 +93,9 @@
        L.circleMarker(origin,{radius:4,weight:1.5,color:'white',fillColor:'#153f40',fillOpacity:1}).addTo(markers);
      }
      const entries=metric==='entries',input=entries&&list[0].boundary;
-     const title=g.name+' · '+tag+' · '+(entries?(input?'Demand input':'Modeled entries')+' · '+sum(list.map(r=>r.ref.count))+' detected':'Error · '+s.n+' pairs');
-     const html=small?String(i+1):'<b>'+g.name+'</b>'+(input?'Input':entries&&!s.n?'CTM only':'')+'<span>'+tag+'</span>';
-     const icon=L.divIcon({html,className:'pinWB '+(entries?(input||!s.n?'neutral':'vol'):tone(s.change))+(small?' compact':'')+(active?' active':''),iconSize:[w,h]});
+     const title=g.name+' · '+tag+' · '+(coverage?'Track coverage':entries?(input?'Demand input':'Modeled entries')+' · '+sum(list.map(r=>r.ref.count))+' detected':'Error · '+s.n+' pairs');
+     const html=small?String(i+1):'<b>'+g.name+'</b>'+(coverage?'Seen · 60 → '+(gateDistance-10)+' m':input?'Input':entries&&!s.n?'CTM only':'')+'<span>'+tag+'</span>';
+     const icon=L.divIcon({html,className:'pinWB '+(coverage?'vol':entries?(input||!s.n?'neutral':'vol'):tone(s.change))+(small?' compact':'')+(active?' active':''),iconSize:[w,h]});
      const pin=L.marker(center,{icon,title,keyboard:true,zIndexOffset:active?500:0,autoPanOnFocus:false})
        .bindTooltip(title).on('click',()=>select(i)).addTo(markers);
      pin.getElement().setAttribute('aria-label',title);
@@ -121,6 +125,7 @@
      $('units').textContent='CTM entries before → after · vehicles per '+(bin?'5 minutes':'hour');
      $('mapnote').textContent='Inputs supply demand. CTM only means no paired count score. Blue cells show density on approximate streets.';
    }
+   if(local&&dir==='westbound'&&!entries)$('mapnote').textContent='Hattaway shows track coverage (%) by segment length. Other labels show error. Blue cells show modeled density.';
    drawMarkers();
  }
  function matrix(){
@@ -154,19 +159,21 @@
      const x=left+step*j,mid=x+step/2,r=rows[j],a=time(r.start);
      if(v.change===null)svg+='<rect x="'+x+'" y="10" width="'+step+'" height="162" fill="#d8dddb" opacity=".51"/>';
      if(bin===j+1)svg+='<rect x="'+x+'" y="10" width="'+step+'" height="162" fill="#fae8bf" opacity=".54" stroke="#ca8a33"/>';
-     for(const [val,dx,color] of [[v.x,-9,'#af6c30'],[v.y,1,'#276ca3']]){
+     const bars=local&&(atHattaway()||k==='count'||site!==4||dir!=='westbound')?[[v.x,-4,'#af6c30']]:
+       [[v.x,-9,'#af6c30'],[v.y,1,'#276ca3']];
+     for(const [val,dx,color] of bars){
        if(!Number.isFinite(val))continue;
        svg+='<rect x="'+(mid+dx)+'" y="'+Math.min(y(val),y(0))+'" width="8" height="'+Math.abs(y(val)-y(0))+'" fill="'+color+'"/>';
      }
      if(Number.isFinite(v.obs))svg+='<circle cx="'+mid+'" cy="'+y(v.obs)+'" r="4.1" fill="#143f41" stroke="white" stroke-width="1.2"/>';
      if(j%2===0)svg+='<text x="'+mid+'" y="190" text-anchor="middle">'+a.slice(0,5)+'</text>';
-     const hint=a+' · Recorded '+num(v.obs)+' · Before '+num(v.x)+' · After '+num(v.y)+(v.why.length?' · '+v.why.join(', '):'');
+     const hint=a+' · Recorded '+num(v.obs)+(local?' · CTM '+num(v.x)+(bars.length>1?' · Calibrated '+num(v.y):''):' · Before '+num(v.x)+' · After '+num(v.y))+(v.why.length?' · '+v.why.join(', '):'');
      svg+='<rect tabindex="0" role="button" aria-label="'+hint+'" data-bin="'+(j+1)+'" x="'+x+'" y="4" width="'+step+'" height="174" fill="transparent"><title>'+hint+'</title></rect>';
    });
    return '<div><h3>'+title+'</h3>'+svg+'</svg></div>';
  }
  function detail(){
-   const current=siteRows(site),all=p.rows.filter(r=>r.direction===dir&&r.i===site);
+   const current=siteRows(site),all=atHattaway()?p.h.shorter[gateDistance].rows:p.rows.filter(r=>r.direction===dir&&r.i===site);
    const g=data.geometry[site],selectedMetric=metric==='entries'?'count':metric,s=summary(current,selectedMetric,mode);
    const total=k=>sum(current.map(r=>r[k].count));
    const [a,b]=modes[mode],boundary=current[0].boundary;
@@ -178,16 +185,37 @@
    const counts=boundary?'Supplied entries '+num(supplied,0)+' → '+num(total('ref'),0)+'.':
      'Modeled entries '+num(total(a),1)+' → '+num(total(b),1)+' · '+num(total('ref'),0)+' detected'+(s.n<current.length?' (includes unscored intervals).':'.');
    $('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+line+' '+counts;
-   $('place').textContent=g.name+' · '+label(dir);
+   $('place').textContent=g.name+' · '+label(dir)+(atHattaway()?' · Final '+(gateDistance-10)+' m':'');
+   if(atHattaway()){
+     const a=ApproachReview.reach(p.h,gateDistance,bin);
+     $('selected').textContent='Hattaway westbound · '+a.n+' of '+a.stop+' downstream tracks traversed the selected '+(gateDistance-10)+' m segment. The original 60 m result stays unscored.';
+   }
    const notes=[];
    if(boundary)notes.push('External demand. Only eligible delays can be scored.');
-   if(site===1&&dir==='westbound')notes.push('In every interval, fewer than half of downstream detections could be followed back to the entry gate.');
+   if(site===1&&dir==='westbound')notes.push(atHattaway()?'The graph and table compare the same '+(gateDistance-10)+' m in the recordings and the physical CTM.':'In every interval, fewer than half of downstream detections could be followed back to the entry gate.');
    if(current[0].assumed||site===2||site===4)notes.push('The through-phase assignment is assumed.');
    const delay=summary(all,'delay',mode);
    if(delay.n&&delay.change>tolerance)notes.push('Local delay error rose from '+num(delay.before)+' to '+num(delay.after)+' s/vehicle.');
    notes.push('Charts show all 12 intervals in America/New_York.');
    $('support').textContent=notes.join(' ');
+   const showCalibration=local&&site===4&&dir==='westbound';
+   $('chartkey').innerHTML=local?'<i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>Physical CTM '+
+     (showCalibration?'<i style="background:#276ca3"></i>Calibrated delay ':'')+' · Shaded intervals are unscored':defaultKey;
    $('plots').innerHTML=chart(all,'count')+chart(all,'delay');
+   if(local){
+     const head=['Start','Measured entries','CTM entries','Measured delay','CTM delay'];
+     if(showCalibration)head.push('Estimate','Phase known');
+     $('rows').innerHTML=table([...head,'Eligibility'],all.map(r=>{
+       const c=values(r,'count',mode),d=values(r,'delay',mode);
+       const flags=[...new Set([...c.why,...d.why])].join(' · ');
+       const fields=[num(c.obs,0),num(c.x),num(d.obs),num(d.x)];
+       if(showCalibration)fields.push(num(d.y)+(r.applied?'':' (raw)'),r.known+' s');
+       const note=flags||('Entries and delay scored');
+       return '<tr class="'+(r.bin===bin?'current':'')+'"><td><button data-bin="'+r.bin+'">'+time(r.start)+'</button></td>'+
+         fields.map(v=>'<td>'+v+'</td>').join('')+'<td>'+note+'</td></tr>';
+     }));
+     return;
+   }
    $('rows').innerHTML=table(['Start','Entries observed','Before','After','Delay observed','Before','After','Exclusions'],
      all.map(r=>{
        const c=values(r,'count',mode),d=values(r,'delay',mode);
@@ -214,11 +242,26 @@
      fmt(omitting)+' s/vehicle. These checks measure sensitivity to coverage.';
  }
  function update(){
-   p=data.periods[$('date').value];site=Number($('site').value);bin=Number($('bin').value);
-   mode=$('mode').value;dir=$('dir').value;metric=$('metric').value;
+   local=$('mode').value==='local';
+   p=(local?localStudy:data).periods[$('date').value];site=Number($('site').value);bin=Number($('bin').value);
+   // The existing paired metrics read phase/timed keys. In this isolated
+   // layer those fields store CTM and calibrated estimates, respectively.
+   mode=local?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
+   $('layer').disabled=local;
+   $('compareLocal').hidden=!local;
+   $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
+   $('reviewLink').hidden=local||!localStudy;
+   $('reviewLink').href='?mode=local&dir=westbound&metric=delay&site=4&date='+$('date').value;
+   if(local){
+     ApproachReview.overview(p,bin,site,dir,gateDistance);
+     if(atHattaway())ApproachReview.hattaway(p,bin,gateDistance);
+     else if(site===4&&dir==='westbound')ApproachReview.plaza(p,bin);
+   }
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
+   if(local)query.set('gate',gateDistance);
    history.replaceState(null,'','?'+query+location.hash);
-   scores();drawMap();matrix();detail();method();
+   scores();drawMap();matrix();detail();
+   if(local)ApproachReview.method(localStudy,p);else method();
  }
  async function start(){
    async function get(name){
@@ -235,11 +278,31 @@
    data=report;
    $('site').replaceChildren(...data.geometry.map((g,i)=>new Option(g.name,String(i))));
    const params=new URLSearchParams(location.search);
+   defaultKey=$('chartkey').innerHTML;
+   // Older installations may only have the Boston replay. A stale overlay
+   // must not change the data or disable the original comparisons.
+   try{
+     const response=await fetch('/florida-simulation-local-approaches.local.json',{cache:'no-store'});
+     if(response.ok){
+       localStudy=ApproachReview.adapt(await response.json(),report);
+       $('mode').add(new Option('Plaza delay + Hattaway gates','local'));
+     }else if(params.get('mode')==='local')throw Error('The Plaza and Hattaway replay is unavailable');
+   }catch(error){
+     if(params.get('mode')==='local')throw error;
+     console.warn('Local approach study unavailable',error.message);
+   }
+   if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
-     const value=params.get(id)??(id==='site'?'5':null);
+     const value=params.get(id)??(params.get('mode')==='local'?({site:'4',metric:'delay'})[id]:(id==='site'?'5':null));
      if([...$(id).options].some(o=>o.value===value))$(id).value=value;
-     $(id).onchange=()=>{if(id==='date')setBins();update();};
+     $(id).onchange=()=>{
+       if(id==='date')setBins();
+       if(id==='mode'&&$('mode').value==='local'){
+         $('dir').value='westbound';$('metric').value='delay';$('site').value='4';$('bin').value='0';
+       }
+       update();
+     };
    }
    $('report').hidden=false;
    map=L.map('map',{zoomSnap:.1,minZoom:13,maxZoom:21,scrollWheelZoom:false}).setView([28.663,-81.378],16);
@@ -262,10 +325,20 @@
    }
    $('plots').onclick=$('rows').onclick=interval;
    $('plots').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();interval(e);}};
+   $('compareLocal').onclick=e=>{
+     const jump=e.target.closest('[data-jump]');if(!jump)return;
+     $('dir').value='westbound';$('metric').value='delay';select(Number(jump.dataset.jump));
+     $('explainLocal').scrollIntoView({block:'nearest'});
+   };
+   $('explainLocal').onclick=e=>{
+     const b=e.target.closest('button');if(!b)return;
+     if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
+     else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}
+   };
    $('fit').onclick=fit;
    $('download').onclick=()=>{
-     const url=URL.createObjectURL(new Blob([data.csv],{type:'text/csv;charset=utf-8'}));
-     const a=document.createElement('a');a.href=url;a.download='SR436-westbound-replay.csv';a.click();
+     const url=URL.createObjectURL(new Blob([local?localStudy.csv:data.csv],{type:'text/csv;charset=utf-8'}));
+     const a=document.createElement('a');a.href=url;a.download=local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv';a.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
    };
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);

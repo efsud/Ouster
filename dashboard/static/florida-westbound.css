@@ -65,3 +65,24 @@ a{color:#106858;text-underline-offset:3px}
  #scores small{display:inline-block;margin-right:7px}
  .fl-rail nav a{text-align:center}
 }
+
+#reviewLink{margin-top:10px;font-size:.9rem;font-weight:600}
+#reviewLink:not([hidden]){display:inline-block}
+#compareLocal:not([hidden]),#reach{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:7px 0 14px}
+#compareLocal button,#reach button{padding:12px 16px;display:grid;gap:3px;text-align:left;background:#fafbf8}
+#compareLocal button[aria-pressed=true],#reach button[aria-pressed=true]{background:#e6f3ee;border-color:#488679}
+#compareLocal strong{font:600 1.25rem/1.4 -apple-system,sans-serif}
+#compareLocal span,#reach small{font-size:.83rem;color:var(--muted)}
+#reach{grid-template-columns:repeat(3,1fr)}
+#reach i{height:8px;background:#d7e1db;margin:6px 0}
+#reach em{background:#347771;display:block;height:100%}
+#explainLocal p{max-width:110ch}
+#explainLocal h2{margin-bottom:6px}
+#explainLocal h3{margin-top:8px}
+#explainLocal .row button{font-size:.85rem}
+@media(max-width:640px){
+ #compareLocal:not([hidden]),#reach{grid-template-columns:1fr}
+ #compareLocal button,#reach button{padding:8px 10px}
+ #reach button{grid-template-columns:1fr 1.55fr;font-size:.79rem}
+ #reach small{font-size:.76rem}
+}

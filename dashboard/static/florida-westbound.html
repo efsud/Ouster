@@ -14,6 +14,7 @@
 <script defer src="/florida-simulation-engine.js"></script>
 <script defer src="/florida-ctm-map.js"></script>
 <script defer src="/florida-westbound-metrics.js"></script>
+<script defer src="/florida-approach-review.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -34,6 +35,7 @@
 <label>Map labels<select id="metric"><option value="count">Entry error</option><option value="delay">Delay error</option><option value="entries">CTM entries</option></select></label>
 <label>Map interval<select id="bin"></select></label>
 </div>
+<a id="reviewLink" hidden href="?mode=local&amp;site=4&amp;metric=delay">Explore Plaza delay and Hattaway track coverage →</a>
 <p id="decision"></p>
 <div id="scores" aria-label="Full-hour mean absolute errors"></div>
 <section class="overview">
@@ -43,10 +45,12 @@
 <div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i>Unchanged or unscored</div></div>
 <div id="map" aria-label="Corridor map with selectable intersections"></div>
 <div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
+<div id="compareLocal" hidden></div>
 <div id="selected" aria-live="polite"></div>
 <div id="matrix" class="scroll"></div>
 <p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Select an intersection to see its counts and delays below.</p>
 </section>
+<section id="explainLocal" hidden></section>
 <section id="detail">
 <div class="row"><h2 id="place"></h2><label class="inline">Intersection <select id="site"></select></label></div>
 <p id="support"></p>
@@ -56,7 +60,7 @@
 <div class="scroll" id="rows"></div>
 </section>
 <section>
-<h2>Where the improvement comes from</h2>
+<h2>How the estimates compare</h2>
 <p id="method"></p>
 <div id="stages" class="scroll"></div>
 <p id="sensitivity"></p>
@@ -64,7 +68,7 @@
 <p>Observed entry crossings at Boston supply the westbound boundary. Cranes Roost supplies the eastbound boundary. Both counts are excluded from scoring. A boundary vehicle can still have a measured traversal delay. Internal entries come from the connected CTM cells. Side-street demand, turn shares, storage, signal assignments and the 600-second warm-up procedure are fixed.</p>
 <p>Both runs use the same revised observations. The original CTM option also includes the effect of recovering explicit signal reports. All other comparisons use the same recovered clock in both runs. No recorded signal timing was edited. Unreported signal states stay unknown. Renaissance and Plaza use assumed movement mappings. Map positions and lane geometry are approximate.</p>
 <p>One pair is one direction at one site over five minutes. Entry error is the absolute difference between simulated and recorded gate crossings. Delay is mean traversal time over the last 60 metres minus 60 / 17.8816 seconds. Delay error compares those means. The corridor summary weights each eligible pair equally in both directions. It measures error in local delays, not end-to-end journey time.</p>
-<p>Require 240 seconds each of frame and original through-signal coverage, at least half of downstream detections linked to an entry, and 15 intact measured trips for delay. Unsupported zeros, missing model values and gaps receive no score. The replay must lower westbound count error with no increase in either eastbound count or corridor delay error and no lost pairs. Numerical differences below 10⁻⁸ are treated as zero.</p>
+<p>Require 240 seconds each of frame and original through-signal coverage, at least half of downstream detections linked to an entry, and 15 intact measured trips for delay. Unsupported zeros, missing model values and gaps receive no score. The Boston replay must lower westbound count error. The separate Plaza study must lower Plaza delay error without raising either directional count error or corridor delay error. Both checks require no lost pairs. Numerical differences below 10⁻⁸ are treated as zero.</p>
 <p>The two recorded hours have been reviewed previously. December 8 only retained filtered tracks for this purpose, so recovered boundary counts are unavailable. This is a retrospective comparison. Independent observations are still needed to establish field accuracy.</p>
 </details>
 <p><a href="/florida-gate-audit.html?dir=westbound&amp;site=6&amp;detail=1">Inspect Boston’s gate</a> &nbsp; · &nbsp; <a href="/florida-phase-study.html">Review the phase reports</a></p>
