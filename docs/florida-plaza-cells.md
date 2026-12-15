@@ -20,6 +20,8 @@ If the two sources describe exactly the same crossings and spatial gates, a subs
 
 The existing [order check](florida-plaza-tag-bounds.md) shows that reallocating time among unchanged simulated entries and completions cannot remove more than 5.61% of the full-hour Plaza delay error. This spatial comparison points to a discrepancy in where the simulated traffic accumulates time.
 
+[Why does the simulated queue rarely reach the upstream cell?](florida-plaza-flow-balance.md) During the five minutes starting at 13:31:39, even the smallest receiving supply in the final cell exceeded the largest possible offer from the middle cell. The model let traffic traverse the middle cell without restriction throughout that period.
+
 ## Does a clock problem or crossing a five-minute boundary explain it?
 
 All times below are on November 24, 2026 in America/New_York. The last two rows are the two contiguous periods with eligible delay observations and no logged delivery pause, delivery correction window or sensor-time step flag. No flag does not verify absolute clock synchronization.
