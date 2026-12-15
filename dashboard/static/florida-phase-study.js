@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins,sideService;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -338,6 +338,11 @@
    const chooseEssex=j=>chooseFlow(3,j);
    const selectedEssex=idx===3&&dir==='westbound'?bin:0;
    BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex,origins);
+   for(const id of ['sideMinimum','sidePlace'])$(id).hidden=!period.four||!sideService;
+   if(period.four&&sideService){
+     $('sideMinimum').textContent=FloridaSide.explain(sideService,origins);
+     $('sidePlace').textContent=FloridaSide.place(sideService,idx,data.geometry[idx].name,bin,stamp);
+   }
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
    $('plazaFlow').hidden=!period.four||!plaza;
    if(period.four&&plaza){
@@ -409,6 +414,10 @@
            origins=FloridaOrigins.analyze(data.periods.boston,mesh,src.inputs,accounting);
          }
        }catch{origins=null;}
+     }
+     if(origins){
+       try{sideService=FloridaSide.analyze(data,data.periods.boston,mesh,origins);}
+       catch{sideService=null;}
      }
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}

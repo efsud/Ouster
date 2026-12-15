@@ -6,6 +6,8 @@
 
 The two archived replays use the same 1,437 westbound entries supplied at Boston and the same warm-up. Only the additional Renaissance signal reports differ. The source queues represent unadmitted model demand, including traffic left from warm-up. They cannot be interpreted as measured queues on the street.
 
+[How much could the greens serve?](florida-phase-side.md) At least 563.19 of the 876.04 outside the side streets would still be waiting even with unlimited space downstream under the replay’s phase assumptions.
+
 ## Where did the traffic go?
 
 The model ran from 13:16:39 to 14:16:39 in America/New_York. The 15 external sources consist of the west end at Cranes Roost, the east end at Boston and 13 side-street approaches. The model has no approach from the south at Renaissance. There are 217 road cells. Source queues are outside these cells.
