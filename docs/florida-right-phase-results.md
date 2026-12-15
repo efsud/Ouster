@@ -44,6 +44,24 @@ Of [94 phase changes stamped after the poll label](florida-phase-receipts.md), 9
 
 Across 13 modeled side approaches, simulated delay per completed traversal rose from 170.27 to 171.45 seconds. Mean congested through-path length barely changed, from 52.97 to 52.96 m. Unadmitted traffic rose from 876.04 to 888.61 vehicles. At Palm Springs from the south, the queue measure reached its 60 m limit in both runs. Looking at queue length alone would miss the extra demand waiting outside.
 
+## Why another copy of the same signal report adds no seconds
+
+A poll labeled *b* can contain a channel update received later at *u*. Suppose the next valid poll at *c* repeats that update, with *b < u < c*. The [original decoder](../scripts/build_florida_simulation.py) already assigns the reported color to every one-second sample from *u* up to but excluding *c*. The repeat rule can only add unknown seconds inside that same interval. There are none. A gap before *u* still requires evidence of the earlier color.
+
+[Tests of the actual decoder](../dashboard/tests/test_right_receipt_identity.py) verified this identity in 864 synthetic combinations of phase ID, transition, receipt timing, polling interval and sampling alignment. Missing, stale or widely separated confirmations provided no additional colors. Zero added greens means there is no sample for estimating the accuracy of newly inferred greens.
+
+| November 24 | Longest P2 gap (s) | Longest P6 gap (s) | Both unknown, total (s) |
+|---|---:|---:|---:|
+| Cranes Roost | 14 | 14 | 31 |
+| Hattaway | 10 | 10 | 24 |
+| Renaissance | 166 | 166 | 248 |
+| Essex | 14 | 14 | 32 |
+| Plaza Entrance | 31 | 17 | 50 |
+| Palm Springs | 10 | 12 | 15 |
+| Boston | 10 | 14 | 30 |
+
+These are runs of unknown seconds on the retained clock. At Renaissance, P6 was unavailable throughout all 248 missing P2 seconds. At Plaza the channels were both unknown for 50 of 71 missing P2 seconds. Even where one channel survives, [their colors sometimes differ](florida-joint-phases.md). Synchronized controller events and confirmed movement assignments would help resolve these gaps.
+
 ## Checks and next evidence
 
 The original and trial runs preserved the signal history and all 217 cells. The maximum vehicle balance discrepancy was below 3.1 × 10⁻⁹ vehicles including external queues. Browser exports retain all 168 site, direction and interval rows. The separate evidence download includes all 336 approach intervals, with blanks for the omitted approach. The movement download covers 972 modeled movement intervals. These are checks on a historical simulation.
