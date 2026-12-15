@@ -15,7 +15,7 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
- let packet,clockPacket,roadTime,clock=false,isTrial=false,previousDate=null,plazaBias;
+ let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
    if(local||isTrial||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
@@ -322,6 +322,11 @@
    $('roadLink').hidden=panel.hidden=!road;
    const open=panel.querySelector('details')?.open??false;
    panel.innerHTML=road?RoadTime.render(road,dir,bin,site,open):'';
+   const missing=clock&&missingStudy?.get(p);
+   const checkPanel=$('missingDelay');
+   $('missingLink').hidden=checkPanel.hidden=!missing;
+   const openCheck=checkPanel.querySelector('details')?.open??(location.hash==='#missingDelay');
+   checkPanel.innerHTML=missing?MissingDelay.render(missing,site,dir,bin,openCheck):'';
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
@@ -477,6 +482,12 @@
        if(response.ok)roadTime=RoadTime.adapt(await response.json(),data,mesh,clockPacket,packet);
      }catch(error){console.warn('Optional road-time comparison unavailable',error.message);}
    }
+   if(clockPacket){
+     try{
+       const response=await fetch('/florida-simulation-missing-delay.local.json',{cache:'no-store'});
+       if(response.ok)missingStudy=MissingDelay.adapt(await response.json(),clockPacket,mesh);
+     }catch(error){console.warn('Missing-data comparison unavailable',error.message);}
+   }
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -541,6 +552,22 @@
      const key=e.target.closest('[data-error]')?.dataset.error;
      if(key){$('metric').value=key;update();}
    };
+   $('missingLink').onclick=()=>{
+     const limits=$('missingDelay').querySelector('details');
+     if(limits)limits.open=true;
+   };
+   $('missingDelay').onclick=e=>{
+     const panel=$('missingDelay'),b=e.target.closest('button');
+     if(!b||panel.hidden||!clock||!missingStudy?.has(p))return;
+     if(b.hasAttribute('data-missing-csv'))saveCsv(MissingDelay.csv(missingStudy),'SR436-Nov24-missing-data.csv');
+     else if(b.hasAttribute('data-missing-bands'))saveCsv(MissingDelay.ranges(missingStudy),'SR436-Nov24-error-ranges.csv');
+     else if(b.hasAttribute('data-missing-site')){
+       $('dir').value=b.dataset.missingDir;$('site').value=b.dataset.missingSite;
+       $('metric').value='delay';$('bin').value=b.dataset.missingBin;update();
+       panel.scrollIntoView({block:'start'});
+       panel.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+     }
+   };
    $('roadTime').onclick=e=>{
      const b=e.target.closest('button');
      if(!b||!isTrial||!roadTime?.has(p))return;
@@ -584,6 +611,7 @@
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
    if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
+   if(location.hash==='#missingDelay'&&!$('missingDelay').hidden)$('missingDelay').scrollIntoView();
    if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();
    if(isTrial&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();

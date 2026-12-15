@@ -235,3 +235,30 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
  #hattawayBounds td:first-child,#hattawayBounds th:first-child{position:sticky;left:0;background:var(--paper)}
  #hattawayBounds tr.current td:first-child{background:#daede6}
 }
+
+#missingLink:not([hidden]){display:inline-block;margin:10px 0 0 18px;font-weight:600;font-size:.9rem}
+#missingDelay[hidden]{display:none}
+#missingDelay{scroll-margin-top:8px}
+#missingDelay button{font-size:.87rem}
+#missingDelay .missingTakeaway{font-weight:600;max-width:98ch}
+#missingDelay .missingJumps{display:grid;gap:6px;margin:16px 0}
+#missingDelay .missingJumps div{display:grid;grid-template-columns:140px 1fr;gap:6px;align-items:baseline}
+#missingDelay .missingJumps span{display:flex;flex-wrap:wrap;gap:6px}
+#missingDelay .missingJumps b{font-size:.87rem;width:140px}
+#missingDelay .missingJumps button{font-variant-numeric:tabular-nums;font-size:.82rem;padding:4px 7px}
+#missingDelay .missingJumps button[aria-pressed=true]{background:#15584f;color:white}
+#missingDelay .missingStory{border-left:3px solid #347769;background:#edf6f2;padding:2px 12px;margin-bottom:14px}
+#missingDelay details{border-top:1px solid var(--edge);margin-top:14px;padding-top:12px}
+#missingDelay summary{width:fit-content}
+#missingDelay h3{margin-top:12px}
+#missingDelay .scroll{margin:8px 0}
+@media(max-width:650px){
+ #missingLink:not([hidden]){margin-left:0;display:block}
+ #missingDelay p{font-size:.87rem}
+ #missingDelay .missingJumps{gap:10px}
+ #missingDelay .missingJumps div{grid-template-columns:1fr}
+ #missingDelay .missingJumps b{width:100%}
+ #missingDelay .missingJumps button{padding:6px}
+ #missingDelay th,#missingDelay td{padding:7px 6px}
+ #missingDelay th:first-child,#missingDelay td:first-child{position:sticky;left:0;background:var(--paper);white-space:normal;min-width:98px}
+}

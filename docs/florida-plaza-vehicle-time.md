@@ -39,6 +39,8 @@ At **13:41:39–13:46:39** Eastern, the mean simulated through queue at Plaza fe
 
 Essex had 86 linked delay tracks among 184 downstream detections, or 46.7%. This falls below the fixed 50% rule. The simulated mean rose from 19.10 to 23.09 s/vehicle, adding 480.77 vehicle-seconds of completed delay. That interval alone accounts for 90.1% of the net Essex increase. It has **no eligible observed error**. Retaining the exclusion prevents a short or selectively observed sample from becoming a reference. Hattaway also has no eligible 60 m westbound delay interval. Its [shorter segments](florida-plaza-hattaway.md) remain separate.
 
+[What would the missing Essex observations have to show?](florida-plaza-missing-delay.md) Under the assumption that all 98 incomplete detections made full crossings, their mean delay would have to exceed 38.73 s/vehicle for the assumed green to be closer. The two upstream counts and modeled storage both cast doubt on that assumption.
+
 ## Why a departure can miss the next green
 
 The two simulations have identical Plaza westbound entries every second. The difference begins at service. The sensitivity allows a missing phase 2 green to continue from 13:43:49 until 13:44:15. The timed model allows no phase 2 service in those unknown seconds. The observed indication remains unknown.

@@ -4,6 +4,8 @@
 
 **Retain the timed CTM.** Assuming Plaza’s two through greens continued until their respective yellow receipts lowered the whole-hour delay error on November 24. In the second half, westbound count error and Plaza westbound delay error both rose. The indication history also remains uncertain. These comparisons illustrate the sensitivity of a simulation to missing inputs. They do not authorize a change to the signal record.
 
+[How much could the missing observations matter?](florida-plaza-missing-delay.md) Even allowing every excluded interval an unknown common reference, the two fixed simulations still give less delay error across the corridor for the hour and more delay error westbound in the last half hour. Neither direction’s full-hour count improvement is assured.
+
 ## Results on the same five-minute observations
 
 Counts are vehicles per five minutes. Delays are seconds per vehicle. All entries below are mean absolute errors. In each row compare the timed physical model with the conditional replay. The earlier empirical estimate remains separate.
