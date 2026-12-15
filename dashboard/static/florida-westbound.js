@@ -129,7 +129,7 @@
        L.circleMarker(origin,{radius:4,weight:1.5,color:'white',fillColor:'#153f40',fillOpacity:1}).addTo(markers);
      }
      const entries=metric==='entries',input=entries&&list[0].boundary;
-     const title=g.name+' · '+tag+' · '+(shown?shown+' · ':'')+(coverage?'Track coverage':entries?(input?'Demand input':'Modeled entries')+' · '+sum(list.map(r=>r.ref.count))+' detected':'Error · '+s.n+' pairs');
+     const title=g.name+' · '+tag+' · '+(shown?shown+' · ':'')+(coverage?'Track coverage':entries?(input?'Demand input':'Modeled entries')+' · '+sum(list.map(r=>r.ref.count))+' detected':'Error · '+s.n+(s.n===1?' pair':' pairs'));
      const html=small?String(i+1):'<b>'+g.name+'</b>'+(coverage?'Seen · 60 → '+(gateDistance-10)+' m':input?'Input':entries&&!s.n?'CTM only':'')+'<span>'+tag.replace('<','&lt;')+'</span>'+(shown?'<small>'+shown+'</small>':'');
      const icon=L.divIcon({html,className:'pinWB '+(coverage?'vol':entries?(input||!s.n?'neutral':'vol'):tone(s.change))+(small?' compact':'')+(active?' active':''),iconSize:[w,h]});
      const pin=L.marker(center,{icon,title,keyboard:true,zIndexOffset:active?500:0,autoPanOnFocus:false})
@@ -192,13 +192,24 @@
    $('mapnote').textContent='Select a marker for details. Blue cells show simulated density. Geometry is approximate.';
    if(entries){
      $('units').textContent='CTM entries before → after · vehicles per '+(bin?'5 minutes':'hour');
-     $('mapnote').textContent='Inputs supply demand. CTM only means no paired count score. Blue cells show density on approximate streets.';
+     $('mapnote').textContent='CTM only means no paired count score. Blue cells show density on approximate streets.';
    }
    if(isTrial){
      $('units').textContent=$('units').textContent.replace('before → after',clock?'timed CTM → '+PlazaClock.title(p):'timed CTM → rejected trial');
      $('mapnote').textContent='Blue cells show physical CTM density. The lanes and signal assignments are approximate. Choose a marker to inspect the five-minute records.';
    }
-   if(local&&dir==='westbound'&&!entries)$('mapnote').textContent='Hattaway shows track coverage (%) by segment length. Other labels show error. Blue cells show modeled density.';
+   if(local){
+     const adjusted=dir==='westbound'&&metric==='delay';
+     if(!entries)$('units').textContent=$('units').textContent.replace('before → after',
+       adjusted?'timed CTM → Plaza adjustment only':'timed CTM → unchanged');
+     else $('units').textContent='CTM entries before → after · vehicles per '+(bin?'5 minutes':'hour')+' · No flow changes';
+     if(dir==='westbound'){
+       $('mapnote').textContent=entries?
+         'Hattaway’s marker uses the full 60 m. The selected segment appears separately below. CTM only means unscored.':
+         'Hattaway shows track coverage (%) by segment length. Other labels show error. Blue cells show modeled density.';
+     }
+   }
+   if(entries)$('mapnote').textContent+=' Input markers show supplied demand. The model can admit fewer vehicles during a queue.';
    if(cellZoom!==null){
      $('legend').hidden=true;
      $('maptitle').textContent='Plaza Entrance · Westbound ← · '+activeTime();
@@ -383,6 +394,8 @@
    $('clockLink').hidden=clock||!clockPacket;
    $('dischargeLink').hidden=discharge||!packet;
    $('dischargeFocus').hidden=!isTrial;
+   $('archiveNote').hidden=isTrial;
+   $('exportError').hidden=true;
    $('download').textContent=clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
    $('layer').options[0].textContent=clock?'Assumption':isTrial?'Trial':'After';
    $('layer').options[1].textContent=isTrial?'Timed CTM':'Before';
@@ -866,9 +879,21 @@
      const a=document.createElement('a');a.href=url;a.download=name;a.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
    };
-   $('download').onclick=()=>clock?saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv'):
-     isTrial?saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv'):
-     saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
+   const studyName=()=>local?'SR436-Plaza-Hattaway':'SR436-westbound-replay';
+   $('archiveCsv').onclick=()=>saveCsv(local?localStudy.csv:data.csv,studyName()+'.csv');
+   $('download').onclick=()=>{
+     if(clock)return saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv');
+     if(isTrial)return saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv');
+     let csv;
+     try{
+       csv=CtmGateCsv.build(local?localStudy:data,data.geometry,local);
+     }catch{
+       $('exportError').hidden=false;
+       return;
+     }
+     $('exportError').hidden=true;
+     saveCsv(csv,studyName()+'-by-gate.csv');
+   };
    const frame=()=>accessView?zoomAccess():cellZoom===null?fit():zoomPlaza();
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;

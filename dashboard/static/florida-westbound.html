@@ -30,6 +30,7 @@
 <script defer src="/florida-palm-turn.js"></script>
 <script defer src="/florida-ctm-choice.js"></script>
 <script defer src="/florida-ctm-coverage.js"></script>
+<script defer src="/florida-ctm-gate-csv.js"></script>
 <script defer src="/florida-ctm-labels.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
@@ -37,6 +38,7 @@
 <header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Recorded traffic</div>
 <h1 id="studyHeading">Westbound traffic at seven intersections</h1></div>
 <button id="download" disabled>Export both hours · CSV</button></header>
+<p id="exportError" role="alert" hidden>Could not verify the gate samples. The two-hour export is unavailable. The archived file below uses delay coverage for both measures.</p>
 <div id="status" role="status">Loading the archived comparisons…</div>
 <div id="report" hidden>
 <div class="toolbar">
@@ -92,7 +94,7 @@
 <a href="#modelChoice" id="compareChoice" hidden>Compare models ↑</a>
 </nav>
 <div id="matrix" class="scroll"></div>
-<p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Select an intersection to see its counts and delays below.</p>
+<p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Hattaway’s westbound scores here always use 60 m. Select an intersection to see its counts and delays below.</p>
 </section>
 <section id="roadTime" aria-label="Simulated time by approach" hidden></section>
 <section id="missingDelay" aria-label="Missing data and CTM error" hidden></section>
@@ -144,6 +146,10 @@
 <p>Require 240 seconds each of frame and original through-signal coverage, at least half of downstream detections linked to an entry, and 15 intact measured trips for delay. Unsupported zeros, missing model values and gaps receive no score. The Boston replay must lower westbound count error. The separate Plaza study must lower Plaza delay error without raising either directional count error or corridor delay error. Both checks require no lost pairs. Numerical differences below 10⁻⁸ are treated as zero.</p>
 <p>The two recorded hours have been reviewed previously. December 8 only retained filtered tracks for this purpose, so recovered boundary counts are unavailable. This is a retrospective comparison. Independent observations are still needed to establish field accuracy.</p>
 </details>
+<div id="archiveNote">
+<p id="archiveHelp">The top CSV button uses the gate sample for each measure. For reproducibility, this original file reports delay coverage on entry rows too. Those samples differ at Cranes Roost and Essex Ave westbound. All scores and exclusions are unchanged.</p>
+<button id="archiveCsv" aria-describedby="archiveHelp">Download original archive · CSV</button>
+</div>
 <p><a href="/florida-gate-audit.html?dir=westbound&amp;site=6&amp;detail=1">Inspect Boston’s gate</a> &nbsp; · &nbsp; <a href="/florida-phase-study.html">Review the phase reports</a></p>
 </section>
 </div></main></body></html>
