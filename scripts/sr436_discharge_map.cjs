@@ -17,12 +17,13 @@ const stamp=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',hourCyc
 const abs=v=>v===null?null:Math.abs(v);
 const escape=v=>v==null?'':'"'+String(v).replaceAll('"','""')+'"';
 
-function csv(packet){
+// Share the paired errors and support columns with the separate clock test.
+function csv(packet,variant=null){
   const lines=[];
   const header=['start_utc','start_ny','zone','interval','stage','intersection','direction',
-    'ramp_seconds','selected_in_first_half','outcome','boundary_input','assumed_phase','frame_coverage_s',
+    ...(variant?.header??['ramp_seconds','selected_in_first_half','outcome']),'boundary_input','assumed_phase','frame_coverage_s',
     'original_known_s','replay_known_s','count_linked','count_downstream','delay_linked','delay_downstream',
-    'plaza_wb_ramp_starts','plaza_wb_limited_steps'];
+    ...(variant?.extraHeader??['plaza_wb_ramp_starts','plaza_wb_limited_steps'])];
   for(const prefix of ['entries','delay_s_per_veh']){
     for(const k of ['observed','baseline','trial','baseline_signed','trial_signed',
       'baseline_absolute','trial_absolute','absolute_change','paired','exclusions'])header.push(prefix+'_'+k);
@@ -36,10 +37,10 @@ function csv(packet){
     const d=new Date(r.start*1000);
     const fields=Object.fromEntries(stamp.formatToParts(d).map(x=>[x.type,x.value]));
     const local=fields.year+'-'+fields.month+'-'+fields.day+' '+fields.hour+':'+fields.minute+':'+fields.second;
-    const cells=[d.toISOString(),local,'America/New_York',r.bin,r.bin<=6?'selection':'later check',
-      packet.sites[r.i],r.direction,trial.duration,trial.periods===packet.selected,'rejected',
+    const cells=[d.toISOString(),local,'America/New_York',r.bin,r.bin<=6?(variant?.early??'selection'):'later check',
+      packet.sites[r.i],r.direction,...(variant?.fields(trial)??[trial.duration,trial.periods===packet.selected,'rejected']),
       r.boundary,r.assumed,r.ref.covered,r.known,r.replayKnown,linked.n,linked.stop,r.ref.n,r.ref.stop,
-      r.activations,r.limited];
+      ...(variant?.extraFields(r)??[r.activations,r.limited])];
     for(const metric of ['count','delay']){
       const v=values(r,metric,'full');
       cells.push(v.obs,v.x,v.y,v.old,v.next,abs(v.old),abs(v.next),v.change,v.change!==null,v.why.join(' | '));
@@ -81,10 +82,12 @@ function series(pair,base,local,events){
     else assert.equal(x.timed.delay,row.phase.delay);
     assert.equal(b.known,replayKnown);
     const phase={...physical(b),...row.phase},timed=physical(row.timed);
+    const core={i,direction,start,bin,known,replayKnown,boundary,assumed,ref,reasons,phase,timed,
+      estimate:x.timed.delay,applied:x.applied};
+    if(events===null)return core;
     const localArm=key(row)==='4E';
     const within=t=>Math.floor(t/300)+1===bin;
-    return {i,direction,start,bin,known,replayKnown,boundary,assumed,ref,reasons,phase,timed,
-      estimate:x.timed.delay,applied:x.applied,
+    return {...core,
       activations:localArm?events.filter(e=>within(e.t)).length:null,
       limited:localArm?events.flatMap(e=>e.limited).filter(within).length:null};
   });
@@ -139,4 +142,4 @@ function main(){
   console.log('Verified local map, trials',packet.trials.length,'CSV rows',packet.csv.trim().split('\r\n').length-1);
 }
 if(require.main===module)main();
-module.exports={build,csv,published};
+module.exports={build,csv,published,series,compact};

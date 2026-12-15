@@ -17,11 +17,19 @@ const DischargeReview=(()=>{
   const metricNames=['west','east','delay','plaza'];
   const wb=r=>r.direction==='westbound';
   function adapt(packet,archive,local){
-    function check(ok){if(!ok)throw Error('Inconsistent November discharge comparison');}
+    return adaptTrials(packet,archive,local,'discharge',(t,index,check)=>{
+      check(packet.selected===2&&t.periods===index+1&&Number.isFinite(t.duration)&&t.duration>0);
+      check(!t.scores.full.pass&&!t.scores.later.pass&&t.scores.full.west.change>tolerance);
+    });
+  }
+  // The two studies share the recorded hour, timed control, masks and map.
+  // Validate each study's actual intervention separately.
+  function adaptTrials(packet,archive,local,name,verify){
+    function check(ok){if(!ok)throw Error('Inconsistent November '+name+' comparison');}
     const base=archive.periods.nov,estimate=local?.periods.nov;
     check(packet.version===1&&packet.retained==='timed'&&packet.start===base.start);
     check(packet.sites.length===7&&packet.sites.every((v,i)=>v===archive.geometry[i].name));
-    check(packet.trials.length===2&&packet.selected===2&&packet.csv.trim().split('\r\n').length===337);
+    check(packet.trials.length===2&&packet.csv.trim().split('\r\n').length===337);
     function checkScores(scores,rows){
       const parts={west:rows.filter(wb),east:rows.filter(r=>!wb(r)),delay:rows,plaza:rows.filter(r=>r.i===4&&wb(r))};
       for(const [k,group] of Object.entries(parts)){
@@ -34,7 +42,7 @@ const DischargeReview=(()=>{
       check(pass===scores.pass);
     }
     for(const [index,t] of packet.trials.entries()){
-      check(t.periods===index+1&&Number.isFinite(t.duration)&&t.duration>0&&t.rows.length===168);
+      check(t.rows.length===168);
       check(t.maxError>=0&&t.maxError<1e-6&&t.density.timed.length===12);
       check(t.density.timed.every(b=>b.length===217&&b.every(v=>Number.isFinite(v)&&v>=-1e-6&&v<=145.000001)));
       t.rows.forEach((r,i)=>{
@@ -58,7 +66,7 @@ const DischargeReview=(()=>{
       checkScores(t.scores.full,t.rows);
       checkScores(t.scores.early,t.rows.filter(r=>r.bin<=6));
       checkScores(t.scores.later,t.rows.filter(r=>r.bin>6));
-      check(!t.scores.full.pass&&!t.scores.later.pass&&t.scores.full.west.change>tolerance);
+      verify(t,index,check,checkScores);
       checkScores(packet.empirical,t.rows.map(r=>({...r,timed:{count:r.phase.count,delay:r.estimate}})));
     }
     return {...packet,trials:packet.trials.map(t=>({...t,start:packet.start,
@@ -97,9 +105,9 @@ const DischargeReview=(()=>{
     return '<br><b>'+time(r.start)+'</b> · '+tag(r,k)+' · Timed CTM '+num(v.x,3)+' → trial '+num(v.y,3)+
       (v.change!==null?' · Signed error '+sign(v.old)+' → '+sign(v.next):' · '+v.why.join(', '));
   }
-  function legend(show){
+  function legend(show,label='Discharge trial'){
     return '<i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>Timed CTM '+
-      '<i style="background:#276ca3"></i>Discharge trial '+
+      '<i style="background:#276ca3"></i>'+label+' '+
       (show?'<i class="estDiamond"></i>Separate delay estimate when applied ':'')+' · Shaded intervals are unscored. The dashed line marks the 30-minute split.';
   }
   function intervalTable(all,bin,metric){
@@ -116,19 +124,22 @@ const DischargeReview=(()=>{
       return row(cells,r.bin===bin?'current':'');
     }));
   }
-  function support(all,bin){
+  function support(all,bin,clock=false){
     const site=all[0].i,plaza=site===4&&wb(all[0]);
     const head=['Start · NY','Frame s','Scoring s','Replay s','Entry coverage','Delay coverage','Mean queue m','P95 queue m'];
-    if(plaza)head.push('Starts','Capped s');
+    if(clock)head.splice(4,0,'Phase','Timed green s','Assumed green s','Assumed yellow s','Still unknown s');
+    else if(plaza)head.push('Starts','Capped s');
     const rows=all.map(r=>{
       const linked=r.ref.countGate;
       const compare=k=>num(r.phase[k],1)+' → '+num(r.timed[k],1);
       const fields=[time(r.start),r.ref.covered,r.known,r.replayKnown,linked.n+'/'+linked.stop,
         r.ref.n+'/'+r.ref.stop,compare('queueMean'),compare('queue95')];
-      if(plaza)fields.push(r.activations,r.limited);
+      if(clock)fields.splice(4,0,r.through,r.baseGreen,r.addGreen,r.addYellow,300-r.replayKnown-r.addGreen-r.addYellow);
+      else if(plaza)fields.push(r.activations,r.limited);
       return row(fields,r.bin===bin?'current':'');
     });
     return '<p>Signal seconds used for scoring stay fixed. The replay includes recovered reports. '+
+      (clock?'Assumed seconds are drawn from the unknown part of the replay and never increase scoring coverage. ':'')+
       'Coverage gives linked tracks / downstream detections under each gate check. '+
       'Queues show the congested length in the last 60 m of the modeled through movement, timed CTM → trial.</p>'+
       '<div class="scroll">'+table(head,rows)+'</div>';
@@ -146,6 +157,7 @@ const DischargeReview=(()=>{
       '<h3>Time split · '+num(p.duration)+' s trial</h3>'+
       table(['Nov 24','WB entry MAE','EB entry MAE','Corridor delay MAE','Plaza WB delay MAE','Check'],lines);
   }
-  return {adapt,headline,focus,tag,highlight,legend,intervalTable,support,stages};
+  return {adapt,adaptTrials,headline,focus,tag,highlight,legend,intervalTable,support,stages,
+    time,num,sign,fmt,table,row,metricNames};
 })();
 if(typeof module!=='undefined')module.exports=DischargeReview;

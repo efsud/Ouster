@@ -40,6 +40,18 @@ Each cell gives timed → conditional MAE. A dash means no eligible paired error
 | Palm Springs Dr | 15.132 → 15.132 | 17.404 → 17.404 | 18.922 → 18.590 | 14.422 → 13.628 |
 | Boston Ave | Input | 16.568 → 16.568 | — | — |
 
+## Reading the comparison on the map
+
+Open [Plaza at 13:41:39](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&site=4&metric=delay&bin=6) or [Cranes Roost at 13:46:39](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&site=0&metric=count&bin=7). In **Plaza signal gaps · Nov 24**, the arrow compares the timed physical baseline with the selected assumption. The three scores above the map always describe the full hour. Change the direction, interval and metric for the map and table. The blue cells can show either simulation. The gray diamonds are the separate delay adjustment where applicable. A shaded interval has no paired error.
+
+At Plaza westbound in interval 6, 269 of 300 signal seconds were available to both the original scoring rule and timed replay. The continuity test assumes 26 more seconds of green and five of yellow. [Yellow only](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&site=4&metric=delay&bin=6&assumption=yellow) leaves those 26 seconds unknown. Neither assumption can raise the 269-second scoring coverage. At Renaissance the replay can have more reported seconds than the original score because of previously recovered phase reports. The coverage table separates all three quantities.
+
+**Export both assumptions** downloads 336 rows locally, including excluded rows. Each assumption covers 12 intervals × seven sites × two directions. It includes the baseline, scenario, recorded values, signed and absolute errors, the change in absolute error, the reason for each exclusion, signal coverage, completed trips, queues and external backlogs. An empty error is unscored. Estimate columns repeat the physical delay when the separate adjustment flag is false. Timestamps are interval starts in UTC and America/New_York. The comparison is available only for November.
+
+### How much depends on one 15-minute period?
+
+We removed each consecutive set of three five-minute intervals from the score, leaving traffic and queue evolution unchanged. The continuity case passed all four error criteria in **6 of 10** overlapping comparisons. None of the three comparisons that omitted the 13:41:39 interval improved Plaza westbound delay. Removing 13:31:39–13:46:39 or 13:51:39–14:06:39 increased westbound entry MAE by 0.01393 or 0.00766 respectively. Eastbound entry MAE and corridor delay MAE fell in all ten. The yellow control never improved Plaza delay. Expand the table under the half-hour results to see every omission. These comparisons measure dependence on when observations are available. They do not supply ten new recordings.
+
 ## Implementation checks
 
 The run fixed 30 input and source fingerprints before advancing. Both first-half outputs, support masks and scores were saved before the simulation continued. The original 217 cells, entry gates, profiles, measurement clocks and all eligible pairs were preserved. The network admitted 6,100 vehicle equivalents to its accounting including external queues. Maximum mass discrepancy in the conditional replay was below 3.1 × 10⁻⁹ vehicles. The final external backlog was 889.67. No simulation for December was run.
@@ -52,4 +64,12 @@ node scripts/sr436_plaza_clock_study.cjs run
 node scripts/sr436_plaza_clock_study.cjs verify
 node --test dashboard/tests/test_plaza_clock_cases.js dashboard/tests/test_plaza_clock_study.js
 .venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_clock_study
+```
+
+To reproduce the local map from completed results, use the read-only builder below. It checks the original trial files and rejects any change to the saved local packet. No solver is run. The local dashboard serves the packet only when present.
+
+```sh
+node scripts/sr436_plaza_clock_map.cjs
+node --test dashboard/tests/test_plaza_clock_map.js dashboard/tests/test_discharge_map.js
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_clock_map dashboard.tests.test_discharge_export
 ```

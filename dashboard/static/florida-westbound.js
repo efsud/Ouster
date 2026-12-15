@@ -15,10 +15,10 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let localStudy,local=false,gateDistance=30,defaultKey;
- let packet,discharge=false,previousDate=null,plazaBias;
+ let packet,clockPacket,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
-   if(local||discharge||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
+   if(local||isTrial||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
    return gate[$('date').value].rows.find(x=>x.i===6&&x.direction===r.direction&&x.bin===r.bin).original.count;
  };
  function entryTotals(list){
@@ -28,12 +28,12 @@
  const controls=['date','mode','dir','metric','bin','layer','site'];
  // Use neutral ink for sub-display changes. The actual decision uses the
  // archived 1e-8 tolerance, and the CSV retains full precision.
- const tone=delta=>delta===null||Math.abs(delta)<(discharge ? .0001 : tolerance)?'neutral':delta<0?'low':'high';
+ const tone=delta=>delta===null||Math.abs(delta)<(isTrial ? .0001 : tolerance)?'neutral':delta<0?'low':'high';
  const fmt=(s,d=2)=>s.n?num(s.before,d)+' → '+num(s.after,d):'—';
  const table=(columns,rows)=>'<table><thead><tr>'+columns.map(c=>'<th>'+c+'</th>').join('')+
     '</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
  const row=items=>'<tr>'+items.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
- const cell=s=>'<td class="'+tone(s.change)+'">'+fmt(s,discharge&&Math.abs(s.change)>tolerance&&Math.abs(s.change)<.01?4:2)+' <small>(' +s.n+')</small></td>';
+ const cell=s=>'<td class="'+tone(s.change)+'">'+fmt(s,isTrial&&Math.abs(s.change)>tolerance&&Math.abs(s.change)<.01?4:2)+' <small>(' +s.n+')</small></td>';
  let data,gate,p,mode,dir,bin,metric,site,map,cells,markers,mesh,locations;
  const windowRows=()=>p.rows.filter(r=>!bin||r.bin===bin);
  const siteRows=(i,k=dir)=>windowRows().filter(r=>r.i===i&&r.direction===k);
@@ -55,13 +55,13 @@
  }
  function scores(){
    const s=p.scores[mode],start=time(p.start);
-   $('decision').innerHTML=discharge?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
+   $('decision').innerHTML=clock?PlazaClock.headline(p):isTrial?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
    $('scores').innerHTML=Object.entries(names).map(([key,title])=>{
      const v=s[key],d=key==='delay',active=d?metric==='delay':metric==='count'&&dir===key+'bound';
      const amount=Math.abs(v.change);
-     const note=amount<tolerance?'Unchanged':num(amount,discharge?5:amount<.01?4:2)+(v.change<0?' lower':' higher');
+     const note=amount<tolerance?'Unchanged':num(amount,isTrial?5:amount<.01?4:2)+(v.change<0?' lower':' higher');
      return '<button data-key="'+key+'" class="score'+(active?' active':'')+'" aria-pressed="'+active+'"><span class="title">'+title+
-       '</span><strong>'+fmt(v,discharge?4:amount>tolerance&&amount<.01?3:2)+'</strong><small>'+(d?'s/vehicle · both directions':'vehicles / 5 min')+
+       '</span><strong>'+fmt(v,isTrial?4:amount>tolerance&&amount<.01?3:2)+'</strong><small>'+(d?'s/vehicle · both directions':'vehicles / 5 min')+
        ' · '+v.n+' pairs</small><small class="'+(v.change>tolerance?'bad':'ok')+'">'+note+'</small></button>';
    }).join('');
  }
@@ -72,8 +72,8 @@
    }
    if(metric==='count'&&rows[0].boundary)return 'Demand input';
    if(!s.n)return rows.every(r=>r.reasons[metric].includes('weak two-gate visibility'))?'Low visibility':'No paired score';
-   if(discharge&&Math.abs(s.change)>=tolerance&&Math.abs(s.change)<.0001)return num(s.before,2)+' · |Δ| < 0.0001';
-   const digits=s.before.toFixed(2)===s.after.toFixed(2)&&Math.abs(s.change)>tolerance?(discharge?4:3):2;
+   if(isTrial&&Math.abs(s.change)>=tolerance&&Math.abs(s.change)<.0001)return num(s.before,2)+' · |Δ| < 0.0001';
+   const digits=s.before.toFixed(2)===s.after.toFixed(2)&&Math.abs(s.change)>tolerance?(isTrial?4:3):2;
    return fmt(s,digits);
  }
  function drawMarkers(){
@@ -86,7 +86,7 @@
      const tag=coverage?ApproachReview.reach(p.h,70,bin).pct+' → '+ApproachReview.reach(p.h,gateDistance,bin).pct:markerText(list,s);
      const active=i===site,small=(width<790||extent<600)&&!active;
      const origin=coord(g),point=map.latLngToContainerPoint(origin);
-     const shown=discharge&&bin?DischargeReview.tag(list[0],metric):'';
+     const shown=isTrial&&bin?DischargeReview.tag(list[0],metric):'';
      const w=small?24:shown?148:140,h=small?24:shown?74:(coverage||metric==='entries'&&!s.n?70:54);
      if(!small){
        const offset=shown&&width>=790?71:57;
@@ -131,8 +131,8 @@
      $('units').textContent='CTM entries before → after · vehicles per '+(bin?'5 minutes':'hour');
      $('mapnote').textContent='Inputs supply demand. CTM only means no paired count score. Blue cells show density on approximate streets.';
    }
-   if(discharge){
-     $('units').textContent=$('units').textContent.replace('before → after','timed CTM → rejected trial');
+   if(isTrial){
+     $('units').textContent=$('units').textContent.replace('before → after',clock?'timed CTM → '+PlazaClock.title(p):'timed CTM → rejected trial');
      $('mapnote').textContent='Blue cells show physical CTM density. The lanes and signal assignments are approximate. Choose a marker to inspect the five-minute records.';
    }
    if(local&&dir==='westbound'&&!entries)$('mapnote').textContent='Hattaway shows track coverage (%) by segment length. Other labels show error. Blue cells show modeled density.';
@@ -157,7 +157,7 @@
    const width=520,h=202,left=42,step=39,base=170;
    const series=rows.map(r=>values(r,k,mode));
    const valid=series.flatMap(v=>[v.x,v.y,v.obs]).filter(Number.isFinite);
-   if(discharge&&k==='delay')valid.push(...rows.filter(r=>r.applied).map(r=>r.estimate).filter(Number.isFinite));
+   if(isTrial&&k==='delay')valid.push(...rows.filter(r=>r.applied).map(r=>r.estimate).filter(Number.isFinite));
    const peak=Math.max(5,Math.ceil(Math.max(...valid)/5)*5),min=Math.min(...valid,0);
    const y=v=>base-(v-min)*(base-12)/(peak-min);
    const title=k==='count'?'Entries · vehicles / 5 min':'Delay · seconds / vehicle';
@@ -177,14 +177,14 @@
        svg+='<rect x="'+(mid+dx)+'" y="'+Math.min(y(val),y(0))+'" width="8" height="'+Math.abs(y(val)-y(0))+'" fill="'+color+'"/>';
      }
      if(Number.isFinite(v.obs))svg+='<circle cx="'+mid+'" cy="'+y(v.obs)+'" r="4.1" fill="#143f41" stroke="white" stroke-width="1.2"/>';
-     if(discharge&&k==='delay'&&r.applied&&Number.isFinite(r.estimate))
+     if(isTrial&&k==='delay'&&r.applied&&Number.isFinite(r.estimate))
        svg+='<path d="M'+(mid+10)+' '+(y(r.estimate)-5)+'l5 5 -5 5 -5 -5z" fill="#565e69" stroke="white" stroke-width="1"/>';
      if(j%2===0)svg+='<text x="'+mid+'" y="190" text-anchor="middle">'+a.slice(0,5)+'</text>';
-     const hint=a+' · Recorded '+num(v.obs)+(discharge?' · Timed CTM '+num(v.x,3)+' · Trial '+num(v.y,3)+
+     const hint=a+' · Recorded '+num(v.obs)+(isTrial?' · Timed CTM '+num(v.x,3)+' · Trial '+num(v.y,3)+
        (k==='delay'&&r.applied?' · Separate estimate '+num(r.estimate,3):''):local?' · CTM '+num(v.x)+(bars.length>1?' · Calibrated '+num(v.y):''):' · Before '+num(v.x)+' · After '+num(v.y))+(v.why.length?' · '+v.why.join(', '):'');
      svg+='<rect tabindex="0" role="button" aria-label="'+hint+'" data-bin="'+(j+1)+'" x="'+x+'" y="4" width="'+step+'" height="174" fill="transparent"><title>'+hint+'</title></rect>';
    });
-   if(discharge)svg+='<path d="M'+(left+6*step)+' 11v159" stroke="#657c74" stroke-dasharray="4 3"/>';
+   if(isTrial)svg+='<path d="M'+(left+6*step)+' 11v159" stroke="#657c74" stroke-dasharray="4 3"/>';
    return '<div><h3>'+title+'</h3>'+svg+'</svg></div>';
  }
  function detail(){
@@ -194,7 +194,7 @@
    const [a,b]=modes[mode],boundary=current[0].boundary;
    const why=Array.from(new Set(current.flatMap(r=>values(r,selectedMetric,mode).why)));
    const input=boundary&&selectedMetric==='count';
-   const line=s.n?(selectedMetric==='count'?'Entry':'Delay')+' error '+fmt(s,discharge&&Math.abs(s.change)<.01&&Math.abs(s.change)>tolerance?4:2)+' across '+s.n+' paired interval'+(s.n===1?'':'s')+'.':
+   const line=s.n?(selectedMetric==='count'?'Entry':'Delay')+' error '+fmt(s,isTrial&&Math.abs(s.change)<.01&&Math.abs(s.change)>tolerance?4:2)+' across '+s.n+' paired interval'+(s.n===1?'':'s')+'.':
      (input?'Boundary counts supply demand and cannot earn prediction credit.':'No paired score. '+why.join(' · ')+'.');
    const supplied=sum(current.map(beforeInput));
    const counts=boundary?'Supplied entries '+num(supplied,0)+' → '+num(total('ref'),0)+'.':
@@ -211,20 +211,21 @@
    if(current[0].assumed||site===2||site===4)notes.push('The through-phase assignment is assumed.');
    const delay=summary(all,'delay',mode);
    if(delay.n&&delay.change>tolerance){
-     const digits=discharge&&delay.change<.01?5:2;
-     notes.push((discharge?'Full-hour local':'Local')+' delay error rose from '+num(delay.before,digits)+' to '+num(delay.after,digits)+' s/vehicle.');
+     const digits=isTrial&&delay.change<.01?5:2;
+     notes.push((isTrial?'Full-hour local':'Local')+' delay error rose from '+num(delay.before,digits)+' to '+num(delay.after,digits)+' s/vehicle.');
    }
    notes.push('Charts show all 12 intervals in America/New_York.');
    $('support').textContent=notes.join(' ');
-   $('dischargeTables').hidden=$('dischargeSupport').hidden=!discharge;
-   $('estimateLabel').hidden=!(discharge&&metric==='delay'&&site===4&&dir==='westbound');
-   if(discharge){
+   $('dischargeTables').hidden=$('dischargeSupport').hidden=!isTrial;
+   $('estimateLabel').hidden=!(isTrial&&metric==='delay'&&site===4&&dir==='westbound');
+   if(isTrial){
      if(bin)$('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+line;
      $('selected').innerHTML+=DischargeReview.highlight(current,metric);
-     $('chartkey').innerHTML=DischargeReview.legend(site===4&&dir==='westbound');
+     $('chartkey').innerHTML=DischargeReview.legend(site===4&&dir==='westbound',clock?PlazaClock.title(p):undefined);
+     if(clock)$('selected').innerHTML+=PlazaClock.signal(current);
      $('plots').innerHTML=chart(all,'count')+chart(all,'delay');
      $('rows').innerHTML=DischargeReview.intervalTable(all,bin,metric);
-     $('coverageRows').innerHTML=DischargeReview.support(all,bin);
+     $('coverageRows').innerHTML=DischargeReview.support(all,bin,clock);
      for(const btn of $('dischargeTables').querySelectorAll('[data-error]'))
        btn.setAttribute('aria-pressed',String(btn.dataset.error===selectedMetric));
      return;
@@ -256,7 +257,13 @@
      }));
  }
  function method(){
-   if(discharge){
+   if(clock){
+     $('method').textContent='Only the missing seconds at Plaza change in these scenarios. A shared yellow receipt on phases 2 and 6 suggests when green could have ended. It cannot confirm continuous green. We kept the reported states, movement assignments, demands and scoring coverage fixed. The separate delay estimate uses this November recording for calibration.';
+     $('stages').innerHTML=PlazaClock.stages(clockPacket,p);
+     $('sensitivity').textContent=PlazaClock.sensitivity(p);
+     return;
+   }
+   if(isTrial){
      $('method').textContent='A queue at Plaza westbound triggered a gradual increase in service after a reported green start. Both durations use the same demand, signals, cells and scoring intervals as the timed baseline. The separate empirical estimate uses November observations directly and stays outside simulation.';
      $('stages').innerHTML=DischargeReview.stages(packet,p);
      $('sensitivity').textContent='The first 30 minutes selected the '+num(packet.trials[packet.selected-1].duration)+' s ramp before the later comparison. Both trials exceeded the westbound count limit in the later half. The displayed setting passed '+p.omissions.filter(x=>x.pass).length+' of 10 checks omitting a consecutive 15-minute block. These are overlapping sensitivity checks within November.';
@@ -280,29 +287,36 @@
  }
  function update(){
    local=$('mode').value==='local';
-   const turningOn=$('mode').value==='discharge';
-   if(turningOn&&!discharge){
+   clock=$('mode').value==='clock';
+   const discharge=$('mode').value==='discharge';
+   const turningOn=discharge||clock;
+   if(turningOn&&!isTrial){
      previousDate=$('date').value;$('date').value='nov';setBins();
-   }else if(discharge&&!turningOn&&previousDate){
+   }else if(isTrial&&!turningOn&&previousDate){
      $('date').value=previousDate;previousDate=null;setBins();
    }
-   discharge=turningOn;
-   $('date').disabled=discharge;
-   $('studyHeading').textContent=discharge?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
-   $('neutralLabel').textContent=discharge?'No visible change or unscored':'Unchanged or unscored';
+   isTrial=turningOn;
+   $('date').disabled=isTrial;
+   $('studyHeading').textContent=clock?'What if green continued at Plaza Entrance?':isTrial?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
+   $('neutralLabel').textContent=isTrial?'No visible change or unscored':'Unchanged or unscored';
    $('rampPicker').hidden=!discharge;
+   $('clockPicker').hidden=!clock;
+   $('clockLink').hidden=clock||!clockPacket;
    $('dischargeLink').hidden=discharge||!packet;
-   $('dischargeFocus').hidden=!discharge;
-   $('download').textContent=discharge?'Export both trials · CSV':'Export both hours · CSV';
-   $('layer').options[0].textContent=discharge?'Trial':'After';
-   $('layer').options[1].textContent=discharge?'Timed CTM':'Before';
-   $('report').classList.toggle('trialView',discharge);
-   p=discharge?packet.trials[Number($('ramp').value)-1]:(local?localStudy:data).periods[$('date').value];
+   $('dischargeFocus').hidden=!isTrial;
+   $('download').textContent=clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
+   $('layer').options[0].textContent=clock?'Assumption':isTrial?'Trial':'After';
+   $('layer').options[1].textContent=isTrial?'Timed CTM':'Before';
+   $('report').classList.toggle('trialView',isTrial);
+   if(clock)p=clockPacket.trials.find(t=>t.mode===$('assumption').value);
+   else if(discharge)p=packet.trials[Number($('ramp').value)-1];
+   else p=(local?localStudy:data).periods[$('date').value];
    site=Number($('site').value);bin=Number($('bin').value);
    // The optional views reuse phase/timed for baseline versus either
-   // the separate adjustment (local) or the physical discharge trial.
-   mode=local||discharge?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
-   $('dischargeFocus').innerHTML=discharge?DischargeReview.focus(p,bin,site,dir):'';
+   // the separate adjustment (local) or a physical sensitivity trial.
+   mode=local||isTrial?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
+   $('dischargeFocus').innerHTML=clock?PlazaClock.focus(p,bin,site,dir,metric):
+     discharge?DischargeReview.focus(p,bin,site,dir):'';
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
@@ -324,6 +338,7 @@
    }
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
    if(local)query.set('gate',gateDistance);
+   if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
    scores();drawMap();matrix();detail();
@@ -405,15 +420,29 @@
      if(params.get('mode')==='discharge')throw error;
      console.warn('Discharge trials unavailable',error.message);
    }
+   try{
+     const response=await fetch('/florida-simulation-plaza-clock.local.json',{cache:'no-store'});
+     if(response.ok){
+       clockPacket=PlazaClock.adapt(await response.json(),report,localStudy);
+       $('mode').add(new Option('Plaza signal gaps · Nov 24','clock'));
+       $('assumption').value=params.get('assumption')==='yellow'?'yellow':'continuous';
+       $('assumption').onchange=update;
+     }else if(params.get('mode')==='clock')throw Error('The November signal assumptions are unavailable');
+   }catch(error){
+     if(params.get('mode')==='clock')throw error;
+     console.warn('Signal comparison unavailable',error.message);
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
-     const value=params.get(id)??(['local','discharge'].includes(params.get('mode'))?({site:'4',metric:'delay'})[id]:(id==='site'?'5':null));
+     const focus=['local','discharge','clock'].includes(params.get('mode'));
+     const defaults=focus?{site:'4',metric:'delay',bin:params.get('mode')==='clock'?'6':null}:{site:'5'};
+     const value=params.get(id)??defaults[id];
      if([...$(id).options].some(o=>o.value===value))$(id).value=value;
      $(id).onchange=()=>{
        if(id==='date')setBins();
-       if(id==='mode'&&['local','discharge'].includes($('mode').value)){
-         $('dir').value='westbound';$('metric').value='delay';$('site').value='4';$('bin').value='0';
+       if(id==='mode'&&['local','discharge','clock'].includes($('mode').value)){
+         $('dir').value='westbound';$('metric').value='delay';$('site').value='4';$('bin').value=$('mode').value==='clock'?'6':'0';
        }
        update();
      };
@@ -491,11 +520,12 @@
      const a=document.createElement('a');a.href=url;a.download=name;a.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
    };
-   $('download').onclick=()=>discharge?saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv'):
+   $('download').onclick=()=>clock?saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv'):
+     isTrial?saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv'):
      saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
-   if(discharge&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+   if(isTrial&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
    if(location.hash==='#plazaBias'&&!$('plazaBias').hidden){
      $('plazaBias').querySelector('details').open=true;
