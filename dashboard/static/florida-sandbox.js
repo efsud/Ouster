@@ -222,6 +222,91 @@
         requestAnimationFrame(()=>$('service').scrollIntoView());
       }
     }
+    let observed,turn=['0','1','2'].includes(q.get('turn'))?Number(q.get('turn')):0;
+    if(q.get('event')==='entry')$('eventKind').value='entry';
+    function drawTiming(){
+      if(!observed)return;
+      const lib=MovementTiming,kind=$('eventKind').value,s=observed.sites[site];
+      $('timingSite').value=site;$('timingArm').value=arm;
+      const rows=lib.rows(s,arm,kind),r=rows[turn],p='P'+r.phase;
+      show('timingTitle',s.name+' · '+v.arms[arm]);
+      show('timingRule',kind==='departure'?
+        'We look for the last movement after a stop of at least 2 seconds before entering the central area. Both clocks must identify the same step.':
+        'We look for the first observed step into a circle 25 m from the sensor center. Some turns never enter that circle. This is a proximity check, separate from the CTM entry count.');
+      const head=['Classified','Continuous','Events','Green','Yellow','Red','Unresolved'];
+      table('timingTurns',['Turn','Phase',...head],rows.map((m,j)=>[
+        '<button type="button" aria-pressed="'+(turn===j)+'">'+m.name+'</button>',m.classified?'P'+m.phase:'—',
+        m.classified,m.kept,m.n,...(m.n?[m.g,m.y,m.r,m.u]:['—','—','—','—'])]),turn);
+      $('timingTurns').querySelectorAll('button').forEach((el,j)=>el.onclick=()=>{
+        turn=j;updateTiming();$('timingTurns').querySelectorAll('button')[j].focus({preventScroll:true});
+      });
+      const title=r.classified?r.name+' · '+p:r.name+' · No classified tracks';
+      show('timingSelection',title);
+      const bar=$('timingBar');bar.replaceChildren();bar.hidden=!r.n;
+      const values=[r.g,r.y,r.r,r.u],labels=['green','yellow','red','unresolved'];
+      const key=values.map((n,i)=>n+' '+labels[i]).join(', ');
+      bar.setAttribute('aria-label',key);
+      for(const [i,n] of values.entries())if(n){
+        const span=document.createElement('span');
+        span.style.background=['#08725d','#d39a20','#b74e37','#84918e'][i];
+        span.style.flex=String(n);bar.append(span);
+      }
+      const noSample=arm==='S'&&site===2?'This approach has no classified movement split.':'No turn share is supported by this sample.';
+      const reason=r.event.absent;
+      const missing=[
+        [reason.noEntryPair,'without a 25 m entry pair'],
+        [reason.noStop,'without a qualifying stop and restart'],
+        [reason.clockDisagreement,'with different departures on the two clocks']
+      ].filter(([n])=>n).map(([n,k])=>n+' '+k+'. ').join('');
+      show('timingReadout',!r.classified?noSample:
+        (r.classified-r.kept)+' excluded by track checks. '+missing+
+        (r.n?key+'. Green appears in '+r.greenBins+' of 12 five-minute bins and red in '+r.redBins+'.':'No event to compare with the phase.'));
+      show('timingWarning',!r.classified?'':turn===2?'Right turns use the through signal in the CTM. A stop followed by movement can occur before the stop line.':
+        r.leftFallback?'This left uses the through phase because the designated left phase had no reported green in the hour. Its actual permission remains uncertain.':
+        'The phase assignment is a modeling assumption. Stable colors alone cannot verify it.');
+      $('comparisonColors').hidden=!r.n;
+      table('timingPairs',['Other ID','Both stable','Same color','Both green','Different','Unresolved'],Object.entries(r.event.joint).map(([id,x])=>{
+        const a=lib.joint(x);return ['P'+id,a.n,a.same,a.bothGreen,a.differ,a.unresolved];
+      }));
+      const network=lib.network(observed,kind);
+      table('timingAll',['Movement',...head],network,turn?turn+1:'WE'.includes(arm)?0:1);
+      const west=observed.sites.map(s=>lib.rows(s,'E',kind)[2]);
+      const sideRed=observed.sites.reduce((t,s)=>t+lib.rows(s,'S',kind)[2].r+lib.rows(s,'N',kind)[2].r,0);
+      const kept=west.reduce((n,v)=>n+v.kept,0);
+      show('timingScope',sideRed+' of '+network[3][6]+' right-turn events on red came from the side streets. '+
+        (west.every(r=>!r.n)?'None of the '+kept+' continuous westbound right turns had the required 25 m entry pair. These results cannot establish how westbound right turns are served.':''));
+    }
+    function updateTiming(){
+      q.set('turn',turn);q.set('event',$('eventKind').value);
+      history.replaceState(null,'',url.pathname+'?'+q.toString()+location.hash);
+      drawTiming();
+    }
+    async function loadTiming(){
+      try{
+        if(!service)throw Error('Movement shares unavailable');
+        observed=MovementTiming.verify(await get('florida-simulation-observed-movements.local'),service);
+        choices('timingSite',d.sites.map((s,i)=>[i,s.name]),String(site));
+        choices('timingArm',Object.entries(v.arms),arm);
+        for(const [from,to] of [['timingSite','site'],['timingArm','arm']])$(from).onchange=()=>{
+          $(to).value=$(from).value;selected=null;render();
+        };
+        $('eventKind').onchange=updateTiming;
+        for(const id of ['timingCsv','timingJointCsv'])$(id).onclick=()=>{
+          const a=document.createElement('a'),pairs=id==='timingJointCsv';
+          a.href=URL.createObjectURL(new Blob([MovementTiming.csv(observed,pairs)],{type:'text/csv;charset=utf-8'}));
+          a.download='SR436-'+(pairs?'phase-pairs':'movement-checks')+'-2026-11-24.csv';
+          a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+        };
+        drawTiming();$('timingStatus').hidden=true;$('timingBody').hidden=false;
+      }catch{
+        observed=null;
+        show('timingStatus','Local movement evidence is unavailable. The timing comparisons above are independent.');
+      }
+      if(location.hash==='#observed'){
+        $('observed').open=true;
+        requestAnimationFrame(()=>$('observed').scrollIntoView());
+      }
+    }
     function verdict(){
       const failed=Object.keys(labels).map(k=>{
         const before=ref.scores[k],after=run.scores[k];
@@ -242,7 +327,7 @@
       arm=$('arm').value;metric=$('metric').value;
       for(const field of ['demand','case','period','site','arm','metric'])q.set(field,$(field).value);
       history.replaceState(null,'',url.pathname+'?'+q.toString()+location.hash);
-      overview();details();verdict();drawLines();drawPins();displayService();
+      overview();details();verdict();drawLines();drawPins();displayService();drawTiming();
     }
     for(const id of ['demand','case','period','site','arm','metric'])$(id).onchange=()=>{
       if(id==='demand')setCases($('case').value);
@@ -261,9 +346,11 @@
     map.on('zoomend',drawPins);map.on('resize',()=>{fit();drawPins();});
     render();fit();drawPins();
     $('csv').disabled=false;
-    loadService();
+    loadService().then(loadTiming);
+    document.querySelector('a[href="#observed"]').addEventListener('click',()=>{$('observed').open=true;});
     document.querySelector('a[href="#service"]').addEventListener('click',()=>{$('service').open=true;});
     window.addEventListener('hashchange',()=>{
+      if(location.hash==='#observed'){$('observed').open=true;$('observed').scrollIntoView();}
       if(location.hash==='#service'){$('service').open=true;$('service').scrollIntoView();}
     });
     const section=location.hash.slice(1);

@@ -1,4 +1,18 @@
 *{box-sizing:border-box}
+#observed{margin-top:15px;border-top:1px solid var(--edge);padding:15px 0 2px}
+#observed>summary{color:var(--teal);font-size:16px}
+#timingTurns button{color:var(--teal);font-weight:600;background:none;text-decoration:underline;text-underline-offset:3px;padding:3px 1px;min-height:30px;border:0}
+#timingTurns button[aria-pressed=true]{color:var(--ink);text-decoration:none}
+#observed h3{margin-top:18px}
+#timingScope{border-left:3px solid #ad5527;padding:8px 14px;background:#fbf0de}
+#timingExplanation{margin:14px 0;padding:14px 16px;background:#f0f3ee;border-left:3px solid var(--teal)}
+#timingBar{display:flex;overflow:hidden;margin-top:9px;border-radius:3px;height:10px}
+#timingReadout,#timingWarning{margin:8px 0 0}
+#comparisonColors{margin:16px 0}
+.timingDownloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+@media(max-width:960px){#timingControls{grid-template-columns:1fr 1fr}#timingControls label:last-child{grid-column:1/-1}
+ #timingTurns tbody th{align-items:center}}
+@media(max-width:500px){#timingControls{grid-template-columns:1fr}.timingDownloads button{width:100%}}
 #service{margin-top:16px;border-top:1px solid var(--edge);padding:15px 0 2px}
 #service summary{color:var(--teal);font-size:16px}
 #service h3{margin:19px 0 6px}
