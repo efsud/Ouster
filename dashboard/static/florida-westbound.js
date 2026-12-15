@@ -15,7 +15,7 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let localStudy,local=false,gateDistance=30,defaultKey;
- let packet,clockPacket,clock=false,isTrial=false,previousDate=null,plazaBias;
+ let packet,clockPacket,roadTime,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
  const beforeInput=r=>{
    if(local||isTrial||r.i!==6||r.direction!=='westbound'||mode==='timing')return r.ref.count;
@@ -317,6 +317,11 @@
    mode=local||isTrial?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
    $('dischargeFocus').innerHTML=clock?PlazaClock.focus(p,bin,site,dir,metric):
      discharge?DischargeReview.focus(p,bin,site,dir):'';
+   const road=isTrial&&roadTime?.get(p);
+   const panel=$('roadTime');
+   $('roadLink').hidden=panel.hidden=!road;
+   const open=panel.querySelector('details')?.open??false;
+   panel.innerHTML=road?RoadTime.render(road,dir,bin,site,open):'';
    $('layer').disabled=local;
    $('compareLocal').hidden=!local;
    $('explainLocal').hidden=!local||dir!=='westbound'||![4,1].includes(site);
@@ -455,6 +460,12 @@
    cells=L.layerGroup().addTo(map);markers=L.layerGroup().addTo(map);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    locations=FloridaCellMap.geometry(data.geometry,roads);
+   if(clockPacket||packet){
+     try{
+       const response=await fetch('/florida-simulation-road-time.local.json',{cache:'no-store'});
+       if(response.ok)roadTime=RoadTime.adapt(await response.json(),data,mesh,clockPacket,packet);
+     }catch(error){console.warn('Optional road-time comparison unavailable',error.message);}
+   }
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -508,6 +519,31 @@
      const key=e.target.closest('[data-error]')?.dataset.error;
      if(key){$('metric').value=key;update();}
    };
+   $('roadTime').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b||!isTrial||!roadTime?.has(p))return;
+     if(b.hasAttribute('data-road-csv')){
+       const view=roadTime.get(p);
+       saveCsv(RoadTime.csv(view),'SR436-Nov24-road-time-'+view.id+'.csv');
+       return;
+     }
+     if(b.hasAttribute('data-road-hour'))$('bin').value='0';
+     else if(b.dataset.roadDirection)$('dir').value=b.dataset.roadDirection;
+     else{
+       if(b.hasAttribute('data-road-gap')){
+         $('bin').value='6';$('dir').value='westbound';
+         $('site').value=b.dataset.roadGap;
+       }else if(b.hasAttribute('data-road-site'))$('site').value=b.dataset.roadSite;
+       else return;
+       $('metric').value='delay';
+       update();$('overview').scrollIntoView({block:'start'});
+       $('fit').focus({preventScroll:true});
+       return;
+     }
+     update();$('roadTime').scrollIntoView({block:'start'});
+     const selector=b.hasAttribute('data-road-hour')?'[data-road-hour]':'[data-road-direction][aria-pressed=true]';
+     $('roadTime').querySelector(selector).focus({preventScroll:true});
+   };
    $('dischargeFocus').onclick=e=>{
      const b=e.target.closest('[data-ramp-site]');if(!b)return;
      $('dir').value='westbound';$('metric').value=b.dataset.rampSite==='4'?'delay':'count';
@@ -525,6 +561,7 @@
      saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
+   if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();
    if(isTrial&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
    if(location.hash==='#plazaBias'&&!$('plazaBias').hidden){

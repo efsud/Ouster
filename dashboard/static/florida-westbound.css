@@ -170,3 +170,44 @@ a{color:#106858;text-underline-offset:3px}
 .gapClock div:first-child{background:#e9edec;border-color:#70827d}
 .gapClock span{font-size:.85em}
 @media(max-width:580px){#plazaRecovery .gapClock{font-size:.78rem}.gapClock div{padding:6px}}
+
+/* Simulated time spent in road cells, separate from mean error. */
+#roadLink:not([hidden]){display:inline-block;margin:10px 0 0;font-size:.9rem;font-weight:600}
+#roadTime[hidden]{display:none}
+#roadTime p{max-width:108ch}
+#roadTime button{font-size:.9rem}
+#roadTime .timeMeta{font-size:.87rem;color:var(--muted);margin:4px 0}
+.timeButtons button{padding:6px 11px;margin:2px 4px 2px 0}
+.timeButtons button[aria-pressed=true]{color:white;background:var(--ink)}
+.timeButtons{margin-top:9px}
+.timeLine{display:grid;align-items:center;gap:12px;grid-template-columns:145px 202px 1fr 95px;width:100%;padding:9px}
+.timeLine>*{min-width:0;text-align:right}
+.timeLine span:first-child{text-align:left}
+.timeLine small{font-size:.87rem}
+.timeLine span:nth-child(3){text-align:center}
+button.timeLine{border:0;border-radius:0;border-top:1px solid #e2e9e5}
+button.timeLine:hover,button.timeLine[aria-pressed=true]{background:#eaf3ef}
+button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
+.timeHeader,.timeTotal{font-size:.85rem;color:var(--muted)}
+.timeTotal{font-weight:630;background:#f1f4ef;color:var(--ink)}
+.timeTrack{position:relative;height:14px;background:linear-gradient(90deg,#eef3ef 49.85%,#74908b 49.85% 50.15%,#f6f1ec 50.15%)}
+.timeTrack i{position:absolute;top:1px;bottom:1px}
+.timeTrack .less{background:#167d70;right:50%}
+.timeTrack .more{background:#bd5b2c;left:50%}
+.timeStory{background:#faf8f1;border-left:3px solid #bd7b45;padding:11px 14px;margin:12px 0}
+.timeStory p:last-child{margin-bottom:0}
+#roadTime .scroll{margin:8px 0 14px}
+@media(max-width:930px){
+ .timeLine{grid-template-columns:126px 174px 1fr 85px;gap:6px}
+ .timeLine small{font-size:.81rem}
+}
+@media(max-width:760px){
+ .timeLine{grid-template-columns:minmax(0,1fr) 86px;gap:2px 7px;padding:7px 8px}
+ .timeLine span:first-child{grid-area:1/1}
+ .timeLine b{grid-area:1/2}
+ .timeLine small{grid-area:2/1/3/3;text-align:left;font-size:.79rem;color:var(--muted)}
+ .timeLine span:nth-child(3){grid-area:3/1/4/3;margin-top:4px}
+ .timeStory,#roadTime p{font-size:.86rem}
+ #roadTime .row{gap:6px}
+ #roadTime .timeButtons button{padding:5px 7px;font-size:.82rem}
+}

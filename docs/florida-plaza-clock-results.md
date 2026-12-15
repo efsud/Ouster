@@ -28,7 +28,7 @@ At Cranes Roost westbound, the change in absolute entry error over intervals 6, 
 
 ### Did the Plaza improvement save time downstream?
 
-The assumption reduced modeled westbound time on Plaza’s final 60 m by 620 vehicle-seconds. Essex added 534, mostly in a five-minute interval excluded for weak visibility. Only 20 vehicle-seconds of net savings remained across all westbound road cells. [See the vehicle-time balance and the Essex green window](florida-plaza-vehicle-time.md).
+The assumption reduced modeled westbound time on Plaza’s final 60 m by 620 vehicle-seconds. Essex added 534, mostly in a five-minute interval excluded for weak visibility. Only 20 vehicle-seconds of net savings remained across all westbound road cells. [Compare the seven sites on the map](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&metric=delay&site=4&bin=0#roadTime) · [See the vehicle-time balance and the Essex green window](florida-plaza-vehicle-time.md).
 
 ## All seven sites
 

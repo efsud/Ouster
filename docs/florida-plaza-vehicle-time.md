@@ -6,6 +6,16 @@
 
 These are changes in simulated traffic. There is no independent confirmation of the missing greens or of which vehicles reached Essex. The timed physical CTM remains the baseline. The assumed clock failed the later checks for both westbound entries and Plaza westbound delay.
 
+## Inspect the changes on the map
+
+[Westbound hour](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&metric=delay&site=4&bin=0#roadTime) · [Essex at 13:41:39](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=westbound&metric=delay&site=3&bin=6#roadTime) · [Eastbound hour](http://127.0.0.1:8773/florida-westbound.html?mode=clock&date=nov&dir=eastbound&metric=delay&site=4&bin=0#roadTime) · [Discharge ramp](http://127.0.0.1:8773/florida-westbound.html?mode=discharge&date=nov&dir=westbound&metric=delay&site=4&bin=0&ramp=2#roadTime)
+
+On the **Westbound CTM** page, select **Plaza signal gaps · Nov 24** or **Green start · Nov 24 trials**. Follow **See where simulated time changed** below the selectors. Each bar compares one approach including its upstream link. The rows run in travel order. Pick a bar to return to its map marker and the paired delay error. Direction and interval controls apply to both the map and chart. The bar scale adjusts to the largest absolute change in the selection. Compare the printed values between views.
+
+The expandable table separates the last 60 m from the link and partitions completed delay into changes in scored and excluded intervals. For example, the Essex bar at 13:41:39 shows +502.31 vehicle-seconds of occupancy time. Completed delay rose by 480.77 vehicle-seconds. The first quantity includes time spent by traffic that had yet to finish its crossing when the interval ended.
+
+**Export road time** saves 324 rows for the selected trial, covering 27 modeled approaches and 12 five-minute intervals. It includes both directions and 13 side approaches even if the chart shows only one direction and interval. The arm letter identifies the side from which traffic approaches. An E arm carries westbound traffic. The time columns use vehicle-seconds, the mean through queues use metres and the absolute error change uses seconds per vehicle. A blank link change means no upstream link exists. A blank error change means the interval did not qualify. The main comparison downloads remain separate.
+
 ## Where the time went
 
 The table follows westbound traffic from east to west. Each number is the conditional simulation minus the timed baseline in vehicle-seconds. A negative number means less time. Each road cell appears once, including turn pockets. The connecting segment is assigned to the approach it feeds.
@@ -82,6 +92,14 @@ Use the saved November cases and the matching frozen input files. The script che
 node scripts/sr436_plaza_vehicle_time.cjs
 node --test dashboard/tests/test_plaza_vehicle_time.js
 .venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_vehicle_time
+```
+
+Build the optional local chart after the original clock and discharge map packets are available. The builder checks the saved accounting and emits aggregate quantities only. The browser checks the lane counts and cell lengths and integrates the two density layers before displaying the figures. An inconsistent layer is omitted without changing the underlying replay.
+
+```sh
+node scripts/sr436_road_time_map.cjs
+node --test dashboard/tests/test_road_time_map.js
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_road_time_map
 ```
 
 The independent Python check rebuilds the cells from frozen geometry, integrates the densities and verifies every five-minute approach total, eligibility rule and timing bound. These are consistency checks within a model. Independent signal event logs, movement assignments and representative passage observations at Essex are needed to assess how much waiting actually occurred.
