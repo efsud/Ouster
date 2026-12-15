@@ -28,6 +28,7 @@
 <script defer src="/florida-plaza-arrivals.js"></script>
 <script defer src="/florida-plaza-coverage.js"></script>
 <script defer src="/florida-palm-turn.js"></script>
+<script defer src="/florida-ctm-choice.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -59,7 +60,10 @@
 <a id="boundsLink" href="#hattawayBounds" hidden>Check missing travel time at Hattaway ↓</a>
 <p id="decision"></p>
 <div id="scores" aria-label="Full-hour mean absolute errors"></div>
-<section class="overview" id="overview">
+<details id="modelChoice" hidden>
+<summary>Why we kept the timed CTM · Compare model errors and export all seven sites</summary>
+<div id="choiceBody" aria-live="polite"></div></details>
+<section class="overview" id="overview" tabindex="-1">
 <div class="row"><h2 id="maptitle"></h2>
 <div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>
 <a id="cellLink" href="#plazaCells" hidden>Compare Plaza cells ↓</a>
@@ -72,6 +76,10 @@
 <div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
 <div id="compareLocal" hidden></div>
 <div id="selected" aria-live="polite"></div>
+<nav class="studyNav" aria-label="Map results">
+<a href="#detail" id="showCharts">Five-minute charts and exclusions ↓</a>
+<a href="#modelChoice" id="compareChoice" hidden>Compare models ↑</a>
+</nav>
 <div id="matrix" class="scroll"></div>
 <p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Select an intersection to see its counts and delays below.</p>
 </section>
@@ -98,7 +106,8 @@
 <div id="biasBody"></div></details>
 </section>
 <section id="plazaTiming" hidden></section>
-<section id="detail">
+<section id="detail" tabindex="-1">
+<nav class="studyNav" aria-label="Chart navigation"><a id="chartReturn" href="#overview">Back to the map ↑</a></nav>
 <div class="row"><h2 id="place"></h2><label class="inline">Intersection <select id="site"></select></label></div>
 <p id="support"></p>
 <div id="chartkey"><i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>CTM before <i style="background:#276ca3"></i>CTM after &nbsp; · &nbsp; Shaded intervals are unscored</div>

@@ -1,5 +1,7 @@
 # Westbound delay at Plaza and track coverage at Hattaway
 
+[Why the timed physical CTM was retained](florida-ctm-decision.md) · [Compare all November experiments on the map](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4&bin=0#modelChoice)
+
 [Open the December comparison](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&site=4&metric=delay) · [Hattaway gate lengths](http://127.0.0.1:8773/florida-westbound.html?mode=local&site=1&gate=30&metric=delay#explainLocal) · [November example](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&site=4&metric=delay&bin=4#explainLocal)
 
 **Plaza's delay estimate improved with a local correction. Physical CTM predictions remain unchanged.** Hattaway has a much larger observed sample on a shorter segment. Its full 60 m measurement still has insufficient coverage.

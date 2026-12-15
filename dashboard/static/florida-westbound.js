@@ -15,7 +15,7 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
- let turnStudy,accessView=null;
+ let turnStudy,accessView=null,choices,choiceSpan='full';
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
@@ -461,14 +461,19 @@
    }
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
    if(local)query.set('gate',gateDistance);
+   if(choices&&choiceSpan!=='full')query.set('window',choiceSpan);
    if(!$('plazaCoverage').hidden&&$('coverageSlack').value!=='5')query.set('extraSeconds',$('coverageSlack').value);
    if(cellZoom!==null)query.set('cellId',cellZoom);
    if(accessView)query.set('accessView',accessView);
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
-   scores();drawMap();matrix();detail();
+   scores();drawMap();matrix();detail();showChoice();
    if(local)ApproachReview.method(localStudy,p);else method();
+ }
+ function showChoice(){
+   if(!choices)return;
+   $('choiceBody').innerHTML=CtmChoice.render(choices[$('date').value],choiceSpan,{site,dir,metric,bin});
  }
  function showCoverage(){
    $('coverageBody').innerHTML=$('plazaCoverage').hidden?'':PlazaCoverage.render(coverageStudy,bin,Number($('coverageSlack').value));
@@ -639,6 +644,31 @@
        }
      }catch(error){console.warn('Palm turn check unavailable',error.message);}
    }
+   if(localStudy&&packet&&clockPacket){
+     try{
+       choices=CtmChoice.adapt(data,localStudy,packet,clockPacket);
+       if(['early','later'].includes(params.get('window')))choiceSpan=params.get('window');
+       $('modelChoice').hidden=$('compareChoice').hidden=false;
+       $('modelChoice').open=location.hash==='#modelChoice';
+     }catch(error){console.warn('CTM decision comparison unavailable',error.message);}
+   }
+   $('compareChoice').onclick=()=>{$('modelChoice').open=true;};
+   $('choiceBody').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b||!choices)return;
+     const day=$('date').value;
+     if(b.hasAttribute('data-choice-csv')){
+       saveCsv(CtmChoice.csv(choices[day]),'SR436-'+(day==='nov'?'Nov24':'Dec10')+'-CTM-comparison.csv');
+       return;
+     }
+     if(!b.dataset.choiceSpan)return;
+     choiceSpan=b.dataset.choiceSpan;
+     const query=new URLSearchParams(location.search);
+     if(choiceSpan==='full')query.delete('window');else query.set('window',choiceSpan);
+     history.replaceState(null,'','?'+query+'#modelChoice');
+     showChoice();
+     $('choiceBody').querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
+   };
    $('palmAccess').onclick=()=>access(accessView?null:'link');
    $('palmInfo').onclick=e=>{
      const b=e.target.closest('button');
@@ -812,7 +842,8 @@
    const frame=()=>accessView?zoomAccess():cellZoom===null?fit():zoomPlaza();
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
-   if((accessView||cellZoom!==null)&&location.hash==='#overview')$('overview').scrollIntoView();
+   if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+   if(location.hash==='#modelChoice'&&choices)$('modelChoice').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
    if(location.hash==='#plazaSupply'&&!$('plazaSupply').hidden){
      $('plazaSupply').querySelector('details').open=true;
@@ -826,7 +857,7 @@
    if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
    if(location.hash==='#missingDelay'&&!$('missingDelay').hidden)$('missingDelay').scrollIntoView();
    if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();
-   if(isTrial&&['#dischargeFocus','#detail','#overview'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+   if(isTrial&&location.hash==='#dischargeFocus')$('dischargeFocus').scrollIntoView();
    if(location.hash==='#plazaTiming'&&!$('plazaTiming').hidden)$('plazaTiming').scrollIntoView();
    if(location.hash==='#plazaBias'&&!$('plazaBias').hidden){
      $('plazaBias').querySelector('details').open=true;
