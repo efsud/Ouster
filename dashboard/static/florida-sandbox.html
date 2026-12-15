@@ -9,6 +9,7 @@
 <script defer src="/vendor/leaflet.js"></script>
 <script defer src="/florida-navigation.js"></script>
 <script defer src="/florida-sandbox-data.js"></script>
+<script defer src="/florida-service-coverage.js"></script>
 <script defer src="/florida-sandbox.js"></script>
 </head><body data-florida-page="sandbox"><main>
 <header>
@@ -28,7 +29,7 @@
 <section class="panel" id="overview">
 <div class="sectionHead"><h2>Corridor and side streets</h2><span id="time"></span></div>
 <div id="overviewTable"></div>
-<p class="note" id="caution"></p>
+<p class="note" id="caution"></p><a href="#service" class="note">Check movement and phase coverage</a>
 </section>
 <section id="network">
 <div class="sectionHead"><h2>Simulated changes by intersection</h2><button type="button" id="fit">Fit all seven sites</button></div>
@@ -56,6 +57,27 @@
 <p id="phaseText"></p>
 <div id="phaseTable"></div>
 <p class="note">A repeated cycle can omit a green that appears elsewhere in the original hour. Missing indications stay unknown. The CTM withholds movement on those indications. Adjusting an offset shifts all eight channels together.</p>
+<details id="service">
+<summary>Did every modeled movement get a green?</summary>
+<p>Compare two unedited full-hour baselines with the same November demand and recorded Boston arrival timing. The retained replay uses the variable phase record with recovered reports. The repeating reference uses one cycle per site. Each has its own warm-up. These results stay fixed when you change the timing scenario above.</p>
+<p id="serviceStatus" role="status">Checking movement coverage…</p>
+<div id="serviceBody" hidden>
+<div class="grid" id="serviceControls">
+<label>Intersection<select id="serviceSite"></select></label><label>Approach<select id="serviceArm"></select></label>
+<button id="serviceCsv" type="button">Download 84 movements · CSV</button>
+</div>
+<h3 id="serviceName"></h3>
+<p class="note">The three clock columns show <strong>green / unknown seconds</strong>. Count shared phase times once.</p>
+<div id="serviceTurns"></div>
+<p class="note">Classified tracks determine turn shares. Served vehicles cross the simulated stop line. A dash means the approach is missing or too little traffic finished to measure delay. Queue length is capped at the modeled 60 m.</p>
+<p id="serviceQueue"></p>
+<p id="serviceBoston" hidden>At Boston the repeating cycle omits the through green on P4 and P8. Right turns use the through phase. The modeled side approaches share one lane per approach across all three movements. Even with left-turn greens, these lanes stay nearly full. The original hour recorded both through greens.</p>
+<h3>How often did the clock cover every active phase?</h3>
+<p>Each pair gives the number of windows found / maximum number without overlap. A movement is active if its assigned share is positive. A reported green during a window does not guarantee enough time to serve a queue.</p>
+<div id="serviceInventory"></div>
+<p class="note">The first check requires complete arterial through states and a consistent repeat where colors are known. The next adds a green on every active phase. The last requires every active phase to be reported throughout the window. The other windows were never simulated. Missing indications remain unknown.</p>
+</div>
+</details>
 </section>
 <section class="panel" id="checks">
 <h2>Checks for this comparison</h2>

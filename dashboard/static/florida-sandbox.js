@@ -185,6 +185,43 @@
           fmt(p.green,0),fmt(p.unknown,0),pair(base[i].green,selectedBudget[i].green,0),pair(base[i].unknown,selectedBudget[i].unknown,0)]),
         x?s.phases[arm][0]-1:-1);
     }
+    let service;
+    function displayService(){
+      if(!service)return;
+      const result=FloridaService.review(service,site,arm);
+      $('serviceSite').value=site;
+      $('serviceArm').value=arm;
+      show('serviceName',result.title);
+      table('serviceTurns',['Movement','Classified tracks','Phase','Original','Retained','Repeated','Served · replay → repeat'],result.summary);
+      show('serviceQueue',result.note);
+      $('serviceBoston').hidden=site!==6||!['N','S'].includes(arm);
+      table('serviceInventory',['Site','Active IDs','Arterial check','All get green','All reported','Missing greens in repeat'],result.inventory,site);
+    }
+    async function loadService(){
+      try{
+        service=FloridaService.verify(await get('florida-simulation-service-coverage.local'),d);
+        choices('serviceSite',d.sites.map((s,i)=>[i,s.name]),String(site));
+        choices('serviceArm',Object.entries(v.arms),arm);
+        for(const [from,to] of [['serviceSite','site'],['serviceArm','arm']])$(from).onchange=()=>{
+          $(to).value=$(from).value;selected=null;render();
+        };
+        $('serviceCsv').onclick=()=>{
+          const a=document.createElement('a');
+          a.href=URL.createObjectURL(new Blob([FloridaService.csv(service)],{type:'text/csv;charset=utf-8'}));
+          a.download='SR436-movement-service-2026-11-24.csv';
+          a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+        };
+        displayService();
+        $('serviceStatus').hidden=true;$('serviceBody').hidden=false;
+      }catch{
+        service=null;
+        show('serviceStatus','The local movement comparison is unavailable. The timing cases above are independent.');
+      }
+      if(location.hash==='#service'){
+        $('service').open=true;
+        requestAnimationFrame(()=>$('service').scrollIntoView());
+      }
+    }
     function verdict(){
       const failed=Object.keys(labels).map(k=>{
         const before=ref.scores[k],after=run.scores[k];
@@ -205,7 +242,7 @@
       arm=$('arm').value;metric=$('metric').value;
       for(const field of ['demand','case','period','site','arm','metric'])q.set(field,$(field).value);
       history.replaceState(null,'',url.pathname+'?'+q.toString()+location.hash);
-      overview();details();verdict();drawLines();drawPins();
+      overview();details();verdict();drawLines();drawPins();displayService();
     }
     for(const id of ['demand','case','period','site','arm','metric'])$(id).onchange=()=>{
       if(id==='demand')setCases($('case').value);
@@ -224,6 +261,11 @@
     map.on('zoomend',drawPins);map.on('resize',()=>{fit();drawPins();});
     render();fit();drawPins();
     $('csv').disabled=false;
+    loadService();
+    document.querySelector('a[href="#service"]').addEventListener('click',()=>{$('service').open=true;});
+    window.addEventListener('hashchange',()=>{
+      if(location.hash==='#service'){$('service').open=true;$('service').scrollIntoView();}
+    });
     const section=location.hash.slice(1);
     if(['controls','overview','network','detail','coverage','checks'].includes(section))
       requestAnimationFrame(()=>$(section).scrollIntoView());

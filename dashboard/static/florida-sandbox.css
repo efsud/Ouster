@@ -1,4 +1,12 @@
 *{box-sizing:border-box}
+#service{margin-top:16px;border-top:1px solid var(--edge);padding:15px 0 2px}
+#service summary{color:var(--teal);font-size:16px}
+#service h3{margin:19px 0 6px}
+#serviceControls{align-items:end}
+#serviceQueue,#serviceBoston{padding:10px 12px;background:#edf3ee;border-left:3px solid var(--teal)}
+#serviceBoston{background:#fbf0de;border-color:#ad5527}
+@media(max-width:960px){#serviceControls{grid-template-columns:1fr 1fr}#serviceCsv{grid-column:1/-1}}
+@media(max-width:460px){#serviceControls{grid-template-columns:1fr}#serviceTurns tbody td,#serviceInventory tbody td{flex-wrap:wrap}}
 :root{--ink:#193938;--fog:#f6f6f0;--paper:#fffefa;--edge:#d5ded7;--muted:#48635f;--teal:#0c6a63;--rust:#994324;--pale:#e4f0e9}
 body{margin:0;background:var(--fog);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
