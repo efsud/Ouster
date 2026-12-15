@@ -1,0 +1,67 @@
+main{max-width:1650px}
+.fl-rail{overflow-y:auto}
+#decision{margin:12px 0;max-width:118ch}
+#decision b{font-weight:650}
+#scores button{background:white;min-width:0;text-align:left;cursor:pointer;border:0;border-radius:6px}
+#scores button+button{border-left:1px solid var(--edge);border-radius:0}
+#scores button:hover,#scores button.active{background:#e3f0eb}
+#scores .title{font-size:.94rem;font-weight:620}
+#scores strong{font-size:clamp(1.22rem,1.9vw,1.56rem)}
+#scores small{display:block}
+#map{height:clamp(310px,37vh,440px);background:#f1f2ea}
+.overview{padding:15px 18px}
+.low{--label:#097868}.high{--label:#b74622}.neutral{--label:#788885}
+#legend i{background:var(--label)}
+#units{font-weight:600}
+.pinWB{background:#fff;border:1px solid #b7cac1;border-top:4px solid var(--label);border-radius:5px;color:#153d3f;text-align:center;padding:5px 2px;box-shadow:0 2px 5px #25473a20;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.pinWB b,.pinWB span{display:block}
+.pinWB span{font-size:13px;margin-top:1px}
+.pinWB.active{background:#183f40;color:white;outline:2px solid white}
+.pinWB.compact{border-radius:50%;border-width:2px;font-weight:660;padding:2px}
+.density{white-space:nowrap}
+.density i{display:inline-block;width:72px;height:8px;margin:2px 4px 0;background:linear-gradient(90deg,#aecbd7,#24618b,#163954)}
+#selected{margin:2px 0 6px}
+#matrix td:not(:first-child){color:var(--label);font-weight:550}
+#matrix small{color:#566e69;font-weight:400}
+#matrix tr.current,#rows tr.current{background:#eaf3ef}
+#matrix button{text-underline-offset:3px}
+#chartkey{font-size:.88rem}
+#plots{margin-top:12px}
+#plots rect[tabindex]:focus{outline:2px solid #0a5952}
+#plots rect[tabindex]:hover{stroke:#869995}
+#rows button{text-decoration:none}
+#rows td:last-child{white-space:normal;min-width:175px;text-align:left}
+#rows th:last-child{text-align:left}
+#rows tr:hover{background:#eef4f2}
+#stages td,#stages th{white-space:nowrap}
+#method,#sensitivity,details p{max-width:105ch}
+#method,details p{line-height:1.55}
+a{color:#106858;text-underline-offset:3px}
+@media(max-width:660px){
+ .overview,section{padding:10px}
+ #scores button+button{border-left:0;border-top:1px solid var(--edge)}
+ #scores small,#legend,#caption,#chartkey{font-size:.77rem}
+ #scores .title{display:block}
+ #map{height:280px}
+ #legend i{margin-left:5px}
+ .toolbar label{flex-basis:45%;min-width:0}
+ .toolbar label:nth-child(2){flex-basis:100%;order:1}
+ #selected{font-size:.83rem}
+ .maphead{gap:6px}
+ table{font-size:.77rem}
+ th,td{padding:7px}
+ .row{gap:6px}
+ #site{max-width:160px}
+}
+
+.vol{--label:#286391}
+#plots svg text{font-size:12px;fill:#486463}
+@media(max-width:660px){
+ .toolbar label:nth-child(1){flex-basis:100%}
+ .toolbar label:last-child{flex-basis:100%}
+ #scores .title{display:inline-block;margin-right:8px}
+ #scores button{padding:7px 9px}
+ #scores button strong{font-size:1.05rem}
+ #scores small{display:inline-block;margin-right:7px}
+ .fl-rail nav a{text-align:center}
+}

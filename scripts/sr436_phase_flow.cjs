@@ -1,4 +1,4 @@
-/* Independent flow accounting for the November Boston sensitivity only.
+/* Independent flow accounting for SR-436, with optional Boston arrival replay.
  * Reuse the locked network definition and signal sequence. Recompute all
  * movement fluxes, storage and tagged travel time outside engine.simulate.
  * No fitted discharge extensions or edits are supported here. */
@@ -28,6 +28,22 @@ function summarizeTrace(seconds,lo,hi){
     green:part.filter(r=>r.color==='G').length,unknown:part.filter(r=>r.color==='?').length};
 }
 function checkFlows(input,physics,reference){
+  assert.ok(reference?.audit && reference.bins && reference.density);
+  return solve(input,physics,reference,null);
+}
+
+// Measured external demand only. No changes to internal arrivals, warm-up,
+// routing or signals. Arrival attempts still compete for receiving capacity.
+function replayBoston(input,physics,profile){
+  assert.equal(input.sites[6].name,'Boston Ave');
+  assert.ok(profile.length===3600 && Array.from(profile).every(v=>Number.isFinite(v)&&v>=0));
+  for(let j=0;j<12;j++){
+    near(sum(profile.slice(300*j,300*j+300)),300*input.sites[6].approaches.E.rate[j],'Boston demand');
+  }
+  return solve(input,physics,null,profile);
+}
+
+function solve(input,physics,reference,profile){
   assert.deepEqual(physics,{arterialCapacityVph:2300});
   const {cells,edges,approaches,sources}=network(input,physics);
   const controls=input.sites.map(s=>clock(s,0,0,true));
@@ -54,7 +70,7 @@ function checkFlows(input,physics,reference){
       if(record&&c.inside)for(let m=0;m<3;m++)age[3*c.id+m]+=tag[3*c.id+m];
     }
     for(const [j,{a,m}] of sources.entries()){
-      const add=a.mix[m]*a.rate[bin];
+      const add=a.mix[m]*(profile && record && a.key==='6E' ? profile[t] : a.rate[bin]);
       reservoir[j]+=add;
       if(record)arrivals+=add;
     }
@@ -125,6 +141,17 @@ function checkFlows(input,physics,reference){
   }
   near(maxError,0,'Maximum flow imbalance');
   const audit={initial,entered:arrivals,exited:departures,final:sum(vehicle)+sum(reservoir),originBacklog:sum(reservoir)};
+  if(profile){
+    const bins={};
+    for(const a of approaches.filter(a=>a.main)){
+      bins[a.key]=stats[a.index].bins.map(({count,trips,delaySeconds})=>({
+        count,trips,delaySeconds,delay:trips>=1?delaySeconds/trips:null
+      }));
+    }
+    const cellDensity=density.map(band=>cells.map(c=>band[c.id]*1000/(300*c.dx*c.lanes)));
+    return {fiveMinute:bins,cellDensity,audit:{...audit,cells:cells.length,maxError,
+      massResidual:initial+arrivals-departures-audit.final}};
+  }
   for(const [k,v] of Object.entries(audit))near(v,reference.audit[k],k);
   let densityError=0,delayError=0;
   for(const [j,band] of density.entries())for(const c of cells){
@@ -158,4 +185,4 @@ function checkFlows(input,physics,reference){
   }
   return {rows,traces,side,checks:{...audit,maxError,densityError,delayError}};
 }
-module.exports={checkFlows,near,summarizeTrace};
+module.exports={checkFlows,replayBoston,near,summarizeTrace};
