@@ -320,9 +320,9 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
 #plazaSupply td:last-child{text-align:left}
 .supplyFigure{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#f3f7f6;padding:15px;border-radius:6px}
 .supplyFigure p{margin:0}
-.supplyBars>div{display:grid;grid-template-columns:10em minmax(0,1fr) 5em;align-items:center;margin-top:10px;gap:8px}
-.supplyBars b{text-align:right;font-weight:600}
-.supplyBars i{display:block;height:13px}
+:is(.supplyBars,.coverageBands)>div{display:grid;grid-template-columns:10em minmax(0,1fr) 5em;align-items:center;margin-top:10px;gap:8px}
+:is(.supplyBars,.coverageBands) b{text-align:right;font-weight:600}
+:is(.supplyBars,.coverageBands) i{display:block;height:13px}
 .supplyCeiling{background:repeating-linear-gradient(135deg,#65787a 0 2px,transparent 2px 4px);border:1px solid #65787a}
 @media(max-width:1080px){
  .supplyFigure{grid-template-columns:1fr;gap:10px}
@@ -331,6 +331,19 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
  #plazaSupply p,.supplyFigure{font-size:.85rem}
  #plazaSupply td:first-child,#plazaSupply th:first-child{position:sticky;left:0;background:var(--paper)}
  .supplyFigure{padding:10px}
- .supplyBars>div{grid-template-columns:minmax(0,1fr) 5em;gap:3px 6px}
- .supplyBars>div>span:first-child{grid-column:1/-1}
+ :is(.supplyBars,.coverageBands)>div{grid-template-columns:minmax(0,1fr) 5em;gap:3px 6px}
+ :is(.supplyBars,.coverageBands)>div>span:first-child{grid-column:1/-1}
+}
+
+#plazaCoverage[hidden]{display:none}
+#plazaCoverage{scroll-margin-top:10px;border-top:1px solid var(--edge);margin-top:16px;padding-top:12px}
+#plazaCoverage .row{margin:12px 0;align-items:center}
+#plazaCoverage label{font-size:.9rem}
+#coverageSlack{margin-left:8px;max-width:100%}
+#plazaCoverage .coverageBands>div{grid-template-columns:10em minmax(0,1fr) 4em}
+.coverageBands>div>span:nth-child(2){background:#e3ebe9;height:13px}
+#plazaCoverage .coverageCase{border-left:3px solid #29715d;padding-left:12px}
+@media(max-width:760px){
+ #coverageSlack{display:block;margin:6px 0 0}
+ #plazaCoverage .coverageBands>div{grid-template-columns:minmax(0,1fr) 4em}
 }

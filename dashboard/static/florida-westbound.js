@@ -14,7 +14,7 @@
    gate:'Both runs spread arrivals evenly over five minutes. Only Boston’s westbound demand changes from the original strip to the mapped road.',
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
- let plazaStudy,arrivalStudy,cellZoom=null,cellModel;
+ let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -420,6 +420,8 @@
    const supply=$('plazaSupply');
    supply.hidden=!(showCells&&arrivalStudy);
    $('supplyBody').innerHTML=supply.hidden?'':PlazaArrivals.render(arrivalStudy,cellModel,bin);
+   $('plazaCoverage').hidden=supply.hidden||cellModel!=='timed'||!coverageStudy;
+   showCoverage();
    $('cellLegend').hidden=cellZoom===null;
    if(cellZoom!==null){
      const w=PlazaCells.span(plazaStudy,bin),i=cellZoom-132,c=plazaStudy.cells[i];
@@ -429,12 +431,16 @@
    }
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
    if(local)query.set('gate',gateDistance);
+   if(!$('plazaCoverage').hidden&&$('coverageSlack').value!=='5')query.set('extraSeconds',$('coverageSlack').value);
    if(cellZoom!==null)query.set('cellId',cellZoom);
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
    scores();drawMap();matrix();detail();
    if(local)ApproachReview.method(localStudy,p);else method();
+ }
+ function showCoverage(){
+   $('coverageBody').innerHTML=$('plazaCoverage').hidden?'':PlazaCoverage.render(coverageStudy,bin,Number($('coverageSlack').value));
  }
  async function start(){
    async function get(name){
@@ -581,6 +587,17 @@
        if(response.ok)arrivalStudy=PlazaArrivals.adapt(await response.json(),plazaStudy,data,mesh);
      }catch(error){console.warn('Plaza arrival limits unavailable',error.message);}
    }
+   if(arrivalStudy){
+     try{
+       const response=await fetch('/florida-simulation-plaza-coverage.local.json',{cache:'no-store'});
+       if(response.ok){
+         coverageStudy=PlazaCoverage.adapt(await response.json(),arrivalStudy,plazaStudy);
+         for(const t of coverageStudy.tolerances)$('coverageSlack').add(new Option(t?'±'+t+(t===1?' second':' seconds'):'No extra time',t));
+         const extra=params.get('extraSeconds');
+         $('coverageSlack').value=coverageStudy.tolerances.map(String).includes(extra)?extra:5;
+       }
+     }catch(error){console.warn('Plaza unscaled coverage unavailable',error.message);}
+   }
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -669,6 +686,22 @@
        $('supplyBody').querySelector('[data-arrival-interval="'+n+'"]').focus({preventScroll:true});
      }
    };
+   $('coverageSlack').onchange=()=>{
+     showCoverage();
+     const q=new URLSearchParams(location.search),s=$('coverageSlack').value;
+     if(s==='5')q.delete('extraSeconds');else q.set('extraSeconds',s);
+     history.replaceState(null,'','?'+q+'#plazaCoverage');
+   };
+   $('coverageCsv').onclick=()=>{
+     if(!$('plazaCoverage').hidden)saveCsv(PlazaCoverage.csv(coverageStudy),'SR436-Nov24-Plaza-unscaled-coverage.csv');
+   };
+   $('plazaCoverage').onclick=e=>{
+     const b=e.target.closest('[data-coverage-bin]');
+     if(!b||$('plazaCoverage').hidden)return;
+     $('bin').value=b.dataset.coverageBin;$('metric').value='delay';update();
+     history.replaceState(null,'',location.search+'#plazaCoverage');
+     $('plazaCoverage').scrollIntoView({block:'start'});
+   };
    $('missingLink').onclick=()=>{
      const limits=$('missingDelay').querySelector('details');
      if(limits)limits.open=true;
@@ -736,6 +769,11 @@
    if(location.hash==='#plazaSupply'&&!$('plazaSupply').hidden){
      $('plazaSupply').querySelector('details').open=true;
      $('plazaSupply').scrollIntoView();
+   }
+   if(location.hash==='#plazaCoverage'&&!$('plazaCoverage').hidden){
+     $('plazaSupply').querySelector('details').open=true;
+     $('plazaCoverage').open=true;
+     $('plazaCoverage').scrollIntoView();
    }
    if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
    if(location.hash==='#missingDelay'&&!$('missingDelay').hidden)$('missingDelay').scrollIntoView();

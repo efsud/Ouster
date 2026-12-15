@@ -53,6 +53,10 @@ The subsets overlap. None of the twelve recorded profiles is compatible with the
 
 **The next physical check should compare** the timing of releases toward Plaza, including the Palm side streets, with Plaza service and a synchronized gate reference. A solver that merely moves flow between the existing cells or copies the measured internal profile can violate conservation. The analysis does not justify a universal signal offset, a forced phase extension or a change to the selected model.
 
+### Does rescaling explain the conflict?
+
+[Check the original counts](florida-plaza-coverage.md) with any simulated traffic allowed to go undetected. Even with five seconds of extra tolerance on each side, 279.28 of 1,073 observed entries still lack support under the flexible Palm and Plaza constraints. The two gate checks are separate. No vehicles were matched or removed.
+
 ## Calculation and checks
 
 **Measured time.** For each completion group, restore total elapsed time from saved delay plus n × 60 / 17.8816. Subtract the [allowance for time before the window](florida-plaza-cells.md) once across the three sections and retain at least zero. Sum only disjoint groups. For each completion bin keep the strongest lower bound across complete partitions and the sum of the three separate cell bounds. Then sum across bins. At the recording origin no earlier time needs to be removed. A longer window can include portions omitted from a shorter one.

@@ -26,6 +26,7 @@
 <script defer src="/florida-missing-delay.js"></script>
 <script defer src="/florida-plaza-cells.js"></script>
 <script defer src="/florida-plaza-arrivals.js"></script>
+<script defer src="/florida-plaza-coverage.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -76,7 +77,15 @@
 <section id="plazaCells" aria-label="Plaza westbound cell comparison" hidden></section>
 <section id="plazaSupply" aria-label="Plaza westbound arrival timing" hidden>
 <details><summary>Can arrivals from Palm Springs explain the time spent at Plaza?</summary>
-<div id="supplyBody"></div></details>
+<div id="supplyBody"></div>
+<details id="plazaCoverage" hidden>
+<summary>Could missed detections explain the difference? Check the original counts</summary>
+<div class="row"><label>Extra time on either side of each five-second block<select id="coverageSlack"></select></label>
+<button id="coverageCsv">Export unscaled checks · CSV</button></div>
+<div id="coverageBody" aria-live="polite"></div>
+<div class="cellChoices"><button data-coverage-bin="0">Full hour</button><button data-coverage-bin="4">13:31 · Adjusted time</button>
+<button data-coverage-bin="8">13:51 · No timing flags</button><a href="#maptitle">Back to map ↑</a></div>
+</details></details>
 </section>
 <section id="dischargeFocus" hidden></section>
 <section id="explainLocal" hidden></section>
