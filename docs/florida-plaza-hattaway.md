@@ -72,6 +72,25 @@ The two groups also differ in movement labels. On December 10, 96.3% of the long
 
 On the map choose **30 → 10 m** or **50 → 10 m**, then **Export groups · CSV**. The separate file has 96 rows covering both dates, distances, groups and all 12 intervals. It contains no individual vehicle identifiers. None of these numbers feed back into CTM inputs or corridor scores.
 
+### How much comes from long waits?
+
+Open **How much of the difference comes from long waits?** under either shorter gate. The comparison keeps the same trips and weights as the preceding table. For each delay D, the first part is min(D, 10) and the second is max(D − 10, 0). These add back to D, even when the measured trip was faster than the free-flow reference. A trip with 45 seconds of delay contributes 10 seconds to the first part and 35 to the second.
+
+| Final stretch | Date | Up to 10 s | Beyond 10 s | Total gap | Through only | Grouped by entry time |
+|---|---|---:|---:|---:|---:|---:|
+| 20 m | Nov 24 | +0.080 | +0.414 | +0.494 | +1.052 | +0.452 |
+| 20 m | Dec 10 | −0.016 | +0.528 | +0.513 | +1.603 | +0.705 |
+| 40 m | Nov 24 | +0.605 | +1.143 | +1.748 | +1.721 | +1.650 |
+| 40 m | Dec 10 | +0.296 | +0.971 | +1.267 | +1.338 | +1.474 |
+
+Values are seconds per vehicle, additional tracks minus longer tracks. The first two numerical columns add to the total apart from rounding. The last two columns are separate sensitivity checks.
+
+- **Long waits account for most of the difference.** On December 10, 76 of 2,001 observed trips over the final 20 m had more than 10 seconds of delay. All 76 included an observed speed at or below 2.5 m/s. The additional group's excess above 10 seconds contributed more than the overall difference because its first portion was slightly lower. In November, all 69 of 1,776 trips above 10 seconds included a similarly low speed. Low speed alone cannot identify the cause of a wait.
+- **Through traffic also shows a difference.** Keep the original time weights and compare only tracks provisionally classified as east to west. For the last 20 m this leaves 584 longer and 826 additional tracks in November, 712 and 944 in December. Both groups retained at least 15 classified through trips per interval in all four comparisons. In December, using the through mean as a reference in each group and interval, including turns contributed −0.520 and unclassified movements −0.571 s/vehicle to the 20 m difference. For each group, multiply the movement's share by the difference between its mean delay and the through mean. Subtract the longer group's contribution from the additional group's contribution, then average with the same interval weights. These quantities combine movement frequency and waiting. Neither turns nor unclassified observations had sufficient support for a separate paired comparison. Classification depends on how much of a track is visible.
+- **Timing changes the size of the gap.** Reassigning these same traversals to their shorter segment's entry interval and recalculating the time weights kept the sign positive. Every sampled point interval overlapping the measured stretches lasted at most one second. This does not verify absolute clock alignment or recover missed vehicles. The direction of the difference also varies within each hour. For example, the additional group averaged more delay in seven of the twelve 20 m intervals on each date.
+
+The November method was frozen before applying it to December. Both recordings had previously been reviewed. No signal, model or observation was changed.
+
 ## Reproduction
 
 The local gate and Westbound CTM archives must be present. Only aggregate outputs are saved under ignored paths. From the repository root run
@@ -84,8 +103,11 @@ node scripts/sr436_local_study.cjs publish
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py nov
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py dec
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py publish
-.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_hattaway_cohorts
-node --test dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_mix.py nov
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_mix.py dec
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_report.py
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
+node --test dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
 ```
 
 Use **Westbound CTM → What changed → Plaza delay + Hattaway gates**. Select a marker or use the two buttons below the map. The local export contains 768 rows, with distinct lengths, observation and eligibility fields. Regression checks reproduced all three prior simulations. A second calculation with the dashboard engine, the same timed demand and its inner gate setting checked both shorter locations, all 217 cell densities and the remaining original results. Numerical agreement and browser tests verify implementation only.

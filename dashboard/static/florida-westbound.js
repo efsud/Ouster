@@ -294,7 +294,11 @@
    if(localStudy){
      try{
        const groups=await fetch('/florida-simulation-hattaway-cohorts.local.json',{cache:'no-store'});
-       if(groups.ok)ApproachReview.attachGroups(localStudy,await groups.json());
+       if(groups.ok){
+         ApproachReview.attachGroups(localStudy,await groups.json());
+         const mix=await fetch('/florida-simulation-hattaway-mix.local.json',{cache:'no-store'});
+         if(mix.ok)ApproachReview.attachMix(localStudy,await mix.json());
+       }
      }catch(error){console.warn('Hattaway group comparison unavailable',error.message);}
    }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));

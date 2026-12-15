@@ -65,6 +65,54 @@ const ApproachReview=(()=>{
     }
     for(const [day,p] of Object.entries(report.periods))p.h.groups=groups[day];
   }
+  function attachMix(report,extra){
+    if(extra?.version!==1)throw Error('Unknown Hattaway movement comparison');
+    for(const [day,p] of Object.entries(report.periods)){
+      const study=extra.periods[day];
+      if(study?.start!==p.start||!p.h.groups)throw Error('Different recording for Hattaway movements');
+      for(const g of [30,50]){
+        const rows=study.gates[g],prior=p.h.groups.gates[g].bins;
+        if(rows.length!==12)throw Error('Incomplete movement archive');
+        rows.forEach((b,i)=>{
+          for(const key of ['long','added']){
+            const x=b[key],r=prior[i][key];
+            if(x.n!==r.n||x.over10!==r.over10||x.through!==r.through||!Number.isFinite(x.seconds)||
+               Math.abs(x.seconds-r.seconds)>1e-7||!Number.isFinite(x.excess)||x.excess<0||
+               !Number.isInteger(x.slow)||x.slow<0||x.slow>x.over10||
+               (x.through>=15?!Number.isFinite(x.throughSeconds):x.throughSeconds!==null))
+              throw Error('Hattaway movement groups changed');
+          }
+        });
+      }
+    }
+    for(const [day,p] of Object.entries(report.periods))p.h.mix=extra.periods[day].gates;
+  }
+  function waitParts(h,bin,g){
+    const data=h.mix?.[g];
+    if(!data)return null;
+    const rows=data.filter((r,j)=>(!bin||j+1===bin)&&Math.min(r.long.n,r.added.n)>=15);
+    if(!rows.length)return null;
+    const w=r=>Math.min(r.long.n,r.added.n),mass=total(rows,w);
+    const difference=(value,n='n')=>total(rows,b=>w(b)*(b.added[value]/b.added[n]-b.long[value]/b.long[n]))/mass;
+    const excess=difference('excess');
+    const through=rows.every(b=>Math.min(b.long.through,b.added.through)>=15)?
+      difference('throughSeconds','through'):null;
+    return {excess,capped:difference('seconds')-excess,through,
+      slow:total(rows,r=>r.long.slow+r.added.slow),tail:total(rows,r=>r.long.over10+r.added.over10)};
+  }
+  function waitNote(h,bin,g){
+    const x=waitParts(h,bin,g);
+    if(!x)return '';
+    const signed=v=>(v>0?'+':'')+num(v);
+    const movement=x.through===null?'Too few through trips to compare.':
+      'For tracks classified as through, the difference is <b>'+signed(x.through)+' s/vehicle</b> using the same time weights.';
+    const slow=x.tail?x.slow+' of '+x.tail+' trips with more than 10 seconds of delay included a speed at or below 2.5 m/s. ':'';
+    return '<details id="waitParts"><summary>How much of the difference comes from long waits?</summary>'+
+      '<p>Additional tracks minus longer tracks, in seconds per vehicle</p>'+
+      grid(['First 10 s','Beyond 10 s','Difference'],[tr([signed(x.capped),signed(x.excess),signed(x.capped+x.excess)])])+
+      '<p>'+slow+movement+'</p><p class="muted">The split keeps every trip and divides its delay at 10 seconds. '+
+      'Through traffic is a separate comparison. Classification depends on how much of each track is visible.</p></details>';
+  }
   function groupTable(p,bin,g){
     if(!p.h.groups)return '';
     if(g===70)return '<p class="muted">Only the longer tracks cover all 60 m. Choose 30 → 10 m or 50 → 10 m to compare two groups over the same distance.</p>';
@@ -83,7 +131,7 @@ const ApproachReview=(()=>{
       '<p class="muted">The table counts each trip once. Additional tracks missed the 70 m gate. '+
       (bin?'':'The comparison above weights each interval by the smaller group size. ')+
       'Each group needs 15 trips per interval for the comparison. Delay is time above the 40 mph reference and can be negative. '+
-      'Movement labels are provisional. Upstream waits remain unknown.</p></div>';
+      'Movement labels are provisional. Upstream waits remain unknown.</p>'+waitNote(p.h,bin,g)+'</div>';
   }
   function groupCsv(report){
     const lines=[['recording','start_utc','start_ny','site','direction','segment_m','seen_at_70m','tracks','total_delay_s',
@@ -171,6 +219,6 @@ const ApproachReview=(()=>{
       num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
       num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
   }
-  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv};
+  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts};
 })();
 if(typeof module!=='undefined')module.exports=ApproachReview;
