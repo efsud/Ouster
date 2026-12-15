@@ -175,3 +175,38 @@ test('private November control agrees with all stored rows and clock exceptions'
     assert.deepEqual(saved.checks.recoveredCoverage.map(r=>[r.arm,r.bin,r.original,r.replay]),
       [['2W',1,0,70],['2W',2,0,274],['2W',3,280,296],['2E',1,0,78],['2E',2,0,300],['2E',3,280,296]]);
   });
+
+const {chronological}=require('../../scripts/sr436_discharge_study.cjs');
+const {reasons}=require('../static/florida-gate-metrics.js');
+
+test('selection is durably acknowledged before either synthetic candidate advances past 30 min',()=>{
+  const {net,profile}=fixture();
+  const base=experiment(net,profile,0).advance(12);
+  const rows=[];
+  for(const [arm,series] of Object.entries(base.bins))for(const [idx,timed] of series.entries()){
+    const r={bin:idx+1,i:Number(arm[0]),direction:arm[1]==='E'?'westbound':'eastbound',
+      known:timed.known,boundary:['0W','6E'].includes(arm),timed,
+      ref:{count:150,delay:3,covered:300,stop:100,n:95,countGate:{n:95,stop:100}}};
+    r.reasons=Object.fromEntries(['count','delay'].map(k=>[k,reasons({...r,present:{[k]:0}},k,'ref','present')]));
+    rows.push(r);
+  }
+  const data={net,profile,recording:{start:0,network:net},p:{start:0,rows,audit:{timed:base.audit}}};
+  const log=[];
+  function begin(net,profile,periods){
+    const handle=experiment(net,profile,periods);
+    return {advance(to){log.push([periods,to]);return handle.advance(to);}};
+  }
+  assert.throws(()=>chronological(data,begin,planned=>{
+    planned.choice.display=7;
+    return planned;
+  }),/Selection was not locked/);
+  assert.deepEqual(log,[[1,6],[2,6]]);
+  log.length=0;
+  const result=chronological(data,begin,planned=>{
+    log.push('locked');
+    return JSON.parse(JSON.stringify(planned));
+  });
+  assert.deepEqual(log,[[1,6],[2,6],'locked',[1,12],[2,12]]);
+  assert.equal(result.late.length,2);
+  assert.ok(result.late.every(s=>s.omissions.length===10));
+});

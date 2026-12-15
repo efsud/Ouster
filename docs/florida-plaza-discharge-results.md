@@ -2,6 +2,43 @@
 
 [Experiment protocol](florida-plaza-discharge.md) · [Westbound arrival and release timing](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaRelease) · [Earlier observations](florida-plaza-hattaway.md)
 
+## Decision from November 24
+
+**Keep the timed physical baseline.** Both ramps reduced Plaza westbound and corridor delay MAE. Both increased westbound five-minute count MAE. Eastbound count error stayed unchanged to numerical precision. The longer ramp made the better early fit, but failed on the later half of the hour. Under the [predeclared decision rule](florida-plaza-discharge.md), neither ramp advanced to the separate December recording.
+
+Each count error is in vehicles per five minutes and each delay error in seconds per vehicle. The same 52 westbound count, 36 eastbound count and 109 delay intervals were scored throughout the full hour. Eight delay intervals were at Plaza westbound.
+
+| November comparison | WB count MAE | EB count MAE | Corridor delay MAE | Plaza WB delay MAE |
+| --- | ---: | ---: | ---: | ---: |
+| Timed physical baseline | 24.37944 | 20.04523 | 11.34593 | 3.12235 |
+| 3.42 s ramp | 24.38137 | 20.04523 | 11.33907 | 3.04336 |
+| 6.84 s ramp | 24.41436 | 20.04523 | 11.33216 | 2.96805 |
+| Separate empirical adjustment | 24.37944 | 20.04523 | 11.23308 | 1.58476 |
+
+The empirical adjustment uses November delay observations directly. Its result on this same hour measures fit. It does not change traffic flow, predict queue response to new signal timings or compete in the physical selection. The ramp changes sending flow and propagates through the connected cells.
+
+### What changed at the half-hour mark
+
+Both candidates stopped at the end of interval 6. The code saved the input fingerprints, early scores, supported records, decision and fingerprints of both early output snapshots before either could advance. It then continued from the same stocks, reservoirs, signal history and in-progress traversal times. The whole November recording informed the hypothesis. This split checks consistency over time within development data.
+
+| 6.84 s ramp versus timed baseline | WB counts | EB counts | Corridor delay | Plaza WB delay |
+| --- | ---: | ---: | ---: | ---: |
+| First half | 26.887 → 26.887 | 24.725 → 24.725 | 11.0603 → 11.0595 | 3.400 → 3.318 |
+| Second half | 22.230 → 22.295 | 15.366 → 15.366 | 11.6065 → 11.5809 | 2.844 → 2.618 |
+
+At **Essex westbound**, the longer ramp moved 1.8154 modeled vehicle equivalents across the 13:46:39 Eastern interval boundary. This explains the full increase in westbound MAE to rounding.
+
+| Interval start | Recorded entries | Baseline | 6.84 s ramp | Original count eligibility |
+| --- | ---: | ---: | ---: | --- |
+| 13:41:39 | 100 | 111.29 | 109.47 | Excluded, 81/165 visible at both gates |
+| 13:46:39 | 120 | 172.77 | 174.58 | Included, 89/174 visible at both gates |
+
+The same volume reached Essex over the two intervals combined. The first interval fell below the fixed 50% visibility requirement. Only the second interval contributed to scoring. The added error was 1.8154 / 52 = 0.03491 vehicles per five minutes. The shorter ramp moved 0.10035 across this boundary and increased MAE by 0.00193. Neither increase met the count safeguard. Removing the troublesome interval or rounding the two errors before comparison would give a misleading result.
+
+At Plaza, the longer ramp lowered absolute delay error by 0.74 s/vehicle in the interval starting at 13:51:39. It raised error by 0.44 in the incomplete-report interval at 13:41:39. The tendency to serve simulated vehicles too early varies by cycle. Across all ten ways to omit a contiguous 15-minute block without refitting, the longer ramp lowered corridor delay MAE by 0.0044–0.0196 and Plaza delay MAE by 0.083–0.303. It met all requirements for only two omissions. These overlapping comparisons do not establish statistical significance.
+
+The longer ramp activated eight times and limited phase 2 offers in 49 one-second steps. The model retained all unsent traffic. Both scenarios conserved network volume to within 4 × 10⁻⁹ vehicles, retained the original phase sequence, and finished with the same external queue total as the baseline. These are properties of the model. They cannot verify the actual discharge capacity or the causes of incomplete tracks.
+
 ## The disabled rule reproduces the physical baseline
 
 The separate one-second solver in `scripts/sr436_plaza_discharge.cjs` consumes the archived network, signal replay and Boston input profile. It receives no measured internal arrivals or delay targets. The physical comparison starts with the timed replay. The per-vehicle Plaza correction remains a separate comparator.
@@ -29,8 +66,10 @@ For example, the second interval still fails the original 240-second signal requ
 Use the project root and the archived private November inputs described in the [timing checks](florida-plaza-hattaway.md). Only aggregate model results and source hashes are stored locally.
 
 ```sh
-node --test dashboard/tests/test_plaza_discharge.js
+node --test dashboard/tests/test_plaza_discharge.js dashboard/tests/test_discharge_metrics.js
 node scripts/sr436_discharge_baseline.cjs
+node scripts/sr436_discharge_study.cjs
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_discharge_study
 ```
 
-The baseline command verifies only the disabled rule. It reuses a saved result when its input hashes still match. Synthetic tests cover known and unknown signal histories, phase-specific scaling before receiving limits, preservation of delayed stock, the half-hour boundary, late input changes and independent flow comparisons. These are implementation checks. They do not demonstrate an improvement in traffic predictions.
+The baseline command verifies only the disabled rule. It reuses a saved result when its input hashes still match. The November study command locks the choice before the second half and reads the existing result on subsequent calls. The Python tests independently rebuild the masks, comparisons, omission results and boundary effect from the saved files. Synthetic tests cover known and unknown signal histories, phase-specific scaling before receiving limits, preservation of delayed stock, the half-hour boundary, late input changes and independent flow comparisons. These are implementation checks. They do not demonstrate an improvement in traffic predictions.
