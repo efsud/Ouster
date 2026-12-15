@@ -32,6 +32,7 @@
 <script defer src="/florida-ctm-coverage.js"></script>
 <script defer src="/florida-ctm-gate-csv.js"></script>
 <script defer src="/florida-ctm-labels.js"></script>
+<script defer src="/florida-movements.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -91,11 +92,23 @@
 <div id="selected" aria-live="polite"></div>
 <nav class="studyNav" aria-label="Map results">
 <a href="#detail" id="showCharts">Five-minute charts and exclusions ↓</a>
+<a href="#movements" id="movementLink" hidden>Turns and signal coverage ↓</a>
 <a href="#modelChoice" id="compareChoice" hidden>Compare models ↑</a>
 </nav>
 <div id="matrix" class="scroll"></div>
 <p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Hattaway’s westbound scores here always use 60 m. Select an intersection to see its counts and delays below.</p>
 </section>
+<details id="movements" hidden>
+<summary>Through, left and right turns · Signal coverage</summary>
+<div class="row movementTools">
+<label>Intersection<select id="turnSite"></select></label>
+<label>Recording<select id="turnDate"></select></label>
+<label>Signal window<select id="turnBin"></select></label>
+<button id="turnCsv">Export all 7 sites · CSV</button>
+<a href="#overview">Back to the map ↑</a>
+</div>
+<div id="movementBody" aria-live="polite"></div>
+</details>
 <section id="roadTime" aria-label="Simulated time by approach" hidden></section>
 <section id="missingDelay" aria-label="Missing data and CTM error" hidden></section>
 <section id="plazaCells" aria-label="Plaza westbound cell comparison" hidden></section>

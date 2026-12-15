@@ -17,6 +17,7 @@
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
  let turnStudy,accessView=null,choices,choiceSpan='full',mixKey=null;
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
+ let movementStudy;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -480,8 +481,17 @@
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
-   scores();drawMap();matrix();detail();showChoice();
+   scores();drawMap();matrix();detail();showChoice();showMovements();
    if(local)ApproachReview.method(localStudy,p);else method();
+ }
+ function showMovements(){
+   if(!movementStudy||!$('movements').open)return;
+   for(const [next,control] of [['turnSite','site'],['turnBin','bin'],['turnDate','date']]){
+     if($(next).innerHTML!==$(control).innerHTML)$(next).innerHTML=$(control).innerHTML;
+     $(next).disabled=$(control).disabled;
+     $(next).value=$(control).value;
+   }
+   $('movementBody').innerHTML=FloridaMovements.render(movementStudy,$('date').value,site,bin,dir);
  }
  function showChoice(){
    if(!choices)return;
@@ -607,6 +617,22 @@
    cells=L.layerGroup().addTo(map);markers=L.layerGroup().addTo(map);
    mesh=FloridaSimulation.network({sites:data.geometry},data.physics);
    locations=FloridaCellMap.geometry(data.geometry,roads);
+   try{
+     const response=await fetch('/florida-simulation-movements.local.json',{cache:'no-store'});
+     if(response.ok){
+       const verified=FloridaMovements.adapt(await response.json(),data);
+       for(const [next,control] of [['turnSite','site'],['turnBin','bin'],['turnDate','date']]){
+         $(next).onchange=()=>{
+           $(control).value=$(next).value;
+           $(control).dispatchEvent(new Event('change'));
+         };
+       }
+       $('turnCsv').onclick=()=>saveCsv(FloridaMovements.csv(verified,$('date').value,bin),
+         'SR436-turns-'+$('date').value+'-'+(bin?'bin-'+bin:'hour')+'.csv');
+       $('movementLink').onclick=()=>{$('movements').open=true;};
+       movementStudy=verified;
+     }
+   }catch(error){console.warn('Movement coverage unavailable',error.message);}
    if(clockPacket||packet){
      try{
        const response=await fetch('/florida-simulation-road-time.local.json',{cache:'no-store'});
@@ -895,12 +921,18 @@
      saveCsv(csv,studyName()+'-by-gate.csv');
    };
    const frame=()=>accessView?zoomAccess():cellZoom===null?fit():zoomPlaza();
+   if(movementStudy){
+     $('movements').hidden=$('movementLink').hidden=false;
+     $('movements').open=location.hash==='#movements';
+     $('movements').ontoggle=showMovements;
+   }
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    // These two sections are filled after the browser's initial anchor lookup.
    if(['#explainLocal','#plazaWaits'].includes(location.hash)&&!$('explainLocal').hidden)
      $(location.hash.slice(1))?.scrollIntoView();
+   if(location.hash==='#movements'&&movementStudy)$('movements').scrollIntoView();
    if(location.hash==='#modelChoice'&&choices)$('modelChoice').scrollIntoView();
    if(location.hash==='#siteMix'&&mixKey)$('siteMix').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
