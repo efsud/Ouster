@@ -26,6 +26,10 @@ At 13:41:39 Eastern the observed Plaza westbound mean was 3.862. The timed simul
 
 At Cranes Roost westbound, the change in absolute entry error over intervals 6, 7 and 8 was −0.54394, +0.84234 and −0.29840 vehicles. The three effects cancel over the hour. The first improvement fell in the first half while both subsequent changes fell in the second half. Renaissance had two small decreases of 0.00732 each. The combined westbound change over the last 28 scored pairs was an increase of 0.01890 vehicles per five minutes. Reducing eastbound error cannot compensate for it under the separate directional safeguard.
 
+### Did the Plaza improvement save time downstream?
+
+The assumption reduced modeled westbound time on Plaza’s final 60 m by 620 vehicle-seconds. Essex added 534, mostly in a five-minute interval excluded for weak visibility. Only 20 vehicle-seconds of net savings remained across all westbound road cells. [See the vehicle-time balance and the Essex green window](florida-plaza-vehicle-time.md).
+
 ## All seven sites
 
 Each cell gives timed → conditional MAE. A dash means no eligible paired error. The outer count inputs supply demand. Low visibility keeps Hattaway’s full westbound 60 m segment out of the scores. A short segment remains a separate measurement.
