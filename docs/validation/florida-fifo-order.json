@@ -1,0 +1,1465 @@
+{
+  "method": "tie_aware_endpoint_fifo_v1",
+  "runs": [
+    {
+      "label": "Nov 13 AM",
+      "start": 1794571200,
+      "end": 1794578400,
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "reconstruction_sha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "time_basis": "receipt",
+      "raw_frames_by_site": [
+        {
+          "site": "Cranes Roost & SR-436",
+          "frames": 13293
+        },
+        {
+          "site": "Hattaway Dr & SR-436",
+          "frames": 13289
+        },
+        {
+          "site": "Renaissance Dr & SR-436",
+          "frames": 13392
+        },
+        {
+          "site": "Essex Ave & SR-436",
+          "frames": 13296
+        },
+        {
+          "site": "Plaza Entrance & SR-436",
+          "frames": 13372
+        },
+        {
+          "site": "Palm Springs Dr & SR-436",
+          "frames": 13277
+        },
+        {
+          "site": "Boston Ave & SR-436",
+          "frames": 13251
+        }
+      ],
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 404,
+          "maxFifoRetained": 386,
+          "minRemoved": 18,
+          "local": {
+            "passages": 1747,
+            "nearby": 1661,
+            "same": 406,
+            "reversed": 12,
+            "unresolved": 1243
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 292,
+          "maxFifoRetained": 272,
+          "minRemoved": 20,
+          "local": {
+            "passages": 1026,
+            "nearby": 909,
+            "same": 457,
+            "reversed": 21,
+            "unresolved": 431
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 553,
+          "maxFifoRetained": 508,
+          "minRemoved": 45,
+          "local": {
+            "passages": 1745,
+            "nearby": 1646,
+            "same": 448,
+            "reversed": 3,
+            "unresolved": 1195
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 394,
+          "maxFifoRetained": 351,
+          "minRemoved": 43,
+          "local": {
+            "passages": 747,
+            "nearby": 633,
+            "same": 410,
+            "reversed": 10,
+            "unresolved": 213
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 419,
+          "maxFifoRetained": 369,
+          "minRemoved": 50,
+          "local": {
+            "passages": 1756,
+            "nearby": 1659,
+            "same": 466,
+            "reversed": 10,
+            "unresolved": 1183
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 986,
+          "maxFifoRetained": 834,
+          "minRemoved": 152,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 949,
+          "maxFifoRetained": 856,
+          "minRemoved": 93,
+          "local": {
+            "passages": 1767,
+            "nearby": 1672,
+            "same": 452,
+            "reversed": 2,
+            "unresolved": 1218
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 581,
+          "maxFifoRetained": 541,
+          "minRemoved": 40,
+          "local": {
+            "passages": 1437,
+            "nearby": 1323,
+            "same": 446,
+            "reversed": 7,
+            "unresolved": 870
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 598,
+          "maxFifoRetained": 546,
+          "minRemoved": 52,
+          "local": {
+            "passages": 1678,
+            "nearby": 1604,
+            "same": 393,
+            "reversed": 28,
+            "unresolved": 1183
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 183,
+          "maxFifoRetained": 179,
+          "minRemoved": 4,
+          "local": {
+            "passages": 918,
+            "nearby": 786,
+            "same": 440,
+            "reversed": 2,
+            "unresolved": 344
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 1960,
+          "maxFifoRetained": 1434,
+          "minRemoved": 526,
+          "local": {
+            "passages": 1347,
+            "nearby": 1231,
+            "same": 444,
+            "reversed": 26,
+            "unresolved": 761
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 203,
+          "maxFifoRetained": 172,
+          "minRemoved": 31,
+          "local": {
+            "passages": 51,
+            "nearby": 7,
+            "same": 4,
+            "reversed": 2,
+            "unresolved": 1
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 550,
+          "maxFifoRetained": 530,
+          "minRemoved": 20,
+          "local": {
+            "passages": 1751,
+            "nearby": 1669,
+            "same": 418,
+            "reversed": 29,
+            "unresolved": 1222
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 419,
+          "maxFifoRetained": 379,
+          "minRemoved": 40,
+          "local": {
+            "passages": 1013,
+            "nearby": 905,
+            "same": 471,
+            "reversed": 17,
+            "unresolved": 417
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 696,
+          "maxFifoRetained": 640,
+          "minRemoved": 56,
+          "local": {
+            "passages": 1642,
+            "nearby": 1539,
+            "same": 444,
+            "reversed": 7,
+            "unresolved": 1088
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 491,
+          "maxFifoRetained": 428,
+          "minRemoved": 63,
+          "local": {
+            "passages": 591,
+            "nearby": 464,
+            "same": 306,
+            "reversed": 4,
+            "unresolved": 154
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 455,
+          "maxFifoRetained": 410,
+          "minRemoved": 45,
+          "local": {
+            "passages": 1694,
+            "nearby": 1587,
+            "same": 475,
+            "reversed": 14,
+            "unresolved": 1098
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 1016,
+          "maxFifoRetained": 828,
+          "minRemoved": 188,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 1114,
+          "maxFifoRetained": 974,
+          "minRemoved": 140,
+          "local": {
+            "passages": 1742,
+            "nearby": 1643,
+            "same": 549,
+            "reversed": 25,
+            "unresolved": 1069
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 791,
+          "maxFifoRetained": 718,
+          "minRemoved": 73,
+          "local": {
+            "passages": 1483,
+            "nearby": 1374,
+            "same": 465,
+            "reversed": 8,
+            "unresolved": 901
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 806,
+          "maxFifoRetained": 704,
+          "minRemoved": 102,
+          "local": {
+            "passages": 1645,
+            "nearby": 1549,
+            "same": 443,
+            "reversed": 32,
+            "unresolved": 1074
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 258,
+          "maxFifoRetained": 248,
+          "minRemoved": 10,
+          "local": {
+            "passages": 982,
+            "nearby": 850,
+            "same": 493,
+            "reversed": 7,
+            "unresolved": 350
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 2017,
+          "maxFifoRetained": 1441,
+          "minRemoved": 576,
+          "local": {
+            "passages": 1293,
+            "nearby": 1169,
+            "same": 444,
+            "reversed": 33,
+            "unresolved": 692
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 235,
+          "maxFifoRetained": 201,
+          "minRemoved": 34,
+          "local": {
+            "passages": 50,
+            "nearby": 12,
+            "same": 11,
+            "reversed": 0,
+            "unresolved": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nov 13 PM",
+      "start": 1794603600,
+      "end": 1794610800,
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "reconstruction_sha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "time_basis": "receipt",
+      "raw_frames_by_site": [
+        {
+          "site": "Cranes Roost & SR-436",
+          "frames": 13233
+        },
+        {
+          "site": "Hattaway Dr & SR-436",
+          "frames": 13216
+        },
+        {
+          "site": "Renaissance Dr & SR-436",
+          "frames": 13294
+        },
+        {
+          "site": "Essex Ave & SR-436",
+          "frames": 13120
+        },
+        {
+          "site": "Plaza Entrance & SR-436",
+          "frames": 13333
+        },
+        {
+          "site": "Palm Springs Dr & SR-436",
+          "frames": 13218
+        },
+        {
+          "site": "Boston Ave & SR-436",
+          "frames": 13314
+        }
+      ],
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 1101,
+          "maxFifoRetained": 1043,
+          "minRemoved": 58,
+          "local": {
+            "passages": 2045,
+            "nearby": 1971,
+            "same": 465,
+            "reversed": 20,
+            "unresolved": 1486
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 765,
+          "maxFifoRetained": 652,
+          "minRemoved": 113,
+          "local": {
+            "passages": 1292,
+            "nearby": 1249,
+            "same": 521,
+            "reversed": 19,
+            "unresolved": 709
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 932,
+          "maxFifoRetained": 846,
+          "minRemoved": 86,
+          "local": {
+            "passages": 1613,
+            "nearby": 1491,
+            "same": 495,
+            "reversed": 14,
+            "unresolved": 982
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 840,
+          "maxFifoRetained": 610,
+          "minRemoved": 230,
+          "local": {
+            "passages": 812,
+            "nearby": 700,
+            "same": 445,
+            "reversed": 20,
+            "unresolved": 235
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 928,
+          "maxFifoRetained": 785,
+          "minRemoved": 143,
+          "local": {
+            "passages": 1565,
+            "nearby": 1438,
+            "same": 523,
+            "reversed": 22,
+            "unresolved": 893
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 1119,
+          "maxFifoRetained": 842,
+          "minRemoved": 277,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 1479,
+          "maxFifoRetained": 1244,
+          "minRemoved": 235,
+          "local": {
+            "passages": 1748,
+            "nearby": 1638,
+            "same": 526,
+            "reversed": 16,
+            "unresolved": 1096
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 1041,
+          "maxFifoRetained": 864,
+          "minRemoved": 177,
+          "local": {
+            "passages": 1679,
+            "nearby": 1626,
+            "same": 458,
+            "reversed": 20,
+            "unresolved": 1148
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 953,
+          "maxFifoRetained": 847,
+          "minRemoved": 106,
+          "local": {
+            "passages": 1633,
+            "nearby": 1530,
+            "same": 462,
+            "reversed": 35,
+            "unresolved": 1033
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 344,
+          "maxFifoRetained": 326,
+          "minRemoved": 18,
+          "local": {
+            "passages": 1066,
+            "nearby": 941,
+            "same": 511,
+            "reversed": 22,
+            "unresolved": 408
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 1917,
+          "maxFifoRetained": 1447,
+          "minRemoved": 470,
+          "local": {
+            "passages": 1503,
+            "nearby": 1392,
+            "same": 542,
+            "reversed": 40,
+            "unresolved": 810
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 216,
+          "maxFifoRetained": 182,
+          "minRemoved": 34,
+          "local": {
+            "passages": 99,
+            "nearby": 33,
+            "same": 26,
+            "reversed": 1,
+            "unresolved": 6
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 701,
+          "maxFifoRetained": 656,
+          "minRemoved": 45,
+          "local": {
+            "passages": 2277,
+            "nearby": 2205,
+            "same": 479,
+            "reversed": 31,
+            "unresolved": 1695
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 449,
+          "maxFifoRetained": 399,
+          "minRemoved": 50,
+          "local": {
+            "passages": 1260,
+            "nearby": 1202,
+            "same": 514,
+            "reversed": 24,
+            "unresolved": 664
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 738,
+          "maxFifoRetained": 682,
+          "minRemoved": 56,
+          "local": {
+            "passages": 2004,
+            "nearby": 1903,
+            "same": 563,
+            "reversed": 11,
+            "unresolved": 1329
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 775,
+          "maxFifoRetained": 610,
+          "minRemoved": 165,
+          "local": {
+            "passages": 997,
+            "nearby": 895,
+            "same": 507,
+            "reversed": 38,
+            "unresolved": 350
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 900,
+          "maxFifoRetained": 739,
+          "minRemoved": 161,
+          "local": {
+            "passages": 1783,
+            "nearby": 1694,
+            "same": 519,
+            "reversed": 35,
+            "unresolved": 1140
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 1081,
+          "maxFifoRetained": 812,
+          "minRemoved": 269,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 1353,
+          "maxFifoRetained": 1114,
+          "minRemoved": 239,
+          "local": {
+            "passages": 1858,
+            "nearby": 1753,
+            "same": 538,
+            "reversed": 33,
+            "unresolved": 1182
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 951,
+          "maxFifoRetained": 807,
+          "minRemoved": 144,
+          "local": {
+            "passages": 1650,
+            "nearby": 1581,
+            "same": 427,
+            "reversed": 13,
+            "unresolved": 1141
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 648,
+          "maxFifoRetained": 561,
+          "minRemoved": 87,
+          "local": {
+            "passages": 1613,
+            "nearby": 1516,
+            "same": 434,
+            "reversed": 28,
+            "unresolved": 1054
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 263,
+          "maxFifoRetained": 250,
+          "minRemoved": 13,
+          "local": {
+            "passages": 1031,
+            "nearby": 903,
+            "same": 481,
+            "reversed": 24,
+            "unresolved": 398
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 1938,
+          "maxFifoRetained": 1517,
+          "minRemoved": 421,
+          "local": {
+            "passages": 1678,
+            "nearby": 1574,
+            "same": 535,
+            "reversed": 31,
+            "unresolved": 1008
+          }
+        },
+        {
+          "hour": 2,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 223,
+          "maxFifoRetained": 192,
+          "minRemoved": 31,
+          "local": {
+            "passages": 78,
+            "nearby": 18,
+            "same": 15,
+            "reversed": 2,
+            "unresolved": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nov 24 transfer",
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "snapshot_sha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "reconstruction_sha256": "0541d6779380bccfe64f1beed49351ee5e14d71bf252d3c84383d503d98f21bc",
+      "time_basis": "receipt_debursted",
+      "raw_frames_by_site": [
+        {
+          "site": "Cranes Roost & SR-436",
+          "frames": 35930
+        },
+        {
+          "site": "Hattaway Dr & SR-436",
+          "frames": 34555
+        },
+        {
+          "site": "Renaissance Dr & SR-436",
+          "frames": 35969
+        },
+        {
+          "site": "Essex Ave & SR-436",
+          "frames": 30625
+        },
+        {
+          "site": "Plaza Entrance & SR-436",
+          "frames": 35601
+        },
+        {
+          "site": "Palm Springs Dr & SR-436",
+          "frames": 35967
+        },
+        {
+          "site": "Boston Ave & SR-436",
+          "frames": 34168
+        }
+      ],
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 867,
+          "maxFifoRetained": 803,
+          "minRemoved": 64,
+          "local": {
+            "passages": 1786,
+            "nearby": 1706,
+            "same": 493,
+            "reversed": 23,
+            "unresolved": 1190
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 534,
+          "maxFifoRetained": 477,
+          "minRemoved": 57,
+          "local": {
+            "passages": 1127,
+            "nearby": 1057,
+            "same": 507,
+            "reversed": 23,
+            "unresolved": 527
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 666,
+          "maxFifoRetained": 604,
+          "minRemoved": 62,
+          "local": {
+            "passages": 1485,
+            "nearby": 1380,
+            "same": 550,
+            "reversed": 11,
+            "unresolved": 819
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 609,
+          "maxFifoRetained": 504,
+          "minRemoved": 105,
+          "local": {
+            "passages": 654,
+            "nearby": 511,
+            "same": 331,
+            "reversed": 19,
+            "unresolved": 161
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 762,
+          "maxFifoRetained": 644,
+          "minRemoved": 118,
+          "local": {
+            "passages": 1399,
+            "nearby": 1275,
+            "same": 481,
+            "reversed": 37,
+            "unresolved": 757
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 739,
+          "maxFifoRetained": 618,
+          "minRemoved": 121,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 729,
+          "maxFifoRetained": 646,
+          "minRemoved": 83,
+          "local": {
+            "passages": 1595,
+            "nearby": 1482,
+            "same": 516,
+            "reversed": 25,
+            "unresolved": 941
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 572,
+          "maxFifoRetained": 521,
+          "minRemoved": 51,
+          "local": {
+            "passages": 1499,
+            "nearby": 1435,
+            "same": 460,
+            "reversed": 12,
+            "unresolved": 963
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 520,
+          "maxFifoRetained": 446,
+          "minRemoved": 74,
+          "local": {
+            "passages": 1467,
+            "nearby": 1361,
+            "same": 384,
+            "reversed": 42,
+            "unresolved": 935
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 232,
+          "maxFifoRetained": 223,
+          "minRemoved": 9,
+          "local": {
+            "passages": 864,
+            "nearby": 731,
+            "same": 465,
+            "reversed": 13,
+            "unresolved": 253
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 1474,
+          "maxFifoRetained": 1064,
+          "minRemoved": 410,
+          "local": {
+            "passages": 1232,
+            "nearby": 1141,
+            "same": 411,
+            "reversed": 21,
+            "unresolved": 709
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 161,
+          "maxFifoRetained": 137,
+          "minRemoved": 24,
+          "local": {
+            "passages": 94,
+            "nearby": 44,
+            "same": 39,
+            "reversed": 2,
+            "unresolved": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "Later transfer",
+      "start": 1796355351.4130719,
+      "end": 1796358951.4130719,
+      "snapshot_sha256": "b6b64675e3a39199d5579daba84f051f0579ce4e6d5db8250b70e42d8eae2b01",
+      "reconstruction_sha256": "bbae610f3f00324c5b3cfc7bfa5d94065373bd4733c94da05afa2dc76b07e8a9",
+      "time_basis": "receipt_debursted",
+      "raw_frames_by_site": [
+        {
+          "site": "Cranes Roost & SR-436",
+          "frames": 36000
+        },
+        {
+          "site": "Hattaway Dr & SR-436",
+          "frames": 35770
+        },
+        {
+          "site": "Renaissance Dr & SR-436",
+          "frames": 35907
+        },
+        {
+          "site": "Essex Ave & SR-436",
+          "frames": 35016
+        },
+        {
+          "site": "Plaza Entrance & SR-436",
+          "frames": 34144
+        },
+        {
+          "site": "Palm Springs Dr & SR-436",
+          "frames": 35998
+        },
+        {
+          "site": "Boston Ave & SR-436",
+          "frames": 35093
+        }
+      ],
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 86,
+          "maxFifoRetained": 86,
+          "minRemoved": 0,
+          "local": {
+            "passages": 472,
+            "nearby": 348,
+            "same": 164,
+            "reversed": 12,
+            "unresolved": 172
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 55,
+          "maxFifoRetained": 53,
+          "minRemoved": 2,
+          "local": {
+            "passages": 312,
+            "nearby": 214,
+            "same": 121,
+            "reversed": 16,
+            "unresolved": 77
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 26,
+          "maxFifoRetained": 26,
+          "minRemoved": 0,
+          "local": {
+            "passages": 457,
+            "nearby": 322,
+            "same": 148,
+            "reversed": 1,
+            "unresolved": 173
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 94,
+          "maxFifoRetained": 82,
+          "minRemoved": 12,
+          "local": {
+            "passages": 228,
+            "nearby": 120,
+            "same": 88,
+            "reversed": 5,
+            "unresolved": 27
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 23,
+          "maxFifoRetained": 22,
+          "minRemoved": 1,
+          "local": {
+            "passages": 471,
+            "nearby": 332,
+            "same": 144,
+            "reversed": 15,
+            "unresolved": 173
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 214,
+          "maxFifoRetained": 189,
+          "minRemoved": 25,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 105,
+          "maxFifoRetained": 101,
+          "minRemoved": 4,
+          "local": {
+            "passages": 434,
+            "nearby": 314,
+            "same": 147,
+            "reversed": 0,
+            "unresolved": 167
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 97,
+          "maxFifoRetained": 97,
+          "minRemoved": 0,
+          "local": {
+            "passages": 515,
+            "nearby": 374,
+            "same": 199,
+            "reversed": 8,
+            "unresolved": 167
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 24,
+          "maxFifoRetained": 24,
+          "minRemoved": 0,
+          "local": {
+            "passages": 440,
+            "nearby": 300,
+            "same": 122,
+            "reversed": 11,
+            "unresolved": 167
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 24,
+          "maxFifoRetained": 24,
+          "minRemoved": 0,
+          "local": {
+            "passages": 289,
+            "nearby": 183,
+            "same": 135,
+            "reversed": 2,
+            "unresolved": 46
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 272,
+          "maxFifoRetained": 255,
+          "minRemoved": 17,
+          "local": {
+            "passages": 343,
+            "nearby": 195,
+            "same": 111,
+            "reversed": 8,
+            "unresolved": 76
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 16,
+          "maxFifoRetained": 15,
+          "minRemoved": 1,
+          "local": {
+            "passages": 15,
+            "nearby": 1,
+            "same": 1,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 7 transfer",
+      "start": 1796648139.521684,
+      "end": 1796651739.521684,
+      "snapshot_sha256": "12126e9a0d6ca1dfe1a1e703e951cda9d434c33f48ab305b849aec837dd08a6a",
+      "reconstruction_sha256": "37552f585c7a6d71e9ea7c92b59c7be40fa401d389811dff4a8f18f753239426",
+      "time_basis": "receipt_debursted",
+      "raw_frames_by_site": [
+        {
+          "site": "Cranes Roost & SR-436",
+          "frames": 1369
+        },
+        {
+          "site": "Hattaway Dr & SR-436",
+          "frames": 1121
+        },
+        {
+          "site": "Renaissance Dr & SR-436",
+          "frames": 677
+        },
+        {
+          "site": "Essex Ave & SR-436",
+          "frames": 1019
+        },
+        {
+          "site": "Plaza Entrance & SR-436",
+          "frames": 1049
+        },
+        {
+          "site": "Palm Springs Dr & SR-436",
+          "frames": 1026
+        },
+        {
+          "site": "Boston Ave & SR-436",
+          "frames": 683
+        }
+      ],
+      "rows": [
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Cranes Roost → Hattaway Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Hattaway Dr → Cranes Roost",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Hattaway Dr → Renaissance Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 1,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Renaissance Dr → Hattaway Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Renaissance Dr → Essex Ave",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Essex Ave → Renaissance Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Essex Ave → Plaza Entrance",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 1,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Plaza Entrance → Essex Ave",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 1,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 3,
+            "nearby": 1,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 1
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "eastbound",
+          "block": "Palm Springs Dr → Boston Ave",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "hour": 1,
+          "direction": "westbound",
+          "block": "Boston Ave → Palm Springs Dr",
+          "assigned": 0,
+          "maxFifoRetained": 0,
+          "minRemoved": 0,
+          "local": {
+            "passages": 0,
+            "nearby": 0,
+            "same": 0,
+            "reversed": 0,
+            "unresolved": 0
+          }
+        }
+      ]
+    }
+  ]
+}

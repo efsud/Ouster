@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westbound CTM · Florida SR-436</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-accuracy.css">
+<link rel="stylesheet" href="/florida-westbound.css">
+<script defer src="/vendor/leaflet.js"></script>
+<script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script>
+<script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-westbound-metrics.js"></script>
+<script defer src="/florida-approach-review.js"></script>
+<script defer src="/florida-plaza-bias.js"></script>
+<script defer src="/florida-plaza-timing.js"></script>
+<script defer src="/florida-plaza-release.js"></script>
+<script defer src="/florida-plaza-recovery.js"></script>
+<script defer src="/florida-discharge-review.js"></script>
+<script defer src="/florida-plaza-clock.js"></script>
+<script defer src="/florida-road-time.js"></script>
+<script defer src="/florida-hattaway-bounds.js"></script>
+<script defer src="/florida-missing-delay.js"></script>
+<script defer src="/florida-plaza-cells.js"></script>
+<script defer src="/florida-plaza-arrivals.js"></script>
+<script defer src="/florida-plaza-coverage.js"></script>
+<script defer src="/florida-palm-turn.js"></script>
+<script defer src="/florida-ctm-choice.js"></script>
+<script defer src="/florida-ctm-coverage.js"></script>
+<script defer src="/florida-ctm-gate-csv.js"></script>
+<script defer src="/florida-ctm-labels.js"></script>
+<script defer src="/florida-movements.js"></script>
+<script defer src="/florida-shared-turn.js"></script>
+<script defer src="/florida-turn-terms.js"></script>
+<script defer src="/florida-right-turn.js"></script>
+<script defer src="/florida-joint-phases.js"></script>
+<script defer src="/florida-graph-pilot.js"></script>
+<script defer src="/florida-error-ledger.js"></script>
+<script defer src="/florida-ledger-view.js"></script>
+<script defer src="/florida-westbound.js"></script>
+</head>
+<body data-florida-page="westbound"><main>
+<header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Recorded traffic</div>
+<h1 id="studyHeading">Westbound traffic at seven intersections</h1><a href="/florida-sandbox.html#network">Compare offline signal schedules</a></div>
+<button id="download" disabled>Export both hours · CSV</button></header>
+<p id="exportError" role="alert" hidden>Could not verify the gate samples. The two-hour export is unavailable. The archived file below uses delay coverage for both measures.</p>
+<div id="status" role="status">Loading the archived comparisons…</div>
+<div id="report" hidden>
+<div class="toolbar">
+<label>Recording · America/New_York<select id="date">
+<option value="dec">Dec 10, 2026 · Recheck</option><option value="nov">Nov 24, 2026 · Calibration</option></select></label>
+<label>What changed<select id="mode">
+<option value="full">Boston gate + arrival timing</option>
+<option value="gate">Boston gate only</option>
+<option value="timing">Arrival timing only</option>
+<option value="original">All changes since original CTM</option></select></label>
+<label id="rampPicker" hidden>Release duration<select id="ramp"></select></label>
+<label id="clockPicker" hidden>Plaza signal assumption<select id="assumption">
+<option value="continuous">Green until yellow</option><option value="yellow">Yellow only · Control</option></select></label>
+<label>Direction<select id="dir"><option value="westbound">Westbound</option><option value="eastbound">Eastbound</option></select></label>
+<label>Map labels<select id="metric"><option value="count">Entry error</option><option value="delay">Delay error</option><option value="entries">CTM entries</option></select></label>
+<label>Map interval<select id="bin"></select></label>
+</div>
+<a hidden id="rightLink" href="?date=nov&amp;mode=right&amp;site=4&amp;dir=westbound&amp;metric=delay&amp;bin=0#overview">Check right-turn speeds · November 24 →</a>
+<a hidden id="graphLink" href="?date=nov&amp;mode=graph&amp;site=5&amp;dir=eastbound&amp;metric=delay&amp;bin=0#overview">Graph CTM pilot · November 24 →</a>
+<a hidden id="sharedLink" href="?date=nov&amp;mode=shared&amp;site=5&amp;dir=eastbound&amp;metric=delay&amp;bin=0#overview">Compare shared lanes · November 24 →</a>
+<a id="reviewLink" hidden href="?mode=local&amp;site=4&amp;metric=delay">Explore Plaza delay and Hattaway track coverage →</a>
+<a hidden id="dischargeLink" href="?date=nov&amp;mode=discharge&amp;site=4&amp;dir=westbound&amp;metric=delay">Review the November discharge test →</a>
+<a hidden id="clockLink" href="?date=nov&amp;mode=clock&amp;site=4&amp;dir=westbound&amp;metric=delay&amp;bin=6">Review gaps in Plaza’s signal reports →</a>
+<a id="roadLink" href="#roadTime" hidden>See where simulated time changed ↓</a>
+<a id="missingLink" href="#missingDelay" hidden>Check the impact of missing data ↓</a>
+<a id="boundsLink" href="#hattawayBounds" hidden>Check missing travel time at Hattaway ↓</a>
+<p id="decision"></p>
+<div id="scores" aria-label="Full-hour mean absolute errors"></div>
+<details id="modelChoice" hidden>
+<summary>Why we kept the timed CTM · Compare model errors and export all seven sites</summary>
+<div id="choiceBody" aria-live="polite"></div>
+<div id="siteMix" hidden>
+<button id="mixButton" aria-controls="mixBody" aria-expanded="false">Did the two recordings cover the same approaches?</button>
+<div id="mixBody" hidden>
+<div class="row"><strong>Timed CTM · Nov 24 → Dec 10 · Full hours</strong><button id="mixCsv">Export coverage · CSV</button></div>
+<p>Choose a measure below. <b>All eligible</b> uses every scored interval. <b>Same mix</b> compares the same intersections and directions, with the same weights, on both dates. Each approach keeps its own hourly mean error and gets the smaller of its two interval counts as its weight. Published scores stay unchanged.</p>
+<div id="mixSummary" role="group" aria-label="Choose an error measure for the site breakdown"></div>
+<div id="mixDetail" aria-live="polite"></div>
+<p class="muted">The two recordings start at 13:16:39 and 14:39:20 in America/New_York. Traffic and signals differ. No times or vehicle identities are paired across dates.</p>
+</div></div></details>
+<section class="overview" id="overview" tabindex="-1">
+<div class="row"><h2 id="maptitle"></h2>
+<div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>
+<a id="cellLink" href="#plazaCells" hidden>Compare Plaza cells ↓</a>
+<button id="palmAccess" aria-controls="palmInfo" aria-pressed="false" hidden>Palm → Plaza access</button>
+<button id="fit">Fit corridor</button></div></div>
+<div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i><span id="neutralLabel">Unchanged or unscored</span></div></div>
+<div id="map" aria-label="Corridor map with selectable intersections"></div>
+<div id="palmInfo" aria-live="polite" hidden></div>
+<div id="cellLegend" hidden aria-live="polite"></div>
+<div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
+<div id="compareLocal" hidden></div>
+<div id="selected" aria-live="polite"></div>
+<nav class="studyNav" aria-label="Map results">
+<a href="#detail" id="showCharts">Five-minute charts and exclusions ↓</a>
+<a href="#errorLedger" id="ledgerLink" hidden>Explain count and delay errors ↓</a>
+<a href="#dischargeFocus" id="sharedDetail" hidden>Trial turns and side streets ↓</a>
+<a href="#movements" id="movementLink" hidden>Turns and signal coverage ↓</a>
+<a href="#jointSignals" id="jointLink" hidden>Check missing phase IDs ↓</a>
+<a href="#modelChoice" id="compareChoice" hidden>Compare models ↑</a>
+</nav>
+<div id="matrix" class="scroll"></div>
+<p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Hattaway’s westbound scores here always use 60 m. Select an intersection to see its counts and delays below.</p>
+</section>
+<details id="errorLedger" hidden>
+<summary>Why did delay and count errors move differently?</summary>
+<div class="row ledgerControls">
+<label>Intersection<select id="ledgerSite"></select></label>
+<label>Direction<select id="ledgerDir"></select></label>
+<label>Interval<select id="ledgerBin"></select></label>
+<a href="#overview">Show on the map ↑</a>
+</div>
+<div id="ledgerBody" aria-live="polite"></div>
+<details id="ledgerAll"><summary>Which intersections contributed most? · Full hour</summary>
+<div id="ledgerInfluence"></div>
+</details>
+<div class="row ledgerDownloads">
+<button type="button" id="ledgerCsv">Download 168 comparisons · CSV</button>
+<button type="button" id="omitCsv">Download 17 omission checks · CSV</button>
+</div>
+<p class="muted">November 24 calibration hour · The selected trial was rejected. Fractional vehicles represent traffic in the model. The observed counts and completed tracks have different coverage.</p>
+</details>
+<details id="movements" hidden>
+<summary>Through, left and right turns · Signal coverage</summary>
+<div class="row movementTools">
+<label>Intersection<select id="turnSite"></select></label>
+<label>Recording<select id="turnDate"></select></label>
+<label>Signal window<select id="turnBin"></select></label>
+<button id="turnCsv">Export all 7 sites · CSV</button>
+<a href="#overview">Back to the map ↑</a>
+</div>
+<div id="movementBody" aria-live="polite"></div>
+</details>
+<details id="jointSignals" hidden>
+<summary>Can another phase explain a signal gap? · November 24</summary>
+<div class="row jointTools">
+<label>Intersection<select id="jointSite"></select></label>
+<label>Target phase<select id="jointTarget"></select></label>
+<label>Compare with<select id="jointSource"></select></label>
+<label>Movement window<select id="jointBin"></select></label>
+<button id="jointCsv">Export 392 comparisons · CSV</button>
+<a href="#overview">Back to the map ↑</a>
+</div>
+<div id="jointBody" aria-live="polite"></div>
+</details>
+<section id="roadTime" aria-label="Simulated time by approach" hidden></section>
+<section id="missingDelay" aria-label="Missing data and CTM error" hidden></section>
+<section id="plazaCells" aria-label="Plaza westbound cell comparison" hidden></section>
+<section id="plazaSupply" aria-label="Plaza westbound arrival timing" hidden>
+<details><summary>Can arrivals from Palm Springs explain the time spent at Plaza?</summary>
+<div id="supplyBody"></div>
+<details id="plazaCoverage" hidden>
+<summary>Could missed detections explain the difference? Check the original counts</summary>
+<div class="row"><label>Extra time on either side of each five-second block<select id="coverageSlack"></select></label>
+<button id="coverageCsv">Export unscaled checks · CSV</button></div>
+<div id="coverageBody" aria-live="polite"></div>
+<div class="cellChoices"><button data-coverage-bin="0">Full hour</button><button data-coverage-bin="4">13:31 · Adjusted time</button>
+<button data-coverage-bin="8">13:51 · No timing flags</button><a href="#maptitle">Back to map ↑</a></div>
+</details></details>
+</section>
+<section id="dischargeFocus" hidden></section>
+<section id="explainLocal" hidden></section>
+<section id="hattawayBounds" hidden></section>
+<section id="plazaBias" hidden>
+<details><summary>Plaza WB · Test the separate delay adjustment using only earlier intervals</summary>
+<div id="biasBody"></div></details>
+</section>
+<section id="plazaTiming" hidden></section>
+<section id="detail" tabindex="-1">
+<nav class="studyNav" aria-label="Chart navigation"><a id="chartReturn" href="#overview">Back to the map ↑</a></nav>
+<div class="row"><h2 id="place"></h2><label class="inline">Intersection <select id="site"></select></label></div>
+<p id="support"></p>
+<div id="chartkey"><i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>CTM before <i style="background:#276ca3"></i>CTM after &nbsp; · &nbsp; Shaded intervals are unscored</div>
+<div id="plots"></div>
+<p class="muted">Choose a five-minute interval in either chart to update the map. The table includes measurements that failed the checks. These are diagnostic only.</p>
+<div class="row" id="dischargeTables" hidden>
+  <div><button data-error="count">Entry errors</button> <button data-error="delay">Delay errors</button></div>
+  <span class="muted">Timed CTM → trial · Signed error = model − recorded</span>
+</div>
+<div class="scroll" id="rows"></div>
+<p class="muted" id="estimateLabel" hidden>¹ Separate November adjustment, shown only when applied. It never changes the simulated flow.</p>
+<details id="dischargeSupport" hidden><summary>Queue lengths, signal coverage and track availability</summary><div id="coverageRows"></div></details>
+</section>
+<section>
+<h2>How the estimates compare</h2>
+<p id="method"></p>
+<div id="stages" class="scroll"></div>
+<p id="sensitivity"></p>
+<details><summary>How the replay and error checks work</summary>
+<p>Observed entry crossings at Boston supply the westbound boundary. Cranes Roost supplies the eastbound boundary. Both counts are excluded from scoring. A boundary vehicle can still have a measured traversal delay. Internal entries come from the connected CTM cells. Side-street demand, turn shares, storage, signal assignments and the 600-second warm-up procedure are fixed.</p>
+<p>Both runs use the same revised observations. The original CTM option also includes the effect of recovering explicit signal reports. The Plaza signal gap view separately tests assumptions about missing phase reports. All other comparisons use the same recovered clock in both runs. The recorded signal history and scoring coverage stay fixed. Missing reports remain unknown in the baseline. Renaissance and Plaza use assumed movement mappings. Map positions and lane geometry are approximate.</p>
+<p>One pair is one direction at one site over five minutes. Entry error is the absolute difference between simulated and recorded gate crossings. Delay is mean traversal time over the last 60 metres minus 60 / 17.8816 seconds. Delay error compares those means. The corridor summary weights each eligible pair equally in both directions. It measures error in local delays, not end-to-end journey time.</p>
+<p>Require 240 seconds each of frame and original through-signal coverage, at least half of downstream detections linked to an entry, and 15 intact measured trips for delay. Unsupported zeros, missing model values and gaps receive no score. The shared-lane trial must lower pooled delay error while protecting count accuracy separately in each direction and preserving every scored pair in both halves and the full hour. The Boston replay must lower westbound count error. The separate Plaza study must lower Plaza delay error without raising either directional count error or corridor delay error. Both checks require no lost pairs. Numerical differences below 10⁻⁸ are treated as zero.</p>
+<p>The two recorded hours have been reviewed previously. December 8 only retained filtered tracks for this purpose, so recovered boundary counts are unavailable. This is a retrospective comparison. Independent observations are still needed to establish field accuracy.</p>
+</details>
+<div id="archiveNote">
+<p id="archiveHelp">The top CSV button uses the gate sample for each measure. For reproducibility, this original file reports delay coverage on entry rows too. Those samples differ at Cranes Roost and Essex Ave westbound. All scores and exclusions are unchanged.</p>
+<button id="archiveCsv" aria-describedby="archiveHelp">Download original archive · CSV</button>
+</div>
+<p><a href="/florida-gate-audit.html?dir=westbound&amp;site=6&amp;detail=1">Inspect Boston’s gate</a> &nbsp; · &nbsp; <a href="/florida-phase-study.html">Review the phase reports</a></p>
+</section>
+</div></main></body></html>

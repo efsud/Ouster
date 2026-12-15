@@ -1,0 +1,2830 @@
+{
+  "method": "full_kpi_chain_heldout_traversals_v1",
+  "withheldReportSha256": "cc2905ba988a5b3c685707b448f3d1a3cf2f2d67ad204f3a7c69ca98b191efa1",
+  "ownershipReportSha256": "2b963f12dd7baa5ba29438ee6952fdabac70f2e55d6aa806a60e62f0215532a8",
+  "runs": [
+    {
+      "start": 1794571200,
+      "end": 1794578400,
+      "clock": "receipt",
+      "snapshotSha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "layersSha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "rows": [
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 34,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 22,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 8,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 2096,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 54,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 12,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 142,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 382,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 24,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 12,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 848,
+          "expectedTrips": 8,
+          "trips": 8,
+          "rawTravelTimeLowerSumS": 29.658857822418213,
+          "rawTravelTimeUpperSumS": 31.150837659835815,
+          "baseline": {
+            "coverage": {
+              "completed": 8,
+              "recoveredByFullChain": 8
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 8
+            },
+            "entry": {
+              "n": 8,
+              "early": 8,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 56.53064869320081,
+              "signedErrorSumS": -56.53064869320081,
+              "sameFiveMinuteBin": 8
+            },
+            "stop": {
+              "n": 8,
+              "early": 8,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 9.919886288616402,
+              "signedErrorSumS": -9.919886288616402,
+              "sameFiveMinuteBin": 8
+            },
+            "duration": {
+              "n": 8,
+              "early": 0,
+              "inside": 0,
+              "late": 8,
+              "absoluteErrorSumS": 45.87288360514593,
+              "signedErrorSumS": 45.87288360514593,
+              "predictedTravelTimeSumS": 77.02372126498175
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 8,
+              "recoveredByFullChain": 8
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 8
+            },
+            "entry": {
+              "n": 8,
+              "early": 8,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 56.53064869320081,
+              "signedErrorSumS": -56.53064869320081,
+              "sameFiveMinuteBin": 8
+            },
+            "stop": {
+              "n": 8,
+              "early": 6,
+              "inside": 2,
+              "late": 0,
+              "absoluteErrorSumS": 8.226364534756499,
+              "signedErrorSumS": -8.226364534756499,
+              "sameFiveMinuteBin": 8
+            },
+            "duration": {
+              "n": 8,
+              "early": 0,
+              "inside": 0,
+              "late": 8,
+              "absoluteErrorSumS": 47.615324781410486,
+              "signedErrorSumS": 47.615324781410486,
+              "predictedTravelTimeSumS": 78.76616244124631
+            }
+          },
+          "paired": {
+            "n": 8,
+            "originalErrorSumS": 45.87288360514593,
+            "adjustedErrorSumS": 47.615324781410486,
+            "worsened": 8,
+            "newlyScored": {
+              "n": 8,
+              "originalErrorSumS": 45.87288360514593,
+              "adjustedErrorSumS": 47.615324781410486,
+              "worsened": 8
+            }
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 12,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 10,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 10,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 2750,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 116,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 90,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 210,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 450,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 38,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 6,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 48,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 1052,
+          "expectedTrips": 11,
+          "trips": 11,
+          "rawTravelTimeLowerSumS": 37.26678133010864,
+          "rawTravelTimeUpperSumS": 39.308565616607666,
+          "baseline": {
+            "coverage": {
+              "completed": 11,
+              "recoveredByFullChain": 11
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 11
+            },
+            "entry": {
+              "n": 11,
+              "early": 11,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 62.04156884800204,
+              "signedErrorSumS": -62.04156884800204,
+              "sameFiveMinuteBin": 11
+            },
+            "stop": {
+              "n": 11,
+              "early": 11,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 13.554876901135685,
+              "signedErrorSumS": -13.554876901135685,
+              "sameFiveMinuteBin": 11
+            },
+            "duration": {
+              "n": 11,
+              "early": 0,
+              "inside": 0,
+              "late": 11,
+              "absoluteErrorSumS": 47.51913523185476,
+              "signedErrorSumS": 47.51913523185476,
+              "predictedTravelTimeSumS": 86.82770084846243
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 11,
+              "recoveredByFullChain": 11
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 11
+            },
+            "entry": {
+              "n": 11,
+              "early": 11,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 62.04156884800204,
+              "signedErrorSumS": -62.04156884800204,
+              "sameFiveMinuteBin": 11
+            },
+            "stop": {
+              "n": 11,
+              "early": 10,
+              "inside": 1,
+              "late": 0,
+              "absoluteErrorSumS": 11.402674479660163,
+              "signedErrorSumS": -11.402674479660163,
+              "sameFiveMinuteBin": 11
+            },
+            "duration": {
+              "n": 11,
+              "early": 0,
+              "inside": 0,
+              "late": 11,
+              "absoluteErrorSumS": 49.700278048784185,
+              "signedErrorSumS": 49.700278048784185,
+              "predictedTravelTimeSumS": 89.00884366539185
+            }
+          },
+          "paired": {
+            "n": 11,
+            "originalErrorSumS": 47.51913523185476,
+            "adjustedErrorSumS": 49.700278048784185,
+            "worsened": 10,
+            "newlyScored": {
+              "n": 11,
+              "originalErrorSumS": 47.51913523185476,
+              "adjustedErrorSumS": 49.700278048784185,
+              "worsened": 10,
+              "improved": 1
+            },
+            "improved": 1
+          }
+        }
+      ]
+    },
+    {
+      "start": 1794603600,
+      "end": 1794610800,
+      "clock": "receipt",
+      "snapshotSha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "layersSha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "rows": [
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 238,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 32,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 18,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 2174,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 116,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 66,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 728,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 420,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 194,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 34,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 216,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 2058,
+          "expectedTrips": 18,
+          "trips": 18,
+          "rawTravelTimeLowerSumS": 73.50277400016785,
+          "rawTravelTimeUpperSumS": 77.01653265953064,
+          "baseline": {
+            "coverage": {
+              "completed": 18,
+              "recoveredByFullChain": 12,
+              "completedOnIsolatedHalf": 6
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 12,
+              "sameLinkNearHalfEstimate + sameLinkNearHalfEstimate": 6
+            },
+            "entry": {
+              "n": 18,
+              "early": 16,
+              "inside": 1,
+              "late": 1,
+              "absoluteErrorSumS": 76.48042161681045,
+              "signedErrorSumS": -76.06628553345948,
+              "sameFiveMinuteBin": 18
+            },
+            "stop": {
+              "n": 18,
+              "early": 15,
+              "inside": 2,
+              "late": 1,
+              "absoluteErrorSumS": 17.709002516014408,
+              "signedErrorSumS": -17.694487944748772,
+              "sameFiveMinuteBin": 18
+            },
+            "duration": {
+              "n": 18,
+              "early": 2,
+              "inside": 0,
+              "late": 16,
+              "absoluteErrorSumS": 58.63531524831512,
+              "signedErrorSumS": 57.12409037284658,
+              "predictedTravelTimeSumS": 133.73260706596182
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 18,
+              "recoveredByFullChain": 12,
+              "completedOnIsolatedHalf": 6
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 12,
+              "sameLinkNearHalfEstimate + sameLinkNearHalfEstimate": 6
+            },
+            "entry": {
+              "n": 18,
+              "early": 16,
+              "inside": 1,
+              "late": 1,
+              "absoluteErrorSumS": 76.28308104663685,
+              "signedErrorSumS": -75.87143667283291,
+              "sameFiveMinuteBin": 18
+            },
+            "stop": {
+              "n": 18,
+              "early": 16,
+              "inside": 2,
+              "late": 0,
+              "absoluteErrorSumS": 15.800140432246621,
+              "signedErrorSumS": -15.800140432246621,
+              "sameFiveMinuteBin": 18
+            },
+            "duration": {
+              "n": 18,
+              "early": 2,
+              "inside": 1,
+              "late": 15,
+              "absoluteErrorSumS": 60.11021481279292,
+              "signedErrorSumS": 58.668113097548456,
+              "predictedTravelTimeSumS": 135.24625264085378
+            }
+          },
+          "paired": {
+            "n": 18,
+            "originalErrorSumS": 58.63531524831512,
+            "adjustedErrorSumS": 60.11021481279292,
+            "worsened": 12,
+            "newlyScored": {
+              "n": 12,
+              "originalErrorSumS": 43.086611606729036,
+              "adjustedErrorSumS": 44.77742087780305,
+              "worsened": 10,
+              "improved": 2
+            },
+            "improved": 6,
+            "alreadyScored": {
+              "n": 6,
+              "originalErrorSumS": 15.548703641586087,
+              "adjustedErrorSumS": 15.332793934989866,
+              "improved": 4,
+              "worsened": 2
+            }
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 280,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 56,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 6,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 2328,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 88,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 86,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 518,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 426,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 94,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 30,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 182,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 1872,
+          "expectedTrips": 23,
+          "trips": 23,
+          "rawTravelTimeLowerSumS": 126.60492324829102,
+          "rawTravelTimeUpperSumS": 130.92464542388916,
+          "baseline": {
+            "coverage": {
+              "completed": 23,
+              "recoveredByFullChain": 16,
+              "completedOnIsolatedHalf": 7
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 14,
+              "sameLinkFarHalfEstimate + sameLinkMidpointSegment": 1,
+              "sameLinkNearHalfEstimate + sameLinkNearHalfEstimate": 7,
+              "sameLinkFarHalfEstimate + sameLinkFarHalfEstimate": 1
+            },
+            "entry": {
+              "n": 23,
+              "early": 22,
+              "inside": 0,
+              "late": 1,
+              "absoluteErrorSumS": 204.3557895499389,
+              "signedErrorSumS": -198.80305881082404,
+              "sameFiveMinuteBin": 23
+            },
+            "stop": {
+              "n": 23,
+              "early": 20,
+              "inside": 2,
+              "late": 1,
+              "absoluteErrorSumS": 69.6663616928472,
+              "signedErrorSumS": -69.22564811348275,
+              "sameFiveMinuteBin": 23
+            },
+            "duration": {
+              "n": 23,
+              "early": 1,
+              "inside": 0,
+              "late": 22,
+              "absoluteErrorSumS": 133.0602941719144,
+              "signedErrorSumS": 127.61594206637619,
+              "predictedTravelTimeSumS": 258.33128244227646
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 23,
+              "recoveredByFullChain": 16,
+              "completedOnIsolatedHalf": 7
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 15,
+              "sameLinkNearHalfEstimate + sameLinkNearHalfEstimate": 7,
+              "sameLinkFarHalfEstimate + sameLinkFarHalfEstimate": 1
+            },
+            "entry": {
+              "n": 23,
+              "early": 22,
+              "inside": 0,
+              "late": 1,
+              "absoluteErrorSumS": 203.97689330728008,
+              "signedErrorSumS": -198.42082786025185,
+              "sameFiveMinuteBin": 23
+            },
+            "stop": {
+              "n": 23,
+              "early": 20,
+              "inside": 2,
+              "late": 1,
+              "absoluteErrorSumS": 67.3509685335398,
+              "signedErrorSumS": -66.94502471458372,
+              "sameFiveMinuteBin": 23
+            },
+            "duration": {
+              "n": 23,
+              "early": 1,
+              "inside": 0,
+              "late": 22,
+              "absoluteErrorSumS": 134.9631364439997,
+              "signedErrorSumS": 129.51920785339507,
+              "predictedTravelTimeSumS": 260.23454822929534
+            }
+          },
+          "paired": {
+            "n": 23,
+            "originalErrorSumS": 133.0602941719144,
+            "adjustedErrorSumS": 134.9631364439997,
+            "worsened": 18,
+            "newlyScored": {
+              "n": 16,
+              "originalErrorSumS": 69.49753164141839,
+              "adjustedErrorSumS": 71.03930951340999,
+              "worsened": 13,
+              "improved": 2,
+              "same": 1
+            },
+            "improved": 4,
+            "alreadyScored": {
+              "n": 7,
+              "originalErrorSumS": 63.562762530496,
+              "adjustedErrorSumS": 63.92382693058971,
+              "improved": 2,
+              "worsened": 5
+            },
+            "same": 1
+          }
+        }
+      ]
+    },
+    {
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "clock": "receipt_debursted",
+      "snapshotSha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "layersSha256": "0541d6779380bccfe64f1beed49351ee5e14d71bf252d3c84383d503d98f21bc",
+      "rows": [
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 142,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 26,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 14,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 1250,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 98,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 28,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 182,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 138,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 74,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 4,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 84,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 536,
+          "expectedTrips": 6,
+          "trips": 6,
+          "rawTravelTimeLowerSumS": 26.13988709449768,
+          "rawTravelTimeUpperSumS": 27.28666090965271,
+          "baseline": {
+            "coverage": {
+              "completed": 6,
+              "recoveredByFullChain": 6
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 5,
+              "sameLinkMidpointSegment + sameLinkNearHalfEstimate": 1
+            },
+            "entry": {
+              "n": 6,
+              "early": 6,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 20.514315553523602,
+              "signedErrorSumS": -20.514315553523602,
+              "sameFiveMinuteBin": 6
+            },
+            "stop": {
+              "n": 6,
+              "early": 6,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 6.196847726114811,
+              "signedErrorSumS": -6.196847726114811,
+              "sameFiveMinuteBin": 6
+            },
+            "duration": {
+              "n": 6,
+              "early": 0,
+              "inside": 0,
+              "late": 6,
+              "absoluteErrorSumS": 13.672502894013405,
+              "signedErrorSumS": 13.672502894013405,
+              "predictedTravelTimeSumS": 40.959163803666115
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 6,
+              "recoveredByFullChain": 6
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 6
+            },
+            "entry": {
+              "n": 6,
+              "early": 6,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 20.514315553523602,
+              "signedErrorSumS": -20.514315553523602,
+              "sameFiveMinuteBin": 6
+            },
+            "stop": {
+              "n": 6,
+              "early": 6,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 4.526257473518854,
+              "signedErrorSumS": -4.526257473518854,
+              "sameFiveMinuteBin": 6
+            },
+            "duration": {
+              "n": 6,
+              "early": 0,
+              "inside": 0,
+              "late": 6,
+              "absoluteErrorSumS": 15.343093146609363,
+              "signedErrorSumS": 15.343093146609363,
+              "predictedTravelTimeSumS": 42.62975405626207
+            }
+          },
+          "paired": {
+            "n": 6,
+            "originalErrorSumS": 13.672502894013405,
+            "adjustedErrorSumS": 15.343093146609363,
+            "worsened": 6,
+            "newlyScored": {
+              "n": 6,
+              "originalErrorSumS": 13.672502894013405,
+              "adjustedErrorSumS": 15.343093146609363,
+              "worsened": 6
+            }
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 122,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 68,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 18,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 1280,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 66,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 56,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 144,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 176,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 44,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 26,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 56,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 516,
+          "expectedTrips": 1,
+          "trips": 1,
+          "rawTravelTimeLowerSumS": 2.6797802448272705,
+          "rawTravelTimeUpperSumS": 2.9311718940734863,
+          "baseline": {
+            "coverage": {
+              "completed": 1,
+              "recoveredByFullChain": 1
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 1
+            },
+            "entry": {
+              "n": 1,
+              "early": 1,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 1.1286756720555786,
+              "signedErrorSumS": -1.1286756720555786,
+              "sameFiveMinuteBin": 1
+            },
+            "stop": {
+              "n": 1,
+              "early": 1,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 0.28295936285167045,
+              "signedErrorSumS": -0.28295936285167045,
+              "sameFiveMinuteBin": 1
+            },
+            "duration": {
+              "n": 1,
+              "early": 0,
+              "inside": 0,
+              "late": 1,
+              "absoluteErrorSumS": 0.7399903055570576,
+              "signedErrorSumS": 0.7399903055570576,
+              "predictedTravelTimeSumS": 3.671162199630544
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 1,
+              "recoveredByFullChain": 1
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 1
+            },
+            "entry": {
+              "n": 1,
+              "early": 1,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 1.1286756720555786,
+              "signedErrorSumS": -1.1286756720555786,
+              "sameFiveMinuteBin": 1
+            },
+            "stop": {
+              "n": 1,
+              "early": 1,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 0.19911912850147928,
+              "signedErrorSumS": -0.19911912850147928,
+              "sameFiveMinuteBin": 1
+            },
+            "duration": {
+              "n": 1,
+              "early": 0,
+              "inside": 0,
+              "late": 1,
+              "absoluteErrorSumS": 0.8238305399072487,
+              "signedErrorSumS": 0.8238305399072487,
+              "predictedTravelTimeSumS": 3.755002433980735
+            }
+          },
+          "paired": {
+            "n": 1,
+            "originalErrorSumS": 0.7399903055570576,
+            "adjustedErrorSumS": 0.8238305399072487,
+            "worsened": 1,
+            "newlyScored": {
+              "n": 1,
+              "originalErrorSumS": 0.7399903055570576,
+              "adjustedErrorSumS": 0.8238305399072487,
+              "worsened": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": 1796931560.4163442,
+      "end": 1796935160.4163442,
+      "clock": "receipt_debursted",
+      "snapshotSha256": "17300bf24bd9c2572440145aedc52a4a1122befbd437057822644fed6a52853e",
+      "layersSha256": "42ccb5e5cb95dc7a21b2ff41503f0b02f86fe169ede3f2becaf98566522e44e8",
+      "rows": [
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 100,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 36,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 10,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 1046,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 100,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 28,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 250,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 168,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 66,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 8,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 54,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 1,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 730,
+          "expectedTrips": 2,
+          "trips": 2,
+          "rawTravelTimeLowerSumS": 5.972833156585693,
+          "rawTravelTimeUpperSumS": 6.281743764877319,
+          "baseline": {
+            "coverage": {
+              "completed": 2,
+              "recoveredByFullChain": 2
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 2
+            },
+            "entry": {
+              "n": 2,
+              "early": 2,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 25.293425029719288,
+              "signedErrorSumS": -25.293425029719288,
+              "sameFiveMinuteBin": 2
+            },
+            "stop": {
+              "n": 2,
+              "early": 2,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 9.348085951327562,
+              "signedErrorSumS": -9.348085951327562,
+              "sameFiveMinuteBin": 2
+            },
+            "duration": {
+              "n": 2,
+              "early": 0,
+              "inside": 0,
+              "late": 2,
+              "absoluteErrorSumS": 15.798221225227053,
+              "signedErrorSumS": 15.798221225227053,
+              "predictedTravelTimeSumS": 22.079964990104372
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 2,
+              "recoveredByFullChain": 2
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 2
+            },
+            "entry": {
+              "n": 2,
+              "early": 2,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 25.293425029719288,
+              "signedErrorSumS": -25.293425029719288,
+              "sameFiveMinuteBin": 2
+            },
+            "stop": {
+              "n": 2,
+              "early": 2,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 9.123556575079988,
+              "signedErrorSumS": -9.123556575079988,
+              "sameFiveMinuteBin": 2
+            },
+            "duration": {
+              "n": 2,
+              "early": 0,
+              "inside": 0,
+              "late": 2,
+              "absoluteErrorSumS": 16.022750601474627,
+              "signedErrorSumS": 16.022750601474627,
+              "predictedTravelTimeSumS": 22.304494366351946
+            }
+          },
+          "paired": {
+            "n": 2,
+            "originalErrorSumS": 15.798221225227053,
+            "adjustedErrorSumS": 16.022750601474627,
+            "worsened": 2,
+            "newlyScored": {
+              "n": 2,
+              "originalErrorSumS": 15.798221225227053,
+              "adjustedErrorSumS": 16.022750601474627,
+              "worsened": 2
+            }
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "direction": "eastbound",
+          "eligibleEnds": 100,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "direction": "eastbound",
+          "eligibleEnds": 40,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "direction": "eastbound",
+          "eligibleEnds": 10,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "direction": "eastbound",
+          "eligibleEnds": 1080,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "direction": "eastbound",
+          "eligibleEnds": 98,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "direction": "eastbound",
+          "eligibleEnds": 64,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "direction": "westbound",
+          "eligibleEnds": 190,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "direction": "westbound",
+          "eligibleEnds": 174,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "direction": "westbound",
+          "eligibleEnds": 26,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "direction": "westbound",
+          "eligibleEnds": 12,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "direction": "westbound",
+          "eligibleEnds": 54,
+          "expectedTrips": 0,
+          "trips": 0,
+          "rawTravelTimeLowerSumS": 0,
+          "rawTravelTimeUpperSumS": 0,
+          "baseline": {
+            "coverage": {},
+            "sources": {}
+          },
+          "candidate": {
+            "coverage": {},
+            "sources": {}
+          },
+          "paired": {
+            "n": 0,
+            "originalErrorSumS": 0,
+            "adjustedErrorSumS": 0
+          }
+        },
+        {
+          "period": 2,
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "direction": "westbound",
+          "eligibleEnds": 690,
+          "expectedTrips": 5,
+          "trips": 5,
+          "rawTravelTimeLowerSumS": 21.51916790008545,
+          "rawTravelTimeUpperSumS": 22.400716543197632,
+          "baseline": {
+            "coverage": {
+              "completed": 5,
+              "recoveredByFullChain": 5
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 5
+            },
+            "entry": {
+              "n": 5,
+              "early": 5,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 23.694817439967665,
+              "signedErrorSumS": -23.694817439967665,
+              "sameFiveMinuteBin": 5
+            },
+            "stop": {
+              "n": 5,
+              "early": 5,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 5.439930229395941,
+              "signedErrorSumS": -5.439930229395941,
+              "sameFiveMinuteBin": 5
+            },
+            "duration": {
+              "n": 5,
+              "early": 0,
+              "inside": 0,
+              "late": 5,
+              "absoluteErrorSumS": 17.840836869919258,
+              "signedErrorSumS": 17.840836869919258,
+              "predictedTravelTimeSumS": 40.24155341311689
+            }
+          },
+          "candidate": {
+            "coverage": {
+              "completed": 5,
+              "recoveredByFullChain": 5
+            },
+            "sources": {
+              "sameLinkFarHalfEstimate + sameLinkNearHalfEstimate": 5
+            },
+            "entry": {
+              "n": 5,
+              "early": 5,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 23.694817439967665,
+              "signedErrorSumS": -23.694817439967665,
+              "sameFiveMinuteBin": 5
+            },
+            "stop": {
+              "n": 5,
+              "early": 5,
+              "inside": 0,
+              "late": 0,
+              "absoluteErrorSumS": 4.57897296044348,
+              "signedErrorSumS": -4.57897296044348,
+              "sameFiveMinuteBin": 5
+            },
+            "duration": {
+              "n": 5,
+              "early": 0,
+              "inside": 0,
+              "late": 5,
+              "absoluteErrorSumS": 18.70179413887172,
+              "signedErrorSumS": 18.70179413887172,
+              "predictedTravelTimeSumS": 41.10251068206935
+            }
+          },
+          "paired": {
+            "n": 5,
+            "originalErrorSumS": 17.840836869919258,
+            "adjustedErrorSumS": 18.70179413887172,
+            "worsened": 5,
+            "newlyScored": {
+              "n": 5,
+              "originalErrorSumS": 17.840836869919258,
+              "adjustedErrorSumS": 18.70179413887172,
+              "worsened": 5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

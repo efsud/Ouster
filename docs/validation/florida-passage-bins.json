@@ -1,0 +1,1591 @@
+{
+  "method": "spatial_midpoint_5s_bins_v1",
+  "binSeconds": 5,
+  "runs": [
+    {
+      "label": "Nov 13 AM",
+      "start": 1794571200,
+      "end": 1794578400,
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "reconstruction_sha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1545,
+            "calibrationExcluded": 497,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 122,
+            "straddledIssued": 20,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 926,
+            "correctBins": 922,
+            "issued": 878,
+            "correctIssued": 878
+          },
+          "field": {
+            "proposed": 404,
+            "anchors": 292,
+            "envelope": 77,
+            "unresolved": 35,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 606,
+            "calibrationExcluded": 212,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 39,
+            "straddledIssued": 7,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 355,
+            "correctBins": 355,
+            "issued": 331,
+            "correctIssued": 331
+          },
+          "field": {
+            "proposed": 292,
+            "anchors": 142,
+            "envelope": 104,
+            "unresolved": 46,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1514,
+            "calibrationExcluded": 482,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 129,
+            "straddledIssued": 17,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 903,
+            "correctBins": 901,
+            "issued": 853,
+            "correctIssued": 853
+          },
+          "field": {
+            "proposed": 553,
+            "anchors": 271,
+            "envelope": 217,
+            "unresolved": 65,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 0,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 0,
+            "correctBins": 0,
+            "issued": 0,
+            "correctIssued": 0
+          },
+          "field": {
+            "proposed": 394,
+            "anchors": 105,
+            "envelope": 151,
+            "unresolved": 138,
+            "missing": 0
+          },
+          "receiverMask": {
+            "withInterior": 600,
+            "calibrationExcluded": 209,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 40,
+            "straddledIssued": 7,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 351,
+            "correctBins": 351,
+            "issued": 329,
+            "correctIssued": 329
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1715,
+            "calibrationExcluded": 528,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 120,
+            "straddledIssued": 26,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1067,
+            "correctBins": 1065,
+            "issued": 1026,
+            "correctIssued": 1026
+          },
+          "field": {
+            "proposed": 419,
+            "anchors": 207,
+            "envelope": 137,
+            "unresolved": 75,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 949,
+            "calibrationExcluded": 266,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 81,
+            "straddledIssued": 16,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 602,
+            "correctBins": 602,
+            "issued": 578,
+            "correctIssued": 578
+          },
+          "field": {
+            "proposed": 986,
+            "anchors": 2,
+            "envelope": 534,
+            "unresolved": 450,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1635,
+            "calibrationExcluded": 477,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 110,
+            "straddledIssued": 24,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1048,
+            "correctBins": 1048,
+            "issued": 993,
+            "correctIssued": 993
+          },
+          "field": {
+            "proposed": 949,
+            "anchors": 511,
+            "envelope": 343,
+            "unresolved": 95,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 918,
+            "calibrationExcluded": 293,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 68,
+            "straddledIssued": 14,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 557,
+            "correctBins": 556,
+            "issued": 535,
+            "correctIssued": 535
+          },
+          "field": {
+            "proposed": 581,
+            "anchors": 362,
+            "envelope": 158,
+            "unresolved": 61,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1585,
+            "calibrationExcluded": 501,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 109,
+            "straddledIssued": 16,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 975,
+            "correctBins": 974,
+            "issued": 927,
+            "correctIssued": 927
+          },
+          "field": {
+            "proposed": 598,
+            "anchors": 374,
+            "envelope": 136,
+            "unresolved": 88,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 42,
+            "calibrationExcluded": 11,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 5,
+            "straddledIssued": 1,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 26,
+            "correctBins": 26,
+            "issued": 24,
+            "correctIssued": 24
+          },
+          "field": {
+            "proposed": 183,
+            "anchors": 127,
+            "envelope": 47,
+            "unresolved": 9,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 2312,
+            "calibrationExcluded": 730,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 170,
+            "straddledIssued": 39,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1412,
+            "correctBins": 1411,
+            "issued": 1347,
+            "correctIssued": 1347
+          },
+          "field": {
+            "proposed": 1960,
+            "anchors": 15,
+            "envelope": 955,
+            "unresolved": 990,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 65,
+            "calibrationExcluded": 13,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 3,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 49,
+            "correctBins": 49,
+            "issued": 41,
+            "correctIssued": 41
+          },
+          "field": {
+            "proposed": 203,
+            "anchors": 0,
+            "envelope": 37,
+            "unresolved": 166,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1521,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 168,
+            "straddledIssued": 30,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1353,
+            "correctBins": 1353,
+            "issued": 1281,
+            "correctIssued": 1281
+          },
+          "field": {
+            "proposed": 550,
+            "anchors": 385,
+            "envelope": 123,
+            "unresolved": 42,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 578,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 74,
+            "straddledIssued": 5,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 504,
+            "correctBins": 504,
+            "issued": 460,
+            "correctIssued": 460
+          },
+          "field": {
+            "proposed": 419,
+            "anchors": 217,
+            "envelope": 132,
+            "unresolved": 70,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1490,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 148,
+            "straddledIssued": 27,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1342,
+            "correctBins": 1340,
+            "issued": 1269,
+            "correctIssued": 1269
+          },
+          "field": {
+            "proposed": 696,
+            "anchors": 334,
+            "envelope": 276,
+            "unresolved": 86,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 0,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 0,
+            "correctBins": 0,
+            "issued": 0,
+            "correctIssued": 0
+          },
+          "field": {
+            "proposed": 491,
+            "anchors": 95,
+            "envelope": 198,
+            "unresolved": 198,
+            "missing": 0
+          },
+          "receiverMask": {
+            "withInterior": 549,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 73,
+            "straddledIssued": 5,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 476,
+            "correctBins": 476,
+            "issued": 436,
+            "correctIssued": 436
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1515,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 162,
+            "straddledIssued": 39,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1353,
+            "correctBins": 1352,
+            "issued": 1320,
+            "correctIssued": 1320
+          },
+          "field": {
+            "proposed": 455,
+            "anchors": 227,
+            "envelope": 173,
+            "unresolved": 55,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1043,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 93,
+            "straddledIssued": 19,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 950,
+            "correctBins": 949,
+            "issued": 902,
+            "correctIssued": 902
+          },
+          "field": {
+            "proposed": 1016,
+            "anchors": 6,
+            "envelope": 499,
+            "unresolved": 511,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1545,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 165,
+            "straddledIssued": 34,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1380,
+            "correctBins": 1380,
+            "issued": 1327,
+            "correctIssued": 1327
+          },
+          "field": {
+            "proposed": 1114,
+            "anchors": 545,
+            "envelope": 429,
+            "unresolved": 140,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 975,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 101,
+            "straddledIssued": 18,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 874,
+            "correctBins": 874,
+            "issued": 828,
+            "correctIssued": 828
+          },
+          "field": {
+            "proposed": 791,
+            "anchors": 452,
+            "envelope": 213,
+            "unresolved": 126,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1544,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 145,
+            "straddledIssued": 22,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1399,
+            "correctBins": 1397,
+            "issued": 1303,
+            "correctIssued": 1303
+          },
+          "field": {
+            "proposed": 806,
+            "anchors": 460,
+            "envelope": 202,
+            "unresolved": 144,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 36,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 4,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 32,
+            "correctBins": 32,
+            "issued": 29,
+            "correctIssued": 29
+          },
+          "field": {
+            "proposed": 258,
+            "anchors": 173,
+            "envelope": 61,
+            "unresolved": 24,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 2202,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 246,
+            "straddledIssued": 36,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1956,
+            "correctBins": 1954,
+            "issued": 1833,
+            "correctIssued": 1833
+          },
+          "field": {
+            "proposed": 2017,
+            "anchors": 6,
+            "envelope": 797,
+            "unresolved": 1214,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 63,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 7,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 56,
+            "correctBins": 56,
+            "issued": 48,
+            "correctIssued": 48
+          },
+          "field": {
+            "proposed": 235,
+            "anchors": 0,
+            "envelope": 38,
+            "unresolved": 197,
+            "missing": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nov 13 PM",
+      "start": 1794603600,
+      "end": 1794610800,
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "reconstruction_sha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1455,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 159,
+            "straddledIssued": 30,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1296,
+            "correctBins": 1292,
+            "issued": 1179,
+            "correctIssued": 1179
+          },
+          "field": {
+            "proposed": 1101,
+            "anchors": 677,
+            "envelope": 316,
+            "unresolved": 108,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 613,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 59,
+            "straddledIssued": 6,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 554,
+            "correctBins": 552,
+            "issued": 461,
+            "correctIssued": 461
+          },
+          "field": {
+            "proposed": 765,
+            "anchors": 301,
+            "envelope": 219,
+            "unresolved": 245,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1639,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 172,
+            "straddledIssued": 31,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1467,
+            "correctBins": 1467,
+            "issued": 1401,
+            "correctIssued": 1401
+          },
+          "field": {
+            "proposed": 932,
+            "anchors": 408,
+            "envelope": 377,
+            "unresolved": 147,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 0,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 0,
+            "correctBins": 0,
+            "issued": 0,
+            "correctIssued": 0
+          },
+          "field": {
+            "proposed": 840,
+            "anchors": 80,
+            "envelope": 233,
+            "unresolved": 527,
+            "missing": 0
+          },
+          "receiverMask": {
+            "withInterior": 570,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 52,
+            "straddledIssued": 4,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 518,
+            "correctBins": 516,
+            "issued": 434,
+            "correctIssued": 434
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1326,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 139,
+            "straddledIssued": 23,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1187,
+            "correctBins": 1186,
+            "issued": 1128,
+            "correctIssued": 1128
+          },
+          "field": {
+            "proposed": 928,
+            "anchors": 255,
+            "envelope": 408,
+            "unresolved": 265,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 795,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 98,
+            "straddledIssued": 7,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 697,
+            "correctBins": 697,
+            "issued": 603,
+            "correctIssued": 603
+          },
+          "field": {
+            "proposed": 1119,
+            "anchors": 0,
+            "envelope": 252,
+            "unresolved": 867,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1151,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 134,
+            "straddledIssued": 22,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1017,
+            "correctBins": 1016,
+            "issued": 968,
+            "correctIssued": 968
+          },
+          "field": {
+            "proposed": 1479,
+            "anchors": 661,
+            "envelope": 615,
+            "unresolved": 203,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 902,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 108,
+            "straddledIssued": 5,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 794,
+            "correctBins": 793,
+            "issued": 718,
+            "correctIssued": 718
+          },
+          "field": {
+            "proposed": 1041,
+            "anchors": 435,
+            "envelope": 315,
+            "unresolved": 291,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1497,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 176,
+            "straddledIssued": 37,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1321,
+            "correctBins": 1319,
+            "issued": 1229,
+            "correctIssued": 1229
+          },
+          "field": {
+            "proposed": 953,
+            "anchors": 536,
+            "envelope": 233,
+            "unresolved": 184,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 67,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 10,
+            "straddledIssued": 1,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 57,
+            "correctBins": 57,
+            "issued": 47,
+            "correctIssued": 47
+          },
+          "field": {
+            "proposed": 344,
+            "anchors": 199,
+            "envelope": 79,
+            "unresolved": 66,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 2386,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 248,
+            "straddledIssued": 45,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 2138,
+            "correctBins": 2136,
+            "issued": 1998,
+            "correctIssued": 1998
+          },
+          "field": {
+            "proposed": 1917,
+            "anchors": 15,
+            "envelope": 864,
+            "unresolved": 1038,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 62,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 9,
+            "straddledIssued": 1,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 53,
+            "correctBins": 53,
+            "issued": 45,
+            "correctIssued": 45
+          },
+          "field": {
+            "proposed": 216,
+            "anchors": 0,
+            "envelope": 30,
+            "unresolved": 186,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1671,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 186,
+            "straddledIssued": 26,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1485,
+            "correctBins": 1485,
+            "issued": 1360,
+            "correctIssued": 1360
+          },
+          "field": {
+            "proposed": 701,
+            "anchors": 463,
+            "envelope": 150,
+            "unresolved": 88,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 761,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 88,
+            "straddledIssued": 7,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 673,
+            "correctBins": 671,
+            "issued": 571,
+            "correctIssued": 571
+          },
+          "field": {
+            "proposed": 449,
+            "anchors": 190,
+            "envelope": 123,
+            "unresolved": 136,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1770,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 177,
+            "straddledIssued": 33,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1593,
+            "correctBins": 1592,
+            "issued": 1497,
+            "correctIssued": 1497
+          },
+          "field": {
+            "proposed": 738,
+            "anchors": 390,
+            "envelope": 260,
+            "unresolved": 88,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 0,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 0,
+            "correctBins": 0,
+            "issued": 0,
+            "correctIssued": 0
+          },
+          "field": {
+            "proposed": 775,
+            "anchors": 95,
+            "envelope": 261,
+            "unresolved": 419,
+            "missing": 0
+          },
+          "receiverMask": {
+            "withInterior": 726,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 82,
+            "straddledIssued": 7,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 644,
+            "correctBins": 641,
+            "issued": 541,
+            "correctIssued": 541
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1696,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 190,
+            "straddledIssued": 32,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1506,
+            "correctBins": 1504,
+            "issued": 1428,
+            "correctIssued": 1428
+          },
+          "field": {
+            "proposed": 900,
+            "anchors": 258,
+            "envelope": 342,
+            "unresolved": 300,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 818,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 86,
+            "straddledIssued": 6,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 732,
+            "correctBins": 729,
+            "issued": 632,
+            "correctIssued": 632
+          },
+          "field": {
+            "proposed": 1081,
+            "anchors": 0,
+            "envelope": 279,
+            "unresolved": 802,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1153,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 125,
+            "straddledIssued": 25,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1028,
+            "correctBins": 1027,
+            "issued": 961,
+            "correctIssued": 961
+          },
+          "field": {
+            "proposed": 1353,
+            "anchors": 619,
+            "envelope": 537,
+            "unresolved": 197,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 852,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 79,
+            "straddledIssued": 5,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 773,
+            "correctBins": 773,
+            "issued": 680,
+            "correctIssued": 680
+          },
+          "field": {
+            "proposed": 951,
+            "anchors": 434,
+            "envelope": 261,
+            "unresolved": 256,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 1374,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 146,
+            "straddledIssued": 24,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1228,
+            "correctBins": 1226,
+            "issued": 1112,
+            "correctIssued": 1112
+          },
+          "field": {
+            "proposed": 648,
+            "anchors": 336,
+            "envelope": 177,
+            "unresolved": 135,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 60,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 7,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 53,
+            "correctBins": 53,
+            "issued": 44,
+            "correctIssued": 44
+          },
+          "field": {
+            "proposed": 263,
+            "anchors": 136,
+            "envelope": 69,
+            "unresolved": 58,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 2489,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 294,
+            "straddledIssued": 42,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 2195,
+            "correctBins": 2191,
+            "issued": 2035,
+            "correctIssued": 2035
+          },
+          "field": {
+            "proposed": 1938,
+            "anchors": 6,
+            "envelope": 861,
+            "unresolved": 1071,
+            "missing": 0
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "mask": {
+            "withInterior": 54,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 4,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 50,
+            "correctBins": 50,
+            "issued": 37,
+            "correctIssued": 37
+          },
+          "field": {
+            "proposed": 223,
+            "anchors": 0,
+            "envelope": 33,
+            "unresolved": 190,
+            "missing": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 8 evening",
+      "start": 1796778060,
+      "end": 1796781660,
+      "snapshot_sha256": "e3529d2c729a3bc40c74aa46d18ac74fa3fa5ba9c906b358efbe729ae1ba70f9",
+      "reconstruction_sha256": null,
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 766,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 83,
+            "straddledIssued": 11,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 683,
+            "correctBins": 682,
+            "issued": 629,
+            "correctIssued": 629
+          },
+          "field": null
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 435,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 48,
+            "straddledIssued": 1,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 387,
+            "correctBins": 387,
+            "issued": 331,
+            "correctIssued": 331
+          },
+          "field": null
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 882,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 96,
+            "straddledIssued": 18,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 786,
+            "correctBins": 786,
+            "issued": 748,
+            "correctIssued": 748
+          },
+          "field": null
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 0,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 0,
+            "correctBins": 0,
+            "issued": 0,
+            "correctIssued": 0
+          },
+          "field": null,
+          "receiverMask": {
+            "withInterior": 433,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 48,
+            "straddledIssued": 1,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 385,
+            "correctBins": 385,
+            "issued": 330,
+            "correctIssued": 330
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 831,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 84,
+            "straddledIssued": 18,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 747,
+            "correctBins": 744,
+            "issued": 718,
+            "correctIssued": 718
+          },
+          "field": null
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 722,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 81,
+            "straddledIssued": 10,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 641,
+            "correctBins": 640,
+            "issued": 596,
+            "correctIssued": 596
+          },
+          "field": null
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 766,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 78,
+            "straddledIssued": 17,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 688,
+            "correctBins": 688,
+            "issued": 645,
+            "correctIssued": 645
+          },
+          "field": null
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 585,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 64,
+            "straddledIssued": 10,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 521,
+            "correctBins": 520,
+            "issued": 488,
+            "correctIssued": 488
+          },
+          "field": null
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 890,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 91,
+            "straddledIssued": 23,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 799,
+            "correctBins": 796,
+            "issued": 758,
+            "correctIssued": 758
+          },
+          "field": null
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 17,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 17,
+            "correctBins": 17,
+            "issued": 16,
+            "correctIssued": 16
+          },
+          "field": null
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 1263,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 121,
+            "straddledIssued": 33,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 1142,
+            "correctBins": 1137,
+            "issued": 1060,
+            "correctIssued": 1060
+          },
+          "field": null
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "mask": {
+            "withInterior": 16,
+            "calibrationExcluded": 0,
+            "unbracketed": 0,
+            "recrossed": 0,
+            "straddled": 0,
+            "straddledIssued": 0,
+            "straddledImpossible": 0,
+            "straddledIssuedImpossible": 0,
+            "resolved": 16,
+            "correctBins": 16,
+            "issued": 14,
+            "correctIssued": 14
+          },
+          "field": null
+        }
+      ]
+    }
+  ]
+}

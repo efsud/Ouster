@@ -1,0 +1,4403 @@
+{
+  "method": "same_sensor_post_prefix_gate_brackets_v1",
+  "sourceReportSha256": "9d273a8bae70cf09ee19f47128b609c7001d6af6aaa96aa0d1c2c040c31c5465",
+  "ownershipReportSha256": "2b963f12dd7baa5ba29438ee6952fdabac70f2e55d6aa806a60e62f0215532a8",
+  "runs": [
+    {
+      "start": 1794571200,
+      "end": 1794578400,
+      "clock": "receipt",
+      "rows": [
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 17,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 17,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 10
+          },
+          "entryScreen": {
+            "unseen": 10
+          },
+          "stopScreen": {
+            "unseen": 10
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1048,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1048,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 61,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 10,
+            "continuousPair": 10
+          },
+          "entryScreen": {
+            "unseen": 10
+          },
+          "stopScreen": {
+            "unseen": 10
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 71,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 163,
+            "continuousPair": 80
+          },
+          "entryScreen": {
+            "mappedAccess": 51,
+            "unseen": 29
+          },
+          "stopScreen": {
+            "unseen": 80
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 28,
+            "continuousPair": 22
+          },
+          "entryScreen": {
+            "mappedAccess": 7,
+            "unseen": 15
+          },
+          "stopScreen": {
+            "unseen": 21,
+            "heldOut": 1
+          },
+          "stop": {
+            "references": 1,
+            "baselineScored": 1,
+            "baselineInside": 0,
+            "baselineErrorSumS": 0.26111234420056917,
+            "candidateScored": 1,
+            "candidateInside": 0,
+            "candidateErrorSumS": 0.11342131723381499,
+            "pairedBaselineErrorSumS": 0.26111234420056917,
+            "pairedCandidateErrorSumS": 0.11342131723381499,
+            "better": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 191,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 12
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "heldOut": 3,
+            "unseen": 2
+          },
+          "stop": {
+            "references": 3,
+            "baselineScored": 3,
+            "baselineInside": 1,
+            "baselineErrorSumS": 3.354361401597771,
+            "candidateScored": 3,
+            "candidateInside": 1,
+            "candidateErrorSumS": 3.354361401597771,
+            "pairedBaselineErrorSumS": 3.354361401597771,
+            "pairedCandidateErrorSumS": 3.354361401597771,
+            "same": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 413,
+            "continuousPair": 411
+          },
+          "entryScreen": {
+            "unseen": 390,
+            "heldOut": 21
+          },
+          "stopScreen": {
+            "unseen": 109,
+            "heldOut": 302
+          },
+          "stop": {
+            "references": 302,
+            "baselineScored": 298,
+            "baselineInside": 22,
+            "baselineErrorSumS": 88.27538273789341,
+            "candidateScored": 299,
+            "candidateInside": 39,
+            "candidateErrorSumS": 75.27935808267647,
+            "pairedBaselineErrorSumS": 87.46380560852103,
+            "pairedCandidateErrorSumS": 75.27935808267647,
+            "worse": 22,
+            "better": 254,
+            "same": 21,
+            "baselineMissing": 4,
+            "candidateMissing": 3
+          },
+          "entry": {
+            "references": 21,
+            "baselineMissing": 18,
+            "candidateMissing": 18,
+            "baselineScored": 3,
+            "baselineInside": 1,
+            "baselineErrorSumS": 1.0709680897791714,
+            "candidateScored": 3,
+            "candidateInside": 1,
+            "candidateErrorSumS": 1.0563585356780436,
+            "pairedBaselineErrorSumS": 1.0709680897791714,
+            "pairedCandidateErrorSumS": 1.0563585356780436,
+            "same": 1,
+            "better": 2
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 18
+          },
+          "traversal": {
+            "references": 8,
+            "baselineMissing": 8,
+            "candidateMissing": 8
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 2,
+            "beforeScoredWindow": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 424,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1375,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1375
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 58
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 58,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 45
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 45,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 90,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 15,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 105,
+            "continuousPair": 11
+          },
+          "entryScreen": {
+            "unseen": 11
+          },
+          "stopScreen": {
+            "unseen": 11
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 160,
+            "continuousPair": 121
+          },
+          "entryScreen": {
+            "mappedAccess": 82,
+            "unseen": 39
+          },
+          "stopScreen": {
+            "unseen": 121
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 65,
+            "continuousPair": 65
+          },
+          "entryScreen": {
+            "mappedAccess": 43,
+            "unseen": 21,
+            "nonuniqueOrReverse": 1
+          },
+          "stopScreen": {
+            "unseen": 63,
+            "touchesPlotStrip": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 219,
+            "continuousPair": 19
+          },
+          "entryScreen": {
+            "unseen": 19
+          },
+          "stopScreen": {
+            "unseen": 19
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 6,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 19,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 10
+          },
+          "entryScreen": {
+            "unseen": 10
+          },
+          "stopScreen": {
+            "unseen": 10
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 24
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 24
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "heldOut": 4
+          },
+          "stop": {
+            "references": 4,
+            "baselineScored": 3,
+            "baselineInside": 1,
+            "baselineErrorSumS": 6.715449354362136,
+            "candidateScored": 3,
+            "candidateInside": 1,
+            "candidateErrorSumS": 6.715449354362136,
+            "pairedBaselineErrorSumS": 6.715449354362136,
+            "pairedCandidateErrorSumS": 6.715449354362136,
+            "same": 3,
+            "baselineMissing": 1,
+            "candidateMissing": 1
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 513,
+            "continuousPair": 510
+          },
+          "entryScreen": {
+            "unseen": 469,
+            "heldOut": 41
+          },
+          "stopScreen": {
+            "heldOut": 323,
+            "unseen": 186,
+            "nonuniqueOrReverse": 1
+          },
+          "stop": {
+            "references": 323,
+            "baselineScored": 318,
+            "baselineInside": 14,
+            "baselineErrorSumS": 112.80192151893289,
+            "candidateScored": 321,
+            "candidateInside": 27,
+            "candidateErrorSumS": 98.44260950618309,
+            "pairedBaselineErrorSumS": 112.77996554935862,
+            "pairedCandidateErrorSumS": 98.40887842853817,
+            "better": 272,
+            "same": 12,
+            "worse": 33,
+            "baselineMissing": 5,
+            "candidateMissing": 2
+          },
+          "entry": {
+            "references": 41,
+            "baselineMissing": 36,
+            "candidateMissing": 36,
+            "baselineScored": 5,
+            "baselineInside": 0,
+            "baselineErrorSumS": 3.64192114065645,
+            "candidateScored": 5,
+            "candidateInside": 0,
+            "candidateErrorSumS": 3.539589833338141,
+            "pairedBaselineErrorSumS": 3.64192114065645,
+            "pairedCandidateErrorSumS": 3.539589833338141,
+            "better": 5
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 36
+          },
+          "traversal": {
+            "references": 11,
+            "baselineMissing": 11,
+            "candidateMissing": 11
+          },
+          "stopBaselineMiss": {
+            "beforeScoredWindow": 1,
+            "afterScoredWindow": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 526,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        }
+      ]
+    },
+    {
+      "start": 1794603600,
+      "end": 1794610800,
+      "clock": "receipt",
+      "rows": [
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 119
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 119,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 16,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 16,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 9
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 9,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1087,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 2,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1087,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 58
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 58,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 33,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 33,
+            "continuousPair": 19
+          },
+          "entryScreen": {
+            "unseen": 19
+          },
+          "stopScreen": {
+            "unseen": 19
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 299,
+            "continuousPair": 12
+          },
+          "entryScreen": {
+            "unseen": 12
+          },
+          "stopScreen": {
+            "unseen": 12
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 65,
+            "continuousPair": 64
+          },
+          "entryScreen": {
+            "unseen": 64
+          },
+          "stopScreen": {
+            "unseen": 64
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 364,
+            "continuousPair": 37
+          },
+          "entryScreen": {
+            "unseen": 37
+          },
+          "stopScreen": {
+            "unseen": 37
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 194,
+            "continuousPair": 136
+          },
+          "entryScreen": {
+            "mappedAccess": 86,
+            "unseen": 49,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 136
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 16,
+            "continuousPair": 16
+          },
+          "entryScreen": {
+            "mappedAccess": 11,
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 16
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 202,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 97,
+            "continuousPair": 14
+          },
+          "entryScreen": {
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 14
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 77,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 20,
+            "continuousPair": 19
+          },
+          "entryScreen": {
+            "unseen": 19
+          },
+          "stopScreen": {
+            "unseen": 19
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 17,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 17,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 108,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 2,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 108,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 51,
+            "continuousPair": 28
+          },
+          "entryScreen": {
+            "unseen": 28
+          },
+          "stopScreen": {
+            "heldOut": 13,
+            "unseen": 14,
+            "touchesPlotStrip": 1
+          },
+          "stop": {
+            "references": 13,
+            "baselineMissing": 1,
+            "candidateMissing": 1,
+            "baselineScored": 12,
+            "baselineInside": 1,
+            "baselineErrorSumS": 9.842210842257467,
+            "candidateScored": 12,
+            "candidateInside": 1,
+            "candidateErrorSumS": 9.842210842257467,
+            "pairedBaselineErrorSumS": 9.842210842257467,
+            "pairedCandidateErrorSumS": 9.842210842257467,
+            "same": 12
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 978,
+            "continuousPair": 977
+          },
+          "entryScreen": {
+            "unseen": 929,
+            "heldOut": 48
+          },
+          "stopScreen": {
+            "heldOut": 487,
+            "unseen": 476,
+            "nonuniqueOrReverse": 14
+          },
+          "stop": {
+            "references": 487,
+            "baselineScored": 463,
+            "baselineInside": 33,
+            "baselineErrorSumS": 252.0387301146663,
+            "candidateScored": 474,
+            "candidateInside": 43,
+            "candidateErrorSumS": 228.97937150845573,
+            "pairedBaselineErrorSumS": 251.6864201813234,
+            "pairedCandidateErrorSumS": 226.63584197193055,
+            "better": 359,
+            "same": 21,
+            "worse": 80,
+            "candidateMissing": 13,
+            "baselineMissing": 24
+          },
+          "entry": {
+            "references": 48,
+            "baselineMissing": 25,
+            "candidateMissing": 25,
+            "baselineScored": 23,
+            "baselineInside": 2,
+            "baselineErrorSumS": 29.158093370224194,
+            "candidateScored": 23,
+            "candidateInside": 2,
+            "candidateErrorSumS": 28.60439852177373,
+            "pairedBaselineErrorSumS": 29.158093370224194,
+            "pairedCandidateErrorSumS": 28.60439852177373,
+            "better": 11,
+            "worse": 10,
+            "same": 2
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 25
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 16,
+            "beforeScoredWindow": 8
+          },
+          "traversal": {
+            "references": 18,
+            "baselineMissing": 12,
+            "candidateMissing": 12,
+            "baselineScored": 6,
+            "baselineInside": 0,
+            "baselineErrorSumS": 15.548703641586087,
+            "candidateScored": 6,
+            "candidateInside": 1,
+            "candidateErrorSumS": 15.332793934989809,
+            "pairedBaselineErrorSumS": 15.548703641586087,
+            "pairedCandidateErrorSumS": 15.332793934989809,
+            "better": 4,
+            "worse": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1029,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 140,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 135,
+            "continuousPair": 35
+          },
+          "entryScreen": {
+            "unseen": 35
+          },
+          "stopScreen": {
+            "unseen": 35
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 28
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 28,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 3,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1164,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 3,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 1164,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 44,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 44,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 43,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 43,
+            "continuousPair": 18
+          },
+          "entryScreen": {
+            "unseen": 18
+          },
+          "stopScreen": {
+            "unseen": 18
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 192,
+            "continuousPair": 11
+          },
+          "entryScreen": {
+            "unseen": 10,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 11
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 67,
+            "continuousPair": 59
+          },
+          "entryScreen": {
+            "unseen": 59
+          },
+          "stopScreen": {
+            "unseen": 59
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 258,
+            "continuousPair": 26
+          },
+          "entryScreen": {
+            "unseen": 26
+          },
+          "stopScreen": {
+            "unseen": 26
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 189,
+            "continuousPair": 143
+          },
+          "entryScreen": {
+            "unseen": 31,
+            "mappedAccess": 109,
+            "touchesPlotStrip": 3
+          },
+          "stopScreen": {
+            "unseen": 143
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 24,
+            "continuousPair": 24
+          },
+          "entryScreen": {
+            "mappedAccess": 13,
+            "unseen": 11
+          },
+          "stopScreen": {
+            "unseen": 24
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 205,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 47,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 32,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 15,
+            "continuousPair": 15
+          },
+          "entryScreen": {
+            "unseen": 15
+          },
+          "stopScreen": {
+            "unseen": 15
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 15
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 91,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 5,
+            "touchesPlotStrip": 4
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 90,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 47,
+            "continuousPair": 29
+          },
+          "entryScreen": {
+            "unseen": 28,
+            "heldOut": 1
+          },
+          "stopScreen": {
+            "unseen": 16,
+            "heldOut": 12,
+            "touchesPlotStrip": 1
+          },
+          "stop": {
+            "references": 12,
+            "baselineScored": 11,
+            "baselineInside": 0,
+            "baselineErrorSumS": 5.4332061231853,
+            "candidateScored": 11,
+            "candidateInside": 0,
+            "candidateErrorSumS": 5.4332061231853,
+            "pairedBaselineErrorSumS": 5.4332061231853,
+            "pairedCandidateErrorSumS": 5.4332061231853,
+            "same": 11,
+            "baselineMissing": 1,
+            "candidateMissing": 1
+          },
+          "entry": {
+            "references": 1,
+            "baselineMissing": 1,
+            "candidateMissing": 1
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 1
+          },
+          "stopBaselineMiss": {
+            "beforeScoredWindow": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 889,
+            "continuousPair": 887
+          },
+          "entryScreen": {
+            "unseen": 844,
+            "heldOut": 43
+          },
+          "stopScreen": {
+            "heldOut": 511,
+            "unseen": 369,
+            "nonuniqueOrReverse": 7
+          },
+          "stop": {
+            "references": 511,
+            "baselineScored": 501,
+            "baselineInside": 46,
+            "baselineErrorSumS": 258.3832006564744,
+            "candidateScored": 508,
+            "candidateInside": 84,
+            "candidateErrorSumS": 232.02753691434327,
+            "pairedBaselineErrorSumS": 258.3670341249226,
+            "pairedCandidateErrorSumS": 230.83644629825312,
+            "better": 388,
+            "worse": 72,
+            "same": 40,
+            "baselineMissing": 10,
+            "candidateMissing": 3
+          },
+          "entry": {
+            "references": 43,
+            "baselineMissing": 26,
+            "candidateMissing": 26,
+            "baselineScored": 17,
+            "baselineInside": 0,
+            "baselineErrorSumS": 99.36115757156404,
+            "candidateScored": 17,
+            "candidateInside": 0,
+            "candidateErrorSumS": 99.3012186844735,
+            "pairedBaselineErrorSumS": 99.36115757156404,
+            "pairedCandidateErrorSumS": 99.3012186844735,
+            "better": 14,
+            "worse": 3
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 26
+          },
+          "traversal": {
+            "references": 23,
+            "baselineMissing": 16,
+            "candidateMissing": 16,
+            "baselineScored": 7,
+            "baselineInside": 0,
+            "baselineErrorSumS": 63.562762530496,
+            "candidateScored": 7,
+            "candidateInside": 0,
+            "candidateErrorSumS": 63.92382693058971,
+            "pairedBaselineErrorSumS": 63.562762530496,
+            "pairedCandidateErrorSumS": 63.92382693058971,
+            "better": 2,
+            "worse": 5
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 8,
+            "beforeScoredWindow": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 935,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        }
+      ]
+    },
+    {
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "clock": "receipt_debursted",
+      "rows": [
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 71,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 71,
+            "continuousPair": 12
+          },
+          "entryScreen": {
+            "unseen": 12
+          },
+          "stopScreen": {
+            "unseen": 12
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 2,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 7,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 625,
+            "continuousPair": 17
+          },
+          "entryScreen": {
+            "touchesPlotStrip": 4,
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 17
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 625,
+            "continuousPair": 12
+          },
+          "entryScreen": {
+            "unseen": 12
+          },
+          "stopScreen": {
+            "unseen": 12
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 49,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 7,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 49,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 80,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "touchesPlotStrip": 1,
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 10
+          },
+          "entryScreen": {
+            "unseen": 10
+          },
+          "stopScreen": {
+            "unseen": 10
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 91,
+            "continuousPair": 16
+          },
+          "entryScreen": {
+            "unseen": 16
+          },
+          "stopScreen": {
+            "unseen": 16
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 62,
+            "continuousPair": 28
+          },
+          "entryScreen": {
+            "mappedAccess": 19,
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 28
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 7,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 2,
+            "mappedAccess": 5
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 65,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 4,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 37,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 5,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 21,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 16,
+            "continuousPair": 14
+          },
+          "entryScreen": {
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 14
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 2,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 42,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 41,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 21,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "heldOut": 3,
+            "unseen": 6
+          },
+          "stop": {
+            "references": 3,
+            "baselineMissing": 1,
+            "candidateMissing": 1,
+            "baselineScored": 2,
+            "baselineInside": 0,
+            "baselineErrorSumS": 2.4129890052543317,
+            "candidateScored": 2,
+            "candidateInside": 0,
+            "candidateErrorSumS": 2.4129890052543317,
+            "pairedBaselineErrorSumS": 2.4129890052543317,
+            "pairedCandidateErrorSumS": 2.4129890052543317,
+            "same": 2
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 247,
+            "continuousPair": 247
+          },
+          "entryScreen": {
+            "unseen": 234,
+            "heldOut": 13
+          },
+          "stopScreen": {
+            "heldOut": 170,
+            "unseen": 77
+          },
+          "stop": {
+            "references": 170,
+            "baselineScored": 166,
+            "baselineInside": 21,
+            "baselineErrorSumS": 62.82425736603504,
+            "candidateScored": 170,
+            "candidateInside": 25,
+            "candidateErrorSumS": 55.94023478207708,
+            "pairedBaselineErrorSumS": 62.82425736603504,
+            "pairedCandidateErrorSumS": 55.87816655023055,
+            "worse": 21,
+            "better": 125,
+            "same": 20,
+            "baselineMissing": 4
+          },
+          "entry": {
+            "references": 13,
+            "baselineMissing": 10,
+            "candidateMissing": 10,
+            "baselineScored": 3,
+            "baselineInside": 0,
+            "baselineErrorSumS": 1.8511914411953398,
+            "candidateScored": 3,
+            "candidateInside": 0,
+            "candidateErrorSumS": 1.8370780452147528,
+            "pairedBaselineErrorSumS": 1.8511914411953398,
+            "pairedCandidateErrorSumS": 1.8370780452147528,
+            "better": 3
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 10
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 4
+          },
+          "traversal": {
+            "references": 6,
+            "baselineMissing": 6,
+            "candidateMissing": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 268,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 61,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 3,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 61,
+            "continuousPair": 13
+          },
+          "entryScreen": {
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 13
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 34,
+            "continuousPair": 10
+          },
+          "entryScreen": {
+            "unseen": 10
+          },
+          "stopScreen": {
+            "unseen": 10
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 34,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 9,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 640,
+            "continuousPair": 28
+          },
+          "entryScreen": {
+            "unseen": 22,
+            "touchesPlotStrip": 6
+          },
+          "stopScreen": {
+            "unseen": 28
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 640,
+            "continuousPair": 16
+          },
+          "entryScreen": {
+            "unseen": 16
+          },
+          "stopScreen": {
+            "unseen": 16
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 33,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 33,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 28,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 4,
+            "touchesPlotStrip": 1
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 11
+          },
+          "entryScreen": {
+            "unseen": 11
+          },
+          "stopScreen": {
+            "unseen": 11
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 64,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 72,
+            "continuousPair": 14
+          },
+          "entryScreen": {
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 14
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 80,
+            "continuousPair": 57
+          },
+          "entryScreen": {
+            "mappedAccess": 37,
+            "unseen": 20
+          },
+          "stopScreen": {
+            "unseen": 57
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "mappedAccess": 6,
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 88,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 22,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 28,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 28,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "heldOut": 2
+          },
+          "stop": {
+            "references": 2,
+            "baselineScored": 1,
+            "baselineInside": 0,
+            "baselineErrorSumS": 1.698695805735042,
+            "candidateScored": 1,
+            "candidateInside": 0,
+            "candidateErrorSumS": 1.698695805735042,
+            "pairedBaselineErrorSumS": 1.698695805735042,
+            "pairedCandidateErrorSumS": 1.698695805735042,
+            "same": 1,
+            "baselineMissing": 1,
+            "candidateMissing": 1
+          },
+          "stopBaselineMiss": {
+            "beforeScoredWindow": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 254,
+            "continuousPair": 254
+          },
+          "entryScreen": {
+            "unseen": 243,
+            "heldOut": 11
+          },
+          "stopScreen": {
+            "unseen": 64,
+            "heldOut": 189,
+            "touchesPlotStrip": 1
+          },
+          "stop": {
+            "references": 189,
+            "baselineScored": 188,
+            "baselineInside": 20,
+            "baselineErrorSumS": 52.78355735036848,
+            "candidateScored": 189,
+            "candidateInside": 26,
+            "candidateErrorSumS": 45.951028354952996,
+            "pairedBaselineErrorSumS": 52.78355735036848,
+            "pairedCandidateErrorSumS": 45.951028354952996,
+            "worse": 23,
+            "better": 150,
+            "same": 15,
+            "baselineMissing": 1
+          },
+          "entry": {
+            "references": 11,
+            "baselineScored": 3,
+            "baselineInside": 0,
+            "baselineErrorSumS": 2.111709563166869,
+            "candidateScored": 3,
+            "candidateInside": 0,
+            "candidateErrorSumS": 2.048280667949257,
+            "pairedBaselineErrorSumS": 2.111709563166869,
+            "pairedCandidateErrorSumS": 2.048280667949257,
+            "better": 3,
+            "baselineMissing": 8,
+            "candidateMissing": 8
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 8
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 1
+          },
+          "traversal": {
+            "references": 1,
+            "baselineMissing": 1,
+            "candidateMissing": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 258,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        }
+      ]
+    },
+    {
+      "start": 1796931560.4163442,
+      "end": 1796935160.4163442,
+      "clock": "receipt_debursted",
+      "rows": [
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 50,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 50,
+            "continuousPair": 25
+          },
+          "entryScreen": {
+            "unseen": 25
+          },
+          "stopScreen": {
+            "unseen": 25
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 18,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 18,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 5
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 523,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "touchesPlotStrip": 4,
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 523,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 50,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 50,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14
+          }
+        },
+        {
+          "period": 1,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 14,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 102,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 23,
+            "continuousPair": 23
+          },
+          "entryScreen": {
+            "unseen": 23
+          },
+          "stopScreen": {
+            "unseen": 23
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 125,
+            "continuousPair": 14
+          },
+          "entryScreen": {
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 14
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 66,
+            "continuousPair": 50
+          },
+          "entryScreen": {
+            "mappedAccess": 37,
+            "unseen": 13
+          },
+          "stopScreen": {
+            "unseen": 50
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 18,
+            "continuousPair": 17
+          },
+          "entryScreen": {
+            "mappedAccess": 12,
+            "unseen": 5
+          },
+          "stopScreen": {
+            "unseen": 17
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 81,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 3
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 33,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 7
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 25,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 4
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 26,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 7
+          },
+          "entryScreen": {
+            "unseen": 7
+          },
+          "stopScreen": {
+            "unseen": 5,
+            "heldOut": 2
+          },
+          "stop": {
+            "references": 2,
+            "baselineScored": 2,
+            "baselineInside": 1,
+            "baselineErrorSumS": 0.012727304076065593,
+            "candidateScored": 2,
+            "candidateInside": 1,
+            "candidateErrorSumS": 0.012727304076065593,
+            "pairedBaselineErrorSumS": 0.012727304076065593,
+            "pairedCandidateErrorSumS": 0.012727304076065593,
+            "same": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 352,
+            "continuousPair": 351
+          },
+          "entryScreen": {
+            "unseen": 337,
+            "heldOut": 14
+          },
+          "stopScreen": {
+            "heldOut": 206,
+            "unseen": 145
+          },
+          "stop": {
+            "references": 206,
+            "baselineScored": 203,
+            "baselineInside": 9,
+            "baselineErrorSumS": 93.2359175690387,
+            "candidateScored": 206,
+            "candidateInside": 17,
+            "candidateErrorSumS": 83.02574080006423,
+            "pairedBaselineErrorSumS": 93.2359175690387,
+            "pairedCandidateErrorSumS": 82.99926496526211,
+            "worse": 33,
+            "better": 162,
+            "same": 8,
+            "baselineMissing": 3
+          },
+          "entry": {
+            "references": 14,
+            "baselineMissing": 9,
+            "candidateMissing": 9,
+            "baselineScored": 5,
+            "baselineInside": 0,
+            "baselineErrorSumS": 1.7918637839458142,
+            "candidateScored": 5,
+            "candidateInside": 0,
+            "candidateErrorSumS": 1.87138482274446,
+            "pairedBaselineErrorSumS": 1.7918637839458142,
+            "pairedCandidateErrorSumS": 1.87138482274446,
+            "better": 2,
+            "worse": 3
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 9
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 3
+          },
+          "traversal": {
+            "references": 2,
+            "baselineMissing": 2,
+            "candidateMissing": 2
+          }
+        },
+        {
+          "period": 1,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 365,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 50,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 49,
+            "continuousPair": 32
+          },
+          "entryScreen": {
+            "unseen": 32
+          },
+          "stopScreen": {
+            "unseen": 32
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 20,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257222|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 20,
+            "continuousPair": 8
+          },
+          "entryScreen": {
+            "unseen": 8
+          },
+          "stopScreen": {
+            "unseen": 8
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 540,
+            "continuousPair": 12
+          },
+          "entryScreen": {
+            "unseen": 12
+          },
+          "stopScreen": {
+            "unseen": 12
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257206",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 540,
+            "continuousPair": 9
+          },
+          "entryScreen": {
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 9
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 49,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 49,
+            "continuousPair": 6
+          },
+          "entryScreen": {
+            "unseen": 6
+          },
+          "stopScreen": {
+            "unseen": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 32
+          }
+        },
+        {
+          "period": 2,
+          "direction": "eastbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 32,
+            "continuousPair": 16
+          },
+          "entryScreen": {
+            "unseen": 16
+          },
+          "stopScreen": {
+            "unseen": 16
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 84
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 11,
+            "continuousPair": 11
+          },
+          "entryScreen": {
+            "unseen": 11
+          },
+          "stopScreen": {
+            "unseen": 11
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C251068|OBC-AG-SA-C257223",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 95,
+            "continuousPair": 14
+          },
+          "entryScreen": {
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 14
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 60,
+            "continuousPair": 43
+          },
+          "entryScreen": {
+            "mappedAccess": 29,
+            "unseen": 14
+          },
+          "stopScreen": {
+            "unseen": 43
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 27
+          },
+          "entryScreen": {
+            "mappedAccess": 18,
+            "unseen": 9
+          },
+          "stopScreen": {
+            "unseen": 27
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 83,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257206|OBC-AG-SA-C257225",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 4,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 13,
+            "continuousPair": 2
+          },
+          "entryScreen": {
+            "unseen": 2
+          },
+          "stopScreen": {
+            "unseen": 2
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 8,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257223|OBC-AG-SA-C257222",
+          "side": "departure",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 5,
+            "continuousPair": 4
+          },
+          "entryScreen": {
+            "unseen": 4
+          },
+          "stopScreen": {
+            "unseen": 4
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 1,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257225|OBC-AG-SA-C257227",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 6
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257227|OBC-AG-SA-C257236",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 27,
+            "continuousPair": 1
+          },
+          "entryScreen": {
+            "unseen": 1
+          },
+          "stopScreen": {
+            "unseen": 1
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 17,
+            "continuousPair": 5
+          },
+          "entryScreen": {
+            "unseen": 5
+          },
+          "stopScreen": {
+            "heldOut": 5
+          },
+          "stop": {
+            "references": 5,
+            "baselineScored": 5,
+            "baselineInside": 0,
+            "baselineErrorSumS": 1.0855373590679847,
+            "candidateScored": 5,
+            "candidateInside": 0,
+            "candidateErrorSumS": 1.0855373590679847,
+            "pairedBaselineErrorSumS": 1.0855373590679847,
+            "pairedCandidateErrorSumS": 1.0855373590679847,
+            "same": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "arrival",
+          "adjusted": true,
+          "coverage": {
+            "eligibleEnds": 328,
+            "continuousPair": 325
+          },
+          "entryScreen": {
+            "unseen": 317,
+            "heldOut": 8
+          },
+          "stopScreen": {
+            "unseen": 107,
+            "heldOut": 217,
+            "touchesPlotStrip": 1
+          },
+          "stop": {
+            "references": 217,
+            "baselineScored": 210,
+            "baselineInside": 29,
+            "baselineErrorSumS": 84.46477582299894,
+            "candidateScored": 215,
+            "candidateInside": 35,
+            "candidateErrorSumS": 75.10913634117401,
+            "pairedBaselineErrorSumS": 84.46477582299894,
+            "pairedCandidateErrorSumS": 75.06642036770222,
+            "better": 155,
+            "worse": 31,
+            "same": 24,
+            "baselineMissing": 7,
+            "candidateMissing": 2
+          },
+          "entry": {
+            "references": 8,
+            "baselineMissing": 7,
+            "candidateMissing": 7,
+            "baselineScored": 1,
+            "baselineInside": 0,
+            "baselineErrorSumS": 0.2541419795306865,
+            "candidateScored": 1,
+            "candidateInside": 0,
+            "candidateErrorSumS": 0.2568498203263516,
+            "pairedBaselineErrorSumS": 0.2541419795306865,
+            "pairedCandidateErrorSumS": 0.2568498203263516,
+            "worse": 1
+          },
+          "entryBaselineMiss": {
+            "beforeScoredWindow": 7
+          },
+          "stopBaselineMiss": {
+            "afterScoredWindow": 5,
+            "beforeScoredWindow": 2
+          },
+          "traversal": {
+            "references": 5,
+            "baselineMissing": 5,
+            "candidateMissing": 5
+          }
+        },
+        {
+          "period": 2,
+          "direction": "westbound",
+          "block": "OBC-AG-SA-C257236|OBC-AG-SA-C251068",
+          "side": "departure",
+          "adjusted": false,
+          "coverage": {
+            "eligibleEnds": 345,
+            "continuousPair": 3
+          },
+          "entryScreen": {
+            "unseen": 3
+          },
+          "stopScreen": {
+            "unseen": 3
+          }
+        }
+      ]
+    }
+  ]
+}

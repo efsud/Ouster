@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Gate audit · Florida SR-436</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-accuracy.css"><link rel="stylesheet" href="/florida-gate-audit.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-gate-metrics.js"></script><script defer src="/florida-gate-checks.js"></script>
+<script defer src="/florida-gate-audit.js"></script></head>
+<body data-florida-page="audit"><main>
+<header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Recorded hours</div>
+<h1>Where the count gates miss traffic</h1></div><button id="download" disabled>Export both hours · CSV</button></header>
+<div id="status" role="status">Reading the two local archives…</div>
+<div id="report" hidden>
+<div class="toolbar">
+<label>Recording · America/New_York<select id="date"><option value="dec">Dec 10, 2026 · Afternoon</option><option value="nov">Nov 24, 2026 · Afternoon</option></select></label>
+<label>Comparison<select id="mode"><option value="demand">Boston input · CTM response</option><option value="gates">Gates only · Fixed CTM</option><option value="combined">Gates + Boston input</option><option value="extra">Cranes Roost input · Sensitivity</option></select></label>
+<label>Travel direction<select id="dir"><option value="westbound">Westbound</option><option value="eastbound">Eastbound</option></select></label>
+<label>Map interval<select id="bin"></select></label></div>
+<div id="decision"></div>
+<div id="scores" aria-live="polite"></div><p id="support" class="muted"></p>
+<section class="overview">
+<div class="row"><h2 id="maptitle"></h2><div class="toolbar">
+<label>Map labels<select id="metric"><option value="count">Count error · vehicles / 5 min</option><option value="delay">Delay error · seconds / vehicle</option><option value="entries">Observed entries · vehicles</option><option value="visibility">Two-gate visibility · %</option></select></label>
+<button id="zoom">Inspect gates</button><button id="fit">Fit corridor</button></div></div>
+<div class="maphead"><div id="key"></div><div id="maplegend"></div></div>
+<div id="map" aria-label="Florida corridor with selectable intersections and gate locations"></div>
+<div class="muted" id="mapnote"></div>
+<div id="signalTrace" hidden>
+<h3>Missing signal data at Renaissance may affect Essex upstream</h3>
+<p>The first 620 seconds at Renaissance are unknown. The replay blocks discharge during that gap. In the second interval, the simulated westbound link from Essex to Renaissance filled to capacity. This does not establish a red light or a queue in the field.</p>
+<div class="scroll" id="traceRows"></div>
+<p class="muted">Select a start time to inspect Essex on the map. Delay is in seconds per vehicle. CTM exits are fractional vehicle equivalents. Link storage is the mean over five minutes. Both comparisons keep the assumed Renaissance phase mapping.</p>
+</div></section>
+<section><div class="row"><h2 id="place"></h2><div class="toolbar">
+<label>Intersection<select id="site"></select></label><label>Gate evidence<select id="gate"><option value="entry">Entry · 70 m upstream</option><option value="stop">Exit · 10 m upstream</option></select></label></div></div>
+<div class="evidence"><div><div id="finding"></div><p id="description"></p><p class="muted" id="raw"></p></div>
+<div><h3>Where through traffic crossed</h3><div id="histogram"></div>
+<div class="muted">Lateral distance from the sensor axis, in metres. Each bar spans 2 m. Sensor angles and road centres remain approximate.</div></div></div>
+<div class="reachArea">
+<div><h3 id="reachTitle"></h3>
+<dl id="reachNumbers"></dl><div class="meter"><div id="reachMeter"></div></div>
+<p class="muted" id="reachText"></p></div>
+<div><p id="reachMissing" hidden></p><p class="muted" id="reachContext" hidden></p></div>
+</div>
+<details id="reachSplit" hidden><summary>What did the raw frames show for incomplete westbound tracks?</summary>
+<div id="reachSegments" aria-hidden="true"></div><div id="reachKeys"></div>
+<p id="reachOverlap"></p>
+<div id="overlap" hidden>
+<h3>How many continuous tracks already appear in the entry count?</h3>
+<p id="overlapFinding"></p><p id="overlapTiming"></p>
+<div class="scroll" id="overlapTable"></div>
+<p class="muted">The saved totals show how many IDs were in each group, without listing which ones overlapped. Each range gives the limits those totals allow. Movement labels are provisional. The movement rows and time rows describe the same events in different ways. Do not add them together.</p>
+<p class="muted">A sample timing flag means the interval between sensor timestamps and the interval between processed sample times disagreed just before the fragment began. A separate check flags entire five-minute intervals with a delivery gap or sensor break. A track can begin in an earlier interval. Timing flags alone cannot explain a missing track.</p>
+</div>
+<p class="muted">November 24 · Grouped by the selected downstream crossing time. A raw entry needs adjacent frames crossing the 70 m gate on the mapped road. Continuity requires the same local ID, session and vehicle class in every frame through the end of the 10 m crossing bracket, with positive sensor steps up to 0.35 s and speeds up to 60 m/s. Broken runs include timing and class changes. Continuity cannot verify vehicle identity.</p>
+</details>
+<details id="gateStorage" hidden>
+<summary>Can the road between the gates hold enough vehicles to explain the difference?</summary>
+<p id="storageFinding"></p>
+<div id="storageTable" class="scroll"></div>
+<p class="muted">Each row shows the smallest total discrepancy left over after allowing for vehicles already on the road. Sampled tracks and adjacent raw frame pairs use separate crossing rules. Flexible totals let each gate count vary between those two readings every five minutes. Storage needed is the smallest capacity that permits at least one choice of flexible counts with zero discrepancy throughout. A dash means no usable intervals.</p>
+<p class="muted">The middle row requires at least half the downstream tracks to have a measured entry, 240 seconds of coverage and no flagged sensor or delivery break. The last row also excludes clock correction windows. After each excluded interval, the segment can start with any number of vehicles up to its capacity.</p>
+<h3>Five-minute starts · America/New_York</h3>
+<div id="storageBins"></div><p id="storageSelected"></p>
+<p class="muted">Green times pass all checks. Tan times have a clock correction. Grey times fail the visibility or timing checks. Select a time again to return to the full hour. Side traffic, track loss, filtering and approximate geometry can all affect the result. These are diagnostic bounds in vehicle equivalents. No counts were added.</p>
+<div id="peakStorage" hidden>
+<h3>Does the difference recur in both peaks?</h3>
+<p id="peakStoragePlace"></p>
+<p class="muted">All mapped frame pairs, including turns and short tracks. Each row covers the entire indicated period in New York time, regardless of the selected five minutes. The two excess columns show the minimum discrepancy on each side after allowing for storage. The last column divides their sum by the number of retained five-minute intervals.</p>
+<label><input id="peakGuard" type="checkbox"> Also exclude the first and last intervals and the interval before each November 13 sensor break</label>
+<div id="peakStorageTable" class="scroll" aria-live="polite"></div>
+<p class="muted">This comparison screens timing only. Each row skips receipt gaps over 3 s on November 13 or 1.5 s on November 24, and sensor breaks including steps over 0.35 s. Storage resets after each break. Coverage, traffic and the number of uninterrupted intervals differ. These discrepancies cannot identify missing vehicles or determine delay.</p>
+<details id="gateProportion" hidden>
+<summary>Could one percentage explain the difference between the gates?</summary>
+<h3 id="factorPlace"></h3>
+<p id="factorFinding" aria-live="polite"></p>
+<p>Imagine multiplying every 70 m count by the same number while keeping the 10 m counts fixed. A factor of 1 leaves entries unchanged. If the required minimum exceeds the maximum, no single factor works.</p>
+<div id="factorTable" class="scroll"></div>
+<p id="factorEvidence" aria-live="polite"></p>
+<p id="factorStorage" aria-live="polite" hidden></p>
+<p class="muted">Select a period to see which windows set the limits. Times use America/New_York. Each uninterrupted block may start with any stock up to the modeled capacity. This check assumes no side traffic between gates. Side traffic, limited visibility, clock errors, geometry or tracking can all affect this test. Overlapping windows share data. No adjustment is applied to counts or CTM inputs.</p>
+</details>
+<details id="equalWindows" hidden>
+<summary>How often does the difference persist over equal lengths of time?</summary>
+<h3 id="windowPlace"></h3>
+<div class="windowControls">
+<label>Window length<select id="windowMinutes"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></label>
+<label>Excess to inspect<select id="windowGate"><option value="downstream_excess">Downstream · 10 m</option><option value="entry_excess">Upstream · 70 m</option></select></label>
+</div>
+<div class="scroll" id="windowTable" aria-live="polite"></div>
+<p class="muted">A window starts every five minutes where coverage permits. Windows never cross an excluded interval. Starts can overlap. The next column compares two maxima, the most nonoverlapping windows showing excess and the most nonoverlapping windows available. These can come from different starts.</p>
+<p class="muted">Each window starts with any feasible number of vehicles. Median and largest excess use all eligible starts on the selected side in vehicle equivalents. Storage needed is the largest capacity required to reconcile both gates in a single window. These are descriptive comparisons. No windows means insufficient continuous coverage.</p>
+</details>
+</div>
+</details>
+<details id="sampling" hidden><summary id="samplingLabel"></summary><p id="samplingText"></p><p id="clockText"></p><p id="localCase" hidden></p></details>
+<div id="earlier" hidden>
+<h3>Earlier peak check · November 13, 2026</h3>
+<div id="peakdata" class="scroll"></div>
+<p class="muted">These two-hour checks use adjacent raw frames and the same assumed orientation. Counts include turns and unclassified movements. Gaps over three seconds are listed by receipt time. These peaks supply no CTM inputs or scores.</p>
+<details id="continuous" hidden><summary>Did the clipping persist along continuous paths?</summary>
+<div class="scroll" id="continuousTable"></div>
+<p class="muted">Each path keeps the same local ID, class and session from this gate past the sensor to 30 m downstream. All selected line crossings lie on the mapped road. We excluded entire five-minute intervals touched by receipt gaps over 3 s. A small clock step means adjacent sensor times advanced by at most 0.35 s across a receipt gap. This suggests delayed delivery. These paths cannot verify vehicle identity.</p>
+</details>
+</div>
+<div id="plots"></div><p class="muted">Click any five-minute interval on a chart to update the map. Grey marks indicate unscored intervals. Values below are unrounded in the CSV.</p>
+<details><summary>Five-minute values, signed errors and exclusions</summary><div class="scroll" id="rows"></div></details></section>
+<section><h2>All seven intersections</h2><p class="muted">Hour totals at the 70 m gate and mean absolute errors for each approach. Choose a row to inspect its map location. Each pair uses the same supported intervals.</p>
+<div class="scroll" id="matrix"></div></section>
+<section><details><summary>Do site weighting and boundary delays change the result?</summary>
+<div id="weights" class="scroll"></div>
+<p class="muted">Before → after for the selected hour and comparison. Positive signed means indicate overprediction. Mean absolute error (MAE) per bin gives each paired approach interval equal weight. MAE per site gives each represented intersection equal weight after averaging its eligible intervals. Each row lists its own paired sample and site count.</p>
+<p class="muted">Boston WB and Cranes Roost EB supply demand. Their own delays can be omitted separately from both end sites. Renaissance and Plaza have assumed phase assignments. Removing sites from the score leaves their effects on modeled traffic in place.</p>
+</details></section>
+<section><details><summary>Does the result depend on a single intersection or five-minute interval?</summary>
+<p>Each column shows the change in error after the selected correction. Negative values mean lower error. The last two columns show the smallest and largest change when each time interval or site is omitted from scoring in turn. A range across zero means one omission can reverse the result. The simulations stay fixed. These are sensitivity ranges. They are not confidence intervals.</p>
+<div class="scroll" id="sensitivity"></div></details></section>
+<section><details><summary>How the gates and errors were checked</summary>
+<p>Using the same timestamps and orientations, the audit compared a strip 18 m either side of the sensor axis with a strip 12 m either side of the mapped carriageway. A wider 60 m search on each side located through crossings beyond the original strip. It supplied no demand or reference counts.</p>
+<p>The screen requires at least 50 through crossings and at least 2% outside the original strip but on the mapped road, with evidence in at least six five-minute intervals on each date. The independent test requires at least 2% of road crossings outside the original strip in adjacent raw frames on each date. These are diagnostic choices. Agreement does not establish the exact number of vehicles.</p>
+<p>Count corrections use only supported entry gates. A flag at either end replaces the complete 60 m delay measurement with intact road-aligned tracks. Entry time determines the count interval. Exit time determines the delay interval. Each scored interval needs at least 240 s each of frame and known through phase coverage, and at least half of exit crossings with an observed entry. Delay requires 15 complete observations and at least one simulated completion. Counts supplied as demand and zero counts without independent visibility are excluded. No estimated tracks supply reference values.</p>
+<p>The original CTM study already used a mapped Palm Springs westbound reference. Its <a href="/florida-accuracy.html?period=test">published scores</a> remain unchanged. These comparisons use new measurement masks and the same CTM settings and recorded signal clocks. Both simulations keep the assumed phase assignments at Renaissance and Plaza Entrance. Both dates informed the gate screen. This is a retrospective sensitivity analysis. December 8 lacks the discarded raw positions required to repeat this check.</p>
+<p id="supplementStatus" class="muted" hidden></p><div id="auditnote" class="muted"></div></details></section>
+</div></main></body></html>

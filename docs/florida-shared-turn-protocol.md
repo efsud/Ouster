@@ -1,0 +1,26 @@
+# Physical test · shared lanes at the green through movement
+
+Fixed before any candidate run. One physical candidate is compared with the existing timed CTM. This protocol does not change the raw model. November 24 13:16:39 through 13:46:39 America/New_York only informed the diagnosis. Screens are retrospective because the baseline and its input splits predate this study and use the whole hour.
+
+Can through traffic use part of the lane capacity left idle by a waiting red left turn? This is distinct from a global release share. Inspect the per-second stop cell for each approach and arm equally, without site tuning. Eligibility is a shared multi-lane cell holding both through and left traffic, through phase G, separate left phase R and no unknown or yellow indication for a movement sharing that cell. No change on single lanes, dedicated left pockets, shared-phase approaches, through red, unknown or yellow, other cells or warmup. Modelled right turns retain the through clock.
+
+For an eligible stop with L lanes, n total stock, g green stock physically in that cell, v free speed, dx cell length and C aggregate capacity per second, retain the proportional offer B = min(v*n/dx,C)*g/n. Reserve one lane for the blocked turn whenever increasing the green offer. The alternative offer is max(B,min(v*g/dx,C*(L-1)/L)). It never reduces the existing offer, never creates a phase, never uses the last lane to increase through discharge and does not increase link/storage/stop capacity. Allocate the new total over the same green movement stocks in proportion and keep the same destination weights. Enforce receiving constraints after this rule. Do not modify travel speeds, arrivals, splits, phase assignment, time step, templates, transfers or scoring. Green shares represent fractional vehicle mass by movement. They cannot identify individual vehicles. The blocked lane is an assumption for this sensitivity test. Its geometry has not been surveyed.
+
+Validate before train/check. Keep source hashes and a deterministic baseline fingerprint. Reproduce the reference including boundary arrival profile and original coverage. Use 600 s of unedited warm-up then apply the identical rule in both halves with no intervening reset. With the rule off, densities, flows, counts, service, trips, tags and delay must match the reference within numerical tolerance. No mass loss including boundary reservoirs, absolute balance residual below 1e-6 veh, no oversupply, no negative stock or impossible green. Model transfer rates, queues, service and completion delay by movement where possible. Report side and main waiting including outstanding demand. Keep lower external backlog separate from apparent shorter measured delay.
+
+Run and write first six bins only, record metrics and code/input hashes in a write-once decision file. Carry the same candidate through bins 7–12 for diagnostic evaluation regardless of early pass, without retuning. Freeze checks against exact paired IDs, no support gained or lost. Require pooled approach delay MAE lower by >1e-8 and neither EB nor WB count MAE higher by >1e-8 in early, later and whole hour. If a guard fails, retain existing timed results, show the actual November comparison labeled rejected and do not use December for the candidate. If all pass, lock the entire candidate before separately reporting Dec 10. December 10 has already been reviewed and cannot support a claim of blind validation. Keep no-change, rejection and missing cases explicit. No tuning on later observations. Previous empirical corrections and Hattaway short gate observations remain separate. Show all seven sites on the map, signed errors and eligible MAEs, CSV and movement-level consequences. Any later GNN or timing policy stays purely experimental.
+
+## Replay and evidence
+
+Run the following commands at the repository root with the original local inputs listed in `scripts/sr436_plaza_trace.cjs`. The six input files include an archived dashboard. Only its November period enters the calculations. The model needs the original recordings and geometry to reproduce this retrospective screen. Keep records and generated outputs private.
+
+```sh
+node dashboard/tests/test_shared_turn.js
+node scripts/sr436_shared_study.cjs freeze
+node scripts/sr436_shared_study.cjs early
+node scripts/sr436_shared_study.cjs later
+```
+
+The freeze records the source and input digests and a first-half control fingerprint. Each command requires the preceding seal. The last run reproduces the first half including the complete treatment fingerprint before continuing the same state into the second half. It publishes the unchanged control and alternative in the local run directory. Repeating the command reads the existing result. Keep all three files together.
+
+Entry counts use the unchanged measurement gates. The pooled delay score averages absolute errors over the eligible approach and interval pairs, giving each pair equal weight. The modeled delay is the mean excess time for completed, tagged crossings of the 60 m observation zone. A separate supply diagnostic sums unserved offers over steps. That sum can contain repeat requests from the same queued traffic. External waiting is vehicle-seconds accumulated before entering the network, outside the delay gate. The physical model uses fractional vehicles throughout.

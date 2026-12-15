@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Phase recovery · SR-436</title>
+<link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-accuracy.css"><link rel="stylesheet" href="/florida-gate-audit.css">
+<link rel="stylesheet" href="/florida-phase-study.css">
+<script defer src="/vendor/leaflet.js"></script><script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-simulation-engine.js"></script><script defer src="/florida-ctm-map.js"></script>
+<script defer src="/florida-phase-essex.js"></script><script defer src="/florida-phase-supply.js"></script><script defer src="/florida-phase-availability.js"></script><script defer src="/florida-phase-carry.js"></script><script defer src="/florida-phase-plaza.js"></script><script defer src="/florida-phase-boston.js"></script><script defer src="/florida-phase-breaks.js"></script><script defer src="/florida-phase-gaps.js"></script><script defer src="/florida-phase-edges.js"></script><script defer src="/florida-phase-outages.js"></script><script defer src="/florida-phase-queues.js"></script><script defer src="/florida-phase-windows.js"></script><script defer src="/florida-phase-blocks.js"></script><script defer src="/florida-phase-passage.js"></script><script defer src="/florida-phase-slots.js"></script><script defer src="/florida-phase-accounting.js"></script><script defer src="/florida-phase-origins.js"></script><script defer src="/florida-phase-side.js"></script><script defer src="/florida-phase-wait.js"></script><script defer src="/florida-phase-head.js"></script><script defer src="/florida-phase-time-use.js"></script><script defer src="/florida-phase-study.js"></script></head>
+<body data-florida-page="phases"><main>
+<header><div><div class="eyebrow">SR-436 &nbsp; / &nbsp; Physical CTM &nbsp; / &nbsp; Recorded hours</div>
+<h1>What changes when we recover signal phases?</h1></div>
+<button id="download" disabled>Export both hours · CSV</button></header>
+<div id="status" role="status">Reading the local phase study…</div>
+<div id="report" hidden>
+<div class="toolbar">
+<label>Recording · America/New_York<select id="date">
+<option value="dec8">Dec 8, 2026 · Comparison</option><option value="nov">Nov 24, 2026 · Development</option>
+</select></label><label>Direction<select id="dir"><option value="eastbound">Eastbound</option><option value="westbound">Westbound</option></select></label>
+<label>Map &amp; chart<select id="metric"><option value="delay">Delay · s/vehicle</option><option value="count">Entries · vehicles/5 min</option><option value="queue">Queue p95 · metres</option></select></label>
+<label>Map interval<select id="bin"></select></label><label>Intersection<select id="site"></select></label>
+</div>
+<p id="noBoston" class="bad" hidden>The optional Boston input comparison is unavailable. The selected recording uses its original inputs.</p>
+<p id="decision">The trial uses additional reports from the recorded phase IDs. Traffic inputs and CTM settings stay fixed. Every comparison reads <b>retained model → trial</b>.</p>
+<div id="scores"></div>
+<p class="muted" id="support"></p>
+<p class="muted" id="flowLink" hidden><a href="/florida-phase-study.html?date=boston&dir=westbound&site=3&bin=2#flow">Trace how the missing Renaissance signal affected Essex with revised Boston demand</a></p>
+<section class="overview">
+<div class="row"><h2 id="maptitle"></h2><button id="fit">Fit corridor</button></div>
+<div class="maphead"><b id="key"></b><div id="legend"><i class="good"></i>Lower error <i class="worse"></i>Higher error <i class="neutral"></i>Unchanged or unscored</div></div>
+<div id="map" aria-label="SR-436 intersection errors and simulated traffic densities"></div>
+<div class="maphead"><span><i class="blues"></i> Trial density · 0 to 90+ vehicles/km/lane</span>
+<span>Approximate road alignment · Select a marker or cell</span></div>
+<p id="selected"></p>
+<div class="row"><h2 id="place"></h2><div id="chartkey" class="muted"><i class="observed"></i>Recorded <i class="old"></i>Before <i class="good"></i>Trial CTM</div></div>
+<div class="scroll"><div id="plot"></div></div>
+<p class="muted" id="chartnote"></p>
+<p id="timeAccounting" hidden aria-live="polite"></p>
+<p id="completionSensitivity" class="muted" hidden></p>
+<details id="queues" hidden>
+<summary>Why can delay improve while the queue error grows?</summary>
+<p id="queueFocus"></p>
+<p class="muted">The recorded queue follows a line of vehicles moving at most 2.5 m/s, starting within 12 m of the assumed stop line and allowing gaps up to 12 m. A zero 95th percentile (p95) can miss short or disconnected queues. Delay covers completed trips, including vehicles that slowed without stopping. The CTM counts consecutive congested 20 m cells. Both measures end at 60 m.</p>
+<div id="queueSource" hidden>
+<h3 id="queueSourceTitle"></h3>
+<p id="queueSourceCounts"></p>
+<div id="queueSourceScale" aria-hidden="true"><i></i><i></i></div>
+<p id="queueSourceDetail" class="muted"></p>
+</div>
+<h3>Full hour · Same five-minute intervals in both runs</h3>
+<div class="scroll" id="queueAudit"></div>
+<p class="muted">Queue MAE uses every eligible queue pair. The last three columns use only intervals with paired queue and delay scores. Negative changes mean less error. Every interval has equal weight.</p>
+<h3 id="queueHeading"></h3>
+<div class="scroll" id="queueChanges"></div>
+<p class="muted">Select an intersection and time to show that interval on the map. Changes are trial minus retained absolute error. A dash means the comparison is unavailable. Times use America/New_York.</p>
+<p class="muted" id="queueStress"></p>
+</details>
+<details id="breakdown"><summary>View the twelve five-minute intervals and exclusions</summary><div class="scroll" id="rows"></div></details>
+</section>
+<section id="flow" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; Westbound &nbsp; / &nbsp; Fixed Boston demand</div>
+<h2>How did the signal gap at Renaissance affect Essex?</h2>
+<p id="chainFinding"></p>
+<h3>Simulated storage use between Essex and Renaissance</h3>
+<p class="muted"><span class="priorStroke">Before</span> · <span class="nextStroke">With recovered reports</span> · 10-second averages, America/New_York</p>
+<div class="scroll" id="flowChart"></div>
+<p class="muted" id="jam"></p>
+<div class="scroll" id="flowRows"></div>
+<p class="muted">Select a time to inspect that interval on the map. Entries cross 70 m upstream. Delay uses vehicles that crossed both gates during the hour and left the segment in that interval. Simulated exits may be fractional. The local signal at Essex stayed fixed. A full model link does not establish spillback in the field.</p>
+<details><summary>Separate the Boston input change from phase recovery</summary>
+<div id="factorial" class="scroll"></div>
+<p class="muted">Each row compares mean absolute error on identical intervals using the gate audit’s revised measurements. The original Boston input supplies 409 westbound entries. The mapped strip supplies 1,437. Only the last two columns include the recovered reports. The other November view uses the earlier study’s observation filters and cannot be compared directly.</p></details>
+<details id="sourceQueues"><summary>See side-street delay and queues separately</summary>
+<p id="sourceFinding" hidden></p>
+<div id="side" class="scroll"></div>
+<p id="sourceLimits" class="muted" hidden>Before → with recovered reports. The last column counts simulated vehicle equivalents still waiting outside each approach. The earlier run supplies bounds by approach. The later run saved each value. The bounds share a fixed total, so their endpoints cannot be added. These queues are separate from the vehicles already on the road.</p>
+<p id="sideMinimum" hidden></p>
+<p id="sidePlace" class="muted" hidden></p>
+<p id="sourceArea" class="muted" hidden></p>
+<p id="sourceSystem" hidden></p>
+<div id="timeByRoad" hidden>
+<h3 id="timeByRoadLabel"></h3>
+<div id="timeByRoadTable" class="scroll"></div>
+<p class="muted">Vehicle-hours by location. Subtract the run with recovered reports from the earlier run. Positive values mean less time in the model. Ranges spanning zero are inconclusive. Changes in traffic volume and travel time both affect these totals.</p>
+<p id="timeByRoadLocal"></p>
+</div>
+<p class="muted">These are simulated values for the modeled approaches, grouped by direction of origin. No approach from the south is modeled at Renaissance. Side-street phase assignments and hourly demand profiles remain uncertain. A 60 m queue reaches the limit of the measurement segment.</p></details>
+<div id="supply" hidden>
+<h3>Did the downstream link block traffic on green?</h3>
+<p id="supplyFinding"></p>
+<p class="muted">Revised Boston demand · November 24 · Simulated seconds, before → with recovered reports. A blocked second means that the next cell could not accept all the through traffic trying to enter it. Even a small shortfall counts. This does not measure lost vehicles or confirm a queue in the field.</p>
+<details id="supplyDetails">
+<summary>Compare the five-minute bounds under both Boston inputs</summary>
+<p>Reduced supply means that the first cell toward Renaissance could receive less than its normal capacity. Blocking also requires more traffic trying to enter than that cell can accept. The ranges are conservative bounds from archived model outputs. For the full 620-second gap the ranges overlap, so the total change in blocking remains uncertain.</p>
+<div id="supplyRows" class="scroll"></div>
+<p id="supplyEvidence"></p>
+<p class="muted">Select a time to see the revised-demand run on the map. Original and revised Boston demand are 409 and 1,437 westbound entries per hour. Both have five-minute densities. Only the revised case has the ten-second flow and storage summaries needed here to bound blocking. The first 620 seconds overlap the rows above.</p>
+<div id="plazaFlow" hidden>
+<h3>How far upstream did the change reach?</h3>
+<p id="plazaFinding"></p>
+<p id="plazaComparison"></p>
+<button id="plazaJump">Show Plaza Entrance westbound on the map</button>
+</div>
+</details></div>
+<details id="essexThrough" hidden>
+<summary>Did the recorded traffic move through Essex on green?</summary>
+<p id="essexFinding"></p>
+<p>November 24 · Westbound · Revised Boston input. The comparison uses the assumed stop line 10 m before the sensor center. Select a start time to inspect the same five minutes on the map.</p>
+<div class="scroll" id="essexTable"></div>
+<p id="essexClocks"></p>
+<p class="muted">Stable green requires two seconds of green on each side. “Reached center” is a subset of the observed passages. Each track stayed continuous over the next 10 m. The two timestamps come from the same recording. They cannot independently establish vehicle identity or phase assignments.</p>
+<p class="muted">Each CTM range bounds the modeled through flow during the same green seconds using ten-second downstream inflow, side-street phases and cell capacity. The observed subset excludes turns, timing uncertainty and estimated connections. Differences are diagnostic. These counts do not measure the upstream entries or the number of trips used for delay.</p>
+<details id="essexMass" hidden>
+<summary>Did enough traffic enter the modeled Essex approach?</summary>
+<div class="row">
+<label>Renaissance reports<select id="massClock"><option value="after">With recovered reports</option><option value="before">Before recovery</option></select></label>
+<label>Time span<select id="massScope"><option value="bins">Five minutes</option><option value="prefixes">From recording start</option></select></label>
+</div>
+<p id="massFinding" aria-live="polite"></p>
+<div id="massRows" class="scroll"></div>
+<p class="muted" id="massScopeNote"></p>
+<p id="massLimits"></p>
+<p id="massCarry" aria-live="polite" hidden></p>
+<p class="muted">The limits assume fixed arrivals at the upstream end of the approach, full use of stable green and no downstream blocking. The clock menu changes this table and its explanation. The map still compares both replays. Each calculation gives immediate access to the vehicles present at its start. The four-interval check starts once at the beginning of the recording. These are optimistic bounds. They do not measure actual demand or predict the effect of changing a signal.</p>
+</details>
+</details>
+</section>
+<section>
+<div class="row"><h2 id="phaseTitle"></h2><label>Inspect phase<select id="phase"></select></label></div>
+<div id="lightkey" class="muted"><i class="green"></i>Green <i class="yellow"></i>Yellow <i class="red"></i>Red <i class="striped"></i>Unknown</div>
+<div id="timeline" class="scroll"></div><p id="recovery"></p><p class="muted" id="relation"></p>
+<p id="budgetJump" hidden><a id="budgetLink" href="/florida-simulation.html#greenBudget">Inspect the green transfer by phase ID</a> · Repeating what-if cycle, separate from the recorded-phase comparison</p>
+<details id="transferCheck" hidden>
+<summary>Can we transfer green without moving gaps in the phase record?</summary>
+<p id="transferFocus"></p>
+<p class="muted">November 24 · One repeated cycle per intersection. Each pair combines an interval when both SR-436 phases are green with one when at least one side-street phase is green. The counts below refer to pairs of intervals. Select a site to inspect it on the map.</p>
+<div class="scroll" id="transferTable"></div>
+<p class="muted">Same duration keeps each phase’s total unknown time. Same seconds keeps every missing indication at the exact same second. The last two columns also require all opposing phases to report red during both transfer intervals. A pair can support one direction of transfer or both.</p>
+<section id="cycleCheck" hidden>
+<h3 id="cycleTitle"></h3>
+<p id="cycleSummary"></p>
+<div class="scroll" id="cycleTable"></div>
+<p id="cycleNote" class="muted"></p>
+</section>
+<p class="muted">This is an offline check of alternative intervals. The editor keeps its original choice. The test retains the recorded state order, yellow and known all-red durations, cycle and 15 s donor floor. Pedestrian timing and controller rules still require verification.</p>
+</details>
+<details id="passage" hidden>
+<summary>Did through traffic move during the reported greens?</summary>
+<h3 id="passagePlace"></h3>
+<p id="passageFinding"></p>
+<div class="row">
+<label>Observed event<select id="passageKind"><option value="pass">Crossing the 10 m gate</option><option value="continued">Also reached the sensor center</option><option value="release">Started moving before crossing</option></select></label>
+<label>Event time<select id="passageAxis"><option value="0">Adjusted trajectory time</option><option value="1">Original receipt time</option></select></label>
+</div>
+<div class="scroll" id="passageTable" aria-live="polite"></div>
+<p id="passageMask" class="muted"></p>
+<details id="phaseContrast" hidden>
+<summary>Can the crossings distinguish Phase 2 from Phase 6?</summary>
+<div class="row"><h3 id="contrastSite"></h3>
+<label>Comparison period<select id="contrastWindow"><option value="early">Opening 620 s</option><option value="later">Later 2,980 s</option><option value="bin" id="contrastBin">Selected five minutes</option></select></label></div>
+<p id="contrastFinding"></p>
+<div id="contrastScale" aria-hidden="true"><i></i><i></i><i></i></div>
+<p id="contrastKey" class="muted"></p>
+<div id="contrastTable" class="scroll" aria-live="polite"></div>
+<p class="muted">The table uses the event and clock selected above. Only the highlighted rows can separate the two phases. An unavailable comparison color can mean a gap, a boundary or yellow. A dash means there were no seconds in that state or no qualifying passage in the period.</p>
+<p class="muted">Each run is one uninterrupted stretch with the indicated colors. The last column removes the run with the most events to show how heavily the result depends on it. Gaps can divide one signal cycle into several runs. These measurements cannot establish a controller assignment.</p>
+</details>
+<p class="muted">November 24 · Only Renaissance uses newly reported colors in the first 620 seconds. All other comparisons use retained colors. A stable second has the same supported color for two seconds on each side. Rates divide events by minutes of that color. A dash means there was no time of that color or no qualifying passage in the window.</p>
+<p class="muted">Crossings use the original trajectory strip and observed straight movements. Starts require a speed increase from 2.5 m/s or less to a higher speed upstream, followed by continuous movement to the gate. A selected five-minute row overlaps the periods above. This checks whether the measurements agree. It cannot prove a phase assignment, certify the stop line or fill an unknown signal.</p>
+<a href="/florida-gate-audit.html?date=nov&amp;site=2&amp;dir=westbound&amp;metric=visibility">Why the original strip missed westbound traffic at Renaissance</a>
+</details>
+<details id="gaps" hidden>
+<summary>Why are there gaps in the phase clock?</summary>
+<div id="gapStatus" class="muted">Checking the archived phase reports…</div>
+<div id="gapReady" hidden>
+<h3 id="gapPlace"></h3><p id="gapFinding"></p>
+<div id="gapCauses" class="scroll"></div>
+<p id="receiptNote" class="muted" hidden></p>
+<p id="gapOpening" hidden></p>
+<div id="gapJournal" hidden><h3>Did vehicle reports stop at the same time?</h3>
+<p id="gapFrame"></p><p class="muted" id="gapBurst"></p></div>
+<h3>Where the timing is still unknown</h3>
+<p class="muted">These are whole gaps touching the selected interval. Select a start time to inspect that five-minute interval on the map. Colors on either side do not establish what happened inside the gap.</p>
+<div id="gapRuns" class="scroll"></div>
+<p class="muted" id="gapOpposing"></p>
+<details><summary>Compare the seven sites and both directions</summary>
+<p id="gapTotal"></p>
+<div id="gapAll" class="scroll"></div>
+<p class="muted">Select a direction to change the map and phase together. The totals above count the two through phases separately. The phase assignments at Renaissance and Plaza remain assumptions.</p></details>
+<p class="muted">The original and trial columns account for each unknown second once. The trial can identify a more specific reason when the full snapshot was incomplete. A report older than 180 s cannot establish a current color. A channel time later than the poll label can reflect the order of local reads. These are limits of the saved evidence. The recorded and modeled results are unchanged.</p>
+</div></details>
+<details id="shortBreaks" hidden>
+<summary>What happens if we keep the last color during a short gap?</summary>
+<p id="breakIntro"></p>
+<h3 id="breakTitle"></h3>
+<div id="breakRows" class="scroll"></div>
+<p class="muted">Each square represents one second. Select a start time to inspect that interval on the map. The first bar shows the original clock after revealing the hidden polls. The second holds the last color as a test. The third requires the same color and update time on both sides. Grey means unknown or withheld.</p>
+<p id="breakFinding"></p>
+<p class="muted" id="breakTail"></p>
+<p class="muted">The test uses the last 20 minutes of November 24. An earlier update repeated by the same cache cannot verify what the controller did during a communication failure. The original 166-second gap at Renaissance lacked initialized snapshots. We leave that gap unknown. No test color changes the model.</p>
+</details>
+<details><summary>Observed green durations and phase pairs</summary>
+<div id="durations" class="scroll"></div><div id="pairs" class="scroll"></div>
+<p class="muted">Durations require both a recorded red-to-green start and a green-to-yellow end. A complete reference cycle starts at phase 2 green and contains green, yellow and red before the next start. Each pair needs both channels known throughout. Equal total green within that window can occur at different times. These observations do not establish a controller rule.</p></details>
+</section>
+<p class="muted" id="outageLink" hidden><a id="openOutages">See how well earlier cycles predict a silent signal feed on November 24</a> · <a id="openEdges">Test one missing phase</a> · <a id="openGaps">Explain the November gaps</a></p>
+<section id="edges" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; One phase hidden &nbsp; / &nbsp; Recorded hour</div>
+<h2>When one phase goes silent, can its partner help?</h2>
+<p id="edgeStatus" class="muted">Loading the November phase comparison…</p>
+<div id="edgeReady" hidden>
+<p>We hid one phase for the last 20 minutes and kept the other visible. The test asks whether they changed at the same second. The colored bars reveal the recording after the test. No estimated signal enters the model.</p>
+<div class="row"><h3 id="edgeTitle"></h3>
+<div class="toolbar">
+<label>Hide which phase?<select id="edgeDir"><option value="westbound">Westbound · P2</option><option value="eastbound">Eastbound · P6</option></select></label>
+<label>Compare<select id="edgeKind"><option value="GY">End of green</option><option value="RG">Start of green</option></select></label>
+</div></div>
+<p id="edgeFinding"></p>
+<div id="edgeBands" class="scroll"></div>
+<div class="muted">America/New_York · Stripes show missing reports. Diamonds mark the times suggested by the visible phase. No diamond means the test made no estimate.</div>
+<p id="edgeCoverage" class="muted"></p>
+<div class="scroll" id="edgeEvents"></div>
+<p class="muted">Select a time to inspect that five-minute interval on the map. The test above always covers the last 20 minutes. Both directions can refer to the same event. The assignments at Renaissance and Plaza are assumed.</p>
+<details><summary>Review the evidence at each intersection</summary>
+<p>Each site needs at least three complete earlier cycles with the same transition and no observed counterexample in the first 39 minutes 50 seconds. A further check blocks a marker if a side-street through phase shows green or yellow at the implied green second. Missing side-street reports leave clearance uncertain. A common end alone cannot determine green duration.</p>
+<div class="scroll" id="edgeSites"></div>
+<p class="muted">Earlier conflicts and unknowns include events outside complete cycles. The final column shows what copying every change without checking the relationship would have gotten right among observable cases.</p>
+</details>
+</div></section>
+<section id="outages" hidden>
+<div class="eyebrow">November 24 &nbsp; / &nbsp; Phase ID forecast &nbsp; / &nbsp; Separate diagnostic</div>
+<h2>Can an earlier cycle predict a silent signal?</h2>
+<p id="outageStatus" class="muted">Loading the November diagnostic…</p>
+<div id="outageReady" hidden>
+<p>The test covers the last 20 minutes. At each outage start we hide every report until the end of that window. The forecast uses only earlier cycles from the same intersection. The CTM scores above use no forecast colors.</p>
+<div class="toolbar">
+<label>Outage test<select id="silentMode"><option value="long">One 20-minute outage</option><option value="rolling">Four separate 5-minute outages</option></select></label>
+<label>Repeat which cycle?<select id="silentMethod"><option value="representative">Closest to typical timings</option><option value="latest">Last complete pair</option></select></label></div>
+<p id="silentSummary" class="muted"></p>
+<details><summary>Compare this test across all seven intersections</summary><div class="scroll" id="silentSites"></div></details>
+<h3 id="silentSite"></h3>
+<div id="silentBands" class="scroll"></div>
+<div class="muted">America/New_York · Stripes indicate no measurement or forecast. In the four-window test each dashed line marks a fresh start using earlier reports.</div>
+<p id="silentResult"></p>
+<div id="silentNumbers" class="scroll"></div>
+<p class="muted">False green means the forecast predicted green during a recorded red or yellow. Missed green means it predicted red or yellow during recorded green. Start errors include one-to-one matches within 60 s. Duration errors also require both ends of each green to be visible within the window. MAE means mean absolute error. The comparison excludes unknown seconds.</p>
+<div class="row"><h3>Which phase relationships repeat?</h3><label>Phase pair<select id="silentPair"></select></label></div>
+<div id="silentPairs" class="scroll"></div>
+<p class="muted">The cycle columns require full observations during a phase 2 cycle. The overlap columns compare individual green periods with visible starts and ends. A negative lag means the second phase led the first. A dash indicates insufficient evidence. Concurrent endings alone do not establish equal green times.</p>
+</div></section>
+<section><h2>What the scores cover</h2>
+<div class="scroll" id="matrix"></div>
+<details id="windows" hidden>
+<summary>Does the delay improvement last through the hour?</summary>
+<p id="timeWindowFinding"></p>
+<div class="scroll" id="windowResults"></div>
+<p class="muted">Each change is trial minus retained mean absolute error. Negative values indicate lower error. Delay is in seconds per vehicle and counts are vehicles per five minutes. Parentheses show paired intervals. The first and last ten minutes match the length of the model warm-up. The clock runs continuously through all three windows.</p>
+<h3>How many vehicles completed the segment?</h3>
+<p id="lowTripFinding"></p>
+<div class="scroll" id="fewTrips"></div>
+<p class="muted">Select an interval to inspect the map. Times use America/New_York. Errors are absolute delay errors in seconds per vehicle. Low completions means fewer than 15 simulated traversals in at least one run. Trial only means the retained run completed less than one vehicle equivalent. Its delay is unavailable and the interval contributes nothing to the paired improvement.</p>
+<p id="tailNote" class="muted"></p>
+</details>
+<details id="timeSensitivity"><summary>Does one site or one interval drive the result?</summary><div class="scroll" id="sensitivity"></div><p class="muted">The ranges show the change in mean absolute error after leaving out one site or one five-minute interval at a time across the corridor. Negative values mean lower error. A range that crosses zero indicates that the conclusion depends on which observations are included. These ranges are sensitivity checks.</p>
+<div id="blockCheck" hidden>
+<h3>How much depends on the mix of traffic periods?</h3>
+<p class="muted">We reweighted the same hour by drawing whole time blocks with replacement. All seven intersections and both directions move together. A pass requires lower corridor delay error, no increase in either direction’s count error and no loss of paired coverage.</p>
+<div class="scroll" id="blockTable"></div>
+<p id="blockResult"></p>
+<p class="muted">All comparisons use unrounded errors and the original tolerance. Counts in different columns can overlap. These percentages describe repeated selections from this hour. They cannot predict performance on a new day.</p>
+</div></details>
+<p class="muted">The hour uses the mean absolute error across the same eligible five-minute approaches in both runs. Bias is the mean signed error, simulated minus recorded. Added or lost rows are listed separately. The two boundary demands are inputs and excluded from count error. Missing times stay unknown. A signal-controlled movement needs a reported green for the CTM to serve it.</p>
+<p class="muted">The queue comparison uses the 95th percentile within the visible 60 m. The recording measures a connected line of slow vehicles. The model uses contiguous congested cells. This is a proxy. Storage farther upstream is model-only.</p>
+<p class="muted">Assignments at Renaissance and Plaza and cross-street movements remain assumptions. December 8 was previously reviewed. The original model stays in place. <a href="/florida-accuracy.html">Original accuracy study</a> · <a href="/florida-gate-audit.html">Separate gate audit</a></p>
+</section>
+</div></main></body></html>

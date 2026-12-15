@@ -1,0 +1,2570 @@
+{
+  "method": "one_second_flank_holdback_v1",
+  "holdSeconds": 1,
+  "maxAnchorOffset": 1.5,
+  "thresholdMeters": 2,
+  "runs": [
+    {
+      "label": "Nov 13 AM",
+      "start": 1794571200,
+      "end": 1794578400,
+      "snapshot_sha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "reconstruction_sha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 337,
+            "mismatch": 53,
+            "insufficient": 4,
+            "infeasible": 10
+          },
+          "mask": {
+            "eligible": 1782,
+            "proposed": 1910,
+            "correct": 1545,
+            "testable": 1823,
+            "testableCorrect": 1479,
+            "vetoed": 233,
+            "vetoedCorrect": 130
+          }
+        },
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 466,
+            "mismatch": 74,
+            "insufficient": 0,
+            "infeasible": 10
+          },
+          "mask": {
+            "eligible": 1744,
+            "proposed": 1887,
+            "correct": 1521,
+            "testable": 1808,
+            "testableCorrect": 1455,
+            "vetoed": 207,
+            "vetoedCorrect": 108
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 231,
+            "mismatch": 57,
+            "insufficient": 0,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 736,
+            "proposed": 807,
+            "correct": 606,
+            "testable": 466,
+            "testableCorrect": 330,
+            "vetoed": 158,
+            "vetoedCorrect": 100
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 352,
+            "mismatch": 62,
+            "insufficient": 2,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 724,
+            "proposed": 813,
+            "correct": 578,
+            "testable": 476,
+            "testableCorrect": 322,
+            "vetoed": 136,
+            "vetoedCorrect": 68
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 476,
+            "mismatch": 67,
+            "insufficient": 6,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 1737,
+            "proposed": 1779,
+            "correct": 1514,
+            "testable": 1617,
+            "testableCorrect": 1383,
+            "vetoed": 265,
+            "vetoedCorrect": 182
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 569,
+            "mismatch": 116,
+            "insufficient": 1,
+            "infeasible": 10
+          },
+          "mask": {
+            "eligible": 1711,
+            "proposed": 1798,
+            "correct": 1490,
+            "testable": 1576,
+            "testableCorrect": 1301,
+            "vetoed": 240,
+            "vetoedCorrect": 160
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 303,
+            "mismatch": 78,
+            "insufficient": 4,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 727,
+            "proposed": 781,
+            "correct": 600,
+            "testable": 451,
+            "testableCorrect": 328,
+            "vetoed": 156,
+            "vetoedCorrect": 99
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 348,
+            "mismatch": 130,
+            "insufficient": 2,
+            "infeasible": 11
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 685,
+            "proposed": 744,
+            "correct": 549,
+            "testable": 457,
+            "testableCorrect": 320,
+            "vetoed": 128,
+            "vetoedCorrect": 67
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 365,
+            "mismatch": 53,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1852,
+            "proposed": 1852,
+            "correct": 1715,
+            "testable": 1020,
+            "testableCorrect": 934,
+            "vetoed": 92,
+            "vetoedCorrect": 73
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 381,
+            "mismatch": 69,
+            "insufficient": 1,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 1678,
+            "proposed": 1681,
+            "correct": 1515,
+            "testable": 728,
+            "testableCorrect": 641,
+            "vetoed": 130,
+            "vetoedCorrect": 101
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 796,
+            "mismatch": 189,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1045,
+            "proposed": 1424,
+            "correct": 949,
+            "testable": 1195,
+            "testableCorrect": 826,
+            "vetoed": 148,
+            "vetoedCorrect": 83
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 814,
+            "mismatch": 199,
+            "insufficient": 2,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1118,
+            "proposed": 1496,
+            "correct": 1043,
+            "testable": 1197,
+            "testableCorrect": 861,
+            "vetoed": 74,
+            "vetoedCorrect": 31
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 864,
+            "mismatch": 82,
+            "insufficient": 0,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 1816,
+            "proposed": 1829,
+            "correct": 1635,
+            "testable": 1525,
+            "testableCorrect": 1356,
+            "vetoed": 183,
+            "vetoedCorrect": 143
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 1025,
+            "mismatch": 84,
+            "insufficient": 0,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 1693,
+            "proposed": 1692,
+            "correct": 1545,
+            "testable": 1303,
+            "testableCorrect": 1174,
+            "vetoed": 97,
+            "vetoedCorrect": 61
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 516,
+            "mismatch": 55,
+            "insufficient": 1,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 960,
+            "proposed": 977,
+            "correct": 918,
+            "testable": 790,
+            "testableCorrect": 742,
+            "vetoed": 41,
+            "vetoedCorrect": 23
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 678,
+            "mismatch": 106,
+            "insufficient": 0,
+            "infeasible": 7
+          },
+          "mask": {
+            "eligible": 1024,
+            "proposed": 1034,
+            "correct": 975,
+            "testable": 843,
+            "testableCorrect": 788,
+            "vetoed": 46,
+            "vetoedCorrect": 31
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 512,
+            "mismatch": 74,
+            "insufficient": 0,
+            "infeasible": 12
+          },
+          "mask": {
+            "eligible": 1790,
+            "proposed": 1818,
+            "correct": 1585,
+            "testable": 1626,
+            "testableCorrect": 1404,
+            "vetoed": 108,
+            "vetoedCorrect": 68
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 723,
+            "mismatch": 70,
+            "insufficient": 0,
+            "infeasible": 13
+          },
+          "mask": {
+            "eligible": 1777,
+            "proposed": 1814,
+            "correct": 1544,
+            "testable": 1632,
+            "testableCorrect": 1391,
+            "vetoed": 141,
+            "vetoedCorrect": 97
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 156,
+            "mismatch": 22,
+            "insufficient": 0,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 44,
+            "proposed": 69,
+            "correct": 42,
+            "testable": 35,
+            "testableCorrect": 13,
+            "vetoed": 9,
+            "vetoedCorrect": 2
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 239,
+            "mismatch": 18,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 38,
+            "proposed": 93,
+            "correct": 36,
+            "testable": 64,
+            "testableCorrect": 14,
+            "vetoed": 13,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1649,
+            "mismatch": 304,
+            "insufficient": 3,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 2720,
+            "proposed": 2920,
+            "correct": 2312,
+            "testable": 2195,
+            "testableCorrect": 1701,
+            "vetoed": 387,
+            "vetoedCorrect": 225
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 1718,
+            "mismatch": 292,
+            "insufficient": 5,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 2742,
+            "proposed": 3004,
+            "correct": 2202,
+            "testable": 2270,
+            "testableCorrect": 1589,
+            "vetoed": 312,
+            "vetoedCorrect": 116
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 150,
+            "mismatch": 52,
+            "insufficient": 1,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 74,
+            "proposed": 247,
+            "correct": 65,
+            "testable": 200,
+            "testableCorrect": 33,
+            "vetoed": 50,
+            "vetoedCorrect": 8
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 177,
+            "mismatch": 57,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 85,
+            "proposed": 290,
+            "correct": 63,
+            "testable": 236,
+            "testableCorrect": 32,
+            "vetoed": 65,
+            "vetoedCorrect": 7
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nov 13 PM",
+      "start": 1794603600,
+      "end": 1794610800,
+      "snapshot_sha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "reconstruction_sha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1011,
+            "mismatch": 76,
+            "insufficient": 5,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 1936,
+            "proposed": 2109,
+            "correct": 1455,
+            "testable": 1896,
+            "testableCorrect": 1282,
+            "vetoed": 220,
+            "vetoedCorrect": 73
+          }
+        },
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 650,
+            "mismatch": 33,
+            "insufficient": 3,
+            "infeasible": 15
+          },
+          "mask": {
+            "eligible": 2075,
+            "proposed": 2232,
+            "correct": 1671,
+            "testable": 2106,
+            "testableCorrect": 1567,
+            "vetoed": 237,
+            "vetoedCorrect": 99
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 641,
+            "mismatch": 112,
+            "insufficient": 3,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 933,
+            "proposed": 1166,
+            "correct": 613,
+            "testable": 826,
+            "testableCorrect": 418,
+            "vetoed": 139,
+            "vetoedCorrect": 39
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 378,
+            "mismatch": 59,
+            "insufficient": 1,
+            "infeasible": 11
+          },
+          "mask": {
+            "eligible": 1055,
+            "proposed": 1135,
+            "correct": 761,
+            "testable": 826,
+            "testableCorrect": 541,
+            "vetoed": 88,
+            "vetoedCorrect": 31
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 697,
+            "mismatch": 229,
+            "insufficient": 2,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 1892,
+            "proposed": 2017,
+            "correct": 1639,
+            "testable": 1572,
+            "testableCorrect": 1246,
+            "vetoed": 146,
+            "vetoedCorrect": 64
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 591,
+            "mismatch": 139,
+            "insufficient": 1,
+            "infeasible": 7
+          },
+          "mask": {
+            "eligible": 2023,
+            "proposed": 2072,
+            "correct": 1770,
+            "testable": 1935,
+            "testableCorrect": 1652,
+            "vetoed": 144,
+            "vetoedCorrect": 87
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 646,
+            "mismatch": 178,
+            "insufficient": 2,
+            "infeasible": 14
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 851,
+            "proposed": 1030,
+            "correct": 570,
+            "testable": 781,
+            "testableCorrect": 413,
+            "vetoed": 131,
+            "vetoedCorrect": 39
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 623,
+            "mismatch": 143,
+            "insufficient": 1,
+            "infeasible": 8
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 993,
+            "proposed": 1054,
+            "correct": 726,
+            "testable": 820,
+            "testableCorrect": 544,
+            "vetoed": 88,
+            "vetoedCorrect": 33
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 679,
+            "mismatch": 229,
+            "insufficient": 2,
+            "infeasible": 18
+          },
+          "mask": {
+            "eligible": 1540,
+            "proposed": 1559,
+            "correct": 1326,
+            "testable": 714,
+            "testableCorrect": 585,
+            "vetoed": 201,
+            "vetoedCorrect": 148
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 596,
+            "mismatch": 275,
+            "insufficient": 2,
+            "infeasible": 27
+          },
+          "mask": {
+            "eligible": 1916,
+            "proposed": 1974,
+            "correct": 1696,
+            "testable": 1212,
+            "testableCorrect": 1033,
+            "vetoed": 222,
+            "vetoedCorrect": 167
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 857,
+            "mismatch": 261,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1101,
+            "proposed": 1813,
+            "correct": 795,
+            "testable": 1609,
+            "testableCorrect": 720,
+            "vetoed": 173,
+            "vetoedCorrect": 33
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 786,
+            "mismatch": 290,
+            "insufficient": 5,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 1077,
+            "proposed": 1665,
+            "correct": 818,
+            "testable": 1481,
+            "testableCorrect": 753,
+            "vetoed": 284,
+            "vetoedCorrect": 99
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1350,
+            "mismatch": 116,
+            "insufficient": 4,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 1369,
+            "proposed": 1541,
+            "correct": 1151,
+            "testable": 1006,
+            "testableCorrect": 711,
+            "vetoed": 163,
+            "vetoedCorrect": 50
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 1145,
+            "mismatch": 185,
+            "insufficient": 10,
+            "infeasible": 13
+          },
+          "mask": {
+            "eligible": 1477,
+            "proposed": 1675,
+            "correct": 1153,
+            "testable": 1234,
+            "testableCorrect": 863,
+            "vetoed": 368,
+            "vetoedCorrect": 219
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 933,
+            "mismatch": 97,
+            "insufficient": 0,
+            "infeasible": 11
+          },
+          "mask": {
+            "eligible": 1035,
+            "proposed": 1088,
+            "correct": 902,
+            "testable": 929,
+            "testableCorrect": 772,
+            "vetoed": 55,
+            "vetoedCorrect": 20
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 828,
+            "mismatch": 104,
+            "insufficient": 1,
+            "infeasible": 18
+          },
+          "mask": {
+            "eligible": 1017,
+            "proposed": 1070,
+            "correct": 852,
+            "testable": 943,
+            "testableCorrect": 733,
+            "vetoed": 43,
+            "vetoedCorrect": 19
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 843,
+            "mismatch": 94,
+            "insufficient": 2,
+            "infeasible": 14
+          },
+          "mask": {
+            "eligible": 1679,
+            "proposed": 1733,
+            "correct": 1497,
+            "testable": 1324,
+            "testableCorrect": 1119,
+            "vetoed": 106,
+            "vetoedCorrect": 56
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 554,
+            "mismatch": 79,
+            "insufficient": 2,
+            "infeasible": 13
+          },
+          "mask": {
+            "eligible": 1702,
+            "proposed": 1754,
+            "correct": 1374,
+            "testable": 1556,
+            "testableCorrect": 1208,
+            "vetoed": 135,
+            "vetoedCorrect": 57
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 314,
+            "mismatch": 26,
+            "insufficient": 1,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 75,
+            "proposed": 172,
+            "correct": 67,
+            "testable": 112,
+            "testableCorrect": 26,
+            "vetoed": 26,
+            "vetoedCorrect": 3
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 238,
+            "mismatch": 19,
+            "insufficient": 2,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 65,
+            "proposed": 168,
+            "correct": 60,
+            "testable": 111,
+            "testableCorrect": 26,
+            "vetoed": 25,
+            "vetoedCorrect": 2
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1684,
+            "mismatch": 226,
+            "insufficient": 4,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 2843,
+            "proposed": 3052,
+            "correct": 2386,
+            "testable": 2093,
+            "testableCorrect": 1509,
+            "vetoed": 281,
+            "vetoedCorrect": 118
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 2,
+          "field": {
+            "agreement": 1752,
+            "mismatch": 181,
+            "insufficient": 4,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 2915,
+            "proposed": 3150,
+            "correct": 2489,
+            "testable": 2436,
+            "testableCorrect": 1850,
+            "vetoed": 271,
+            "vetoedCorrect": 129
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 180,
+            "mismatch": 35,
+            "insufficient": 1,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 74,
+            "proposed": 293,
+            "correct": 62,
+            "testable": 241,
+            "testableCorrect": 37,
+            "vetoed": 39,
+            "vetoedCorrect": 2
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 2,
+          "field": {
+            "agreement": 184,
+            "mismatch": 39,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 66,
+            "proposed": 329,
+            "correct": 54,
+            "testable": 292,
+            "testableCorrect": 35,
+            "vetoed": 48,
+            "vetoedCorrect": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nov 24 transfer",
+      "start": 1795544199.120136,
+      "end": 1795547799.120136,
+      "snapshot_sha256": "be855e84edbb7f46caf6a66f26d1edd1151872ddf16f7ce3b120087258e58eef",
+      "reconstruction_sha256": "0541d6779380bccfe64f1beed49351ee5e14d71bf252d3c84383d503d98f21bc",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 717,
+            "mismatch": 138,
+            "insufficient": 0,
+            "infeasible": 12
+          },
+          "mask": {
+            "eligible": 1667,
+            "proposed": 1906,
+            "correct": 1338,
+            "testable": 1796,
+            "testableCorrect": 1265,
+            "vetoed": 274,
+            "vetoedCorrect": 96
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 430,
+            "mismatch": 97,
+            "insufficient": 0,
+            "infeasible": 7
+          },
+          "mask": {
+            "eligible": 808,
+            "proposed": 904,
+            "correct": 569,
+            "testable": 537,
+            "testableCorrect": 323,
+            "vetoed": 150,
+            "vetoedCorrect": 80
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 545,
+            "mismatch": 118,
+            "insufficient": 0,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 1664,
+            "proposed": 1770,
+            "correct": 1420,
+            "testable": 1403,
+            "testableCorrect": 1102,
+            "vetoed": 274,
+            "vetoedCorrect": 173
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 449,
+            "mismatch": 156,
+            "insufficient": 3,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 711,
+            "proposed": 761,
+            "correct": 522,
+            "testable": 503,
+            "testableCorrect": 320,
+            "vetoed": 145,
+            "vetoedCorrect": 79
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 510,
+            "mismatch": 244,
+            "insufficient": 2,
+            "infeasible": 6
+          },
+          "mask": {
+            "eligible": 1411,
+            "proposed": 1469,
+            "correct": 1290,
+            "testable": 693,
+            "testableCorrect": 580,
+            "vetoed": 103,
+            "vetoedCorrect": 60
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 578,
+            "mismatch": 161,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 1070,
+            "proposed": 1603,
+            "correct": 895,
+            "testable": 1260,
+            "testableCorrect": 705,
+            "vetoed": 223,
+            "vetoedCorrect": 87
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 602,
+            "mismatch": 124,
+            "insufficient": 0,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 1241,
+            "proposed": 1372,
+            "correct": 1024,
+            "testable": 841,
+            "testableCorrect": 602,
+            "vetoed": 206,
+            "vetoedCorrect": 118
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 439,
+            "mismatch": 128,
+            "insufficient": 0,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 879,
+            "proposed": 943,
+            "correct": 778,
+            "testable": 761,
+            "testableCorrect": 613,
+            "vetoed": 97,
+            "vetoedCorrect": 51
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 404,
+            "mismatch": 101,
+            "insufficient": 0,
+            "infeasible": 15
+          },
+          "mask": {
+            "eligible": 1531,
+            "proposed": 1620,
+            "correct": 1260,
+            "testable": 1373,
+            "testableCorrect": 1040,
+            "vetoed": 285,
+            "vetoedCorrect": 174
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 209,
+            "mismatch": 22,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 48,
+            "proposed": 143,
+            "correct": 39,
+            "testable": 97,
+            "testableCorrect": 13,
+            "vetoed": 21,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1249,
+            "mismatch": 216,
+            "insufficient": 4,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 2436,
+            "proposed": 2859,
+            "correct": 1894,
+            "testable": 2224,
+            "testableCorrect": 1392,
+            "vetoed": 360,
+            "vetoedCorrect": 134
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 107,
+            "mismatch": 54,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 92,
+            "proposed": 297,
+            "correct": 71,
+            "testable": 230,
+            "testableCorrect": 35,
+            "vetoed": 54,
+            "vetoedCorrect": 6
+          }
+        }
+      ]
+    },
+    {
+      "label": "Later transfer",
+      "start": 1796355351.4130719,
+      "end": 1796358951.4130719,
+      "snapshot_sha256": "b6b64675e3a39199d5579daba84f051f0579ce4e6d5db8250b70e42d8eae2b01",
+      "reconstruction_sha256": "bbae610f3f00324c5b3cfc7bfa5d94065373bd4733c94da05afa2dc76b07e8a9",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 81,
+            "mismatch": 5,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 436,
+            "proposed": 461,
+            "correct": 348,
+            "testable": 453,
+            "testableCorrect": 342,
+            "vetoed": 48,
+            "vetoedCorrect": 17
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 47,
+            "mismatch": 7,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 228,
+            "proposed": 225,
+            "correct": 175,
+            "testable": 141,
+            "testableCorrect": 113,
+            "vetoed": 18,
+            "vetoedCorrect": 4
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 21,
+            "mismatch": 3,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 440,
+            "proposed": 441,
+            "correct": 403,
+            "testable": 412,
+            "testableCorrect": 375,
+            "vetoed": 24,
+            "vetoedCorrect": 11
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 79,
+            "mismatch": 15,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 226,
+            "proposed": 213,
+            "correct": 176,
+            "testable": 140,
+            "testableCorrect": 114,
+            "vetoed": 15,
+            "vetoedCorrect": 4
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 15,
+            "mismatch": 8,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 446,
+            "proposed": 448,
+            "correct": 420,
+            "testable": 314,
+            "testableCorrect": 293,
+            "vetoed": 34,
+            "vetoedCorrect": 30
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 147,
+            "mismatch": 66,
+            "insufficient": 1,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 363,
+            "proposed": 487,
+            "correct": 341,
+            "testable": 403,
+            "testableCorrect": 285,
+            "vetoed": 21,
+            "vetoedCorrect": 13
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 82,
+            "mismatch": 23,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 422,
+            "proposed": 405,
+            "correct": 333,
+            "testable": 358,
+            "testableCorrect": 293,
+            "vetoed": 46,
+            "vetoedCorrect": 22
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 59,
+            "mismatch": 37,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 284,
+            "proposed": 283,
+            "correct": 253,
+            "testable": 226,
+            "testableCorrect": 201,
+            "vetoed": 55,
+            "vetoedCorrect": 44
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 21,
+            "mismatch": 1,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 407,
+            "proposed": 418,
+            "correct": 373,
+            "testable": 382,
+            "testableCorrect": 343,
+            "vetoed": 63,
+            "vetoedCorrect": 50
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 19,
+            "mismatch": 5,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 13,
+            "proposed": 17,
+            "correct": 9,
+            "testable": 10,
+            "testableCorrect": 5,
+            "vetoed": 1,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 225,
+            "mismatch": 46,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 687,
+            "proposed": 667,
+            "correct": 579,
+            "testable": 494,
+            "testableCorrect": 412,
+            "vetoed": 60,
+            "vetoedCorrect": 31
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 12,
+            "mismatch": 4,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 5,
+            "proposed": 40,
+            "correct": 5,
+            "testable": 31,
+            "testableCorrect": 1,
+            "vetoed": 6,
+            "vetoedCorrect": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 7 transfer",
+      "start": 1796648139.521684,
+      "end": 1796651739.521684,
+      "snapshot_sha256": "12126e9a0d6ca1dfe1a1e703e951cda9d434c33f48ab305b849aec837dd08a6a",
+      "reconstruction_sha256": "37552f585c7a6d71e9ea7c92b59c7be40fa401d389811dff4a8f18f753239426",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 0,
+            "mismatch": 0,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 7 evening transfer",
+      "start": 1796692190.400414,
+      "end": 1796695790.400414,
+      "snapshot_sha256": "d026e2dae102fd5ffefed60bcb21c837f3b67e90ed88e03612493fd33e06fb28",
+      "reconstruction_sha256": "5c14df94defd2ea29952a61a33bd6ce06c608dc5c64159bfff54bcd5bbdc6de6",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 157,
+            "mismatch": 16,
+            "insufficient": 0,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 795,
+            "proposed": 854,
+            "correct": 658,
+            "testable": 827,
+            "testableCorrect": 646,
+            "vetoed": 144,
+            "vetoedCorrect": 88
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 164,
+            "mismatch": 27,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 579,
+            "proposed": 617,
+            "correct": 365,
+            "testable": 466,
+            "testableCorrect": 281,
+            "vetoed": 64,
+            "vetoedCorrect": 23
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 56,
+            "mismatch": 21,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 812,
+            "proposed": 851,
+            "correct": 725,
+            "testable": 789,
+            "testableCorrect": 675,
+            "vetoed": 109,
+            "vetoedCorrect": 66
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 243,
+            "mismatch": 79,
+            "insufficient": 2,
+            "infeasible": 11
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 571,
+            "proposed": 603,
+            "correct": 361,
+            "testable": 461,
+            "testableCorrect": 281,
+            "vetoed": 64,
+            "vetoedCorrect": 23
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 47,
+            "mismatch": 18,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 836,
+            "proposed": 856,
+            "correct": 761,
+            "testable": 636,
+            "testableCorrect": 558,
+            "vetoed": 81,
+            "vetoedCorrect": 61
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 361,
+            "mismatch": 108,
+            "insufficient": 2,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 681,
+            "proposed": 971,
+            "correct": 624,
+            "testable": 842,
+            "testableCorrect": 542,
+            "vetoed": 70,
+            "vetoedCorrect": 34
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 209,
+            "mismatch": 26,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 785,
+            "proposed": 812,
+            "correct": 665,
+            "testable": 731,
+            "testableCorrect": 599,
+            "vetoed": 74,
+            "vetoedCorrect": 35
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 140,
+            "mismatch": 27,
+            "insufficient": 0,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 540,
+            "proposed": 540,
+            "correct": 495,
+            "testable": 420,
+            "testableCorrect": 382,
+            "vetoed": 40,
+            "vetoedCorrect": 30
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 59,
+            "mismatch": 30,
+            "insufficient": 0,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 837,
+            "proposed": 847,
+            "correct": 774,
+            "testable": 797,
+            "testableCorrect": 734,
+            "vetoed": 110,
+            "vetoedCorrect": 81
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 51,
+            "mismatch": 13,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 20,
+            "proposed": 46,
+            "correct": 16,
+            "testable": 30,
+            "testableCorrect": 7,
+            "vetoed": 8,
+            "vetoedCorrect": 1
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 485,
+            "mismatch": 84,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1286,
+            "proposed": 1375,
+            "correct": 1134,
+            "testable": 1016,
+            "testableCorrect": 804,
+            "vetoed": 211,
+            "vetoedCorrect": 127
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 38,
+            "mismatch": 14,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 29,
+            "proposed": 113,
+            "correct": 24,
+            "testable": 88,
+            "testableCorrect": 8,
+            "vetoed": 29,
+            "vetoedCorrect": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 8 morning transfer",
+      "start": 1796735547.570626,
+      "end": 1796739147.570626,
+      "snapshot_sha256": "e1678c3549b98b32045406207fe5466ff7f42db707caaee42ffc444044312980",
+      "reconstruction_sha256": "dfe480f3a1ddb481e51d4fddfe5e65ca88243e41753b0aeee3048d78b7dfddf7",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 469,
+            "mismatch": 54,
+            "insufficient": 0,
+            "infeasible": 7
+          },
+          "mask": {
+            "eligible": 1759,
+            "proposed": 1913,
+            "correct": 1519,
+            "testable": 1813,
+            "testableCorrect": 1446,
+            "vetoed": 180,
+            "vetoedCorrect": 79
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 242,
+            "mismatch": 40,
+            "insufficient": 0,
+            "infeasible": 6
+          },
+          "mask": {
+            "eligible": 869,
+            "proposed": 979,
+            "correct": 700,
+            "testable": 563,
+            "testableCorrect": 389,
+            "vetoed": 109,
+            "vetoedCorrect": 50
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 300,
+            "mismatch": 65,
+            "insufficient": 0,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 1731,
+            "proposed": 1809,
+            "correct": 1557,
+            "testable": 1635,
+            "testableCorrect": 1402,
+            "vetoed": 233,
+            "vetoedCorrect": 170
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 359,
+            "mismatch": 116,
+            "insufficient": 0,
+            "infeasible": 11
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 850,
+            "proposed": 931,
+            "correct": 691,
+            "testable": 552,
+            "testableCorrect": 391,
+            "vetoed": 107,
+            "vetoedCorrect": 50
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 175,
+            "mismatch": 42,
+            "insufficient": 0,
+            "infeasible": 5
+          },
+          "mask": {
+            "eligible": 1708,
+            "proposed": 1786,
+            "correct": 1553,
+            "testable": 1034,
+            "testableCorrect": 880,
+            "vetoed": 177,
+            "vetoedCorrect": 113
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 601,
+            "mismatch": 198,
+            "insufficient": 1,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1190,
+            "proposed": 1656,
+            "correct": 1065,
+            "testable": 1380,
+            "testableCorrect": 905,
+            "vetoed": 128,
+            "vetoedCorrect": 64
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 464,
+            "mismatch": 77,
+            "insufficient": 0,
+            "infeasible": 1
+          },
+          "mask": {
+            "eligible": 1725,
+            "proposed": 1750,
+            "correct": 1578,
+            "testable": 1369,
+            "testableCorrect": 1235,
+            "vetoed": 160,
+            "vetoedCorrect": 108
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 280,
+            "mismatch": 92,
+            "insufficient": 1,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 1115,
+            "proposed": 1126,
+            "correct": 1030,
+            "testable": 924,
+            "testableCorrect": 845,
+            "vetoed": 130,
+            "vetoedCorrect": 120
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 235,
+            "mismatch": 40,
+            "insufficient": 1,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 1750,
+            "proposed": 1813,
+            "correct": 1547,
+            "testable": 1602,
+            "testableCorrect": 1365,
+            "vetoed": 285,
+            "vetoedCorrect": 206
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 136,
+            "mismatch": 14,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 68,
+            "proposed": 102,
+            "correct": 64,
+            "testable": 48,
+            "testableCorrect": 20,
+            "vetoed": 5,
+            "vetoedCorrect": 1
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1188,
+            "mismatch": 298,
+            "insufficient": 0,
+            "infeasible": 4
+          },
+          "mask": {
+            "eligible": 2698,
+            "proposed": 3059,
+            "correct": 2280,
+            "testable": 2310,
+            "testableCorrect": 1678,
+            "vetoed": 370,
+            "vetoedCorrect": 163
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 140,
+            "mismatch": 33,
+            "insufficient": 1,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 77,
+            "proposed": 313,
+            "correct": 66,
+            "testable": 252,
+            "testableCorrect": 34,
+            "vetoed": 68,
+            "vetoedCorrect": 2
+          }
+        }
+      ]
+    },
+    {
+      "label": "Dec 8 afternoon transfer",
+      "start": 1796757151.074657,
+      "end": 1796760751.074657,
+      "snapshot_sha256": "3fff5ae13b7245420817eeb8b9387600b199be8c0e7bcf4a618e5967ba20b287",
+      "reconstruction_sha256": "ad7ec9a0767c8fefe8d66fbeea9e9d41d3027518781fdadcbaf1e48b841849d9",
+      "rows": [
+        {
+          "block": "Cranes Roost → Hattaway Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 815,
+            "mismatch": 125,
+            "insufficient": 0,
+            "infeasible": 16
+          },
+          "mask": {
+            "eligible": 1839,
+            "proposed": 2032,
+            "correct": 1496,
+            "testable": 1935,
+            "testableCorrect": 1421,
+            "vetoed": 230,
+            "vetoedCorrect": 89
+          }
+        },
+        {
+          "block": "Hattaway Dr → Cranes Roost",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 352,
+            "mismatch": 80,
+            "insufficient": 1,
+            "infeasible": 3
+          },
+          "mask": {
+            "eligible": 844,
+            "proposed": 968,
+            "correct": 632,
+            "testable": 640,
+            "testableCorrect": 404,
+            "vetoed": 150,
+            "vetoedCorrect": 73
+          }
+        },
+        {
+          "block": "Hattaway Dr → Renaissance Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 367,
+            "mismatch": 89,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 1822,
+            "proposed": 1936,
+            "correct": 1596,
+            "testable": 1587,
+            "testableCorrect": 1294,
+            "vetoed": 262,
+            "vetoedCorrect": 177
+          }
+        },
+        {
+          "block": "Renaissance Dr → Hattaway Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 478,
+            "mismatch": 120,
+            "insufficient": 0,
+            "infeasible": 6
+          },
+          "mask": {
+            "eligible": 0,
+            "proposed": 0,
+            "correct": 0,
+            "testable": 0,
+            "testableCorrect": 0,
+            "vetoed": 0,
+            "vetoedCorrect": 0
+          },
+          "receiverMask": {
+            "eligible": 804,
+            "proposed": 895,
+            "correct": 603,
+            "testable": 621,
+            "testableCorrect": 402,
+            "vetoed": 152,
+            "vetoedCorrect": 73
+          }
+        },
+        {
+          "block": "Renaissance Dr → Essex Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 424,
+            "mismatch": 231,
+            "insufficient": 0,
+            "infeasible": 19
+          },
+          "mask": {
+            "eligible": 1638,
+            "proposed": 1701,
+            "correct": 1520,
+            "testable": 1019,
+            "testableCorrect": 881,
+            "vetoed": 120,
+            "vetoedCorrect": 86
+          }
+        },
+        {
+          "block": "Essex Ave → Renaissance Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 721,
+            "mismatch": 132,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 1061,
+            "proposed": 1697,
+            "correct": 829,
+            "testable": 1475,
+            "testableCorrect": 726,
+            "vetoed": 186,
+            "vetoedCorrect": 59
+          }
+        },
+        {
+          "block": "Essex Ave → Plaza Entrance",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 561,
+            "mismatch": 147,
+            "insufficient": 0,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 1393,
+            "proposed": 1580,
+            "correct": 1154,
+            "testable": 1052,
+            "testableCorrect": 746,
+            "vetoed": 247,
+            "vetoedCorrect": 123
+          }
+        },
+        {
+          "block": "Plaza Entrance → Essex Ave",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 435,
+            "mismatch": 116,
+            "insufficient": 2,
+            "infeasible": 9
+          },
+          "mask": {
+            "eligible": 886,
+            "proposed": 986,
+            "correct": 746,
+            "testable": 840,
+            "testableCorrect": 619,
+            "vetoed": 139,
+            "vetoedCorrect": 78
+          }
+        },
+        {
+          "block": "Plaza Entrance → Palm Springs Dr",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 398,
+            "mismatch": 98,
+            "insufficient": 0,
+            "infeasible": 25
+          },
+          "mask": {
+            "eligible": 1520,
+            "proposed": 1672,
+            "correct": 1251,
+            "testable": 1418,
+            "testableCorrect": 1061,
+            "vetoed": 283,
+            "vetoedCorrect": 158
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Plaza Entrance",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 168,
+            "mismatch": 29,
+            "insufficient": 0,
+            "infeasible": 6
+          },
+          "mask": {
+            "eligible": 63,
+            "proposed": 153,
+            "correct": 53,
+            "testable": 111,
+            "testableCorrect": 26,
+            "vetoed": 12,
+            "vetoedCorrect": 0
+          }
+        },
+        {
+          "block": "Palm Springs Dr → Boston Ave",
+          "direction": "eastbound",
+          "hour": 1,
+          "field": {
+            "agreement": 1224,
+            "mismatch": 217,
+            "insufficient": 0,
+            "infeasible": 2
+          },
+          "mask": {
+            "eligible": 2579,
+            "proposed": 3022,
+            "correct": 2117,
+            "testable": 2230,
+            "testableCorrect": 1471,
+            "vetoed": 356,
+            "vetoedCorrect": 108
+          }
+        },
+        {
+          "block": "Boston Ave → Palm Springs Dr",
+          "direction": "westbound",
+          "hour": 1,
+          "field": {
+            "agreement": 102,
+            "mismatch": 36,
+            "insufficient": 0,
+            "infeasible": 0
+          },
+          "mask": {
+            "eligible": 89,
+            "proposed": 333,
+            "correct": 75,
+            "testable": 279,
+            "testableCorrect": 41,
+            "vetoed": 47,
+            "vetoedCorrect": 4
+          }
+        }
+      ]
+    }
+  ]
+}

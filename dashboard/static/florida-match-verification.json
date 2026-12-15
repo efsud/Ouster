@@ -1,0 +1,161 @@
+[
+  {
+    "protocol": "stop-line-mask-40m-v1",
+    "start": 1794571200,
+    "end": 1794578400,
+    "byDirection": {
+      "eastbound": {
+        "eligible": 23042,
+        "proposed": 23984,
+        "correct": 20123,
+        "positionCases": 20123,
+        "sumPositionMAE": 14371.271557570542,
+        "timed": 20123,
+        "sumAbsoluteSeconds": 900.5791216506879,
+        "delayCases": 17563,
+        "wrongDelayCases": 1728,
+        "sumAbsoluteDelayError": 3446.3978916057913
+      },
+      "westbound": {
+        "eligible": 5848,
+        "proposed": 7250,
+        "correct": 5275,
+        "positionCases": 5275,
+        "sumPositionMAE": 3487.96550072927,
+        "timed": 5275,
+        "sumAbsoluteSeconds": 218.29025677265682,
+        "delayCases": 4256,
+        "wrongDelayCases": 271,
+        "sumAbsoluteDelayError": 1171.4877849050267
+      }
+    },
+    "token": [
+      1794578400,
+      1794578400
+    ],
+    "snapshotSha256": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+    "reconstructionSha256": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 5113,
+        "fiveMinute": 5083,
+        "oneSecond": 2648
+      },
+      "westbound": {
+        "crossings": 3885,
+        "fiveMinute": 3859,
+        "oneSecond": 797
+      }
+    },
+    "checkedMapLinks": {
+      "eastbound": 10521,
+      "westbound": 5849
+    }
+  },
+  {
+    "protocol": "stop-line-mask-40m-v1",
+    "start": 1794603600,
+    "end": 1794610800,
+    "byDirection": {
+      "eastbound": {
+        "eligible": 23367,
+        "proposed": 24868,
+        "correct": 19607,
+        "positionCases": 19607,
+        "sumPositionMAE": 13779.262363519978,
+        "timed": 19607,
+        "sumAbsoluteSeconds": 897.9544853199768,
+        "delayCases": 15590,
+        "wrongDelayCases": 2082,
+        "sumAbsoluteDelayError": 6299.982892549833
+      },
+      "westbound": {
+        "eligible": 6498,
+        "proposed": 8899,
+        "correct": 4984,
+        "positionCases": 4984,
+        "sumPositionMAE": 3314.2444054071752,
+        "timed": 4984,
+        "sumAbsoluteSeconds": 307.749453417877,
+        "delayCases": 4405,
+        "wrongDelayCases": 851,
+        "sumAbsoluteDelayError": 3234.876279030139
+      }
+    },
+    "token": [
+      1794610800,
+      1794610800
+    ],
+    "snapshotSha256": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+    "reconstructionSha256": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 7159,
+        "fiveMinute": 7126,
+        "oneSecond": 3790
+      },
+      "westbound": {
+        "crossings": 4513,
+        "fiveMinute": 4433,
+        "oneSecond": 613
+      }
+    },
+    "checkedMapLinks": {
+      "eastbound": 13588,
+      "westbound": 8067
+    }
+  },
+  {
+    "protocol": "stop-line-mask-40m-v1",
+    "start": 1796355351.4130719,
+    "end": 1796358951.4130719,
+    "byDirection": {
+      "eastbound": {
+        "eligible": 2838,
+        "proposed": 2840,
+        "correct": 2456,
+        "positionCases": 2456,
+        "sumPositionMAE": 1862.8542211318925,
+        "timed": 2456,
+        "sumAbsoluteSeconds": 123.40435545003639,
+        "delayCases": 2288,
+        "wrongDelayCases": 190,
+        "sumAbsoluteDelayError": 499.9688034519749
+      },
+      "westbound": {
+        "eligible": 893,
+        "proposed": 1052,
+        "correct": 783,
+        "positionCases": 783,
+        "sumPositionMAE": 625.7976461002747,
+        "timed": 783,
+        "sumAbsoluteSeconds": 40.66868308045641,
+        "delayCases": 633,
+        "wrongDelayCases": 40,
+        "sumAbsoluteDelayError": 166.62479190039912
+      }
+    },
+    "token": [
+      1796358951.4130719,
+      1796359022.673932
+    ],
+    "snapshotSha256": "b6b64675e3a39199d5579daba84f051f0579ce4e6d5db8250b70e42d8eae2b01",
+    "reconstructionSha256": "bbae610f3f00324c5b3cfc7bfa5d94065373bd4733c94da05afa2dc76b07e8a9",
+    "gateTiming": {
+      "eastbound": {
+        "crossings": 306,
+        "fiveMinute": 304,
+        "oneSecond": 135
+      },
+      "westbound": {
+        "crossings": 372,
+        "fiveMinute": 371,
+        "oneSecond": 62
+      }
+    },
+    "checkedMapLinks": {
+      "eastbound": 536,
+      "westbound": 500
+    }
+  }
+]

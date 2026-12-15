@@ -1,0 +1,204 @@
+{
+  "am": {
+    "capture": "20261113T140000Z",
+    "recorded_pairs": 3977,
+    "frames": {
+      "OBC-AG-SA-C257225": 71691,
+      "OBC-AG-SA-C257206": 70263
+    },
+    "results": {
+      "stronger": 0,
+      "ambiguous": 3977,
+      "all_exposed_through": 0,
+      "sensitivity_all_exposed_through": 0,
+      "turn_like": 0,
+      "anchor": 0,
+      "unseen": 3959,
+      "partial": 3624,
+      "ordinary_criteria_pass": 454,
+      "rivals_or_fit": 3523,
+      "previously_added": 5
+    },
+    "mask_checks": {
+      "before_only_cannot_clear": 241,
+      "after_only_cannot_clear": 241
+    },
+    "mouths": [
+      {
+        "node": 8048440609,
+        "inflow": true,
+        "outflow": false,
+        "counts": {
+          "partial": 371,
+          "through": 2924,
+          "unseen": 682,
+          "exposed_partial": 55,
+          "sensitivity_exposed_through": 35,
+          "exposed_through": 35
+        },
+        "measured_flanks": 3209,
+        "median_speed_mps": 15.8,
+        "median_heading_deg_from_eastbound": 2.2
+      },
+      {
+        "node": 6769063948,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "partial": 3382,
+          "exposed_partial": 3382,
+          "unseen": 595,
+          "exposed_unseen": 595
+        },
+        "measured_flanks": 13,
+        "median_speed_mps": 21.1,
+        "median_heading_deg_from_eastbound": 2.8
+      },
+      {
+        "node": 6769063953,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "unseen": 3946,
+          "exposed_unseen": 3946,
+          "partial": 31,
+          "exposed_partial": 31
+        },
+        "measured_flanks": 4,
+        "median_speed_mps": 4.2,
+        "median_heading_deg_from_eastbound": -0.3
+      },
+      {
+        "node": 6066201322,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "through": 1952,
+          "sensitivity_exposed_through": 890,
+          "exposed_through": 916,
+          "partial": 1912,
+          "exposed_partial": 1639,
+          "unseen": 113,
+          "exposed_unseen": 62
+        },
+        "measured_flanks": 3632,
+        "median_speed_mps": 15.8,
+        "median_heading_deg_from_eastbound": -0.0
+      }
+    ],
+    "source_sha256": {
+      "snapshot.json": "458d1c098176b0dc65085922e0ee40b7fea53283173ae5cc415e49e953b2166f",
+      "reconstruction.json": "0e5aa540fb677d59ca3593b8311a528738ae3381a0556bf00fa64748af1e3908"
+    },
+    "raw_sha256": {
+      "OBC-AG-SA-C257225": [
+        "4bea2c2885e4bd8fde6002d7de40f2f2038356975f478f35a0e989c46d518fe2"
+      ],
+      "OBC-AG-SA-C257206": [
+        "7768a23e581da3b31a94d7a7ee3ea88a063cbb0ff000516b1201bcd9ea5710a2"
+      ]
+    },
+    "ledger_sha256": "a991dd2392fbaf2f3dd0833dba022b672f2f3cde3400dc81178b49f72654690c"
+  },
+  "pm": {
+    "capture": "20261113T230000Z",
+    "recorded_pairs": 3855,
+    "frames": {
+      "OBC-AG-SA-C257225": 71689,
+      "OBC-AG-SA-C257206": 71994
+    },
+    "results": {
+      "stronger": 0,
+      "ambiguous": 3855,
+      "all_exposed_through": 0,
+      "sensitivity_all_exposed_through": 0,
+      "turn_like": 0,
+      "anchor": 0,
+      "unseen": 3842,
+      "partial": 3454,
+      "ordinary_criteria_pass": 434,
+      "rivals_or_fit": 3421,
+      "previously_added": 4
+    },
+    "mask_checks": {
+      "before_only_cannot_clear": 287,
+      "after_only_cannot_clear": 287
+    },
+    "mouths": [
+      {
+        "node": 8048440609,
+        "inflow": true,
+        "outflow": false,
+        "counts": {
+          "through": 3671,
+          "unseen": 25,
+          "partial": 159,
+          "sensitivity_exposed_through": 30,
+          "exposed_through": 30,
+          "exposed_partial": 29
+        },
+        "measured_flanks": 3824,
+        "median_speed_mps": 15.3,
+        "median_heading_deg_from_eastbound": 2.2
+      },
+      {
+        "node": 6769063948,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "partial": 3318,
+          "exposed_partial": 3318,
+          "unseen": 537,
+          "exposed_unseen": 537
+        },
+        "measured_flanks": 8,
+        "median_speed_mps": 16.0,
+        "median_heading_deg_from_eastbound": 3.0
+      },
+      {
+        "node": 6769063953,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "unseen": 3835,
+          "exposed_unseen": 3835,
+          "partial": 20,
+          "exposed_partial": 20
+        },
+        "measured_flanks": 3,
+        "median_speed_mps": 4.6,
+        "median_heading_deg_from_eastbound": 2.7
+      },
+      {
+        "node": 6066201322,
+        "inflow": true,
+        "outflow": true,
+        "counts": {
+          "through": 2335,
+          "sensitivity_exposed_through": 1123,
+          "exposed_through": 1143,
+          "partial": 1459,
+          "exposed_partial": 1175,
+          "unseen": 61,
+          "exposed_unseen": 37
+        },
+        "measured_flanks": 3696,
+        "median_speed_mps": 15.4,
+        "median_heading_deg_from_eastbound": -0.0
+      }
+    ],
+    "source_sha256": {
+      "snapshot.json": "4c914274af67f92758b353c16fe1e4430576d9980ef20bc20188978f37c627f9",
+      "reconstruction.json": "418615ea844e7bad7e04ebcdd17fde5a0a5f78e23984589ed6d6d79f488b7868"
+    },
+    "raw_sha256": {
+      "OBC-AG-SA-C257225": [
+        "07fe1d6ebb531f72a9f311888464469712c555717eac99038ba0f97e7807c0a7"
+      ],
+      "OBC-AG-SA-C257206": [
+        "aa8477ddf33ae644f35816ac8eae651f7d167f3395aff8f80c8885f80f036bdb"
+      ]
+    },
+    "ledger_sha256": "db9a3688ce2bd137fdc071e82fe982cf31ad8c70d5ee0870bc8846a7deede209"
+  }
+}
