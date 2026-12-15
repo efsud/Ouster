@@ -6,6 +6,8 @@
 
 This is a sensitivity test. The model uses 0.145 vehicle equivalents per metre per lane at jam density. A hypothetical additional 60 m lane would increase the storage between the 70 m and 10 m gates by 8.7. The lane inventory, vehicle counts, model demand and scores remain unchanged.
 
+[Would dropping one interval or a whole recording change the result?](florida-gate-influence.md) The Boston westbound finding survives every such omission. The Essex westbound result depends on including November 24.
+
 ## What Boston westbound tells us
 
 The existing segment holds **43.5** vehicle equivalents. Adding the hypothetical space gives **52.2**. The three periods together would require at least **71.31** even allowing a single percentage adjustment to every upstream count. Keeping both gate counts unchanged would require space for **190**. These requirements describe what the closed-segment equations would need. They do not measure actual queue lengths.

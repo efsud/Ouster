@@ -174,6 +174,22 @@ const GateChecks = (() => {
       ' vehicle equivalents. With one fixed percentage adjustment to entries, the minimum is about '+n(num/den)+
       '. A hypothetical extra 60 m lane would increase storage to '+n(test.extra,1)+', '+verdict+'.';
   }
+  function influenceText(r){
+    const v=r.influence;
+    if(!v||!r.storageTest||r.status!=='incompatible'||
+       ![v.usable,v.unsupported,v.current,v.extra].every(x=>Number.isSafeInteger(x)&&x>=0)||
+       v.usable+v.unsupported!==r.bins||v.usable===0||v.current>v.usable||v.extra>v.current)return '';
+    const names={am:'Nov 13 morning',pm:'Nov 13 afternoon',nov:'Nov 24'};
+    const keys=Object.keys(names);
+    if(!keys.every(k=>Array.isArray(v.periods?.[k])&&v.periods[k].length===2&&
+      v.periods[k].every(s=>s==='possible'||s==='conflict')))return '';
+    const exceptions=keys.filter(k=>v.periods[k][0]==='possible').map(k=>names[k]);
+    const missing=v.unsupported?' Another '+v.unsupported+' omissions leave insufficient data.':'';
+    return ' Removing one five-minute interval at a time, the conflict remains in '+v.current+
+      ' of '+v.usable+' checks at current storage and '+v.extra+' of '+v.usable+' with the extra lane.'+
+      missing+' At current storage,'+(exceptions.length?' omitting '+exceptions.join(' or ')+
+      ' makes a common factor possible.':' the conflict persists whichever single recording is omitted.');
+  }
   function factorView(data,cap,periods,guard,grid,tr){
     const $=id=>document.getElementById(id);
     $('gateProportion').hidden=!data;
@@ -202,7 +218,8 @@ const GateChecks = (() => {
       $('factorEvidence').textContent=factorEvidence(rows[key],cap);
       const note=$('factorStorage');
       if(note){
-        note.textContent=storageSensitivity(rows[key],cap);
+        const limit=storageSensitivity(rows[key],cap);
+        note.textContent=limit+(limit&&key==='all'?influenceText(rows[key]):'');
         note.hidden=!note.textContent;
       }
     };
@@ -376,6 +393,6 @@ const GateChecks = (() => {
       }
     }
   }
-  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText,factorVerdict,factorEvidence,storageSensitivity};
+  return {reach,errors,comparisons,render,compatible,localCase,partition,overlapText,factorVerdict,factorEvidence,storageSensitivity,influenceText};
 })();
 if(typeof module!=='undefined')module.exports=GateChecks;
