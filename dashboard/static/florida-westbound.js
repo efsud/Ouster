@@ -507,8 +507,30 @@
      query.set('targetPhase',$('jointTarget').value);query.set('sourcePhase',$('jointSource').value);
    }
    history.replaceState(null,'','?'+query+location.hash);
-   scores();drawMap();matrix();detail();showChoice();showMovements();showJoint();
+   scores();drawMap();matrix();detail();showChoice();showMovements();showJoint();showLedger();
    if(local)ApproachReview.method(localStudy,p);else method();
+ }
+ const errorPanels=new WeakMap();
+ const ledgerFields=[['ledgerSite','site'],['ledgerBin','bin'],['ledgerDir','dir']];
+ function showLedger(){
+   const panel=$('errorLedger');
+   panel.hidden=$('ledgerLink').hidden=!shared&&!graphMode;
+   if(panel.hidden||!panel.open)return;
+   for(const [dest,src] of ledgerFields){
+     if($(dest).innerHTML!==$(src).innerHTML)$(dest).innerHTML=$(src).innerHTML;
+     $(dest).value=$(src).value;
+   }
+   try{
+     if(!errorPanels.has(p))errorPanels.set(p,ErrorLedger.inspect(p));
+     const results=errorPanels.get(p);
+     $('ledgerBody').innerHTML=LedgerView.reading(results,site,dir,bin);
+     $('ledgerInfluence').innerHTML=LedgerView.influence(results,site);
+     $('ledgerAll').hidden=$('ledgerCsv').disabled=$('omitCsv').disabled=false;
+   }catch{
+     $('ledgerBody').textContent='Unable to reconcile this trial with the paired map scores. No breakdown is available.';
+     $('ledgerInfluence').replaceChildren();
+     $('ledgerAll').hidden=$('ledgerCsv').disabled=$('omitCsv').disabled=true;
+   }
  }
  function showJoint(){
    const panel=$('jointSignals');
@@ -1011,6 +1033,24 @@
      const a=document.createElement('a');a.href=url;a.download=name;a.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
    };
+   for(const [dest,src] of ledgerFields)$(dest).onchange=()=>{
+     $(src).value=$(dest).value;
+     update();
+   };
+   $('ledgerLink').onclick=()=>{$('errorLedger').open=true;showLedger();};
+   $('errorLedger').open=location.hash==='#errorLedger';
+   $('errorLedger').ontoggle=showLedger;
+   window.addEventListener('hashchange',()=>{
+     if(location.hash==='#errorLedger'&&!$('errorLedger').hidden){
+       $('errorLedger').open=true;showLedger();$('errorLedger').scrollIntoView();
+     }
+   });
+   for(const id of ['ledgerCsv','omitCsv'])$(id).onclick=()=>{
+     if(!errorPanels.has(p)||(!shared&&!graphMode))return;
+     const d=errorPanels.get(p),omit=id==='omitCsv';
+     saveCsv(omit?ErrorLedger.exportSensitivity(d):ErrorLedger.exportPairs(d),
+       'SR436-Nov24-'+d.trial+(omit?'-omissions.csv':'-delay-terms.csv'));
+   };
    const studyName=()=>local?'SR436-Plaza-Hattaway':'SR436-westbound-replay';
    $('archiveCsv').onclick=()=>saveCsv(local?localStudy.csv:data.csv,studyName()+'.csv');
    $('download').onclick=()=>{
@@ -1040,6 +1080,7 @@
    }
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
+   if(location.hash==='#errorLedger'&&!$('errorLedger').hidden)$('errorLedger').scrollIntoView();
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    // These two sections are filled after the browser's initial anchor lookup.
    if(['#explainLocal','#plazaWaits'].includes(location.hash)&&!$('explainLocal').hidden)

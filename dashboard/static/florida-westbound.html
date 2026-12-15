@@ -36,6 +36,8 @@
 <script defer src="/florida-shared-turn.js"></script>
 <script defer src="/florida-joint-phases.js"></script>
 <script defer src="/florida-graph-pilot.js"></script>
+<script defer src="/florida-error-ledger.js"></script>
+<script defer src="/florida-ledger-view.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -97,6 +99,7 @@
 <div id="selected" aria-live="polite"></div>
 <nav class="studyNav" aria-label="Map results">
 <a href="#detail" id="showCharts">Five-minute charts and exclusions ↓</a>
+<a href="#errorLedger" id="ledgerLink" hidden>Explain count and delay errors ↓</a>
 <a href="#dischargeFocus" id="sharedDetail" hidden>Trial turns and side streets ↓</a>
 <a href="#movements" id="movementLink" hidden>Turns and signal coverage ↓</a>
 <a href="#jointSignals" id="jointLink" hidden>Check missing phase IDs ↓</a>
@@ -105,6 +108,24 @@
 <div id="matrix" class="scroll"></div>
 <p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Hattaway’s westbound scores here always use 60 m. Select an intersection to see its counts and delays below.</p>
 </section>
+<details id="errorLedger" hidden>
+<summary>Why did delay and count errors move differently?</summary>
+<div class="row ledgerControls">
+<label>Intersection<select id="ledgerSite"></select></label>
+<label>Direction<select id="ledgerDir"></select></label>
+<label>Interval<select id="ledgerBin"></select></label>
+<a href="#overview">Show on the map ↑</a>
+</div>
+<div id="ledgerBody" aria-live="polite"></div>
+<details id="ledgerAll"><summary>Which intersections contributed most? · Full hour</summary>
+<div id="ledgerInfluence"></div>
+</details>
+<div class="row ledgerDownloads">
+<button type="button" id="ledgerCsv">Download 168 comparisons · CSV</button>
+<button type="button" id="omitCsv">Download 17 omission checks · CSV</button>
+</div>
+<p class="muted">November 24 calibration hour · Both trials were rejected. Fractional vehicles represent traffic in the model. The observed counts and completed tracks have different coverage.</p>
+</details>
 <details id="movements" hidden>
 <summary>Through, left and right turns · Signal coverage</summary>
 <div class="row movementTools">
