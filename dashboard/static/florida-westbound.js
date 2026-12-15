@@ -15,6 +15,8 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
+ let turnStudy,accessView=null;
+ const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -110,6 +112,7 @@
  function drawMarkers(){
    markers.clearLayers();
    const width=map.getSize().x;
+   if(accessView){PalmTurn.draw(turnStudy,accessView,coord(data.geometry[4]),plazaGates(),map,markers);return;}
    if(cellZoom!==null){plazaLabels(width);return;}
    const extent=Math.abs(map.latLngToContainerPoint(coord(data.geometry[6])).x-map.latLngToContainerPoint(coord(data.geometry[0])).x);
    data.geometry.forEach((g,i)=>{
@@ -149,9 +152,24 @@
    map.fitBounds(route,{padding:[pad,70],animate:false,maxZoom:21});
    drawMarkers();
  }
+ function zoomAccess(){
+   const points=PalmTurn.extent(turnStudy,accessView,coord(data.geometry[4]),plazaGates());
+   map.fitBounds(points,{padding:[Math.min(65,map.getSize().x*.12),60],maxZoom:21,animate:false});
+   drawMarkers();
+ }
+ function access(view){
+   if($('palmAccess').hidden)return;
+   cellZoom=null;accessView=view;
+   update();
+   if(view)zoomAccess();else fit();
+   history.replaceState(null,'',location.search+'#overview');
+   $('overview').scrollIntoView({block:'start'});
+   const trigger=view&&$('palmInfo').querySelector('button[aria-pressed="true"]');
+   (trigger||$('palmAccess')).focus({preventScroll:true});
+ }
  function locateCell(id){
    if($('plazaCells').hidden||!plazaStudy?.cells.some(c=>c.id===id))return;
-   cellZoom=id;
+   accessView=null;cellZoom=id;
    update();zoomPlaza();
    history.replaceState(null,'',location.search+'#overview');
    $('overview').scrollIntoView({block:'start'});
@@ -192,6 +210,12 @@
      $('units').innerHTML='<span class="plazaUnits"><i class="measuredFloor"></i>Observed minimum &nbsp; <i class="simulatedTime"></i>'+
        PlazaCells.names[cellModel]+' &nbsp; · &nbsp; Vehicle-seconds per 20 m cell</span>';
      $('mapnote').textContent='Distances are upstream of the approximate signal position. Blue fill shows modeled density.';
+   }
+   if(accessView){
+     $('legend').hidden=true;
+     $('maptitle').textContent='Palm Springs to Plaza · Westbound ←';
+     $('units').textContent='Nov 24 · '+activeTime()+' · Mapped access and simulated flow';
+     $('mapnote').textContent='Approximate positions from OpenStreetMap. Blue cells show CTM density. Mapped turns do not establish turn volume or signal permission.';
    }
    drawMarkers();
  }
@@ -409,6 +433,12 @@
      else if(site===4&&dir==='westbound')ApproachReview.plaza(p,bin);
    }
    const showCells=plazaStudy&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
+   const eligible=turnStudy&&local&&p.start===turnStudy.start&&dir==='westbound'&&(site===4||site===5);
+   $('palmAccess').hidden=!eligible;
+   if(accessView&&!eligible){accessView=null;fit();}
+   $('palmAccess').setAttribute('aria-pressed',String(!!accessView));
+   $('palmInfo').hidden=!accessView;
+   $('palmInfo').innerHTML=accessView?PalmTurn.render(turnStudy,accessView,bin):'';
    const cellPanel=$('plazaCells');
    cellPanel.hidden=$('cellLink').hidden=!showCells;
    if(!showCells&&cellZoom!==null){cellZoom=null;fit();}
@@ -433,6 +463,7 @@
    if(local)query.set('gate',gateDistance);
    if(!$('plazaCoverage').hidden&&$('coverageSlack').value!=='5')query.set('extraSeconds',$('coverageSlack').value);
    if(cellZoom!==null)query.set('cellId',cellZoom);
+   if(accessView)query.set('accessView',accessView);
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
@@ -598,6 +629,23 @@
        }
      }catch(error){console.warn('Plaza unscaled coverage unavailable',error.message);}
    }
+   if(coverageStudy){
+     try{
+       const response=await fetch('/florida-simulation-palm-turn.local.json',{cache:'no-store'});
+       if(response.ok){
+         turnStudy=PalmTurn.adapt(await response.json(),data,arrivalStudy,coverageStudy,mesh);
+         const view=params.get('accessView');
+         if(cellZoom===null&&Object.keys(PalmTurn.views).includes(view))accessView=view;
+       }
+     }catch(error){console.warn('Palm turn check unavailable',error.message);}
+   }
+   $('palmAccess').onclick=()=>access(accessView?null:'link');
+   $('palmInfo').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!accessView||!b)return;
+     if(b.hasAttribute('data-palm-csv'))saveCsv(PalmTurn.csv(turnStudy),'SR436-Nov24-Palm-turns.csv');
+     if(b.hasAttribute('data-palm-view'))access(b.dataset.palmView);
+   };
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -750,7 +798,7 @@
      $('overview').scrollIntoView({block:'start'});
    };
    $('fit').onclick=()=>{
-     if(cellZoom!==null){cellZoom=null;update();}
+     if(cellZoom!==null||accessView){cellZoom=null;accessView=null;update();}
      fit();
    };
    function saveCsv(csv,name){
@@ -761,10 +809,10 @@
    $('download').onclick=()=>clock?saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv'):
      isTrial?saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv'):
      saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
-   const frame=()=>cellZoom===null?fit():zoomPlaza();
+   const frame=()=>accessView?zoomAccess():cellZoom===null?fit():zoomPlaza();
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
-   if(cellZoom!==null&&location.hash==='#overview')$('overview').scrollIntoView();
+   if((accessView||cellZoom!==null)&&location.hash==='#overview')$('overview').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
    if(location.hash==='#plazaSupply'&&!$('plazaSupply').hidden){
      $('plazaSupply').querySelector('details').open=true;

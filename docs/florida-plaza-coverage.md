@@ -6,6 +6,8 @@
 
 The earlier [arrival check](florida-plaza-arrival-limits.md) rescaled each five-minute entry profile to the CTM count to isolate timing. This check keeps the original observations. We allow the observed vehicles to be any subset of the simulated traffic. A successful comparison would only establish that the amounts could fit. The clock, gate locations, labels and individual vehicle identities remain unverified.
 
+The [Palm Springs access check](florida-palm-turn.md) examines whether a missed right turn could supply the extra traffic and shows where a vehicle could exit between Plaza’s two gates.
+
 ## A short example from each half of the hour
 
 Both examples use the original five-second blocks. Give each observed event another five seconds on each side of its own block. The model can use a different time adjustment for every event. This is more permissive than one clock correction shared by all events. Times are in America/New_York on November 24, 2026.

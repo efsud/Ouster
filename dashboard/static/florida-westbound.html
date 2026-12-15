@@ -27,6 +27,7 @@
 <script defer src="/florida-plaza-cells.js"></script>
 <script defer src="/florida-plaza-arrivals.js"></script>
 <script defer src="/florida-plaza-coverage.js"></script>
+<script defer src="/florida-palm-turn.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -62,9 +63,11 @@
 <div class="row"><h2 id="maptitle"></h2>
 <div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>
 <a id="cellLink" href="#plazaCells" hidden>Compare Plaza cells ↓</a>
+<button id="palmAccess" aria-controls="palmInfo" aria-pressed="false" hidden>Palm → Plaza access</button>
 <button id="fit">Fit corridor</button></div></div>
 <div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i><span id="neutralLabel">Unchanged or unscored</span></div></div>
 <div id="map" aria-label="Corridor map with selectable intersections"></div>
+<div id="palmInfo" aria-live="polite" hidden></div>
 <div id="cellLegend" hidden aria-live="polite"></div>
 <div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
 <div id="compareLocal" hidden></div>

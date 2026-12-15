@@ -347,3 +347,18 @@ button.timeLine[aria-pressed=true]{box-shadow:inset 3px 0 #297866}
  #coverageSlack{display:block;margin:6px 0 0}
  #plazaCoverage .coverageBands>div{grid-template-columns:minmax(0,1fr) 4em}
 }
+
+#palmAccess[hidden],#palmInfo[hidden]{display:none}
+#palmAccess[aria-pressed=true],#palmInfo button[aria-pressed=true]{color:white;background:#165f57;border-color:#165f57}
+#palmInfo{border-left:3px solid #276960;padding:10px 12px 4px;background:#f3f7f6;margin-top:8px}
+#palmInfo button{font-size:.86rem}
+#palmInfo p{font-size:.91rem;margin:8px 0;line-height:1.45;max-width:115ch}
+#palmInfo [data-palm-csv]{margin-left:auto}
+.palmPin{background:#fff;color:#153d3f;text-align:center;border:1px solid #b2c7c0;border-radius:5px;padding:6px 1px;box-shadow:0 1px 3px #123d3424;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.palmPin b,.palmPin span{display:block}
+@media(max-width:760px){
+ .palmPin{font-size:11px}
+ #palmInfo [data-palm-csv]{margin-left:0}
+ #palmInfo p{font-size:.84rem}
+ #palmAccess{font-size:.88rem}
+}
