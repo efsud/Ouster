@@ -301,6 +301,12 @@
        }
      }catch(error){console.warn('Hattaway group comparison unavailable',error.message);}
    }
+   if(localStudy){
+     try{
+       const waitStudy=await fetch('/florida-simulation-plaza-waits.local.json',{cache:'no-store'});
+       if(waitStudy.ok)ApproachReview.attachWaits(localStudy,await waitStudy.json());
+     }catch(error){console.warn('November Plaza detail unavailable',error.message);}
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
@@ -342,6 +348,7 @@
    };
    $('explainLocal').onclick=e=>{
      const b=e.target.closest('button');if(!b)return;
+     if(b.hasAttribute('data-waits')){saveCsv(ApproachReview.waitCsv(p),'SR436-Plaza-november-waits.csv');return;}
      if(b.hasAttribute('data-groups')){saveCsv(ApproachReview.groupCsv(localStudy),'SR436-Hattaway-groups.csv');return;}
      if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
      else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}

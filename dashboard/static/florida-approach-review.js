@@ -172,6 +172,86 @@ const ApproachReview=(()=>{
       '<p class="muted">Choose a gate above to change the charts below. Every segment ends at 10 m. Shorter segments exclude unobserved road and remain outside the corridor scores. Coverage is the share of downstream crossings observed at both gates on one continuous track.</p>'+
       grid(cols,rows)+groupTable(p,bin,gate);
   }
+  const indications={green:'Green',redYellow:'Red or yellow',unknown:'Unknown'};
+  function attachWaits(report,study){
+    const p=report.periods.nov;
+    if(study.version!==1||study.start!==p.start||study.rows.length!==12)
+      throw Error('Different Plaza recording');
+    const near=(a,b)=>{
+      if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>1e-7)throw Error('Plaza decomposition changed');
+    };
+    study.rows.forEach((r,j)=>{
+      const archive=p.p.byBin[j],prior=p.rows.find(x=>x.i===4&&x.bin===j+1&&x.direction==='westbound');
+      if(r.bin!==j+1||r.scored!==archive.scored||r.known!==prior.known)
+        throw Error('Different Plaza support');
+      near(r.observed,prior.ref.delay);
+      near(r.modeled,prior.phase.delay);
+      near(r.signed,r.modeled-r.observed);
+      near(r.signed,r.wait+r.mix+r.unmatched);
+      const states=Object.keys(indications);
+      near(total(states,s=>r.states[s].observedSeconds),r.observed*prior.ref.n);
+      near(total(states,s=>r.states[s].signed),r.signed);
+      for(const s of states){
+        const t=r.states[s];
+        near(t.observed,archive.refs[s]);
+        near(t.modeled,archive.timed.split[s].trips);
+        near(t.modelSeconds,archive.timed.split[s].delaySeconds);
+      }
+    });
+    for(const [key,complete] of [['overall',false],['complete',true]]){
+      const group=study[key],rows=study.rows.filter(r=>r.scored&&(!complete||r.known===300));
+      if(group.bins.join()!==rows.map(r=>r.bin).join())throw Error('Different Plaza intervals');
+      for(const k of ['signed','mix','wait','unmatched'])near(group[k],total(rows,r=>r[k])/rows.length);
+      near(group.mae,total(rows,r=>Math.abs(r.signed))/rows.length);
+      if(rows.every(r=>Number.isFinite(r.standardized)))
+        near(group.mixMae,total(rows,r=>Math.abs(r.standardized-r.observed))/rows.length);
+      else if(group.mixMae!==null)throw Error('Missing Plaza state support');
+      for(const s of Object.keys(indications))for(const k of ['observed','modeled','observedSeconds','modelSeconds'])
+        near(group.states[s][k],total(rows,r=>r.states[s][k]));
+    }
+    p.plazaWaits=study;
+  }
+  function waitTable(p,bin){
+    const study=p.plazaWaits;
+    if(!study)return '';
+    const a=study.overall,c=study.complete,x=bin?study.rows[bin-1]:a;
+    const rows=Object.entries(indications).map(([k,label])=>{
+      const t=x.states[k],count=t.modeled>0&&t.modeled<.05?'&lt;0.05':num(t.modeled,1);
+      return tr([label,t.observed,count,t.observed>=2?num(t.observedSeconds/t.observed):'—',
+        t.modeled>=1?num(t.modelSeconds/t.modeled):'—']);
+    });
+    const places=bin?('Five minutes from '+time(p.start+300*(bin-1))+(x.scored?' · Scored':' · Excluded')):
+      (a.bins.length+' scored intervals · Pooled trips');
+    const explanation=bin?('The CTM minus measured delay was <b>'+num(x.signed)+' s/vehicle</b>. '+
+      x.known+' of 300 seconds had known phase reports.'):
+      ('Replacing only the modeled entry shares with observed shares changed five-minute MAE from <b>'+
+       num(a.mae)+' to '+num(a.mixMae)+' s/vehicle</b>. Across the '+c.bins.length+
+       ' intervals with complete reports, the same calculation gave '+num(c.mae)+' to '+num(c.mixMae)+'.');
+    return '<div id="plazaWaits"><div class="row"><h3>Delay by signal at entry · Nov 24</h3>'+
+      '<button type="button" data-waits>Export 12 intervals · CSV</button></div>'+
+      '<p class="muted">'+places+' · Phase 2 is assumed at the 70 m gate. Each row shows the mean delay for that group.</p>'+
+      grid(['Entry state','Measured trips','CTM trips','Measured (s/veh)','CTM (s/veh)'],rows)+
+      '<p>'+explanation+'</p><details><summary>What explains the signed error?</summary>'+
+      grid(['Entry shares','Wait within each state','One-sided states','CTM − measured'],
+        [tr([x.mix,x.wait,x.unmatched,x.signed].map(v=>num(v,3)))])+
+      '<p class="muted">Seconds per vehicle, averaged equally across selected five-minute intervals. '+
+      'First change the modeled shares to measured shares, then compare waiting within each state. '+
+      'A state seen on just one side contributes separately. This calculation uses observations and cannot predict a new signal plan.</p></details>'+
+      '<p class="muted">Completion time determines the interval. A dash hides means below two observed trips or one CTM vehicle equivalent. '+
+      'Unknown signals prevent simulated discharge and leave the actual indication unresolved.</p></div>';
+  }
+  function waitCsv(p){
+    const lines=[['start_utc','start_ny','bin','scored','known_s','assumed_phase','entry_state','observed_trips',
+      'ctm_trips','observed_mean_s','ctm_mean_s','share_term_s','within_state_term_s','one_sided_term_s','ctm_minus_observed_term_s']];
+    for(const r of p.plazaWaits.rows)for(const s of Object.keys(indications)){
+      const d=new Date(1000*(p.start+(r.bin-1)*300)),t=r.states[s];
+      lines.push([d.toISOString(),d.toLocaleString('en-CA',{timeZone:'America/New_York',hourCycle:'h23'}),
+        r.bin,r.scored,r.known,2,indications[s],t.observed,t.modeled,
+        t.observed>=2?t.observedSeconds/t.observed:null,t.modeled>=1?t.modelSeconds/t.modeled:null,
+        t.mix,t.wait,t.unmatched,t.signed]);
+    }
+    return lines.map(line=>line.map(v=>v==null?'':'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  }
   function plaza(p,bin){
     const z=p.p,example=bin||(z.byBin[0].scored?1:4),r=z.byBin[example-1];
     const row=p.rows.find(x=>x.i===4&&x.direction==='westbound'&&x.bin===example);
@@ -204,7 +284,7 @@ const ApproachReview=(()=>{
       '<p class="muted">The three signal columns add to mean delay, apart from rounding. Each is the total delay for vehicles entering the segment in that state divided by all modeled completions. Signal state on entry alone does not establish the cause of a wait.</p>'+
       '<p><b>Measured '+num(row.ref.delay)+' · CTM '+num(row.phase.delay)+' · Estimate '+num(row.timed.delay)+' s/vehicle.</b> '+
       row.known+' of 300 through-phase seconds known. '+(row.applied?'The November correction applies.':'Signal coverage is incomplete, so the estimate stays at the CTM value.')+
-      ' '+r.refs.unknown+' of '+row.ref.n+' measured trips entered with unknown phase.</p><p class="muted">'+details+'</p>';
+      ' '+r.refs.unknown+' of '+row.ref.n+' measured trips entered with unknown phase.</p><p class="muted">'+details+'</p>'+waitTable(p,bin);
   }
   function method(report,p){
     const s=p.scores.full;
@@ -219,6 +299,6 @@ const ApproachReview=(()=>{
       num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
       num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
   }
-  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts};
+  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts,attachWaits,waitTable,waitCsv};
 })();
 if(typeof module!=='undefined')module.exports=ApproachReview;

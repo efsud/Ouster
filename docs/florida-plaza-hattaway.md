@@ -37,6 +37,25 @@ For the **separate estimate**, use the median of observed minus modeled delay on
 - Withhold one 15-minute November block at a time and learn the median from the other blocks. Pooled MAE falls from 3.12 to 1.64 with the full-report rule, versus 1.89 applying it everywhere. This is a sensitivity check within one hour.
 - On December 10, four eligible intervals improved, one worsened and five retained the original value. The 14:54:20 interval got 1.74 s/vehicle worse. The first interval stayed unadjusted. The decision to examine incomplete phase reports followed inspection of these recordings. Neither date is a blind test.
 
+## Which Plaza arrivals account for the delay?
+
+[Inspect November on the map](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4#plazaWaits). Select a five-minute interval or export all 12 as 36 rows, one per entry state. Each traversal uses one measured fragment from 70 to 10 m upstream. The completion time selects the interval. The entry time selects the reported phase 2 state, whose assignment to this movement is provisional. The table pools completions across the original eight scored intervals. CTM volumes are fractional because the model moves flows.
+
+| State at 70 m | Measured completions | CTM volume | Measured delay (s/vehicle) | CTM delay (s/vehicle) |
+| --- | ---: | ---: | ---: | ---: |
+| Green | 565 | 851.41 | 0.71 | 0.28 |
+| Red or yellow | 68 | 85.12 | 33.76 | 18.84 |
+| Unknown | 14 | 7.27 | 0.52 | 67.15 |
+
+The red or yellow group made up **10.5% of measured trips and 84.9% of measured delay**. On average they lost 7.04, 14.63 and 12.09 seconds in successive 20 m sections. Of those 68 trips, 66 exceeded 10 seconds of delay and 67 slowed to 2.5 m/s or less. Looking up the signal one second earlier or later yielded 68 and 70 red or yellow arrivals. This sensitivity check does not establish clock synchronization.
+
+- [13:31:39 Eastern](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4&bin=4#plazaWaits) had complete local phase reports. Red or yellow shares were close (9 of 104 measured, 10.17 of 96 modeled), yet these arrivals averaged 66.07 s measured versus 20.92 s modeled. The model missed long waits.
+- [13:41:39 Eastern](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4&bin=6#plazaWaits) had 31 seconds without reports. The 13 measured arrivals with unknown phase averaged approximately free-flow travel time. The corresponding 4.94 modeled vehicles averaged 94.28 seconds of delay. This interval pulls the error the other way.
+
+For each five-minute interval, let *p* and *q* be the measured and modeled shares of a state and *a* and *b* its two mean delays. That state's contribution to modeled minus measured delay is **(q − p)b + p(b − a)**. The first term measures the effect of different shares and the second measures different waits within that state. A state present on only one side contributes its signed delay per total completion on that side, reported separately. Sum over states before taking an absolute value. Give each eligible interval equal weight.
+
+Across eight intervals the signed difference was −1.645 s/vehicle, including −1.775 from shares, +0.129 from waits and +0.001 from one-sided states. Errors in opposite directions cancel. Replacing only the modeled shares with measured shares **worsened MAE from 3.122 to 4.019**. On just the six intervals with 300 local reports it reduced MAE from 2.940 to 2.437. This diagnostic uses recorded outcomes, so it stays outside the CTM. All eight intervals remain in the score.
+
 ## Hattaway's visibility limit
 
 The read-only check reproduced all original road-aligned rows. For downstream detections missing an upstream crossing, it scanned raw positions of the same session and local ID up to the downstream sample, including observations outside the lateral selection strip. On November 24, 1,366 of 1,432 incomplete tracks had no earlier point beyond 70 m. On December 10, that was 1,407 of 1,521. The median farthest upstream position for all incomplete keys was 47.0 m and 48.9 m, respectively. More lateral coverage alone cannot recover most missing crossings. Late detection, occlusion, ID turnover and driveway entries remain possible.
@@ -106,8 +125,10 @@ node scripts/sr436_local_study.cjs publish
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_mix.py nov
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_mix.py dec
 .venv-deepctm/bin/python -B scripts/sr436_hattaway_report.py
-.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
-node --test dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
+.venv-deepctm/bin/python -B scripts/sr436_plaza_traversals.py
+.venv-deepctm/bin/python -B scripts/sr436_plaza_breakdown.py
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_plaza_waits dashboard.tests.test_hattaway_cohorts dashboard.tests.test_hattaway_mix
+node --test dashboard/tests/test_plaza_waits.js dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js dashboard/tests/test_hattaway_mix.js
 ```
 
 Use **Westbound CTM → What changed → Plaza delay + Hattaway gates**. Select a marker or use the two buttons below the map. The local export contains 768 rows, with distinct lengths, observation and eligibility fields. Regression checks reproduced all three prior simulations. A second calculation with the dashboard engine, the same timed demand and its inner gate setting checked both shorter locations, all 217 cell densities and the remaining original results. Numerical agreement and browser tests verify implementation only.

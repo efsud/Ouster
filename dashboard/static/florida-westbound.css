@@ -86,3 +86,9 @@ a{color:#106858;text-underline-offset:3px}
  #reach button{grid-template-columns:1fr 1.55fr;font-size:.79rem}
  #reach small{font-size:.76rem}
 }
+
+@media(max-width:660px){
+ #plazaWaits th,#plazaWaits td{white-space:normal;padding:7px 3px}
+ #plazaWaits th{vertical-align:bottom}
+ #plazaWaits table{font-variant-numeric:tabular-nums}
+}
