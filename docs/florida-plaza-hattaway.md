@@ -101,7 +101,7 @@ Among trips completed at the 10 m gate in the first 30 seconds of green, compare
 
 Some measured trips may never have stopped. Stop-line location, vehicle movements, upstream arrival shape and incomplete tracking can all affect these results. They motivate testing slower initial discharge from a simulated queue. They do not measure a field saturation flow or justify delaying every green.
 
-See the [protocol for the physical discharge test](florida-plaza-discharge.md).
+See the [protocol for the physical discharge test](florida-plaza-discharge.md) and the [replay checks](florida-plaza-discharge-results.md).
 
 ## Hattaway's visibility limit
 
