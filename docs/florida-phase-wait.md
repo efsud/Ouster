@@ -2,7 +2,7 @@
 
 [Inspect the November pair](http://127.0.0.1:8773/florida-phase-study.html?date=boston&dir=westbound&site=6&metric=delay&bin=0#sourceQueues) · [Compare Plaza Entrance](http://127.0.0.1:8773/florida-phase-study.html?date=boston&dir=westbound&site=4&metric=delay&bin=0#sourceQueues) · [Check the signal opportunities](florida-phase-side.md)
 
-**The archived results still cannot tell us which replay took less total time.** On November 24, recovering the partial signal reports reduced time inside the 217 modeled road cells by 74.94 vehicle-hours. Drivers in the model could also wait outside the network to enter. The missing second-by-second history of that waiting leaves a range large enough to change the conclusion.
+**Greens and completion totals alone leave overlapping time ranges.** The [additional first-cell density check](florida-phase-head.md) separates them. This note documents the intermediate calculation. On November 24, recovering the partial signal reports reduced time inside the 217 modeled road cells by 74.94 vehicle-hours. Drivers in the model could also wait outside the network to enter. Here the rate of admission may take any value up to entry capacity.
 
 This comparison keeps the same 1,437 westbound inputs at Boston in both runs. Both cover 13:16:39 to 14:16:39 in America/New_York. The changes in the second run come from partial reports at Renaissance. No signal timing was edited.
 
@@ -23,7 +23,7 @@ A useful next measurement would be to record the waiting mass at each model sour
 
 ## Which side streets matter most?
 
-These are vehicle-hours spent outside over the hour. Selecting an intersection and time interval on the map shows its corresponding interval bounds under **See side-street delay and queues separately**. For example, a queue of 12 vehicle equivalents lasting five minutes contributes one vehicle-hour. A queue measurement at a single instant does not determine this area.
+These are vehicle-hours spent outside over the hour. The map now shows the tighter bounds using first-cell densities under **See side-street delay and queues separately**. For example, a queue of 12 vehicle equivalents lasting five minutes contributes one vehicle-hour. A queue measurement at a single instant does not determine this area.
 
 | Approach | Before recovery | With recovered reports |
 |---|---:|---:|

@@ -83,7 +83,7 @@ Sum these bounds from t = 0 to N − 1. Use five-minute cuts for the arterial so
 | Lower bound | 589.38 | 500.50 |
 | Upper bound | 1,879.34 | 1,794.59 |
 
-The intervals overlap substantially. This calculation cannot establish a net reduction in total system time. Keep the delay and count scores unchanged. Before using the model for coordination decisions, verify side-street arrivals and movement phases and retain the source queues at each time step in future runs.
+The intervals overlap substantially. This calculation on its own cannot establish a net reduction in total system time. The [later joint check](florida-phase-head.md) adds first-cell densities and green capacity to separate the ranges. Keep the delay and count scores unchanged. Before using the model for coordination decisions, verify side-street arrivals and movement phases and retain the source queues at each time step in future runs.
 
 ## Evidence and checks
 

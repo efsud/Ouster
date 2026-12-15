@@ -8,7 +8,7 @@ As a stress check, I allowed every unknown indication to serve its movement at f
 
 The two archived physical CTM replays have the same Boston input, initial state and arrivals. They differ only in reports recovered during the first 620 seconds at Renaissance. The side-street minimum is 563.19 in both runs. The simulated outside queue fell from 919.93 to 876.04. The minimum alone cannot explain that change.
 
-[How long could those queues have lasted?](florida-phase-wait.md) Combining the available greens and road densities narrows the bounds on total network time. The two ranges still overlap.
+[How long could those queues have lasted?](florida-phase-wait.md) Combining the available greens and road densities narrows the bounds on total network time. The ranges overlap until we [also account for first-cell densities](florida-phase-head.md).
 
 ## One shared stop at Cranes Roost
 

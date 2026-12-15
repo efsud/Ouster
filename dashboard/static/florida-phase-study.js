@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins,sideService,waiting;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins,sideService,waiting,heads;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -207,7 +207,9 @@
    $('completionSensitivity').hidden=!sensitivity;
    $('completionSensitivity').textContent=sensitivity;
    if(period.four&&origins&&r.boundary){
-     $('selected').textContent+=FloridaOrigins.boundary(origins,idx+(dir==='westbound'?'E':'W'),bin);
+     const originKey=idx+(dir==='westbound'?'E':'W');
+     $('selected').textContent+=FloridaOrigins.boundary(origins,originKey,bin);
+     if(heads)$('selected').textContent+=FloridaHead.boundary(heads,originKey,bin);
    }
    chart(list);
    $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
@@ -345,8 +347,8 @@
    }
    $('sourceArea').hidden=!period.four||!waiting;
    if(period.four&&waiting){
-     $('sourceSystem').textContent=FloridaWait.summary(waiting);
-     $('sourceArea').textContent=FloridaWait.place(waiting,idx,bin,stamp);
+     $('sourceSystem').textContent=heads?FloridaHead.summary(heads):FloridaWait.summary(waiting);
+     $('sourceArea').textContent=FloridaWait.place(heads??waiting,idx,bin,stamp);
    }
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
    $('plazaFlow').hidden=!period.four||!plaza;
@@ -427,6 +429,10 @@
      if(sideService){
        try{waiting=FloridaWait.analyze(data,data.periods.boston,mesh,origins,sideService);}
        catch{waiting=null;}
+     }
+     if(waiting){
+       try{heads=FloridaHead.analyze(data.periods.boston,mesh,origins,waiting);}
+       catch{heads=null;}
      }
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}
