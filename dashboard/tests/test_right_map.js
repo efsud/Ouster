@@ -52,7 +52,12 @@ test('downloads retain masks, separate evidence windows, small signed effects an
   assert.equal(speed.length,337);
   assert.ok(speed.every(r=>r.split(',').length===21));
   assert.equal(exportTurns(p).trim().split('\r\n').length,973);
-  assert.equal(speed.filter(r=>r.includes('Omitted')).length,12);
+  const omitted=speed.filter(r=>r.includes('Omitted'));
+  assert.equal(omitted.length,12);
+  for(const line of omitted)assert.deepEqual(line.split(',').slice(3,6),['','','']);
+  const html=view.focus(p,0,2,'westbound');
+  assert.doesNotMatch(html,/P4 ·/);
+  assert.match(html,/P2 · 248 s/);
   assert.equal(speed.filter(r=>r.includes('Speed limited')).length,72);
   assert.equal(ledger.exportPairs(ledger.inspect(p)).trim().split('\r\n').filter(x=>x.startsWith('"right"')).length,168);
 });

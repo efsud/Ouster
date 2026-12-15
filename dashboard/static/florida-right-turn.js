@@ -77,7 +77,7 @@ const RightTurn=(()=>{
       const {r,a,b,unknown,pair:[x,y],status}=entry(p,site,arm,bin);
       const active=selected===arm;
       speed.push({active,cells:[name[arm],a.n+' / '+b.n,fmt(a.sdk),fmt(b.sdk),a.cap===null?status:fmt(a.cap),
-        'P'+r.phase+' · '+unknown+' s',x?y.active+' s':'—']});
+        x?'P'+r.phase+' · '+unknown+' s':'—',x?y.active+' s':'—']});
       traffic.push({active,cells:[name[arm],...(x?[show(x.served,y.served,3),show(x.delay,y.delay,3),
         show(x.queue,y.queue),show(x.stock,y.stock)]:['Omitted','—','—','—'])]});
     }
@@ -107,7 +107,7 @@ const RightTurn=(()=>{
     p.sites.forEach((site,i)=>arms.forEach(arm=>{
       for(let n=1;n<=12;n++){
         const {r,a,b,unknown,pair,status}=entry(p,i,arm,n);
-        rows.push([site,name[arm],n,r.phase,unknown,p.phaseDelta,status,a.n,b.n,a.sdk,b.sdk,a.cap,pair[1]?.active,
+        rows.push([site,name[arm],n,pair[0]?r.phase:null,pair[0]?unknown:null,pair[0]?p.phaseDelta:null,status,a.n,b.n,a.sdk,b.sdk,a.cap,pair[1]?.active,
           ...pair.flatMap(v=>[v?.served,v?.delay,v?.queue,v?.stock])]);
       }
     }));
