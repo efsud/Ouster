@@ -62,6 +62,22 @@ A poll labeled *b* can contain a channel update received later at *u*. Suppose t
 
 These are runs of unknown seconds on the retained clock. At Renaissance, P6 was unavailable throughout all 248 missing P2 seconds. At Plaza the channels were both unknown for 50 of 71 missing P2 seconds. Even where one channel survives, [their colors sometimes differ](florida-joint-phases.md). Synchronized controller events and confirmed movement assignments would help resolve these gaps.
 
+## How much confidence do the samples support?
+
+Only 251 of 1,658 classified right turns passed the speed screen. The first half contributed 24, 21, 24, 25, 17 and 6 observations across its six five-minute intervals. The second half contributed 24, 26, 19, 29, 22 and 14. Of 28 approaches, four had no classified right turn and another eleven supplied no eligible speed despite having classified turns.
+
+The largest first exclusion was **707 tracks with a pause or reversal in projected progress** during the first run inside the terminal cell. That can happen when vehicles wait, follow a curved path or have noisy positions. Another 251 failed the clock interval ratio check and 102 lacked three consecutive points inside the cell. These checks precede the signal test. Their counts cannot tell us how many of those vehicles also encountered red. Hattaway from the north had 231 classified turns and no usable speed. The progress test alone excluded 159.
+
+Across the 24 approach and half-hour combinations with a usable speed, original and processed receipt times gave identical 85th percentiles. The largest difference from the SDK estimate was 0.185 m/s. Agreement on elapsed time cannot establish absolute synchronization. At Plaza westbound, 45 and 41 tracks covered every five-minute interval. Eastbound samples covered only four early and three later intervals, with the speed percentile shifting from 5.91 to 7.82 m/s.
+
+### How the small changes cancel
+
+In **Turn speeds, phase gaps and side streets**, open **Which movements changed delay error?** to inspect the selected approach or download all 168 intervals. Across the 109 scored pairs, the through component added 0.005564 s/vehicle to absolute error. The left and right components reduced it by 0.001747 and 0.003141. The net increase was 0.000676. These contributions split the modeled change in completed traffic and delay seconds against one observed approach average. They do not identify movement-specific field errors.
+
+Recomputing the full-hour averages after excluding one site at a time met all three accuracy requirements in only 2 of 7 checks. Excluding three consecutive five-minute bins at a time met them in 3 of 10. These overlapping checks illustrate sensitivity to coverage. The full sample and original rejection still govern.
+
+A useful next experiment would measure complete right-turn paths through surveyed approach and departure gates. Record stops and turning speeds separately, with synchronized signal events and independent turning counts. Estimate speeds on one recording, freeze the gate and service rules, then evaluate both directions and side queues on another recording.
+
 ## Checks and next evidence
 
 The original and trial runs preserved the signal history and all 217 cells. The maximum vehicle balance discrepancy was below 3.1 × 10⁻⁹ vehicles including external queues. Browser exports retain all 168 site, direction and interval rows. The separate evidence download includes all 336 approach intervals, with blanks for the omitted approach. The movement download covers 972 modeled movement intervals. These are checks on a historical simulation.
