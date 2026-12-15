@@ -15,7 +15,7 @@
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
- let turnStudy,accessView=null,choices,choiceSpan='full';
+ let turnStudy,accessView=null,choices,choiceSpan='full',mixKey=null;
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
@@ -465,6 +465,7 @@
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
    if(local)query.set('gate',gateDistance);
    if(choices&&choiceSpan!=='full')query.set('window',choiceSpan);
+   if(mixKey)query.set('mix',mixKey);
    if(!$('plazaCoverage').hidden&&$('coverageSlack').value!=='5')query.set('extraSeconds',$('coverageSlack').value);
    if(cellZoom!==null)query.set('cellId',cellZoom);
    if(accessView)query.set('accessView',accessView);
@@ -654,6 +655,37 @@
        $('modelChoice').hidden=$('compareChoice').hidden=false;
        $('modelChoice').open=location.hash==='#modelChoice';
      }catch(error){console.warn('CTM decision comparison unavailable',error.message);}
+   }
+   if(choices){
+     try{
+       const mix=CtmCoverage.adapt(choices);
+       const body=$('mixBody'),button=$('mixButton'),grid=$('mixSummary');
+       grid.innerHTML=CtmCoverage.summary(mix);
+       function setMix(key,navigate){
+         mixKey=key;
+         button.setAttribute('aria-expanded',String(!!key));
+         body.hidden=!key;
+         if(key){
+           $('mixDetail').innerHTML=CtmCoverage.detail(mix,key);
+           for(const b of grid.querySelectorAll('[data-mix]'))b.setAttribute('aria-pressed',String(key===b.dataset.mix));
+         }
+         if(navigate){
+           const query=new URLSearchParams(location.search);
+           if(key)query.set('mix',key);else query.delete('mix');
+           history.replaceState(null,'','?'+query+(key?'#siteMix':'#modelChoice'));
+         }
+       }
+       const saved=params.get('mix');
+       if(location.hash==='#siteMix')$('modelChoice').open=true;
+       setMix(CtmCoverage.keys.includes(saved)?saved:location.hash==='#siteMix'?'east':null,false);
+       button.onclick=()=>setMix(mixKey?null:'east',true);
+       grid.onclick=e=>{
+         const b=e.target.closest('[data-mix]');
+         if(b)setMix(b.dataset.mix,true);
+       };
+       $('mixCsv').onclick=()=>saveCsv(CtmCoverage.csv(mix),'SR436-timed-CTM-coverage.csv');
+       $('siteMix').hidden=false;
+     }catch(error){console.warn('Approach coverage comparison unavailable',error.message);}
    }
    $('compareChoice').onclick=()=>{$('modelChoice').open=true;};
    $('choiceBody').onclick=e=>{
@@ -847,6 +879,7 @@
    $('download').disabled=false;$('status').hidden=true;
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    if(location.hash==='#modelChoice'&&choices)$('modelChoice').scrollIntoView();
+   if(location.hash==='#siteMix'&&mixKey)$('siteMix').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
    if(location.hash==='#plazaSupply'&&!$('plazaSupply').hidden){
      $('plazaSupply').querySelector('details').open=true;

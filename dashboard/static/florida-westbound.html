@@ -29,6 +29,7 @@
 <script defer src="/florida-plaza-coverage.js"></script>
 <script defer src="/florida-palm-turn.js"></script>
 <script defer src="/florida-ctm-choice.js"></script>
+<script defer src="/florida-ctm-coverage.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -62,7 +63,16 @@
 <div id="scores" aria-label="Full-hour mean absolute errors"></div>
 <details id="modelChoice" hidden>
 <summary>Why we kept the timed CTM · Compare model errors and export all seven sites</summary>
-<div id="choiceBody" aria-live="polite"></div></details>
+<div id="choiceBody" aria-live="polite"></div>
+<div id="siteMix" hidden>
+<button id="mixButton" aria-controls="mixBody" aria-expanded="false">Did the two recordings cover the same approaches?</button>
+<div id="mixBody" hidden>
+<div class="row"><strong>Timed CTM · Nov 24 → Dec 10 · Full hours</strong><button id="mixCsv">Export coverage · CSV</button></div>
+<p>Choose a measure below. <b>All eligible</b> uses every scored interval. <b>Same mix</b> compares the same intersections and directions, with the same weights, on both dates. Each approach keeps its own hourly mean error and gets the smaller of its two interval counts as its weight. Published scores stay unchanged.</p>
+<div id="mixSummary" role="group" aria-label="Choose an error measure for the site breakdown"></div>
+<div id="mixDetail" aria-live="polite"></div>
+<p class="muted">The two recordings start at 13:16:39 and 14:39:20 in America/New_York. Traffic and signals differ. No times or vehicle identities are paired across dates.</p>
+</div></div></details>
 <section class="overview" id="overview" tabindex="-1">
 <div class="row"><h2 id="maptitle"></h2>
 <div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>

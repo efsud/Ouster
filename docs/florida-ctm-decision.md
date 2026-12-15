@@ -38,6 +38,28 @@ The [middle 20 m cell](http://127.0.0.1:8773/florida-westbound.html?mode=local&d
 
 [Plaza westbound, December 10 at 14:49:20](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&metric=delay&site=4&bin=3#detail) had all 300 seconds of phase coverage. The separate adjustment therefore appears. Only 56 of 116 tracks linked both gates, so the adjusted delay is excluded too. In the [next five minutes](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&metric=delay&site=4&bin=4#overview), 97 of 184 linked both gates. Here the signed delay error changed from −0.341 to +2.085 seconds per vehicle. This overshoot explains why the first half got worse despite a smaller error over the hour.
 
+## Did the same approaches contribute to both dates?
+
+[Inspect coverage and open the five-minute charts](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=eastbound&metric=count&site=3&bin=0&mix=east#siteMix) · [Inspect corridor delay](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=eastbound&metric=delay&site=1&bin=0&mix=delay#siteMix)
+
+**The eastbound count comparison changes substantially with coverage.** In December, Renaissance Dr supplied five eligible intervals and Essex Ave supplied three. Neither had an eligible eastbound count in November. The eight intervals averaged 65.702 vehicles of absolute error. The other 35 December intervals averaged 19.914. Together they give the published December figure of 28.433.
+
+The table compares November 24 with December 10 using the same timed physical CTM. It excludes the separate adjustment, shorter segments and hypothetical signals. The last column shows December minus November with one shared approach removed at a time. The range describes sensitivity to site selection.
+
+| Mean absolute error | All eligible · Nov → Dec | Same weights · Nov → Dec | Shared approaches | Omit one approach |
+| --- | ---: | ---: | ---: | ---: |
+| EB entries · veh/5 min | 20.045 → 28.433 | 20.139 → 19.914 | 3 | −1.392 to +1.158 |
+| WB entries · veh/5 min | 24.379 → 22.941 | 24.107 → 22.821 | 5 | −2.514 to +1.368 |
+| Corridor delay · s/veh | 11.346 → 12.878 | 11.407 → 13.768 | 10 | +1.405 to +2.926 |
+| EB delay · s/veh | 13.618 → 17.576 | 13.783 → 19.483 | 4 | +4.250 to +7.568 |
+| WB delay · s/veh | 9.558 → 9.132 | 9.545 → 9.290 | 6 | −0.929 to +0.265 |
+
+For each metric an approach is one intersection in one direction. Calculate its mean absolute error separately on each date, retaining all eligible intervals. Give that approach the smaller of its two interval counts as its weight on **both** dates. Divide the sum of weighted means by the sum of weights. A missing side receives zero weight and no error estimate. The time slots and vehicles are never paired across dates.
+
+**The delay finding is more consistent than the count finding.** Removing one approach can reverse either directional count difference. Corridor delay error stays higher in December for every omission. Hattaway **eastbound** and Palm Springs **eastbound** contribute +1.113 and +0.877 seconds per vehicle respectively to the +2.361 difference with common weights. Hattaway westbound remains unscored. Traffic, signal coverage and the hours of day differ, so this comparison cannot establish a change in model accuracy under identical conditions.
+
+**Export coverage** downloads 28 aggregate rows, one per intersection, direction and metric. The [calculation](../dashboard/static/florida-ctm-coverage.js) includes the eligible interval numbers for each hour. Each contribution equals the change in approach error multiplied by its share of the common weight. The omission columns recompute the change using the remaining weights. A blank indicates an unavailable comparison. The [tests](../dashboard/tests/test_ctm_coverage.js) check the masks, weights, date reversal and omissions independently of the adjustment and trial outputs.
+
 ## Read the seven-site comparison
 
 1. Open **Westbound CTM** and expand **Why we kept the timed CTM**. The three time buttons change the comparison table only. Select a model link to see its map. The dashboard’s older **Boston gate + arrival timing** mode compares an earlier baseline with the current timed CTM.
