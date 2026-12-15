@@ -441,8 +441,10 @@
    // The optional views reuse phase/timed for baseline versus either
    // the separate adjustment (local) or a physical sensitivity trial.
    mode=local||isTrial?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
-   $('dischargeFocus').innerHTML=rightMode?RightTurn.focus(p,bin,site,dir):graphMode?GraphPilot.focus(p,bin,site,dir,metric):shared?SharedTurn.focus(p,bin,site,dir,metric):clock?PlazaClock.focus(p,bin,site,dir,metric):
+   const termsOpen=$('turnTerms')?.open;
+   $('dischargeFocus').innerHTML=rightMode?RightTurn.focus(p,bin,site,dir)+TurnTerms.render(p,site,dir,bin):graphMode?GraphPilot.focus(p,bin,site,dir,metric):shared?SharedTurn.focus(p,bin,site,dir,metric):clock?PlazaClock.focus(p,bin,site,dir,metric):
      discharge?DischargeReview.focus(p,bin,site,dir):'';
+   if(rightMode&&termsOpen)$('turnTerms').open=true;
    const road=isTrial&&roadTime?.get(p);
    const panel=$('roadTime');
    $('roadLink').hidden=panel.hidden=!road;
@@ -1022,6 +1024,7 @@
    };
    $('dischargeFocus').onclick=e=>{
      if(rightMode){
+       if(e.target.closest('#termCsv'))saveCsv(TurnTerms.csv(p),'SR436-Nov24-turn-contributions.csv');
        if(e.target.closest('#rightEvidence'))saveCsv(RightTurn.exportEvidence(p),'SR436-Nov24-right-turn-evidence.csv');
        if(e.target.closest('#rightMoves'))saveCsv(SharedTurn.exportTurns(p),'SR436-Nov24-right-turn-movements.csv');
        return;
