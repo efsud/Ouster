@@ -14,6 +14,7 @@
    gate:'Both runs spread arrivals evenly over five minutes. Only Boston’s westbound demand changes from the original strip to the mapped road.',
    original:'The original CTM is compared with the revised Boston input, arrival timing and any recoverable signal reports.'
  };
+ let plazaStudy,cellZoom=null,cellModel;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -76,9 +77,40 @@
    const digits=s.before.toFixed(2)===s.after.toFixed(2)&&Math.abs(s.change)>tolerance?(isTrial?4:3):2;
    return fmt(s,digits);
  }
+ function plazaLabels(width){
+   const w=PlazaCells.span(plazaStudy,bin),small=width<650;
+   const size=Math.min(small?102:173,Math.floor(width*.29));
+   for(const [i,c] of plazaStudy.cells.entries()){
+     const points=locations(mesh.cells[c.id]).coords;
+     const a=map.latLngToContainerPoint(points[0]),b=map.latLngToContainerPoint(points.at(-1));
+     const mid=a.add(b).divideBy(2),origin=map.containerPointToLatLng(mid);
+     const active=cellZoom===c.id,stroke=active?'#007363':'#728785';
+     const position=L.point(width*(.5+(1-i)*.31),mid.y+(small?71:-76));
+     const center=map.containerPointToLatLng(position);
+     const distance=-c.start+'–'+(-c.end)+' m';
+     const floor=num(w.minimum[i],1),model=num(w.simulated[cellModel][i],1);
+     const title=distance+' upstream · Observed minimum '+floor+' · '+PlazaCells.names[cellModel]+' '+model+' vehicle-seconds';
+     const html='<b>'+distance+'</b><span><i class="measuredFloor"></i>'+(small?'':'Observed ≥ ')+floor+
+       '</span><span><i class="simulatedTime"></i>'+(small?'':'Model ')+model+'</span>';
+     const icon=L.divIcon({html,className:'plazaTimes'+(active?' chosen':''),iconSize:[size,small?67:76]});
+     L.polyline([origin,center],{color:stroke,weight:1.7,interactive:false}).addTo(markers);
+     L.circleMarker(origin,{radius:active?5:3,fillColor:stroke,color:'white',weight:1.5,fillOpacity:1,interactive:false}).addTo(markers);
+     const pin=L.marker(center,{icon,title,keyboard:true,autoPanOnFocus:false,zIndexOffset:active?400:0})
+       .on('click',()=>locateCell(c.id)).addTo(markers);
+     const handle=pin.getElement();
+     handle.setAttribute('aria-label',title);
+     handle.setAttribute('aria-pressed',String(active));
+     handle.addEventListener('keydown',e=>{
+       if(e.key!=='Enter'&&e.key!==' ')return;
+       e.preventDefault();e.stopPropagation();locateCell(c.id);
+       $('map').querySelector('.plazaTimes.chosen')?.focus({preventScroll:true});
+     });
+   }
+ }
  function drawMarkers(){
    markers.clearLayers();
    const width=map.getSize().x;
+   if(cellZoom!==null){plazaLabels(width);return;}
    const extent=Math.abs(map.latLngToContainerPoint(coord(data.geometry[6])).x-map.latLngToContainerPoint(coord(data.geometry[0])).x);
    data.geometry.forEach((g,i)=>{
      const list=siteRows(i),s=summary(list,metric==='entries'?'count':metric,mode);
@@ -111,6 +143,20 @@
    map.fitBounds(data.geometry.map(coord),{padding:[map.getSize().x<790?26:88,96],animate:false,maxZoom:19});
    drawMarkers();
  }
+ function zoomPlaza(){
+   const route=plazaStudy.cells.flatMap(c=>locations(mesh.cells[c.id]).coords);
+   const pad=Math.min(64,map.getSize().x*.12);
+   map.fitBounds(route,{padding:[pad,70],animate:false,maxZoom:21});
+   drawMarkers();
+ }
+ function locateCell(id){
+   if($('plazaCells').hidden||!plazaStudy?.cells.some(c=>c.id===id))return;
+   cellZoom=id;
+   update();zoomPlaza();
+   history.replaceState(null,'',location.search+'#overview');
+   $('overview').scrollIntoView({block:'start'});
+   $('cellLink').focus({preventScroll:true});
+ }
  function drawMap(){
    cells.clearLayers();
    const field=modes[mode][$('layer').value==='before'?0:1],bands=p.density[field];
@@ -118,9 +164,13 @@
      if(c.approach.endsWith(dir==='westbound'?'W':'E'))continue;
      const v=bin?bands[bin-1][c.id]:sum(bands.map(a=>a[c.id]))/12;
      const f=locations(c),color=['#aecbd7','#82adc1','#5187ab','#24618b','#163954'][[10,25,50,90].filter(t=>v>=t).length];
-     L.polyline(f.coords,{weight:c.inside?5:4,color,opacity:.96})
+     const nearPlaza=cellZoom!==null&&c.approach==='4E'&&c.inside;
+     if(nearPlaza)L.polyline(f.coords,{weight:17,color:cellZoom===c.id?'#007363':'#a0bdb6',
+       lineCap:'butt',interactive:false,opacity:1}).addTo(cells);
+     L.polyline(f.coords,{weight:nearPlaza?10:c.inside?5:4,color,opacity:.96,
+       lineCap:nearPlaza?'butt':'round',className:nearPlaza?'plazaCell'+c.id:''})
        .bindTooltip(f.site.name+' · '+c.group+' · '+num(c.dx,1)+' m · '+c.lanes+' lanes<br>'+num(v,1)+' veh/km/lane · '+f.basis)
-       .on('click',()=>select(parseInt(c.approach,10))).addTo(cells);
+       .on('click',()=>nearPlaza?locateCell(c.id):select(parseInt(c.approach,10))).addTo(cells);
    }
    const entries=metric==='entries';
    $('maptitle').textContent=label(dir)+' '+(entries?'entries':metric==='count'?'entry error':'delay error')+' · '+activeTime();
@@ -136,6 +186,13 @@
      $('mapnote').textContent='Blue cells show physical CTM density. The lanes and signal assignments are approximate. Choose a marker to inspect the five-minute records.';
    }
    if(local&&dir==='westbound'&&!entries)$('mapnote').textContent='Hattaway shows track coverage (%) by segment length. Other labels show error. Blue cells show modeled density.';
+   if(cellZoom!==null){
+     $('legend').hidden=true;
+     $('maptitle').textContent='Plaza Entrance · Westbound ← · '+activeTime();
+     $('units').innerHTML='<span class="plazaUnits"><i class="measuredFloor"></i>Observed minimum &nbsp; <i class="simulatedTime"></i>'+
+       PlazaCells.names[cellModel]+' &nbsp; · &nbsp; Vehicle-seconds per 20 m cell</span>';
+     $('mapnote').textContent='Distances are upstream of the approximate signal position. Blue fill shows modeled density.';
+   }
    drawMarkers();
  }
  function matrix(){
@@ -351,8 +408,25 @@
      if(atHattaway())ApproachReview.hattaway(p,bin,gateDistance);
      else if(site===4&&dir==='westbound')ApproachReview.plaza(p,bin);
    }
+   const showCells=plazaStudy&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
+   const cellPanel=$('plazaCells');
+   cellPanel.hidden=$('cellLink').hidden=!showCells;
+   if(!showCells&&cellZoom!==null){cellZoom=null;fit();}
+   const detailOpen=cellPanel.querySelector('details')?.open??false;
+   if(showCells){
+     cellModel=local||$('layer').value==='before'?'timed':clock?p.mode:'ramp'+p.periods;
+     cellPanel.innerHTML=PlazaCells.render(plazaStudy,cellModel,bin,cellZoom,detailOpen);
+   }else cellPanel.innerHTML='';
+   $('cellLegend').hidden=cellZoom===null;
+   if(cellZoom!==null){
+     const w=PlazaCells.span(plazaStudy,bin),i=cellZoom-132,c=plazaStudy.cells[i];
+     $('cellLegend').textContent='Plaza westbound · '+PlazaCells.length(c)+' upstream · '+activeTime()+
+       ' · Observed minimum '+num(w.minimum[i],1)+' vs '+PlazaCells.names[cellModel]+' '+num(w.simulated[cellModel][i],1)+
+       ' vehicle-seconds. Select another outlined cell or Fit corridor.';
+   }
    const query=new URLSearchParams(controls.map(id=>[id,$(id).value]));
    if(local)query.set('gate',gateDistance);
+   if(cellZoom!==null)query.set('cellId',cellZoom);
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
    history.replaceState(null,'','?'+query+location.hash);
@@ -488,6 +562,16 @@
        if(response.ok)missingStudy=MissingDelay.adapt(await response.json(),clockPacket,mesh);
      }catch(error){console.warn('Missing-data comparison unavailable',error.message);}
    }
+   if(localStudy||clockPacket||packet){
+     try{
+       const response=await fetch('/florida-simulation-plaza-cells.local.json',{cache:'no-store'});
+       if(response.ok){
+         plazaStudy=PlazaCells.adapt(await response.json(),data,mesh,clockPacket,packet);
+         const id=Number(params.get('cellId'));
+         if(plazaStudy.cells.some(c=>c.id===id))cellZoom=id;
+       }
+     }catch(error){console.warn('Plaza cell comparison unavailable',error.message);}
+   }
    $('scores').onclick=e=>{
      const key=e.target.closest('button')?.dataset.key;if(!key)return;
      $('metric').value=key==='delay'?'delay':'count';
@@ -552,6 +636,18 @@
      const key=e.target.closest('[data-error]')?.dataset.error;
      if(key){$('metric').value=key;update();}
    };
+   $('plazaCells').onclick=e=>{
+     const b=e.target.closest('button');
+     if(!b||$('plazaCells').hidden)return;
+     if(b.hasAttribute('data-plaza-csv'))saveCsv(PlazaCells.csv(plazaStudy),'SR436-Nov24-Plaza-cells.csv');
+     else if(b.hasAttribute('data-plaza-locate'))locateCell(Number(b.dataset.plazaLocate));
+     else if(b.hasAttribute('data-plaza-interval')){
+       const n=b.dataset.plazaInterval;
+       $('bin').value=n;$('metric').value='delay';update();
+       $('plazaCells').scrollIntoView({block:'start'});
+       $('plazaCells').querySelector('[data-plaza-interval="'+n+'"]').focus({preventScroll:true});
+     }
+   };
    $('missingLink').onclick=()=>{
      const limits=$('missingDelay').querySelector('details');
      if(limits)limits.open=true;
@@ -599,7 +695,10 @@
      $('bin').value=b.dataset.rampBin;select(Number(b.dataset.rampSite));
      $('overview').scrollIntoView({block:'start'});
    };
-   $('fit').onclick=fit;
+   $('fit').onclick=()=>{
+     if(cellZoom!==null){cellZoom=null;update();}
+     fit();
+   };
    function saveCsv(csv,name){
      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
      const a=document.createElement('a');a.href=url;a.download=name;a.click();
@@ -608,8 +707,11 @@
    $('download').onclick=()=>clock?saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv'):
      isTrial?saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv'):
      saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
-   update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
+   const frame=()=>cellZoom===null?fit():zoomPlaza();
+   update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
+   if(cellZoom!==null&&location.hash==='#overview')$('overview').scrollIntoView();
+   if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();
    if(location.hash==='#hattawayBounds'&&!$('hattawayBounds').hidden)$('hattawayBounds').scrollIntoView();
    if(location.hash==='#missingDelay'&&!$('missingDelay').hidden)$('missingDelay').scrollIntoView();
    if(location.hash==='#roadTime'&&!$('roadTime').hidden)$('roadTime').scrollIntoView();

@@ -73,6 +73,8 @@ The browser computes these comparisons from the local November aggregates. The P
 
 ## Which Plaza arrivals account for the delay?
 
+[See the three 20 m cells on the map](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4&bin=0&cellId=133#overview). In the middle cell, 50 to 30 m upstream, the visible paths alone accounted for 842.58 more vehicle-seconds than the entire timed CTM. The [cell comparison](florida-plaza-cells.md) checks both half hours and periods with no clock flags.
+
 [Inspect November on the map](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&metric=delay&site=4#plazaWaits). Select a five-minute interval or export all 12 as 36 rows, one per entry state. Each traversal uses one measured fragment from 70 to 10 m upstream. The completion time selects the interval. The entry time selects the reported phase 2 state, whose assignment to this movement is provisional. The table pools completions across the original eight scored intervals. CTM volumes are fractional because the model moves flows.
 
 | State at 70 m | Measured completions | CTM volume | Measured delay (s/vehicle) | CTM delay (s/vehicle) |

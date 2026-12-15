@@ -24,6 +24,7 @@
 <script defer src="/florida-road-time.js"></script>
 <script defer src="/florida-hattaway-bounds.js"></script>
 <script defer src="/florida-missing-delay.js"></script>
+<script defer src="/florida-plaza-cells.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -58,9 +59,11 @@
 <section class="overview" id="overview">
 <div class="row"><h2 id="maptitle"></h2>
 <div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>
+<a id="cellLink" href="#plazaCells" hidden>Compare Plaza cells ↓</a>
 <button id="fit">Fit corridor</button></div></div>
 <div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i><span id="neutralLabel">Unchanged or unscored</span></div></div>
 <div id="map" aria-label="Corridor map with selectable intersections"></div>
+<div id="cellLegend" hidden aria-live="polite"></div>
 <div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
 <div id="compareLocal" hidden></div>
 <div id="selected" aria-live="polite"></div>
@@ -69,6 +72,7 @@
 </section>
 <section id="roadTime" aria-label="Simulated time by approach" hidden></section>
 <section id="missingDelay" aria-label="Missing data and CTM error" hidden></section>
+<section id="plazaCells" aria-label="Plaza westbound cell comparison" hidden></section>
 <section id="dischargeFocus" hidden></section>
 <section id="explainLocal" hidden></section>
 <section id="hattawayBounds" hidden></section>
