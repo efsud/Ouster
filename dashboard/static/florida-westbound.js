@@ -17,7 +17,7 @@
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
  let turnStudy,accessView=null,choices,choiceSpan='full',mixKey=null;
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
- let movementStudy,sharedPacket,shared=false;
+ let movementStudy,sharedPacket,shared=false,jointStudy;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -490,9 +490,25 @@
    if(accessView)query.set('accessView',accessView);
    if(clock)query.set('assumption',$('assumption').value);
    if(discharge)query.set('ramp',$('ramp').value);
+   if(jointStudy&&$('date').value==='nov'&&$('jointSignals').open){
+     query.set('targetPhase',$('jointTarget').value);query.set('sourcePhase',$('jointSource').value);
+   }
    history.replaceState(null,'','?'+query+location.hash);
-   scores();drawMap();matrix();detail();showChoice();showMovements();
+   scores();drawMap();matrix();detail();showChoice();showMovements();showJoint();
    if(local)ApproachReview.method(localStudy,p);else method();
+ }
+ function showJoint(){
+   const panel=$('jointSignals');
+   panel.hidden=$('jointLink').hidden=!jointStudy||$('date').value!=='nov';
+   if(panel.hidden||!panel.open){$('jointBody').replaceChildren();return;}
+   for(const [k,c] of [['jointSite','site'],['jointBin','bin']]){
+     if($(k).innerHTML!==$(c).innerHTML)$(k).innerHTML=$(c).innerHTML;
+     $(k).value=$(c).value;
+   }
+   const target=Number($('jointTarget').value),source=Number($('jointSource').value);
+   const open=$('jointBody').querySelector('details')?.open??false;
+   $('jointBody').innerHTML=JointPhases.render(jointStudy,site,target,source,bin);
+   $('jointBody').querySelector('details').open=open;
  }
  function showMovements(){
    if(!movementStudy||!$('movements').open)return;
@@ -656,6 +672,32 @@
        movementStudy=verified;
      }
    }catch(error){console.warn('Movement coverage unavailable',error.message);}
+   if(movementStudy)try{
+     const response=await fetch('/florida-simulation-joint-phases.local.json',{cache:'no-store'});
+     if(response.ok){
+       const verified=JointPhases.adapt(await response.json(),movementStudy,sharedPacket);
+       const target=$('jointTarget'),source=$('jointSource');
+       const allow=v=>/^[1-8]$/.test(v);
+       for(const el of [target,source])for(let id=1;id<=8;id++)el.add(new Option('P'+id,String(id)));
+       target.value=allow(params.get('targetPhase'))?params.get('targetPhase'):$('dir').value==='eastbound'?'6':'2';
+       const preferred=allow(params.get('sourcePhase'))?params.get('sourcePhase'):null;
+       source.value=preferred&&preferred!==target.value?preferred:target.value==='2'?'6':'2';
+       function distinct(){
+         if(target.value===source.value)source.value=target.value==='2'?'6':'2';
+         for(const o of source.options)o.disabled=o.value===target.value;
+       }
+       distinct();
+       target.onchange=source.onchange=()=>{distinct();update();};
+       $('jointSite').onchange=()=>select(Number($('jointSite').value));
+       $('jointBin').onchange=()=>{$('bin').value=$('jointBin').value;update();};
+       $('jointCsv').onclick=()=>saveCsv(JointPhases.csv(verified),'SR436-Nov24-phase-pairs.csv');
+       $('jointLink').onclick=()=>{$('jointSignals').open=true;};
+       jointStudy=verified;
+     }else if(location.hash==='#jointSignals')throw Error('November signal evidence unavailable');
+   }catch(error){
+     if(location.hash==='#jointSignals')throw error;
+     console.warn('Optional signal evidence unavailable',error.message);
+   }
    if(clockPacket||packet){
      try{
        const response=await fetch('/florida-simulation-road-time.local.json',{cache:'no-store'});
@@ -958,12 +1000,17 @@
      $('movements').open=location.hash==='#movements';
      $('movements').ontoggle=showMovements;
    }
+   if(jointStudy){
+     $('jointSignals').open=location.hash==='#jointSignals'&&$('date').value==='nov';
+     $('jointSignals').ontoggle=showJoint;
+   }
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
    // These two sections are filled after the browser's initial anchor lookup.
    if(['#explainLocal','#plazaWaits'].includes(location.hash)&&!$('explainLocal').hidden)
      $(location.hash.slice(1))?.scrollIntoView();
+   if(location.hash==='#jointSignals'&&jointStudy&&!$('jointSignals').hidden)$('jointSignals').scrollIntoView();
    if(location.hash==='#movements'&&movementStudy)$('movements').scrollIntoView();
    if(location.hash==='#modelChoice'&&choices)$('modelChoice').scrollIntoView();
    if(location.hash==='#siteMix'&&mixKey)$('siteMix').scrollIntoView();

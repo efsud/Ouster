@@ -34,6 +34,7 @@
 <script defer src="/florida-ctm-labels.js"></script>
 <script defer src="/florida-movements.js"></script>
 <script defer src="/florida-shared-turn.js"></script>
+<script defer src="/florida-joint-phases.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
@@ -96,6 +97,7 @@
 <a href="#detail" id="showCharts">Five-minute charts and exclusions ↓</a>
 <a href="#dischargeFocus" id="sharedDetail" hidden>Trial turns and side streets ↓</a>
 <a href="#movements" id="movementLink" hidden>Turns and signal coverage ↓</a>
+<a href="#jointSignals" id="jointLink" hidden>Check missing phase IDs ↓</a>
 <a href="#modelChoice" id="compareChoice" hidden>Compare models ↑</a>
 </nav>
 <div id="matrix" class="scroll"></div>
@@ -111,6 +113,18 @@
 <a href="#overview">Back to the map ↑</a>
 </div>
 <div id="movementBody" aria-live="polite"></div>
+</details>
+<details id="jointSignals" hidden>
+<summary>Can another phase explain a signal gap? · November 24</summary>
+<div class="row jointTools">
+<label>Intersection<select id="jointSite"></select></label>
+<label>Target phase<select id="jointTarget"></select></label>
+<label>Compare with<select id="jointSource"></select></label>
+<label>Movement window<select id="jointBin"></select></label>
+<button id="jointCsv">Export 392 comparisons · CSV</button>
+<a href="#overview">Back to the map ↑</a>
+</div>
+<div id="jointBody" aria-live="polite"></div>
 </details>
 <section id="roadTime" aria-label="Simulated time by approach" hidden></section>
 <section id="missingDelay" aria-label="Missing data and CTM error" hidden></section>
