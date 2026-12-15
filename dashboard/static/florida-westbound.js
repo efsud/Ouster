@@ -114,21 +114,16 @@
    const width=map.getSize().x;
    if(accessView){PalmTurn.draw(turnStudy,accessView,coord(data.geometry[4]),plazaGates(),map,markers);return;}
    if(cellZoom!==null){plazaLabels(width);return;}
-   const extent=Math.abs(map.latLngToContainerPoint(coord(data.geometry[6])).x-map.latLngToContainerPoint(coord(data.geometry[0])).x);
+   const points=data.geometry.map(g=>map.latLngToContainerPoint(coord(g)));
+   const place=CtmLabels.layout(map.getSize(),points,site);
    data.geometry.forEach((g,i)=>{
      const list=siteRows(i),s=summary(list,metric==='entries'?'count':metric,mode);
      const coverage=local&&i===1&&dir==='westbound'&&metric!=='entries';
      const tag=coverage?ApproachReview.reach(p.h,70,bin).pct+' → '+ApproachReview.reach(p.h,gateDistance,bin).pct:markerText(list,s);
-     const active=i===site,small=(width<790||extent<600)&&!active;
-     const origin=coord(g),point=map.latLngToContainerPoint(origin);
+     const active=i===site,origin=coord(g);
      const shown=isTrial&&bin?DischargeReview.tag(list[0],metric):'';
-     const w=small?24:shown?148:140,h=small?24:shown?74:(coverage||metric==='entries'&&!s.n?70:54);
-     if(!small){
-       const offset=shown&&width>=790?71:57;
-       point.y+=i%2?offset:-offset;
-       if(point.x>=0&&point.x<=width)point.x=Math.max(w/2+3,Math.min(point.x,width-w/2-3));
-     }
-     const center=map.containerPointToLatLng(point);
+     const {small,x,y,w,h}=place(i,!!shown,coverage||metric==='entries'&&!s.n);
+     const center=map.containerPointToLatLng(L.point(x,y));
      if(!small){
        L.polyline([origin,center],{color:'#718d81',weight:1.2,interactive:false}).addTo(markers);
        L.circleMarker(origin,{radius:4,weight:1.5,color:'white',fillColor:'#153f40',fillOpacity:1}).addTo(markers);
@@ -143,7 +138,7 @@
    });
  }
  function fit(){
-   map.fitBounds(data.geometry.map(coord),{padding:[map.getSize().x<790?26:88,96],animate:false,maxZoom:19});
+   map.fitBounds(data.geometry.map(coord),{padding:CtmLabels.padding(map.getSize().x),animate:false,maxZoom:19});
    drawMarkers();
  }
  function zoomPlaza(){
