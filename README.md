@@ -4,6 +4,9 @@ A local, read-only dashboard for LiDAR corridor and intersection analytics.
 Developed from the API manual and SDK already in this repository and the supplied
 [LaTeX KPI specification](docs/kpi-specification.tex).
 
+For the Florida study, start with the [SR-436 CTM map guide](docs/florida-ctm-map-guide.md).
+It links to the local before-and-after maps, turn and phase checks, and offline signal experiment.
+
 ## Run the dashboard
 
 Requires Python 3.11. The dashboard uses Python's standard library; the pinned
