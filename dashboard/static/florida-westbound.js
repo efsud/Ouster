@@ -17,7 +17,7 @@
  let plazaStudy,arrivalStudy,coverageStudy,cellZoom=null,cellModel;
  let turnStudy,accessView=null,choices,choiceSpan='full',mixKey=null;
  const plazaGates=()=>[locations(mesh.cells[134]).coords.at(-1),locations(mesh.cells[132]).coords[0]];
- let movementStudy;
+ let movementStudy,sharedPacket,shared=false;
  let localStudy,hattawayBounds,local=false,gateDistance=30,defaultKey;
  let packet,clockPacket,roadTime,missingStudy,clock=false,isTrial=false,previousDate=null,plazaBias;
  const atHattaway=()=>local&&dir==='westbound'&&site===1;
@@ -59,11 +59,11 @@
  }
  function scores(){
    const s=p.scores[mode],start=time(p.start);
-   $('decision').innerHTML=clock?PlazaClock.headline(p):isTrial?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
+   $('decision').innerHTML=shared?SharedTurn.headline(p):clock?PlazaClock.headline(p):isTrial?DischargeReview.headline(p):'<b>'+start+'–'+time(p.start+3600)+' · Full-hour mean absolute errors.</b> '+(local?'Plaza’s calibrated delay is shown alongside the current CTM. Physical flows and densities stay fixed. Hattaway’s short segments are scored separately.':text[mode]);
    $('scores').innerHTML=Object.entries(names).map(([key,title])=>{
      const v=s[key],d=key==='delay',active=d?metric==='delay':metric==='count'&&dir===key+'bound';
      const amount=Math.abs(v.change);
-     const note=amount<tolerance?'Unchanged':num(amount,isTrial?5:amount<.01?4:2)+(v.change<0?' lower':' higher');
+     const note=amount<tolerance?'Unchanged':(shared&&amount<.00001?amount.toExponential(2):num(amount,isTrial?5:amount<.01?4:2))+(v.change<0?' lower':' higher');
      return '<button data-key="'+key+'" class="score'+(active?' active':'')+'" aria-pressed="'+active+'"><span class="title">'+title+
        '</span><strong>'+fmt(v,isTrial?4:amount>tolerance&&amount<.01?3:2)+'</strong><small>'+(d?'s/vehicle · both directions':'vehicles / 5 min')+
        ' · '+v.n+' pairs</small><small class="'+(v.change>tolerance?'bad':'ok')+'">'+note+'</small></button>';
@@ -315,15 +315,15 @@
    notes.push('Charts show all 12 intervals in America/New_York.');
    $('support').textContent=notes.join(' ');
    $('dischargeTables').hidden=$('dischargeSupport').hidden=!isTrial;
-   $('estimateLabel').hidden=!(isTrial&&metric==='delay'&&site===4&&dir==='westbound');
+   $('estimateLabel').hidden=shared||!(isTrial&&metric==='delay'&&site===4&&dir==='westbound');
    if(isTrial){
      if(bin)$('selected').innerHTML='<b>'+g.name+' · '+label(dir)+'</b> &nbsp; '+line;
      $('selected').innerHTML+=DischargeReview.highlight(current,metric);
-     $('chartkey').innerHTML=DischargeReview.legend(site===4&&dir==='westbound',clock?PlazaClock.title(p):undefined);
+     $('chartkey').innerHTML=DischargeReview.legend(!shared&&site===4&&dir==='westbound',shared?'Shared-lane trial':clock?PlazaClock.title(p):undefined);
      if(clock)$('selected').innerHTML+=PlazaClock.signal(current);
      $('plots').innerHTML=chart(all,'count')+chart(all,'delay');
-     $('rows').innerHTML=DischargeReview.intervalTable(all,bin,metric);
-     $('coverageRows').innerHTML=DischargeReview.support(all,bin,clock);
+     $('rows').innerHTML=shared?SharedTurn.intervals(all,bin,metric):DischargeReview.intervalTable(all,bin,metric);
+     $('coverageRows').innerHTML=shared?SharedTurn.support(all,bin):DischargeReview.support(all,bin,clock);
      for(const btn of $('dischargeTables').querySelectorAll('[data-error]'))
        btn.setAttribute('aria-pressed',String(btn.dataset.error===selectedMetric));
      return;
@@ -348,6 +348,12 @@
      }));
  }
  function method(){
+   if(shared){
+     $('method').textContent='At a shared stop cell with through green and a separate red left turn, the trial lets green traffic use up to the capacity of all but one lane when that increases the offer. Sending speed, storage, supply, demand, turning shares, recovered signals and scoring gates stay fixed. A separate turn lane, unknown signal or yellow does not trigger the change.';
+     $('stages').innerHTML=SharedTurn.stages(p);
+     $('sensitivity').textContent='Lower pooled delay error was required without raising either directional count error or changing which records qualified. The first half passed. The later half failed, mainly on eastbound counts. The westbound change is below display precision but exceeds the fixed 10⁻⁸ tolerance. This is a retrospective November check. The trial did not advance to December.';
+     return;
+   }
    if(clock){
      $('method').textContent='Only the missing seconds at Plaza change in these scenarios. A shared yellow receipt on phases 2 and 6 suggests when green could have ended. It cannot confirm continuous green. We kept the reported states, movement assignments, demands and scoring coverage fixed. The separate delay estimate uses this November recording for calibration.';
      $('stages').innerHTML=PlazaClock.stages(clockPacket,p);
@@ -380,7 +386,8 @@
    local=$('mode').value==='local';
    clock=$('mode').value==='clock';
    const discharge=$('mode').value==='discharge';
-   const turningOn=discharge||clock;
+   shared=$('mode').value==='shared';
+   const turningOn=discharge||clock||shared;
    if(turningOn&&!isTrial){
      previousDate=$('date').value;$('date').value='nov';setBins();
    }else if(isTrial&&!turningOn&&previousDate){
@@ -388,27 +395,30 @@
    }
    isTrial=turningOn;
    $('date').disabled=isTrial;
-   $('studyHeading').textContent=clock?'What if green continued at Plaza Entrance?':isTrial?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
+   $('studyHeading').textContent=shared?'SR-436 · When left turns block a shared lane':clock?'What if green continued at Plaza Entrance?':isTrial?'SR-436 discharge test at seven intersections':'Westbound traffic at seven intersections';
    $('neutralLabel').textContent=isTrial?'No visible change or unscored':'Unchanged or unscored';
    $('rampPicker').hidden=!discharge;
    $('clockPicker').hidden=!clock;
    $('clockLink').hidden=clock||!clockPacket;
    $('dischargeLink').hidden=discharge||!packet;
+   $('sharedLink').hidden=shared||!sharedPacket;
+   $('sharedDetail').hidden=!shared;
    $('dischargeFocus').hidden=!isTrial;
    $('archiveNote').hidden=isTrial;
    $('exportError').hidden=true;
-   $('download').textContent=clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
+   $('download').textContent=shared?'Export five-minute comparison · CSV':clock?'Export both assumptions · CSV':isTrial?'Export both trials · CSV':'Export both hours · CSV';
    $('layer').options[0].textContent=clock?'Assumption':isTrial?'Trial':'After';
    $('layer').options[1].textContent=isTrial?'Timed CTM':'Before';
    $('report').classList.toggle('trialView',isTrial);
-   if(clock)p=clockPacket.trials.find(t=>t.mode===$('assumption').value);
+   if(shared)p=sharedPacket;
+   else if(clock)p=clockPacket.trials.find(t=>t.mode===$('assumption').value);
    else if(discharge)p=packet.trials[Number($('ramp').value)-1];
    else p=(local?localStudy:data).periods[$('date').value];
    site=Number($('site').value);bin=Number($('bin').value);
    // The optional views reuse phase/timed for baseline versus either
    // the separate adjustment (local) or a physical sensitivity trial.
    mode=local||isTrial?'full':$('mode').value;dir=$('dir').value;metric=$('metric').value;
-   $('dischargeFocus').innerHTML=clock?PlazaClock.focus(p,bin,site,dir,metric):
+   $('dischargeFocus').innerHTML=shared?SharedTurn.focus(p,bin,site,dir,metric):clock?PlazaClock.focus(p,bin,site,dir,metric):
      discharge?DischargeReview.focus(p,bin,site,dir):'';
    const road=isTrial&&roadTime?.get(p);
    const panel=$('roadTime');
@@ -444,7 +454,7 @@
      if(atHattaway())ApproachReview.hattaway(p,bin,gateDistance);
      else if(site===4&&dir==='westbound')ApproachReview.plaza(p,bin);
    }
-   const showCells=plazaStudy&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
+   const showCells=plazaStudy&&!shared&&(local||isTrial)&&p.start===plazaStudy.start&&site===4&&dir==='westbound';
    const eligible=turnStudy&&local&&p.start===turnStudy.start&&dir==='westbound'&&(site===4||site===5);
    $('palmAccess').hidden=!eligible;
    if(accessView&&!eligible){accessView=null;fit();}
@@ -594,15 +604,28 @@
      if(params.get('mode')==='clock')throw error;
      console.warn('Signal comparison unavailable',error.message);
    }
+   try{
+     const response=await fetch('/florida-simulation-shared-turn.local.json',{cache:'no-store'});
+     if(response.ok){
+       sharedPacket=SharedTurn.adapt(await response.json(),report);
+       $('mode').add(new Option('Shared lanes · Nov 24 trial','shared'));
+     }else if(params.get('mode')==='shared')throw Error('The November shared-lane comparison is unavailable');
+   }catch(error){
+     if(params.get('mode')==='shared')throw error;
+     console.warn('Shared-lane comparison unavailable',error.message);
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
      const focus=['local','discharge','clock'].includes(params.get('mode'));
-     const defaults=focus?{site:'4',metric:'delay',bin:params.get('mode')==='clock'?'6':null}:{site:'5'};
+     const defaults=params.get('mode')==='shared'?{date:'nov',dir:'eastbound',site:'5',metric:'delay'}:focus?{site:'4',metric:'delay',bin:params.get('mode')==='clock'?'6':null}:{site:'5'};
      const value=params.get(id)??defaults[id];
      if([...$(id).options].some(o=>o.value===value))$(id).value=value;
      $(id).onchange=()=>{
        if(id==='date')setBins();
+       if(id==='mode'&&$('mode').value==='shared'){
+         $('dir').value='eastbound';$('metric').value='delay';$('site').value='5';$('bin').value='0';
+       }
        if(id==='mode'&&['local','discharge','clock'].includes($('mode').value)){
          $('dir').value='westbound';$('metric').value='delay';$('site').value='4';$('bin').value=$('mode').value==='clock'?'6':'0';
        }
@@ -891,6 +914,14 @@
      $('roadTime').querySelector(selector).focus({preventScroll:true});
    };
    $('dischargeFocus').onclick=e=>{
+     if(shared){
+       if(e.target.closest('#sharedMovements'))return saveCsv(SharedTurn.exportTurns(p),'SR436-Nov24-CTM-movements.csv');
+       const item=e.target.closest('[data-share-site]');if(!item)return;
+       if(item.dataset.shareBin)$('bin').value=item.dataset.shareBin;
+       $('dir').value='eastbound';$('metric').value=item.dataset.shareMetric;select(Number(item.dataset.shareSite));
+       $('overview').scrollIntoView({block:'start'});
+       return;
+     }
      const b=e.target.closest('[data-ramp-site]');if(!b)return;
      $('dir').value='westbound';$('metric').value=b.dataset.rampSite==='4'?'delay':'count';
      $('bin').value=b.dataset.rampBin;select(Number(b.dataset.rampSite));
@@ -908,6 +939,7 @@
    const studyName=()=>local?'SR436-Plaza-Hattaway':'SR436-westbound-replay';
    $('archiveCsv').onclick=()=>saveCsv(local?localStudy.csv:data.csv,studyName()+'.csv');
    $('download').onclick=()=>{
+     if(shared)return saveCsv(SharedTurn.exportPairs(p),'SR436-Nov24-shared-lanes.csv');
      if(clock)return saveCsv(clockPacket.csv,'SR436-Nov24-Plaza-signal-assumptions.csv');
      if(isTrial)return saveCsv(packet.csv,'SR436-Nov24-discharge-trials.csv');
      let csv;
