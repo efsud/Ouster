@@ -4,6 +4,16 @@
 
 The experiment concerns hypothetical schedules on the retained physical CTM. Its reference repeats one cycle per intersection. The measured variable-phase replay and its prediction errors are unchanged. [How clocks were chosen](florida-sandbox-clocks.md) · [Study and reward design](florida-sandbox-protocol.md) · [Verified study commands](florida-sandbox-run.md)
 
+## Explore the local dashboard
+
+Open [Signal coordination on the map](http://127.0.0.1:8773/florida-sandbox.html?case=learned&arm=W&site=6&metric=delay&period=full#network) on the computer running the Florida dashboard. The top selectors choose the comparison, arrival timing at Boston and time block. The first number always comes from the repeating reference. Select the approach, the measure and one of the seven sites.
+
+1. Check **Through exits** in the eastbound row. This is service on the through movement at the last intersection. The total served across all sites counts several crossings on one journey. It can rise even when fewer vehicles pass the final signal.
+2. Open [Hattaway from the south](http://127.0.0.1:8773/florida-sandbox.html?demand=timed&case=learned&site=1&arm=S&metric=queue&period=full#network). Compare the queue change with other intersections. Select the map or the site table for local timing and through, left and right service. Each bar selects a five-minute interval. The colored road segments show cell density change. Each cell is clickable.
+3. Inspect [Boston from the north](http://127.0.0.1:8773/florida-sandbox.html?demand=timed&case=learned&site=6&arm=N&metric=delay&period=full#coverage). Compare the green and unknown times on P4 and P8. These totals cover the full hour even when a single five-minute interval is selected.
+
+The CSV contains all 336 approach and interval combinations for the current schedule and demand comparison. Missing delay and excluded approaches have empty values and explicit reasons. The locally generated view requires the original private archive and the sealed timing study. The read-only exporter is `node scripts/sr436_sandbox_export.cjs`. It verifies an existing local copy and refuses to overwrite a different file.
+
 ## A small corridor average hides different outcomes
 
 Use the full November 24 hour for the following table. Each delay is in seconds per completed traversal of the final 60 m. The queue proxy is mean congested through-path length in meters, capped at 60. Exits are simulated through movements at the final signal for each direction. A single journey can contribute several approach traversals.

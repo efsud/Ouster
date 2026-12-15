@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal coordination · SR-436</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/florida-navigation.css">
+<link rel="stylesheet" href="/florida-sandbox.css">
+<script defer src="/vendor/leaflet.js"></script>
+<script defer src="/florida-navigation.js"></script>
+<script defer src="/florida-sandbox-data.js"></script>
+<script defer src="/florida-sandbox.js"></script>
+</head><body data-florida-page="sandbox"><main>
+<header>
+<div><div class="kicker">SR-436 &nbsp; / &nbsp; Altamonte Springs &nbsp; / &nbsp; Offline CTM</div>
+<h1>Signal coordination</h1></div>
+<button class="primary" id="csv" disabled>Download 5-minute CSV</button>
+</header>
+<p class="lead">Compare repeating signal schedules with identical demand across seven intersections. Each result is simulated. <a href="/florida-westbound.html?mode=graph&amp;date=nov&amp;dir=eastbound&amp;site=5&amp;bin=0&amp;metric=delay#overview">Check CTM errors against the recording</a></p>
+<p id="message" role="status">Checking the archived timing cases…</p>
+<div id="content" hidden>
+<div id="controls" class="grid filters">
+<label>Compared with unchanged cycles<select id="case"></select></label>
+<label>Boston westbound arrivals<select id="demand"><option value="timed">Recorded arrival timing</option><option value="flat">Even within each 5 min</option></select></label>
+<label>Nov 24, 2026 · America/New_York<select id="period"></select></label>
+</div>
+<div class="decision" id="decision" role="status"></div>
+<section class="panel" id="overview">
+<div class="sectionHead"><h2>Corridor and side streets</h2><span id="time"></span></div>
+<div id="overviewTable"></div>
+<p class="note" id="caution"></p>
+</section>
+<section id="network">
+<div class="sectionHead"><h2>Simulated changes by intersection</h2><button type="button" id="fit">Fit all seven sites</button></div>
+<p class="note mapContext"><span id="context"></span> <a href="#controls">Change comparison</a></p>
+<div class="grid mapcontrols">
+<label>Approach<select id="arm"></select></label>
+<label>Map labels<select id="metric"></select></label>
+<label>Intersection<select id="site"></select></label>
+</div>
+<div id="map" aria-label="SR-436 intersection comparison and CTM cell density"></div>
+<div class="legend"><span id="mapKey"></span><span><i class="lower"></i> Lower density &nbsp; <i class="flat"></i> Within 1 &nbsp; <i class="higher"></i> Higher density · veh/km/lane</span></div>
+<p id="cell" class="note" aria-live="polite">Select a road segment for cell densities and dimensions.</p>
+</section>
+<section class="panel" id="detail">
+<div class="sectionHead"><h2 id="siteTitle"></h2><span id="action"></span></div>
+<p id="siteNote"></p>
+<div id="detailTable"></div>
+<div class="sectionHead"><h3 id="chartTitle"></h3><button id="reset" type="button">Show full hour</button></div>
+<div class="plotLegend"><span><i class="old"></i> Reference</span><span><i class="new"></i> Comparison</span><span id="chartScale"></span></div>
+<div id="bars" class="bars"></div>
+<p class="note" id="chartReadout"></p>
+</section>
+<section class="panel" id="coverage">
+<div class="sectionHead"><h2>What did the signal report?</h2><span id="budgetTitle"></span></div>
+<p id="phaseText"></p>
+<div id="phaseTable"></div>
+<p class="note">A repeated cycle can omit a green that appears elsewhere in the original hour. Missing indications stay unknown. The CTM withholds movement on those indications. Adjusting an offset shifts all eight channels together.</p>
+</section>
+<section class="panel" id="checks">
+<h2>Checks for this comparison</h2>
+<p>With recorded arrival timing, the same plan earned the largest training reward in Q-learning, the equal-budget random search and the complete grid. Arterial delay increased during training. A better total reward alone was insufficient.</p>
+<div id="guardTable"></div>
+<details><summary>How the learning and timing checks work</summary>
+<p>Each episode makes seven decisions from west to east. An action holds a site's clock, shifts the pattern five seconds or exchanges five seconds of green. An exchange requires reported opposing reds, complete intermediate indications and at least 15 seconds left in the shortened interval. The 15-second floor is a study assumption.</p>
+<p id="searchText"></p><div id="searchTable"></div>
+<p>The reward combines arterial delay, vehicle time on the road and outside it, queue length, blocked flow, unserved traffic and side-street outcomes. A plan must improve arterial delay and keep service and backlog within limits. The last two time blocks check the frozen choice. This recording also informed calibration, so the checks do not establish field accuracy.</p>
+</details>
+<details><summary>Reading the map and the CSV</summary>
+<p>Values and differences are rounded separately. The map follows approximate road alignment and modeled cell lengths. Position, pocket length and lane assignments still need field checks. Each line color shows the change in that cell’s mean density. A label compares the selected local approach measure. Select the site name or a segment to inspect it.</p>
+<p>Delay is the total excess travel time over the last 60 m divided by the vehicle mass that completed this section. Unfinished trips contribute to waiting time and queues. Queue length measures the congested through path up to 60 m. A trip can cross several gates. Entries and service count local crossings. Partial vehicles represent the continuous flows used by the CTM.</p>
+<p>The download covers all twelve intervals, four directions and seven sites for this comparison. Trip, entry, service and outside stock fields use vehicles. Queue uses meters, delay uses seconds per vehicle, exterior wait uses vehicle-seconds, and green and unknown fields use seconds on the through phase. Changes equal comparison minus reference. Empty fields mark missing values.</p>
+</details>
+</section>
+<footer>Offline scenarios only · No changes to working signals. <a href="/florida-simulation.html">Original timing editor</a> · <a href="/florida-phase-study.html?date=nov">Reported phases</a> · <a href="/florida-westbound.html?mode=shared&amp;date=nov&amp;dir=eastbound&amp;site=4&amp;metric=delay&amp;bin=0#overview">Physical CTM comparison</a></footer>
+</div></main></body></html>
