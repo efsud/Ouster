@@ -2,6 +2,14 @@
 
 [Experiment protocol](florida-plaza-discharge.md) · [Westbound arrival and release timing](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaRelease) · [Earlier observations](florida-plaza-hattaway.md)
 
+## Read the comparison on the map
+
+[Open the November trials](http://127.0.0.1:8773/florida-westbound.html?mode=discharge&date=nov&dir=westbound&site=4&metric=delay&ramp=2) on the local dashboard. The map opens on the 6.84 s trial selected during the first half of the hour. Either duration can be inspected in both directions. The date stays on November 24. Neither trial replaced the timed CTM.
+
+- **Read the map** by selecting any of the seven sites and a five-minute interval. The error labels compare the timed model with the trial. The small text gives the recording. The cell layer switches separately between their physical densities. Count inputs at Boston westbound and Cranes Roost eastbound are supplied demand. The model may hold some of that demand in an external queue.
+- **Compare [Plaza’s delay](http://127.0.0.1:8773/florida-westbound.html?mode=discharge&date=nov&dir=westbound&metric=delay&site=4&bin=8&ramp=2#detail)** with [Essex just before](http://127.0.0.1:8773/florida-westbound.html?mode=discharge&date=nov&dir=westbound&metric=count&site=3&bin=6&ramp=2#overview) and [after the half hour](http://127.0.0.1:8773/florida-westbound.html?mode=discharge&date=nov&dir=westbound&metric=count&site=3&bin=7&ramp=2#overview). The chart dots are observations. Gray diamonds show the earlier empirical adjustment only where applied. Shading marks excluded intervals. Expand the queue and coverage table for the two signal clocks and the linked tracks behind each inclusion decision.
+- **Export both trials** to obtain 336 rows from 2 durations × 7 intersections × 2 directions × 12 time intervals. Each row has a UTC timestamp and a local time in America/New_York. Signed error equals model minus observation. The change column subtracts baseline absolute error from trial absolute error. Negative changes are improvements. Blank error fields mean no paired score. The separate estimate column carries the original timed value where the adjustment flag is false. The download includes each duration's raw predictions even when excluded. Never add the two scenarios together.
+
 ## Decision from November 24
 
 **Keep the timed physical baseline.** Both ramps reduced Plaza westbound and corridor delay MAE. Both increased westbound five-minute count MAE. Eastbound count error stayed unchanged to numerical precision. The longer ramp made the better early fit, but failed on the later half of the hour. Under the [predeclared decision rule](florida-plaza-discharge.md), neither ramp advanced to the separate December recording.
@@ -69,7 +77,11 @@ Use the project root and the archived private November inputs described in the [
 node --test dashboard/tests/test_plaza_discharge.js dashboard/tests/test_discharge_metrics.js
 node scripts/sr436_discharge_baseline.cjs
 node scripts/sr436_discharge_study.cjs
-.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_discharge_study
+node scripts/sr436_discharge_map.cjs
+node --test dashboard/tests/test_discharge_map.js
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_discharge_study dashboard.tests.test_discharge_export
 ```
+
+When the locked outputs already exist, only the map command and tests are needed. The map builder checks the saved decision, all support masks, results and prior adjustment before writing the local dashboard file. The download test recomputes every row from the archive and both saved runs.
 
 The baseline command verifies only the disabled rule. It reuses a saved result when its input hashes still match. The November study command locks the choice before the second half and reads the existing result on subsequent calls. The Python tests independently rebuild the masks, comparisons, omission results and boundary effect from the saved files. Synthetic tests cover known and unknown signal histories, phase-specific scaling before receiving limits, preservation of delayed stock, the half-hour boundary, late input changes and independent flow comparisons. These are implementation checks. They do not demonstrate an improvement in traffic predictions.

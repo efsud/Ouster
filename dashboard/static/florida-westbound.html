@@ -17,11 +17,12 @@
 <script defer src="/florida-approach-review.js"></script>
 <script defer src="/florida-plaza-timing.js"></script>
 <script defer src="/florida-plaza-release.js"></script>
+<script defer src="/florida-discharge-review.js"></script>
 <script defer src="/florida-westbound.js"></script>
 </head>
 <body data-florida-page="westbound"><main>
 <header><div><div class="eyebrow">Florida &nbsp; / &nbsp; SR-436 &nbsp; / &nbsp; Recorded traffic</div>
-<h1>Westbound traffic at seven intersections</h1></div>
+<h1 id="studyHeading">Westbound traffic at seven intersections</h1></div>
 <button id="download" disabled>Export both hours · CSV</button></header>
 <div id="status" role="status">Loading the archived comparisons…</div>
 <div id="report" hidden>
@@ -33,18 +34,20 @@
 <option value="gate">Boston gate only</option>
 <option value="timing">Arrival timing only</option>
 <option value="original">All changes since original CTM</option></select></label>
+<label id="rampPicker" hidden>Release duration<select id="ramp"></select></label>
 <label>Direction<select id="dir"><option value="westbound">Westbound</option><option value="eastbound">Eastbound</option></select></label>
 <label>Map labels<select id="metric"><option value="count">Entry error</option><option value="delay">Delay error</option><option value="entries">CTM entries</option></select></label>
 <label>Map interval<select id="bin"></select></label>
 </div>
 <a id="reviewLink" hidden href="?mode=local&amp;site=4&amp;metric=delay">Explore Plaza delay and Hattaway track coverage →</a>
+<a hidden id="dischargeLink" href="?date=nov&amp;mode=discharge&amp;site=4&amp;dir=westbound&amp;metric=delay">Review the November discharge test →</a>
 <p id="decision"></p>
 <div id="scores" aria-label="Full-hour mean absolute errors"></div>
-<section class="overview">
+<section class="overview" id="overview">
 <div class="row"><h2 id="maptitle"></h2>
 <div class="row"><label class="inline">Cell density <select id="layer"><option value="after">After</option><option value="before">Before</option></select></label>
 <button id="fit">Fit corridor</button></div></div>
-<div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i>Unchanged or unscored</div></div>
+<div class="maphead"><strong id="units"></strong><div id="legend"><i class="low"></i>Lower error <i class="high"></i>Higher error <i class="neutral"></i><span id="neutralLabel">Unchanged or unscored</span></div></div>
 <div id="map" aria-label="Corridor map with selectable intersections"></div>
 <div id="caption" class="maphead"><span id="mapnote"></span><span class="density">0 <i></i> 90+ veh/km/lane</span></div>
 <div id="compareLocal" hidden></div>
@@ -52,6 +55,7 @@
 <div id="matrix" class="scroll"></div>
 <p class="muted">Each score uses the same eligible five-minute intervals before and after. The number in parentheses is the number of pairs. Select an intersection to see its counts and delays below.</p>
 </section>
+<section id="dischargeFocus" hidden></section>
 <section id="explainLocal" hidden></section>
 <section id="plazaTiming" hidden></section>
 <section id="detail">
@@ -60,7 +64,13 @@
 <div id="chartkey"><i style="background:#143f41"></i>Recorded <i style="background:#af6c30"></i>CTM before <i style="background:#276ca3"></i>CTM after &nbsp; · &nbsp; Shaded intervals are unscored</div>
 <div id="plots"></div>
 <p class="muted">Choose a five-minute interval in either chart to update the map. The table includes measurements that failed the checks. These are diagnostic only.</p>
+<div class="row" id="dischargeTables" hidden>
+  <div><button data-error="count">Entry errors</button> <button data-error="delay">Delay errors</button></div>
+  <span class="muted">Timed CTM → trial · Signed error = model − recorded</span>
+</div>
 <div class="scroll" id="rows"></div>
+<p class="muted" id="estimateLabel" hidden>¹ Separate November adjustment, shown only when applied. It never changes the simulated flow.</p>
+<details id="dischargeSupport" hidden><summary>Queue lengths, signal coverage and track availability</summary><div id="coverageRows"></div></details>
 </section>
 <section>
 <h2>How the estimates compare</h2>
