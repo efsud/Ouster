@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -206,6 +206,9 @@
    const sensitivity=timeNote&&!bin?FloridaAccounting.sensitivity(accounting.summary):'';
    $('completionSensitivity').hidden=!sensitivity;
    $('completionSensitivity').textContent=sensitivity;
+   if(period.four&&origins&&r.boundary){
+     $('selected').textContent+=FloridaOrigins.boundary(origins,idx+(dir==='westbound'?'E':'W'),bin);
+   }
    chart(list);
    $('chartnote').textContent='Five-minute starts in America/New_York. Grey backgrounds mark excluded intervals. Missing values are blank. Select a column to update the map or select it again for the hour.';
    $('rows').innerHTML=grid(['Start','Recorded','Before','Trial','Error before','Error after','Tracks / exits','Upstream storage %','Scoring'],list.map(a=>
@@ -334,7 +337,7 @@
    };
    const chooseEssex=j=>chooseFlow(3,j);
    const selectedEssex=idx===3&&dir==='westbound'?bin:0;
-   BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex);
+   BostonPhase.display(period,data.geometry,selectedEssex,chooseEssex,origins);
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
    $('plazaFlow').hidden=!period.four||!plaza;
    if(period.four&&plaza){
@@ -399,6 +402,14 @@
    if(data.periods.boston){
      try{accounting=FloridaAccounting.analyze(data,data.periods.boston,mesh);}
      catch{accounting=null;}
+     if(accounting){
+       try{
+         const src=await get('florida-simulation-phase-origins.local.json');
+         if(await FloridaOrigins.verify(src,data.periods.boston)){
+           origins=FloridaOrigins.analyze(data.periods.boston,mesh,src.inputs,accounting);
+         }
+       }catch{origins=null;}
+     }
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}
      if(supply){
@@ -410,6 +421,7 @@
    if(location.hash==='#blockCheck'&&!$('blockCheck').hidden){$('timeSensitivity').open=true;$('blockCheck').scrollIntoView();}
    if(location.hash==='#windows'&&!$('windows').hidden){$('windows').open=true;$('windows').scrollIntoView();}
    if(location.hash==='#queues'&&!$('queues').hidden){$('queues').open=true;$('queues').scrollIntoView();}
+   if(location.hash==='#sourceQueues'&&period.four){$('sourceQueues').open=true;$('sourceQueues').scrollIntoView();}
    if(location.hash==='#supply'&&period.four&&supply){$('supplyDetails').open=true;$('supply').scrollIntoView();}
    if(location.hash==='#plazaFlow'&&period.four&&plaza){$('supplyDetails').open=true;$('plazaFlow').scrollIntoView();}
    if(location.hash==='#flow'&&period.four)$('flow').scrollIntoView();

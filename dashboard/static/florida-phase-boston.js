@@ -41,7 +41,7 @@ const BostonPhase=(()=>{
     $('flowChart').innerHTML=svg+'</g></svg>';
   }
 
-  function display(d,geometry,chosen,go){
+  function display(d,geometry,chosen,go,origins){
     $('flow').hidden=!d.four;
     if(!d.four)return;
     const a=d.trace.before['2E'].windows.at(-1),b=d.trace.after['2E'].windows.at(-1);
@@ -67,10 +67,22 @@ const BostonPhase=(()=>{
     $('factorial').innerHTML=grid(['MAE','Intervals','Original inputs','Boston only','Reports only','Boston + reports'],items.map(([k,label])=>{
       const r=d.four[k];return row([label,r.n,n(r.original),n(r.boston),n(r.phase),n(r.combined)]);
     }));
-    $('side').innerHTML=grid(['Intersection','Approach','Modeled completions','Delay · s/vehicle','Queue p95 · m'],Object.entries(d.side.before).map(([key,x])=>{
+    const headings=['Intersection','Approach','Modeled completions','Delay · s/vehicle','Queue p95 · m'];
+    for(const id of ['sourceFinding','sourceLimits','sourceSystem'])$(id).hidden=!origins;
+    if(origins){
+      headings.push('Waiting outside at hour end');
+      $('sourceFinding').textContent=FloridaOrigins.finding(origins);
+      $('sourceSystem').textContent=FloridaOrigins.system(origins);
+    }
+    $('side').innerHTML=grid(headings,Object.entries(d.side.before).map(([key,x])=>{
       const y=d.side.after[key],name=geometry[+key[0]].name;
-      return row([name,key[1]==='N'?'From north':'From south',pair(x.trips,y.trips,1),pair(x.delay,y.delay),pair(x.queue,y.queue,1)]);
+      const items=[name,key[1]==='N'?'From north':'From south',pair(x.trips,y.trips,1),pair(x.delay,y.delay),pair(x.queue,y.queue,1)];
+      if(origins)items.push(FloridaOrigins.sideCell(origins.sides[key]));
+      return row(items);
     }));
+    for(const line of $('side').querySelectorAll('tbody tr')){
+      [...line.cells].forEach((cell,i)=>{cell.dataset.label=headings[i];});
+    }
   }
   return {display,valid};
 })();

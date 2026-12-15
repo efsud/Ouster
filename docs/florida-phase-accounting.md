@@ -67,6 +67,8 @@ For each approach sum over the distinct CTM cells between 70 m and 10 m before t
 
 All 336 simulated approach intervals passed the accounting checks, including unscored intervals. The original 109 paired delay scores and exclusion rules remain intact. Treating a small number of completions as a reliable corridor-wide reward could encourage a future optimizer to hold traffic upstream. Any future comparison should keep demand fixed, report unfinished traffic and upstream queues, and distinguish total time in the network from the mean delay of completed trips.
 
+[Where did the waiting traffic go?](florida-phase-origins.md) The full network check includes every road cell and separately accounts for demand still waiting outside.
+
 ## Reproduce locally
 
 Run `node scripts/sr436_phase_accounting.cjs` after the Plaza check. The [map calculation](../dashboard/static/florida-phase-accounting.js) reads the existing archived model summaries. Under **Delay**, select a five-minute column for the time and completion totals, or select the whole hour for the sensitivity summary. [JavaScript tests](../dashboard/tests/test_phase_accounting.js) check the identities and exclusions. The [independent optimization](../dashboard/tests/test_phase_accounting.py) uses SciPy. No additional simulation, change to observed trajectories or new scoring rule was used.
