@@ -312,7 +312,9 @@
    const timing=$('plazaTiming');
    timing.hidden=!local||site!==4||dir!=='westbound'||!p.timing;
    const expanded=$('plazaRelease')?.open??(location.hash==='#plazaRelease');
-   timing.innerHTML=timing.hidden?'':PlazaTiming.render(p,bin)+(p.release?PlazaRelease.render(p,bin,expanded):'');
+   const recovering=$('plazaRecovery')?.open??(location.hash==='#plazaRecovery');
+   timing.innerHTML=timing.hidden?'':PlazaTiming.render(p,bin)+(p.release?PlazaRelease.render(p,bin,expanded):'')+
+     (p.recovery?PlazaRecovery.render(p,bin,recovering):'');
    $('reviewLink').hidden=local||!localStudy;
    $('reviewLink').href='?mode=local&dir=westbound&metric=delay&site=4&date='+$('date').value;
    if(local){
@@ -385,6 +387,10 @@
        const detail=await fetch('/florida-simulation-plaza-release.local.json',{cache:'no-store'});
        if(detail.ok)PlazaRelease.attach(localStudy.periods.nov,await detail.json());
      }catch(error){console.warn('Plaza release comparison unavailable',error.message);}
+     try{
+       const gaps=await fetch('/florida-simulation-plaza-recovery.local.json',{cache:'no-store'});
+       if(gaps.ok)PlazaRecovery.attach(localStudy.periods.nov,await gaps.json());
+     }catch(error){console.warn('November gap analysis unavailable',error.message);}
    }
    try{
      const trial=await fetch('/florida-simulation-discharge.local.json',{cache:'no-store'});
@@ -459,6 +465,11 @@
      if(!b)return;
      if(b.hasAttribute('data-timing'))saveCsv(PlazaTiming.csv(p),'SR436-Plaza-westbound-5s-Nov24.csv');
      else if(b.hasAttribute('data-release'))saveCsv(PlazaRelease.csv(p),'SR436-Plaza-green-periods-Nov24.csv');
+     else if(b.hasAttribute('data-gap-csv'))saveCsv(PlazaRecovery.csv(p),'SR436-Plaza-phase-gaps-Nov24.csv');
+     else if(b.hasAttribute('data-gap-bin')){
+       $('metric').value='delay';$('bin').value=b.dataset.gapBin;update();
+       $('overview').scrollIntoView({block:'start'});
+     }
      else if(b.hasAttribute('data-cycle')){
        chooseBin(Number(b.dataset.cycle));
        $('plazaTiming').scrollIntoView({block:'nearest'});
@@ -491,6 +502,7 @@
      $('plazaBias').scrollIntoView();
    }
    if(location.hash==='#plazaRelease')$('plazaRelease')?.scrollIntoView();
+   if(location.hash==='#plazaRecovery')$('plazaRecovery')?.scrollIntoView();
  }
  start().catch(error=>{$('status').textContent='Cannot display the local replay. '+error.message;$('report').hidden=true;console.error(error);});
 })();
