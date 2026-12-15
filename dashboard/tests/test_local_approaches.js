@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),test=require('node:test');
 const {configure,speed}=require('../../scripts/sr436_local_solver.cjs');
 const {fitBias,calibrate,score,median,shortRows,candidates,csv}=require('../../scripts/sr436_local_study.cjs');
-const {adapt,reach,intervalError,intervalNote,localRow,observation}=require('../static/florida-approach-review.js');
+const {plazaContribution,adapt,reach,intervalError,intervalNote,localRow,observation}=require('../static/florida-approach-review.js');
 function sample(bin,diff,i=4,direction='westbound',known=300){
   return {i,bin,direction,known,ref:{count:40,delay:10+diff},timed:{delay:10,count:38},reasons:{count:[],delay:[]}};
 }
@@ -130,4 +130,29 @@ test('the local map reports each original scored pair and each eligible shorter 
   assert.deepEqual(intervalError(r,'count'),{label:'+36.545',note:'51/99 linked',ok:true});
   assert.equal(intervalError(r,'delay').ok,false);
   assert.match(intervalError(r,'delay').note,/51\/104/);
+});
+
+test('a scored interval contributes its change in absolute error divided by the full paired sample',()=>{
+  const r={scored:true,phase:{delay:2},timed:{delay:10}};
+  assert.deepEqual(plazaContribution(r,5,4),{earlier:3,current:5,contribution:.5});
+  assert.deepEqual(plazaContribution(r,8,4),{earlier:6,current:2,contribution:-1});
+  assert.equal(plazaContribution({...r,scored:false},5,4),null);
+  assert.equal(plazaContribution(r,5,0),null);
+  assert.equal(plazaContribution(r,null,4),null);
+  assert.equal(plazaContribution({...r,timed:{delay:null}},5,4),null);
+});
+test('Plaza contributions sum to the physical error change, excluding the calibration',{skip:!fs.existsSync(source)},()=>{
+  const report=JSON.parse(fs.readFileSync(source));
+  for(const p of Object.values(report.periods)){
+    const {byBin,combined}=p.p;
+    const parts=byBin.map(r=>{
+      const row=p.rows.find(v=>v.bin===r.bin&&v.i===4&&v.direction==='westbound');
+      const part=plazaContribution(r,row.ref.delay,combined.n);
+      assert.equal(!!part,row.reasons.delay.length===0&&Number.isFinite(row.phase.delay));
+      return part;
+    }).filter(Boolean);
+    assert.equal(parts.length,combined.n);
+    const sum=parts.reduce((v,r)=>v+r.contribution,0);
+    assert.ok(Math.abs(sum-(combined.after-combined.before))<1e-8);
+  }
 });

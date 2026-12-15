@@ -898,6 +898,9 @@
    update();frame();map.on('zoomend',drawMarkers);map.on('resize',frame);
    $('download').disabled=false;$('status').hidden=true;
    if(['#overview','#detail'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+   // These two sections are filled after the browser's initial anchor lookup.
+   if(['#explainLocal','#plazaWaits'].includes(location.hash)&&!$('explainLocal').hidden)
+     $(location.hash.slice(1))?.scrollIntoView();
    if(location.hash==='#modelChoice'&&choices)$('modelChoice').scrollIntoView();
    if(location.hash==='#siteMix'&&mixKey)$('siteMix').scrollIntoView();
    if(location.hash==='#plazaCells'&&!$('plazaCells').hidden)$('plazaCells').scrollIntoView();

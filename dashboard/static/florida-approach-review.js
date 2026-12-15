@@ -294,6 +294,24 @@ const ApproachReview=(()=>{
     }
     return lines.map(line=>line.map(v=>v==null?'':'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
   }
+  // Equal weight per eligible five-minute interval. Compare physical
+  // replays here, separately from the experimental delay adjustment.
+  function plazaContribution(r,observed,n){
+    if(!r.scored||!Number.isInteger(n)||n<1||
+       ![observed,r.phase.delay,r.timed.delay].every(Number.isFinite))return null;
+    const earlier=Math.abs(r.phase.delay-observed),current=Math.abs(r.timed.delay-observed);
+    return {earlier,current,contribution:(current-earlier)/n};
+  }
+  function plazaExplanation(z,r,observed){
+    const {n,change}=z.combined;
+    const value=plazaContribution(r,observed,n);
+    if(!value)return 'This interval is excluded from the full-hour error comparison.';
+    const signed=x=>(x>0?'+':'')+num(x,3);
+    return 'From the earlier Boston demand to the timed CTM, absolute delay error changed from '+
+      num(value.earlier)+' to '+num(value.current)+' s/vehicle. Dividing the difference by '+n+
+      ' eligible intervals gives <b>'+signed(value.contribution)+' s/vehicle</b> of the full-hour change ('+
+      signed(change)+' s/vehicle). This comparison excludes the separate adjustment.';
+  }
   function plaza(p,bin){
     const z=p.p,example=bin||(z.byBin[0].scored?1:4),r=z.byBin[example-1];
     const row=p.rows.find(x=>x.i===4&&x.direction==='westbound'&&x.bin===example);
@@ -326,7 +344,8 @@ const ApproachReview=(()=>{
       '<p class="muted">The three signal columns add to mean delay, apart from rounding. Each is the total delay for vehicles entering the segment in that state divided by all modeled completions. Signal state on entry alone does not establish the cause of a wait.</p>'+
       '<p><b>Measured '+num(row.ref.delay)+' · CTM '+num(row.phase.delay)+' · Estimate '+num(row.timed.delay)+' s/vehicle.</b> '+
       row.known+' of 300 through-phase seconds known. '+(row.applied?'The November correction applies.':'Signal coverage is incomplete, so the estimate stays at the CTM value.')+
-      ' '+r.refs.unknown+' of '+row.ref.n+' measured trips entered with unknown phase.</p><p class="muted">'+details+'</p>'+waitTable(p,bin);
+      ' '+r.refs.unknown+' of '+row.ref.n+' measured trips entered with unknown phase.</p>'+
+      '<p id="plazaContribution">'+plazaExplanation(z,r,row.ref.delay)+'</p><p class="muted">'+details+'</p>'+waitTable(p,bin);
   }
   function method(report,p){
     const s=p.scores.full;
@@ -341,6 +360,6 @@ const ApproachReview=(()=>{
       num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
       num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
   }
-  return {intervalError,localRow,intervalNote,observation,adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts,attachWaits,waitTable,waitCsv};
+  return {plazaContribution,intervalError,localRow,intervalNote,observation,adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv,attachMix,waitParts,attachWaits,waitTable,waitCsv};
 })();
 if(typeof module!=='undefined')module.exports=ApproachReview;
