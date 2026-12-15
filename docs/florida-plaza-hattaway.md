@@ -90,6 +90,8 @@ For each five-minute interval, let *p* and *q* be the measured and modeled share
 
 Across eight intervals the signed difference was −1.645 s/vehicle, including −1.775 from shares, +0.129 from waits and +0.001 from one-sided states. Errors in opposite directions cancel. Replacing only the modeled shares with measured shares **worsened MAE from 3.122 to 4.019**. On just the six intervals with 300 local reports it reduced MAE from 2.940 to 2.437. This diagnostic uses recorded outcomes, so it stays outside the CTM. All eight intervals remain in the score.
 
+[Could a different order of simulated completions explain the error?](florida-plaza-tag-bounds.md) With one-second entries and completions held fixed, even the best possible redistribution of travel time across the hour leaves at least 2.947 s/vehicle of the 3.122 Plaza WB delay error. No recorded vehicle was matched in this check.
+
 ## Does the timing of arrivals explain some of the missed wait?
 
 [Compare the Plaza arrival times](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=4&metric=delay#plazaTiming). Choose a green start to see the recorded phase strip, measured traffic and physical CTM flows in five-second buckets. The download covers all 720 buckets. It separates all upstream entries from complete traversals reaching the 10 m gate. The former count the first crossing per local key, while the latter favor the most complete continuous fragment. They need not refer to the same arrivals.
