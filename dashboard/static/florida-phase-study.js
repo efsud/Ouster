@@ -16,7 +16,7 @@
  const shown=list=>list.filter(r=>!bin||r.bin===bin);
  const modelQueue=()=>!!period.four&&dir==='westbound'&&k==='queue';
  const originalDecision=$('decision').innerHTML;
- let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins,sideService,waiting,heads;
+ let data,period,idx,dir,k,bin,map,mesh,loc,marks,cells,supply,plaza,accounting,origins,sideService,waiting,heads,timeUse;
 
  function metric(list,key=k){
    const good=list.map(r=>r.errors[key]).filter(paired);
@@ -350,6 +350,17 @@
      $('sourceSystem').textContent=heads?FloridaHead.summary(heads):FloridaWait.summary(waiting);
      $('sourceArea').textContent=FloridaWait.place(heads??waiting,idx,bin,stamp);
    }
+   $('timeByRoad').hidden=!period.four||!timeUse;
+   if(period.four&&timeUse){
+     const view=FloridaTimeUse.view(timeUse,idx,dir,bin,data.geometry[idx].name,stamp);
+     $('timeByRoadLabel').textContent='Time on roads and waiting outside · '+view.label;
+     const labels=['Location','Before','With reports','Time saved'];
+     $('timeByRoadTable').innerHTML=grid(labels,view.rows.map((row,j)=>tr(row,j===3)));
+     for(const line of $('timeByRoadTable').querySelectorAll('tbody tr')){
+       [...line.cells].forEach((x,j)=>{x.dataset.label=labels[j];});
+     }
+     $('timeByRoadLocal').textContent=view.local;
+   }
    FloridaSupply.display(period.four?supply:null,selectedEssex,stamp,grid,tr,chooseEssex);
    $('plazaFlow').hidden=!period.four||!plaza;
    if(period.four&&plaza){
@@ -433,6 +444,10 @@
      if(waiting){
        try{heads=FloridaHead.analyze(data.periods.boston,mesh,origins,waiting);}
        catch{heads=null;}
+     }
+     if(heads){
+       try{timeUse=FloridaTimeUse.analyze(data.periods.boston,mesh,heads);}
+       catch{timeUse=null;}
      }
      try{supply=FloridaSupply.analyze(data,data.periods.boston,mesh);}
      catch{supply=null;}

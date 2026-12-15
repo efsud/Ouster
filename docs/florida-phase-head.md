@@ -6,6 +6,8 @@
 
 This is a result about simulated traffic under two versions of the signal record. It does not measure real travel-time savings, establish the correct movements for each signal, or tell us which green duration to recommend. It excludes time after the end of the recording. More than 870 vehicle equivalents remained outside the model on side streets in both runs.
 
+[When and where did the time change?](florida-phase-time-use.md) Both arterial directions showed less time in the model. Hattaway, Renaissance and Essex had lower combined side-street time. The result for all side streets together remains uncertain.
+
 ## Why the conclusion changed
 
 The [earlier calculation](florida-phase-wait.md) used greens, completed trips and total time inside every approach. It allowed an entrance to keep traffic outside even with room in the first cell. The actual CTM admits waiting traffic whenever the first cell can receive it. Its archived average density limits how long demand could have remained outside.
