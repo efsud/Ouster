@@ -51,6 +51,27 @@ Each downstream crossing keeps the same original fragment, time and local key ac
 
 The final 20 m yielded count MAE of 43.96 and 29.12 vehicles per five minutes and delay MAE of 3.43 and 2.58 seconds per vehicle, respectively. These measure performance over the final cell only. They cannot establish the delay, volume accuracy or extent of a queue upstream. Retain the original 60 m exclusion until better independent coverage exists.
 
+## Do the longer tracks represent other vehicles at Hattaway?
+
+[Inspect the November groups](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=nov&dir=westbound&site=1&gate=30&metric=delay#explainLocal) · [Compare December](http://127.0.0.1:8773/florida-westbound.html?mode=local&date=dec&dir=westbound&site=1&gate=30&metric=delay#explainLocal)
+
+Restricting observations to complete 60 m tracks selects a group with **lower mean delay on the same final stretch** in both recordings. The difference survives omitting any one five-minute interval. This is a comparison of observed samples. It cannot recover an individual vehicle's missing wait or establish the bias over all 60 m.
+
+Hold the downstream detection, fragment and measured length fixed. Split the observed traversals of the shorter segment into those also observed crossing 70 m upstream and the additional tracks lacking that crossing. Each group contributes its own mean elapsed time minus the same free travel time at 40 mph. Keep negative values when a crossing was faster than that reference. Assign a traversal to the five-minute interval containing its 10 m downstream crossing.
+
+| Recording | Final stretch | Also seen at 70 m, n · mean | Additional, n · mean | Difference at equal time mix | Omit any one interval |
+|---|---:|---:|---:|---:|---:|
+| Nov 24 | 20 m | 597 · 2.38 | 1,179 · 2.68 | +0.49 | +0.30 to +0.75 |
+| Dec 10 | 20 m | 739 · 2.28 | 1,262 · 2.67 | +0.51 | +0.28 to +0.96 |
+| Nov 24 | 40 m | 597 · 5.48 | 458 · 6.98 | +1.75 | +1.12 to +2.11 |
+| Dec 10 | 40 m | 739 · 6.28 | 562 · 7.43 | +1.27 | +0.65 to +1.67 |
+
+All times are seconds per vehicle. The group means weight each trip equally. To compare the groups at the same times of day, take the additional group mean minus the longer group mean in each interval. Average those differences using the smaller group size in each interval as its weight. Require 15 trips per group for that descriptive comparison. All 12 intervals qualified in each case. The omission ranges are sensitivity checks. The stricter corridor scoring criteria still apply separately. The 20 m sample includes the 40 m sample, so avoid adding the counts.
+
+The two groups also differ in movement labels. On December 10, 96.3% of the longer tracks and 74.8% of the additional 20 m tracks were classified as through. The latter group had a lower median delay of 0.32 s compared with 0.48 s for the longer group, despite a higher mean. A shorter track may be harder to classify. The labels do not establish where a vehicle came from.
+
+On the map choose **30 → 10 m** or **50 → 10 m**, then **Export groups · CSV**. The separate file has 96 rows covering both dates, distances, groups and all 12 intervals. It contains no individual vehicle identifiers. None of these numbers feed back into CTM inputs or corridor scores.
+
 ## Reproduction
 
 The local gate and Westbound CTM archives must be present. Only aggregate outputs are saved under ignored paths. From the repository root run
@@ -60,7 +81,11 @@ The local gate and Westbound CTM archives must be present. Only aggregate output
 .venv-deepctm/bin/python -B scripts/sr436_local_evidence.py dec
 node scripts/sr436_local_study.cjs train
 node scripts/sr436_local_study.cjs publish
-node --test dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py nov
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py dec
+.venv-deepctm/bin/python -B scripts/sr436_hattaway_cohorts.py publish
+.venv-deepctm/bin/python -B -m unittest dashboard.tests.test_hattaway_cohorts
+node --test dashboard/tests/test_local_approaches.js dashboard/tests/test_westbound.js dashboard/tests/test_hattaway_cohorts.js
 ```
 
 Use **Westbound CTM → What changed → Plaza delay + Hattaway gates**. Select a marker or use the two buttons below the map. The local export contains 768 rows, with distinct lengths, observation and eligibility fields. Regression checks reproduced all three prior simulations. A second calculation with the dashboard engine, the same timed demand and its inner gate setting checked both shorter locations, all 217 cell densities and the remaining original results. Numerical agreement and browser tests verify implementation only.

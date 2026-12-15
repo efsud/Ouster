@@ -41,6 +41,67 @@ const ApproachReview=(()=>{
       jump(1,'Hattaway Dr · WB track coverage',old.pct+' → '+next.pct,
       '60 m → '+(gate-10)+' m segment · '+next.n+' of '+next.stop+' crossings');
   }
+  // These groups share a downstream crossing definition and a distance.
+  // Their local means never feed a CTM score or an individual reconstruction.
+  function attachGroups(report,groups){
+    for(const [day,p] of Object.entries(report.periods)){
+      const h=groups[day];
+      if(h?.version!==1||h.start!==p.start||h.minimum!==15)throw Error('Different Hattaway archive');
+      for(const g of [30,50]){
+        const a=h.gates[g],xs=p.h.shorter[g].rows;
+        if(a.length!==g-10||a.bins.length!==12)throw Error('Hattaway distance changed');
+        a.bins.forEach((b,i)=>{
+          const v=xs[i].ref;
+          if(b.bin!==i+1||b.downstream!==v.stop||b.long.n!==p.h.shorter[70].rows[i].ref.n||
+             b.long.n+b.added.n!==v.n||Math.abs(b.long.seconds+b.added.seconds-v.seconds)>1e-7)
+            throw Error('Hattaway sample changed');
+        });
+        for(const key of ['long','added']){
+          const t=a.overall[key];
+          if(t.n!==total(a.bins,b=>b[key].n)||Math.abs(t.seconds-total(a.bins,b=>b[key].seconds))>1e-7)
+            throw Error('Hattaway totals changed');
+        }
+      }
+    }
+    for(const [day,p] of Object.entries(report.periods))p.h.groups=groups[day];
+  }
+  function groupTable(p,bin,g){
+    if(!p.h.groups)return '';
+    if(g===70)return '<p class="muted">Only the longer tracks cover all 60 m. Choose 30 → 10 m or 50 → 10 m to compare two groups over the same distance.</p>';
+    const layer=p.h.groups.gates[g],x=bin?layer.bins[bin-1]:layer.overall;
+    const diff=bin?x.added.mean-x.long.mean:layer.contrast.addedMinusLong;
+    const supported=bin?layer.contrast.bins.includes(bin):Number.isFinite(diff);
+    const desc=bin?'This interval':('After giving both groups the same mix of five-minute intervals ('+
+      layer.contrast.bins.length+' of 12)');
+    const result=supported?desc+', the additional tracks averaged <b>'+num(Math.abs(diff))+' s/vehicle '+
+      (diff<0?'less':'more')+' delay</b> over the final '+layer.length+' m.':'Too few tracks to compare the groups.';
+    const rows=[['Also seen at 70 m',x.long],['Additional tracks',x.added]].map(([name,v])=>
+      tr([name,v.n,num(v.mean),num(v.median),percent(v.over10,v.n),percent(v.through,v.n)]));
+    return '<div id="sameDistance"><div class="row"><h3>Same final '+layer.length+' m · Observed westbound delay</h3>'+
+      '<button type="button" data-groups>Export groups · CSV</button></div><p>'+result+'</p>'+
+      grid(['Visibility upstream','Tracks','Mean (s/veh)','Median (s/veh)','Over 10 s','Classified through'],rows)+
+      '<p class="muted">The table counts each trip once. Additional tracks missed the 70 m gate. '+
+      (bin?'':'The comparison above weights each interval by the smaller group size. ')+
+      'Each group needs 15 trips per interval for the comparison. Delay is time above the 40 mph reference and can be negative. '+
+      'Movement labels are provisional. Upstream waits remain unknown.</p></div>';
+  }
+  function groupCsv(report){
+    const lines=[['recording','start_utc','start_ny','site','direction','segment_m','seen_at_70m','tracks','total_delay_s',
+      'mean_delay_s_per_veh','median_delay_s_per_veh','over_10s','classified_through','common_weight']];
+    for(const [day,p] of Object.entries(report.periods))for(const g of [30,50]){
+      const a=p.h.groups.gates[g];
+      for(const b of a.bins){
+        const start=p.start+300*(b.bin-1),date=new Date(start*1000);
+        const weight=a.contrast.bins.includes(b.bin)?Math.min(b.long.n,b.added.n):0;
+        for(const key of ['long','added']){
+          const v=b[key];
+          lines.push([day,date.toISOString(),date.toLocaleString('en-CA',{timeZone:'America/New_York',hourCycle:'h23'}),
+            'Hattaway Dr','westbound',a.length,key==='long',v.n,v.seconds,v.mean,v.median,v.over10,v.through,weight]);
+        }
+      }
+    }
+    return lines.map(line=>line.map(v=>v==null?'':'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+  }
   function hattaway(p,bin,gate){
     const h=p.h;
     const buttons=[70,50,30].map(g=>{
@@ -61,7 +122,7 @@ const ApproachReview=(()=>{
     });
     $('explainLocal').innerHTML=head+desc+'<div id="reach">'+buttons+'</div>'+
       '<p class="muted">Choose a gate above to change the charts below. Every segment ends at 10 m. Shorter segments exclude unobserved road and remain outside the corridor scores. Coverage is the share of downstream crossings observed at both gates on one continuous track.</p>'+
-      grid(cols,rows);
+      grid(cols,rows)+groupTable(p,bin,gate);
   }
   function plaza(p,bin){
     const z=p.p,example=bin||(z.byBin[0].scored?1:4),r=z.byBin[example-1];
@@ -110,6 +171,6 @@ const ApproachReview=(()=>{
       num(report.cv.before)+' → '+num(report.cv.guarded)+' s/vehicle across the held-out pairs. Applying the correction even during signal gaps gave '+
       num(report.cv.all)+'. Both recordings were previously reviewed. This experimental calibration has no effect on queues, flows or travel times in the physical simulation.';
   }
-  return {adapt,overview,hattaway,plaza,method,reach};
+  return {adapt,overview,hattaway,plaza,method,reach,attachGroups,groupTable,groupCsv};
 })();
 if(typeof module!=='undefined')module.exports=ApproachReview;

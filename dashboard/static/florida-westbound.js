@@ -291,6 +291,12 @@
      if(params.get('mode')==='local')throw error;
      console.warn('Local approach study unavailable',error.message);
    }
+   if(localStudy){
+     try{
+       const groups=await fetch('/florida-simulation-hattaway-cohorts.local.json',{cache:'no-store'});
+       if(groups.ok)ApproachReview.attachGroups(localStudy,await groups.json());
+     }catch(error){console.warn('Hattaway group comparison unavailable',error.message);}
+   }
    if([30,50,70].includes(Number(params.get('gate'))))gateDistance=Number(params.get('gate'));
    for(const id of controls){
      if(id==='bin')setBins();
@@ -332,15 +338,17 @@
    };
    $('explainLocal').onclick=e=>{
      const b=e.target.closest('button');if(!b)return;
+     if(b.hasAttribute('data-groups')){saveCsv(ApproachReview.groupCsv(localStudy),'SR436-Hattaway-groups.csv');return;}
      if(b.dataset.gate){gateDistance=Number(b.dataset.gate);update();}
      else if(b.dataset.example){chooseBin(Number(b.dataset.example));$('maptitle').scrollIntoView({block:'start'});}
    };
    $('fit').onclick=fit;
-   $('download').onclick=()=>{
-     const url=URL.createObjectURL(new Blob([local?localStudy.csv:data.csv],{type:'text/csv;charset=utf-8'}));
-     const a=document.createElement('a');a.href=url;a.download=local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv';a.click();
+   function saveCsv(csv,name){
+     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+     const a=document.createElement('a');a.href=url;a.download=name;a.click();
      setTimeout(()=>URL.revokeObjectURL(url),1000);
    };
+   $('download').onclick=()=>saveCsv(local?localStudy.csv:data.csv,local?'SR436-Plaza-Hattaway.csv':'SR436-westbound-replay.csv');
    update();fit();map.on('zoomend',drawMarkers);map.on('resize',fit);
    $('download').disabled=false;$('status').hidden=true;
  }
