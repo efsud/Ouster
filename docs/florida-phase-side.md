@@ -8,6 +8,8 @@ As a stress check, I allowed every unknown indication to serve its movement at f
 
 The two archived physical CTM replays have the same Boston input, initial state and arrivals. They differ only in reports recovered during the first 620 seconds at Renaissance. The side-street minimum is 563.19 in both runs. The simulated outside queue fell from 919.93 to 876.04. The minimum alone cannot explain that change.
 
+[How long could those queues have lasted?](florida-phase-wait.md) Combining the available greens and road densities narrows the bounds on total network time. The two ranges still overlap.
+
 ## One shared stop at Cranes Roost
 
 Traffic from the south uses assumed phase 4 for all three movements. The model supplies 400 new arrivals evenly over the hour, plus 13.85 already waiting outside. The four road cells can hold 8.70 vehicle equivalents. They share one stop with capacity 0.46519 per second.

@@ -16,7 +16,7 @@ const FloridaSide=(()=>{
     check(cap>0&&Number.isInteger(lag)&&lag>=0&&masks.length>0);
     check(cuts.length&&cuts.every((t,j)=>Number.isInteger(t)&&t>0&&t<=masks.length&&(!j||t>cuts[j-1])));
     const share=subsets.map((_,u)=>sum(mix.map((x,m)=>(u&(1<<m))?x:0)));
-    const union=Array(8).fill(0),result={};
+    const union=Array(8).fill(0),result={},requested=new Set(cuts);
     let balance=Array(8).fill(-Infinity);
     balance[0]=0;
     for(let t=0;t<masks.length;t++){
@@ -33,7 +33,7 @@ const FloridaSide=(()=>{
       }
       balance=next;
       const n=t+1;
-      if(!cuts.includes(n))continue;
+      if(!requested.has(n))continue;
       const required=initial+n*rate;
       const deficits=union.map((s,u)=>required*share[u]-cap*s);
       const staticFloor=Math.max(...deficits);
