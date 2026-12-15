@@ -141,6 +141,8 @@ All 12 flagged gates and 16 unflagged gates retained the same November decision 
 
 The **November 13** table also reports a stricter subset. Require the same local session, class and ID in consecutive frames from the selected gate through the sensor origin to 30 m downstream. Check ordered crossings on the mapped carriageway and remove paths that touch any five-minute interval with a receipt gap over 3 s. Keep the November 24 projections fixed. The same five WB entry gates and seven WB downstream gates remained above 2% in both peaks. At Boston WB entry the proportions were 1,617/2,221 (72.8%) in the morning and 2,133/2,901 (73.5%) in the afternoon. Cranes EB entry fell to 0/2,278 and 1/3,526.
 
+[Does requiring a continuous path change the sample?](florida-gate-retention.md) At Boston westbound entry, crossings outside the old strip were 8.5 and 9.7 percentage points more likely to pass the longer check after balancing the time intervals. At Cranes Roost eastbound the direction reversed. These differences caution against using the conditional percentages as count corrections.
+
 Across the 14 streams, 50 of 55 long receipt gaps had sensor time increments greater than zero and at most 0.35 seconds, including all seven Boston gaps. This suggests delayed delivery. Two morning gaps each at Renaissance and Plaza also interrupted sensor timing. Essex PM ended 10.11 seconds short. No trajectories were joined, filled or treated as verified identities.
 
 ## Why the delay result changes
